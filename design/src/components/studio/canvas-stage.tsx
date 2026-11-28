@@ -3787,6 +3787,95 @@ function drawStrokeCapJoinChips(
       ctx.fillText(modeLabel, px + plateW / 2, py + plateH / 2);
       ctx.restore();
     }
+
+    // Larger on-canvas line-cap / line-join live preview plate near bottom-right:
+    // dual-glow phosphor plate with a small glyph of the cap or join plus the name.
+    if (hasCap || hasJoin) {
+      const capJoinLabel = label;
+      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      const ctw = ctx.measureText(capJoinLabel).width;
+      const glyphW = 22 / zoom;
+      const plateW = ctw + glyphW + 18 / zoom;
+      const plateH = 24 / zoom;
+      const px = n.x + n.w + 6 / zoom;
+      const py = n.y + n.h - plateH / 2;
+
+      ctx.save();
+      // Dual-glow rings
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 4.2 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom, 4 / zoom);
+      } else {
+        ctx.rect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 6.5 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom, 5 / zoom);
+      } else {
+        ctx.rect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom);
+      }
+      ctx.stroke();
+
+      // Plate fill + crisp border
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(12, 16, 20, 0.92)";
+      ctx.strokeStyle = "#a8f0ff";
+      ctx.lineWidth = 1.8 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px, py, plateW, plateH, 3 / zoom);
+      } else {
+        ctx.rect(px, py, plateW, plateH);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      // Glyph of the cap or join
+      const gx = px + 8 / zoom;
+      const gy = py + plateH / 2;
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.lineWidth = 2.4 / zoom;
+      if (hasCap && !hasJoin) {
+        const cap = ghost.lineCap!;
+        ctx.lineCap = cap;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(gx + glyphW - 6 / zoom, gy);
+        ctx.stroke();
+      } else if (hasJoin && !hasCap) {
+        const join = ghost.lineJoin!;
+        ctx.lineJoin = join;
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        ctx.moveTo(gx, gy + 6 / zoom);
+        ctx.lineTo(gx + 8 / zoom, gy - 6 / zoom);
+        ctx.lineTo(gx + glyphW - 4 / zoom, gy + 6 / zoom);
+        ctx.stroke();
+      } else {
+        // both: simple combined mark
+        ctx.lineCap = ghost.lineCap ?? "round";
+        ctx.lineJoin = ghost.lineJoin ?? "round";
+        ctx.beginPath();
+        ctx.moveTo(gx, gy + 4 / zoom);
+        ctx.lineTo(gx + 7 / zoom, gy - 4 / zoom);
+        ctx.lineTo(gx + glyphW - 6 / zoom, gy + 4 / zoom);
+        ctx.stroke();
+      }
+
+      // Label text
+      ctx.fillStyle = "#e8fbff";
+      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(capJoinLabel, gx + glyphW + 4 / zoom, py + plateH / 2);
+      ctx.restore();
+    }
   }
   ctx.restore();
 }
