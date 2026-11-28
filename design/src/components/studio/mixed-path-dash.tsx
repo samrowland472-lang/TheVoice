@@ -45,7 +45,7 @@ function miterKey(n: DesignNode) {
 }
 
 function chipClass() {
-  return "flex h-6 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[8px] text-phosphor max-w-[120px] truncate";
+  return "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate";
 }
 
 function ghostStroke(
@@ -143,12 +143,12 @@ export function MixedCapLegend({ outlines }: { outlines: DesignNode[] }) {
   const entries = capLegendEntries(outlines);
   if (entries.length < 2) return null;
   return (
-    <div className="mt-1 flex flex-wrap gap-1" aria-label="mixed line cap legend">
+    <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="mixed line cap legend">
       {entries.map(({ id, label, count }) => (
         <button
           key={id}
           type="button"
-          className="flex h-7 items-center gap-1.5 rounded-full border border-phosphor/40 bg-surface-alt px-2 font-mono text-[8px] text-phosphor hover:bg-phosphor/10"
+          className="flex h-5 items-center gap-1 rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10"
           title={`Unify line cap to ${label} · ${count} layer${count === 1 ? "" : "s"}`}
           aria-label={`Set line cap to ${label}`}
           onMouseEnter={() => ghostStroke({ lineCap: id })}
@@ -173,12 +173,12 @@ export function MixedJoinLegend({ outlines }: { outlines: DesignNode[] }) {
   const entries = joinLegendEntries(outlines);
   if (entries.length < 2) return null;
   return (
-    <div className="mt-1 flex flex-wrap gap-1" aria-label="mixed line join legend">
+    <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="mixed line join legend">
       {entries.map(({ id, label, count }) => (
         <button
           key={id}
           type="button"
-          className="flex h-7 items-center gap-1.5 rounded-full border border-phosphor/40 bg-surface-alt px-2 font-mono text-[8px] text-phosphor hover:bg-phosphor/10"
+          className="flex h-5 items-center gap-1 rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10"
           title={`Unify line join to ${label} · ${count} layer${count === 1 ? "" : "s"}`}
           aria-label={`Set line join to ${label}`}
           onMouseEnter={() => ghostStroke({ lineJoin: id })}
@@ -276,7 +276,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           />
         </div>
       </Field>
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="stroke width presets">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="stroke width presets">
         {WIDTH_PRESETS.map((preset) => {
           const active = !mixedWidth && Math.abs(width - preset.id) < 0.05;
           return (
@@ -284,7 +284,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-2 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -308,7 +308,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           );
         })}
       </div>
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="stroke width numeric chips">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="stroke width numeric chips">
         {WIDTH_NUMERIC.map((w) => {
           const active = !mixedWidth && Math.abs(width - w) < 0.05;
           return (
@@ -316,7 +316,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={w}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1.5 font-mono text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -374,7 +374,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           />
         </div>
       </Field>
-      <div className="mt-1 flex flex-wrap gap-1">
+      <div className="mt-0.5 flex flex-wrap gap-0.5">
         {[
           { label: "Solid", dash: 0, offset: 0 },
           { label: "Dash", dash: 8, offset: 0 },
@@ -388,7 +388,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={preset.label}
               type="button"
               className={cn(
-                "rounded border px-1.5 py-0.5 text-[10px] transition-colors",
+                "rounded border px-1 py-0.5 text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -411,7 +411,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           );
         })}
       </div>
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="dash pattern numeric chips">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="dash pattern numeric chips">
         {DASH_NUMERIC.map((d) => {
           const active = !mixed && Math.abs(value - d) < 0.05;
           return (
@@ -419,7 +419,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={d}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1.5 font-mono text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -443,7 +443,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         })}
       </div>
       {mixed && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const d = n.strokeDash ?? 0;
             const label = dashChipLabel(d);
@@ -502,7 +502,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       </Field>
       {mixedOffset && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const off = n.strokeDashOffset ?? 0;
             const label = dashOffsetChipLabel(off);
@@ -521,7 +521,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           })}
         </div>
       )}
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="dash offset numeric chips">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="dash offset numeric chips">
         {OFFSET_NUMERIC.map((o) => {
           const active = !mixedOffset && Math.abs(offset - o) < 0.05;
           return (
@@ -529,7 +529,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={o}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1.5 font-mono text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -579,7 +579,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           ))}
         </select>
       </Field>
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="line cap presets">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="line cap presets">
         {([
           { id: "butt" as const, label: "Butt" },
           { id: "round" as const, label: "Round" },
@@ -591,7 +591,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-1.5 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -617,7 +617,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       </div>
       {mixedCap && <MixedCapLegend outlines={outlines} />}
       {mixedCap && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const c = n.lineCap ?? "round";
             const label = capChipLabel(c);
@@ -663,7 +663,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           ))}
         </select>
       </Field>
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="line join presets">
+      <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="line join presets">
         {([
           { id: "miter" as const, label: "Miter" },
           { id: "round" as const, label: "Round" },
@@ -675,7 +675,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-1.5 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[8px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -701,7 +701,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       </div>
       {mixedJoin && <MixedJoinLegend outlines={outlines} />}
       {mixedJoin && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const j = n.lineJoin ?? "round";
             const label = joinChipLabel(j);
@@ -721,7 +721,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       {mixedRhythm && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const d = n.strokeDash ?? 0;
             const c = n.lineCap ?? "round";
@@ -797,7 +797,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
                 key={preset.label}
                 type="button"
                 className={cn(
-                  "rounded border px-1.5 py-0.5 text-[10px] transition-colors",
+                  "rounded border px-1 py-0.5 text-[8px] transition-colors",
                   active
                     ? "border-phosphor bg-phosphor/15 text-phosphor"
                     : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -822,7 +822,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       {mixedMiter && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {outlines.map((n) => {
             const m = n.miterLimit ?? 4;
             const label = miterChipLabel(m);
@@ -883,7 +883,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </Field>
       )}
       {mixedSides && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {polygons.map((n) => {
             const s = Math.max(3, Math.round(("sides" in n ? n.sides : undefined) ?? 5));
             const label = sidesChipLabel(s, n.kind);
@@ -944,7 +944,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </Field>
       )}
       {mixedHead && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-0.5 flex flex-wrap gap-0.5">
           {arrows.map((n) => {
             const h = ("headScale" in n ? n.headScale : undefined) ?? 1;
             const label = headScaleChipLabel(h);
