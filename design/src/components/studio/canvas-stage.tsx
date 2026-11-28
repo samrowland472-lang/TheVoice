@@ -3876,6 +3876,89 @@ function drawStrokeCapJoinChips(
       ctx.fillText(capJoinLabel, gx + glyphW + 4 / zoom, py + plateH / 2);
       ctx.restore();
     }
+
+    // Larger on-canvas fill-rule live preview plate near bottom-right:
+    // dual-glow phosphor plate with a small glyph (ring for even-odd, solid for nonzero) and the name.
+    if (hasFillRule) {
+      const ruleLabel = label;
+      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      const rtw = ctx.measureText(ruleLabel).width;
+      const glyphW = 20 / zoom;
+      const plateW = rtw + glyphW + 18 / zoom;
+      const plateH = 24 / zoom;
+      const px = n.x + n.w + 6 / zoom;
+      const py = n.y + n.h - plateH / 2;
+
+      ctx.save();
+      // Dual-glow rings
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 4.2 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom, 4 / zoom);
+      } else {
+        ctx.rect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 6.5 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom, 5 / zoom);
+      } else {
+        ctx.rect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom);
+      }
+      ctx.stroke();
+
+      // Plate fill + crisp border
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(12, 16, 20, 0.92)";
+      ctx.strokeStyle = "#a8f0ff";
+      ctx.lineWidth = 1.8 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px, py, plateW, plateH, 3 / zoom);
+      } else {
+        ctx.rect(px, py, plateW, plateH);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      // Glyph: ring (even-odd punches hole) or solid disc (nonzero keeps fill)
+      const gx = px + 8 / zoom;
+      const gy = py + plateH / 2;
+      const r = 6.5 / zoom;
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.fillStyle = "#3fc6ff";
+      ctx.lineWidth = 1.6 / zoom;
+      if (ghost.fillRule === "evenodd") {
+        // Outer ring
+        ctx.beginPath();
+        ctx.arc(gx + r, gy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        // Inner hole
+        ctx.beginPath();
+        ctx.arc(gx + r, gy, r * 0.42, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // Solid disc
+        ctx.beginPath();
+        ctx.arc(gx + r, gy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#a8f0ff";
+        ctx.lineWidth = 1.2 / zoom;
+        ctx.stroke();
+      }
+
+      // Label text
+      ctx.fillStyle = "#e8fbff";
+      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ruleLabel, gx + glyphW + 2 / zoom, py + plateH / 2);
+      ctx.restore();
+    }
   }
   ctx.restore();
 }

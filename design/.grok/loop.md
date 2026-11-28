@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-28T19:08Z — On-canvas fill-rule live preview plates while hovering or focusing mixed fill-rule controls: larger phosphor-bordered plates with dual-glow rings, small ring (even-odd) or solid-disc (nonzero) glyph, and the name (Even-odd / Nonzero) appear near the bottom-right of each selected holed path. Complements the existing small top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-28T18:06Z — On-canvas line-cap and line-join live preview plates while hovering or focusing Cap/Join controls (single node): larger phosphor-bordered plates with dual-glow rings, small line-cap or line-join glyph, and the name (Cap Round / Join Miter / …) appear near the bottom-right of each selected outline node. Complements the existing small top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-28T11:09Z — On-canvas stroke-dash, dash-offset, and miter-limit live preview plates while scrubbing: larger phosphor-bordered plates with dual-glow rings, dashed-line / phase-tick / miter-corner glyphs, and numeric readouts appear near the bottom-right of each selected node while dragging the Dash, Offset, or Miter fields (single or mixed). Complements the existing small top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-28T10:05Z — On-canvas stroke-width and corner-radius live preview plates while scrubbing: larger phosphor-bordered plates with dual-glow rings, thickness/rounded-corner glyphs, and numeric readouts appear near the bottom-right of each selected node while dragging the Stroke Width or Radius fields (single or mixed). Complements the existing small top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -45,7 +46,7 @@
 
 ## Next recommended
 - Denser mixed-selection shadow secondary controls (blur/offset/spread layout or chips)
-- On-canvas live preview plates for remaining stroke properties (fill rule, or denser mixed cap/join)
+- On-canvas live preview plates for denser mixed cap/join or remaining path properties
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
