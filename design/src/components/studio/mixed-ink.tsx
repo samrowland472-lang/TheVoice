@@ -463,7 +463,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         {mixedShadow && (
           <div className="mb-2 flex flex-wrap gap-1">
             {nodes.map((n) => (
-              <button key={`full-sh-${n.id}`} type="button" className="flex h-6 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[8px] text-phosphor max-w-[120px] truncate" title={`Unify full shadow with ${n.name || n.kind}: ${shadowChipLabel(n.shadow)}`} aria-label={`Unify full shadow with ${n.name || n.kind}: ${shadowChipLabel(n.shadow)}`} onClick={() => mapShadows(() => cloneShadow(n.shadow), true)}>{shadowChipLabel(n.shadow)}</button>
+              <button key={`full-sh-${n.id}`} type="button" className="flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[100px] truncate" title={`Unify full shadow with ${n.name || n.kind}: ${shadowChipLabel(n.shadow)}`} aria-label={`Unify full shadow with ${n.name || n.kind}: ${shadowChipLabel(n.shadow)}`} onClick={() => mapShadows(() => cloneShadow(n.shadow), true)}>{shadowChipLabel(n.shadow)}</button>
             ))}
           </div>
         )}
@@ -471,22 +471,24 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
           <input type="color" className={cn("h-8 w-full rounded-[8px] border border-border", mixedColor && "ghost")} value={ghost.color} title="Unify shadow colour" aria-label={mixedColor ? "selection shadow colour mixed ghost" : "selection shadow colour"} onChange={(e) => { const color = e.target.value; rememberColor(color); mapShadows((sh) => stampShadowColor(sh, color)); }} onPointerUp={() => useDesign.getState().commit()} />
           {mixedColor && <MixedShadowColorChips nodes={nodes} />}
         </Field>
-        <Field label={mixedBlur ? "Blur · mixed" : `Blur ${ghost.blur}`}>
-          <input type="range" className={cn("range-phosphor w-full", mixedBlur && "ghost opacity-70")} min={0} max={40} value={ghost.blur} aria-label={mixedBlur ? "selection shadow blur mixed ghost" : "selection shadow blur"} onChange={(e) => { const blur = Number(e.target.value); mapShadows((sh) => stampShadowBlur(sh, blur)); }} onPointerDown={() => useDesign.getState().setShadowBlurScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowBlurScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowBlurScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowBlurScrubId(null)} />
-          {mixedBlur && <MixedShadowBlurChips nodes={nodes} />}
-        </Field>
-        <Field label={mixedOx ? "Offset X · mixed" : `Offset X ${ghost.ox}`}>
-          <input type="range" className={cn("range-phosphor w-full", mixedOx && "ghost opacity-70")} min={-40} max={40} value={ghost.ox} aria-label={mixedOx ? "selection shadow ox mixed ghost" : "selection shadow ox"} onChange={(e) => { const ox = Number(e.target.value); mapShadows((sh) => stampShadowOx(sh, ox)); }} onPointerDown={() => useDesign.getState().setShadowOxScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowOxScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowOxScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowOxScrubId(null)} />
-          {mixedOx && <MixedShadowOffsetChips nodes={nodes} axis="ox" />}
-        </Field>
-        <Field label={mixedOy ? "Offset Y · mixed" : `Offset Y ${ghost.oy}`}>
-          <input type="range" className={cn("range-phosphor w-full", mixedOy && "ghost opacity-70")} min={-40} max={40} value={ghost.oy} aria-label={mixedOy ? "selection shadow oy mixed ghost" : "selection shadow oy"} onChange={(e) => { const oy = Number(e.target.value); mapShadows((sh) => stampShadowOy(sh, oy)); }} onPointerDown={() => useDesign.getState().setShadowOyScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowOyScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowOyScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowOyScrubId(null)} />
-          {mixedOy && <MixedShadowOffsetChips nodes={nodes} axis="oy" />}
-        </Field>
-        <Field label={mixedSpread ? "Spread · mixed" : `Spread ${shadowSpread(ghost)}`}>
-          <input type="range" className={cn("range-phosphor w-full", mixedSpread && "ghost opacity-70")} min={0} max={40} value={shadowSpread(ghost)} aria-label={mixedSpread ? "selection shadow spread mixed ghost" : "selection shadow spread"} onChange={(e) => { const spread = Number(e.target.value); mapShadows((sh) => stampShadowSpread(sh, spread)); }} onPointerDown={() => useDesign.getState().setShadowSpreadScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowSpreadScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowSpreadScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowSpreadScrubId(null)} />
-          {mixedSpread && <MixedShadowSpreadChips nodes={nodes} />}
-        </Field>
+        <div className="mt-1 grid grid-cols-2 gap-x-2 gap-y-1.5">
+          <Field label={mixedBlur ? "Blur · mixed" : `Blur ${ghost.blur}`}>
+            <input type="range" className={cn("range-phosphor h-1 w-full", mixedBlur && "ghost opacity-70")} min={0} max={40} value={ghost.blur} aria-label={mixedBlur ? "selection shadow blur mixed ghost" : "selection shadow blur"} onChange={(e) => { const blur = Number(e.target.value); mapShadows((sh) => stampShadowBlur(sh, blur)); }} onPointerDown={() => useDesign.getState().setShadowBlurScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowBlurScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowBlurScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowBlurScrubId(null)} />
+            {mixedBlur && <MixedShadowBlurChips nodes={nodes} />}
+          </Field>
+          <Field label={mixedOx ? "OX · mixed" : `OX ${ghost.ox}`}>
+            <input type="range" className={cn("range-phosphor h-1 w-full", mixedOx && "ghost opacity-70")} min={-40} max={40} value={ghost.ox} aria-label={mixedOx ? "selection shadow ox mixed ghost" : "selection shadow ox"} onChange={(e) => { const ox = Number(e.target.value); mapShadows((sh) => stampShadowOx(sh, ox)); }} onPointerDown={() => useDesign.getState().setShadowOxScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowOxScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowOxScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowOxScrubId(null)} />
+            {mixedOx && <MixedShadowOffsetChips nodes={nodes} axis="ox" />}
+          </Field>
+          <Field label={mixedOy ? "OY · mixed" : `OY ${ghost.oy}`}>
+            <input type="range" className={cn("range-phosphor h-1 w-full", mixedOy && "ghost opacity-70")} min={-40} max={40} value={ghost.oy} aria-label={mixedOy ? "selection shadow oy mixed ghost" : "selection shadow oy"} onChange={(e) => { const oy = Number(e.target.value); mapShadows((sh) => stampShadowOy(sh, oy)); }} onPointerDown={() => useDesign.getState().setShadowOyScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowOyScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowOyScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowOyScrubId(null)} />
+            {mixedOy && <MixedShadowOffsetChips nodes={nodes} axis="oy" />}
+          </Field>
+          <Field label={mixedSpread ? "Spread · mixed" : `Spread ${shadowSpread(ghost)}`}>
+            <input type="range" className={cn("range-phosphor h-1 w-full", mixedSpread && "ghost opacity-70")} min={0} max={40} value={shadowSpread(ghost)} aria-label={mixedSpread ? "selection shadow spread mixed ghost" : "selection shadow spread"} onChange={(e) => { const spread = Number(e.target.value); mapShadows((sh) => stampShadowSpread(sh, spread)); }} onPointerDown={() => useDesign.getState().setShadowSpreadScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { useDesign.getState().setShadowSpreadScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setShadowSpreadScrubId(null)} onLostPointerCapture={() => useDesign.getState().setShadowSpreadScrubId(null)} />
+            {mixedSpread && <MixedShadowSpreadChips nodes={nodes} />}
+          </Field>
+        </div>
         <Field label={mixedInset ? "Inset · mixed" : shadowInset(ghost) ? "Inset" : "Drop"}>
           <label className="flex items-center gap-2 text-[11px] text-ink-dim">
             <input type="checkbox" className={cn(mixedInset && "ghost")} checked={shadowInset(ghost)} aria-label={mixedInset ? "selection shadow inset mixed ghost" : "selection shadow inset"} onMouseEnter={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onFocus={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onMouseLeave={() => useDesign.getState().setStrokeGhost(null)} onBlur={() => useDesign.getState().setStrokeGhost(null)} onChange={(e) => { const inset = e.target.checked; mapShadows((sh) => stampShadowInset(sh, inset), true); }} />
