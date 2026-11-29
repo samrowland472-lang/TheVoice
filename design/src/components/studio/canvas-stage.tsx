@@ -4191,6 +4191,112 @@ function drawFilterHoverChips(
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
+
+    // Denser on-canvas filter live preview plate near bottom-right:
+    // compact glyph + numeric readout.
+    const plateLabel = hoverKey === "blur" ? `${display}` : `${display}%`;
+    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    const ptw = ctx.measureText(plateLabel).width;
+    const glyphW = 12 / zoom;
+    const plateW = ptw + glyphW + 14 / zoom;
+    const plateH = 16 / zoom;
+    const px = n.x + n.w + 4 / zoom;
+    const py = n.y + n.h - plateH / 2;
+
+    ctx.save();
+    // Dual-glow rings (tighter)
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 3.2 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
+    } else {
+      ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = 5.5 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
+    } else {
+      ctx.rect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Plate fill
+    ctx.fillStyle = "rgba(6, 23, 15, 0.88)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
+    } else {
+      ctx.rect(px, py, plateW, plateH);
+    }
+    ctx.fill();
+
+    // Crisp phosphor border
+    ctx.strokeStyle = "#a8f0ff";
+    ctx.lineWidth = 1.2 / zoom;
+    ctx.stroke();
+
+    // Compact filter glyph
+    const gx = px + 4 / zoom;
+    const gy = py + plateH / 2;
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.lineWidth = 1.4 / zoom;
+    ctx.beginPath();
+    if (hoverKey === "brightness") {
+      // small sun
+      const r = 2.8 / zoom;
+      ctx.arc(gx + 2.5 / zoom, gy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const ir = r + 1.2 / zoom;
+        const or = r + 2.8 / zoom;
+        ctx.moveTo(gx + 2.5 / zoom + Math.cos(a) * ir, gy + Math.sin(a) * ir);
+        ctx.lineTo(gx + 2.5 / zoom + Math.cos(a) * or, gy + Math.sin(a) * or);
+      }
+      ctx.stroke();
+    } else if (hoverKey === "contrast") {
+      // two opposing bars
+      const bw = 1.8 / zoom;
+      const bh = 5 / zoom;
+      ctx.fillStyle = "#3fc6ff";
+      ctx.fillRect(gx + 1 / zoom, gy - bh / 2, bw, bh);
+      ctx.fillRect(gx + 4.5 / zoom, gy - bh / 2 * 0.6, bw, bh * 0.6);
+    } else if (hoverKey === "saturate") {
+      // small droplet / circle with highlight
+      ctx.arc(gx + 3 / zoom, gy + 0.5 / zoom, 3 / zoom, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(63, 198, 255, 0.4)";
+      ctx.beginPath();
+      ctx.arc(gx + 2.2 / zoom, gy - 0.4 / zoom, 1.2 / zoom, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // blur: soft triple arcs
+      ctx.globalAlpha = 0.5;
+      ctx.arc(gx + 3 / zoom, gy, 2.2 / zoom, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.8;
+      ctx.beginPath();
+      ctx.arc(gx + 3 / zoom, gy, 3.4 / zoom, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(gx + 3 / zoom, gy, 4.6 / zoom, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Numeric text
+    ctx.fillStyle = "#e8f7ff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(plateLabel, gx + glyphW + 1.5 / zoom, gy);
+
+    ctx.restore();
   }
   ctx.restore();
 }
