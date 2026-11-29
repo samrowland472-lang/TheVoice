@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-29T08:10Z — Denser on-canvas rotation and radius live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while scrubbing Rotation or Radius. Small radial needle glyph for rotation and rounded-corner glyph for radius + numeric readouts. Complements existing denser filter/type/opacity/axis plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T07:05Z — Denser remaining mixed secondary controls (type, fill-rule, filters, geometry): align legend / unify chips / match-reset / align buttons in mixed type now h-5 / text-[7px] / gap-0.5 with tighter padding; fill-rule chips and filters match/reset densified to match; geometry headers tightened to text-[8px]. Complements prior ink/axes/path density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-29T06:10Z — Denser mixed ink secondary controls and on-canvas opacity live plates: unify chips (fill, stroke, opacity, blend, lock, visibility, shadow offset) now h-5 / text-[7px] / gap-0.5 with tighter padding and smaller swatches. Opacity scrub draws compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node with small stacked-bars glyph + percent readout. Complements existing top-right chip and bottom-left swatch. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -55,7 +56,7 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further denser plates for remaining hover properties (e.g. align, fill-rule, rotation) or inspector refinements
+- Further denser plates for remaining hover properties (e.g. blend-mode, line-cap/join, align) or inspector refinements
 - Mixed selection primary control density pass (gradient type toggles, etc.)
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
