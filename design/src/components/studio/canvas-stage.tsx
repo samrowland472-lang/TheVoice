@@ -3908,61 +3908,70 @@ function drawStrokeCapJoinChips(
       ctx.restore();
     }
 
-    // Larger on-canvas fill-rule live preview plate near bottom-right:
-    // dual-glow phosphor plate with a small glyph (ring for even-odd, solid for nonzero) and the name.
+    // Denser on-canvas fill-rule live preview plate near bottom-right:
+    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // with small ring/disc glyph + name readout. Complements denser blend/cap plates.
     if (hasFillRule) {
       const ruleLabel = label;
-      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const rtw = ctx.measureText(ruleLabel).width;
-      const glyphW = 20 / zoom;
-      const plateW = rtw + glyphW + 18 / zoom;
-      const plateH = 24 / zoom;
-      const px = n.x + n.w + 6 / zoom;
+      const glyphW = 12 / zoom;
+      const plateW = rtw + glyphW + 14 / zoom;
+      const plateH = 16 / zoom;
+      const px = n.x + n.w + 4 / zoom;
       const py = n.y + n.h - plateH / 2;
 
       ctx.save();
-      // Dual-glow rings
+      // Dual-glow rings (tighter)
       ctx.strokeStyle = "#3fc6ff";
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 4.2 / zoom;
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 3.2 / zoom;
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom, 4 / zoom);
+        ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
       } else {
-        ctx.rect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom);
+        ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
       }
       ctx.stroke();
-      ctx.globalAlpha = 0.22;
-      ctx.lineWidth = 6.5 / zoom;
+      ctx.globalAlpha = 0.18;
+      ctx.lineWidth = 5.5 / zoom;
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom, 5 / zoom);
+        ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
       } else {
-        ctx.rect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom);
+        ctx.rect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom);
       }
       ctx.stroke();
 
-      // Plate fill + crisp border
+      // Plate fill
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "rgba(12, 16, 20, 0.92)";
-      ctx.strokeStyle = "#a8f0ff";
-      ctx.lineWidth = 1.8 / zoom;
+      ctx.fillStyle = "rgba(6, 23, 15, 0.88)";
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(px, py, plateW, plateH, 3 / zoom);
+        ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
       } else {
         ctx.rect(px, py, plateW, plateH);
       }
       ctx.fill();
+
+      // Crisp phosphor border
+      ctx.strokeStyle = "#a8f0ff";
+      ctx.lineWidth = 1.2 / zoom;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
+      } else {
+        ctx.rect(px, py, plateW, plateH);
+      }
       ctx.stroke();
 
-      // Glyph: ring (even-odd punches hole) or solid disc (nonzero keeps fill)
-      const gx = px + 8 / zoom;
+      // Small glyph: ring (even-odd punches hole) or solid disc (nonzero keeps fill)
+      const gx = px + 4 / zoom;
       const gy = py + plateH / 2;
-      const r = 6.5 / zoom;
+      const r = 4.2 / zoom;
       ctx.strokeStyle = "#3fc6ff";
       ctx.fillStyle = "#3fc6ff";
-      ctx.lineWidth = 1.6 / zoom;
+      ctx.lineWidth = 1.2 / zoom;
       if (ghost.fillRule === "evenodd") {
         // Outer ring
         ctx.beginPath();
@@ -3978,16 +3987,16 @@ function drawStrokeCapJoinChips(
         ctx.arc(gx + r, gy, r, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#a8f0ff";
-        ctx.lineWidth = 1.2 / zoom;
+        ctx.lineWidth = 1.0 / zoom;
         ctx.stroke();
       }
 
       // Label text
-      ctx.fillStyle = "#e8fbff";
-      ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.fillStyle = "#a8f0ff";
+      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(ruleLabel, gx + glyphW + 2 / zoom, py + plateH / 2);
+      ctx.fillText(ruleLabel, gx + glyphW + 2 / zoom, gy);
       ctx.restore();
     }
   }

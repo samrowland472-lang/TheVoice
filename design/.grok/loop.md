@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-29T10:06Z — Denser on-canvas fill-rule live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while hovering Fill rule. Small ring (even-odd) or solid disc (nonzero) glyph + name readout. Complements existing denser blend/cap/join/opacity plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T09:05Z — Denser on-canvas blend-mode and line-cap/join live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while hovering Blend, Cap, or Join. Small overlapping-bars glyph for blend and scaled cap/join marks + name readouts. Complements existing denser rotation/radius/opacity/axis plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T08:10Z — Denser on-canvas rotation and radius live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while scrubbing Rotation or Radius. Small radial needle glyph for rotation and rounded-corner glyph for radius + numeric readouts. Complements existing denser filter/type/opacity/axis plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T07:05Z — Denser remaining mixed secondary controls (type, fill-rule, filters, geometry): align legend / unify chips / match-reset / align buttons in mixed type now h-5 / text-[7px] / gap-0.5 with tighter padding; fill-rule chips and filters match/reset densified to match; geometry headers tightened to text-[8px]. Complements prior ink/axes/path density. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -57,7 +58,7 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further denser plates for remaining hover properties (e.g. align, fill-rule) or inspector refinements
+- Denser on-canvas plates for path-point align hover or other remaining inspector hover properties
 - Mixed selection primary control density pass (gradient type toggles, etc.)
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
