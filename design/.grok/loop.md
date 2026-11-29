@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-29T03:05Z — Denser on-canvas type and crop hover live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected text or image/paint node while hovering Size / Leading / Weight / Tracking or Crop X/Y/W/H. Small glyphs (A-like, stacked lines, bold bar, spaced dots for type; crop frame for crop) + numeric readouts. Complements existing top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T02:05Z — Denser mixed filter + geometry secondary controls and on-canvas filter live plates: unify chips now h-5 / text-[7px] / gap-0.5 (matching path/shadow density). Filter hover now draws compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected photo with small sun / bar / droplet / soft-arc glyphs and numeric readouts (Bright %, Contrast %, etc.). Complements the existing top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-29T00:10Z — Denser on-canvas live plates for remaining mixed path properties (miter, sides, head scale): compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow rings and padding) with small corner / polygon / arrow-head glyphs and numeric readouts appear near the bottom-right of each selected node while scrubbing or hovering Miter, Sides, or Head fields (single or mixed). Complements the existing small top-right chips and phosphor edge. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-28T22:06Z — Denser mixed path secondary controls: line-cap/join legends, dash/width/offset numeric chips, and unify chips now h-5 with text-[7-8px], tighter gaps (gap-0.5), and compact padding. Matches the densified shadow style. On-canvas cap/join plates remain. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -49,8 +50,8 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further denser on-canvas plates for type or crop hover properties
 - Polish remaining mixed secondary controls (type axes, ink)
+- Further denser plates for other hover properties or inspector refinements
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
 23. Inspector fields for linear length and offset (done)
