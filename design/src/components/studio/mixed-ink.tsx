@@ -77,10 +77,10 @@ function MixedHexField({
 }) {
   const hex = value.startsWith("#") ? value : "#000000";
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-1">
       <input
         type="color"
-        className={cn("h-8 w-12 shrink-0 rounded-[8px] border border-border", mixed && "opacity-60")}
+        className={cn("h-6 w-8 shrink-0 rounded-[6px] border border-border", mixed && "opacity-60")}
         value={hex === "transparent" ? "#3fc6ff" : hex}
         aria-label={mixed ? `${ariaLabel} mixed` : ariaLabel}
         onChange={(e) => onCommit(e.target.value)}
@@ -90,7 +90,7 @@ function MixedHexField({
         onLostPointerCapture={onPointerUp}
       />
       <input
-        className="field font-mono flex-1"
+        className="field font-mono flex-1 text-[8px] h-6"
         value={mixed ? "" : hex}
         placeholder={mixed ? "\u2014" : undefined}
         aria-label={mixed ? `${ariaLabel} hex mixed` : `${ariaLabel} hex`}
@@ -231,10 +231,10 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         />
         <BrandSwatches onPick={(hex) => { rememberColor(hex); updateNodes(ids, { fill: hex }, true); }} />
         <RecentSwatches onPick={(hex) => { rememberColor(hex); updateNodes(ids, { fill: hex }, true); }} />
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-1 flex flex-wrap gap-0.5">
           <button
             type="button"
-            className="text-[10px] text-phosphor"
+            className="h-5 rounded-[6px] border border-phosphor/40 px-1.5 text-[7px] text-phosphor hover:bg-phosphor/10"
             onClick={() => updateNodes(ids, { fill: cloneFill(first.fill) }, true)}
           >
             Apply key fill to all
@@ -242,7 +242,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
           {keyIsGradient && (
             <button
               type="button"
-              className="text-[10px] text-ink-dim hover:text-phosphor"
+              className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-phosphor"
               onClick={() => updateNodes(ids, { fill: fillHex }, true)}
             >
               Make all solid
@@ -252,27 +252,27 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         {uniformGradient && (() => {
           const g = first.fill as GradientFill;
           return (
-          <div className="mt-2 flex flex-col gap-1.5">
-            <div className="flex items-center gap-2">
-              <button type="button" className={cn("flex-1 rounded-[6px] border px-2 py-1 text-[10px] transition-colors", g.type !== "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink")} onClick={() => updateNodes(ids, { fill: { ...g, type: "linear" } }, true)}>Linear</button>
-              <button type="button" className={cn("flex-1 rounded-[6px] border px-2 py-1 text-[10px] transition-colors", g.type === "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink")} onClick={() => updateNodes(ids, { fill: { ...g, type: "radial" } }, true)}>Radial</button>
+          <div className="mt-1.5 flex flex-col gap-1">
+            <div className="flex items-center gap-0.5">
+              <button type="button" className={cn("flex h-5 flex-1 items-center justify-center rounded-[6px] border px-1 text-[7px] transition-colors", g.type !== "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink")} onClick={() => updateNodes(ids, { fill: { ...g, type: "linear" } }, true)}>Linear</button>
+              <button type="button" className={cn("flex h-5 flex-1 items-center justify-center rounded-[6px] border px-1 text-[7px] transition-colors", g.type === "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink")} onClick={() => updateNodes(ids, { fill: { ...g, type: "radial" } }, true)}>Radial</button>
             </div>
             {g.type !== "radial" && (
               <>
-              <div className="flex items-center gap-2">
-                <input type="range" className="range-phosphor min-w-0 flex-1" min={0} max={360} value={Math.round(g.angle)} onChange={(e) => updateNodes(ids, { fill: { ...g, angle: Number(e.target.value) } }, false)} onPointerUp={() => useDesign.getState().commit()} />
-                <NumField value={Math.round(g.angle)} min={0} max={360} className="field w-12 font-mono text-[11px] text-right" aria-label="Gradient angle degrees" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, angle: Math.max(0, Math.min(360, n)) } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, angle: Math.max(0, Math.min(360, n)) } }, true); }} />
-                <span className="shrink-0 text-[10px] text-ink-dim">°</span>
+              <div className="flex items-center gap-1">
+                <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={0} max={360} value={Math.round(g.angle)} onChange={(e) => updateNodes(ids, { fill: { ...g, angle: Number(e.target.value) } }, false)} onPointerUp={() => useDesign.getState().commit()} />
+                <NumField value={Math.round(g.angle)} min={0} max={360} className="field w-10 font-mono text-[8px] text-right" aria-label="Gradient angle degrees" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, angle: Math.max(0, Math.min(360, n)) } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, angle: Math.max(0, Math.min(360, n)) } }, true); }} />
+                <span className="shrink-0 text-[8px] text-ink-dim">°</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="w-8 shrink-0 text-[10px] text-ink-dim">Len</span>
-                <input type="range" className="range-phosphor min-w-0 flex-1" min={20} max={300} onMouseEnter={() => useDesign.getState().setGradientHoverKey("length")} onFocus={() => useDesign.getState().setGradientHoverKey("length")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onBlur={() => useDesign.getState().setGradientHoverKey(null)}  value={Math.round((g.llen ?? 1) * 100)} onChange={(e) => updateNodes(ids, { fill: { ...g, llen: Number(e.target.value) / 100 } }, false)} onPointerUp={() => useDesign.getState().commit()} />
-                <NumField value={Math.round((g.llen ?? 1) * 100)} min={20} max={300} className="field w-12 font-mono text-[11px] text-right" aria-label="Linear gradient length percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, llen: Math.max(20, Math.min(300, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, llen: Math.max(20, Math.min(300, n)) / 100 } }, true); }} />
-                <span className="shrink-0 text-[10px] text-ink-dim">%</span>
+              <div className="flex items-center gap-1">
+                <span className="w-6 shrink-0 text-[8px] text-ink-dim">Len</span>
+                <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={20} max={300} onMouseEnter={() => useDesign.getState().setGradientHoverKey("length")} onFocus={() => useDesign.getState().setGradientHoverKey("length")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onBlur={() => useDesign.getState().setGradientHoverKey(null)}  value={Math.round((g.llen ?? 1) * 100)} onChange={(e) => updateNodes(ids, { fill: { ...g, llen: Number(e.target.value) / 100 } }, false)} onPointerUp={() => useDesign.getState().commit()} />
+                <NumField value={Math.round((g.llen ?? 1) * 100)} min={20} max={300} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear gradient length percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, llen: Math.max(20, Math.min(300, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, llen: Math.max(20, Math.min(300, n)) / 100 } }, true); }} />
+                <span className="shrink-0 text-[8px] text-ink-dim">%</span>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[10px] text-ink-dim">OX</span><NumField value={Math.round((g.lox ?? 0.5) * 100)} min={0} max={100} className="field w-12 font-mono text-[11px] text-right" aria-label="Linear offset X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
-                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[10px] text-ink-dim">OY</span><NumField value={Math.round((g.loy ?? 0.5) * 100)} min={0} max={100} className="field w-12 font-mono text-[11px] text-right" aria-label="Linear offset Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
+              <div className="grid grid-cols-2 gap-1">
+                <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OX</span><NumField value={Math.round((g.lox ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
+                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OY</span><NumField value={Math.round((g.loy ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
               </div>
               </>
             )}
@@ -280,36 +280,36 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
               <div className="flex flex-col gap-1.5">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>CX</span>
-                    <NumField value={Math.round((g.cx ?? 0.5) * 100)} min={0} max={100} className={cn("field w-12 font-mono text-[11px] text-right", gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial centre X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>CX</span>
+                    <NumField value={Math.round((g.cx ?? 0.5) * 100)} min={0} max={100} className={cn("field w-10 font-mono text-[8px] text-right", gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial centre X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>CY</span>
-                    <NumField value={Math.round((g.cy ?? 0.5) * 100)} min={0} max={100} className={cn("field w-12 font-mono text-[11px] text-right", gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial centre Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, cy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, cy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>CY</span>
+                    <NumField value={Math.round((g.cy ?? 0.5) * 100)} min={0} max={100} className={cn("field w-10 font-mono text-[8px] text-right", gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial centre Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, cy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, cy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>FX</span>
-                    <NumField value={Math.round((g.fx ?? g.cx ?? 0.5) * 100)} min={0} max={100} className={cn("field w-12 font-mono text-[11px] text-right", gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial focal X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, fx: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, fx: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>FX</span>
+                    <NumField value={Math.round((g.fx ?? g.cx ?? 0.5) * 100)} min={0} max={100} className={cn("field w-10 font-mono text-[8px] text-right", gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial focal X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, fx: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, fx: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>FY</span>
-                    <NumField value={Math.round((g.fy ?? g.cy ?? 0.5) * 100)} min={0} max={100} className={cn("field w-12 font-mono text-[11px] text-right", gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial focal Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, fy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, fy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>FY</span>
+                    <NumField value={Math.round((g.fy ?? g.cy ?? 0.5) * 100)} min={0} max={100} className={cn("field w-10 font-mono text-[8px] text-right", gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial focal Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, fy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, fy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
-                  <span className={cn("w-8 shrink-0 text-[10px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>Inner</span>
-                  <input type="range" className="range-phosphor min-w-0 flex-1" min={0} max={95} value={Math.round((g.r0 ?? 0) * 100)} onChange={(e) => updateNodes(ids, { fill: { ...g, r0: Number(e.target.value) / 100 } }, false)} onPointerUp={() => useDesign.getState().commit()} />
-                  <NumField value={Math.round((g.r0 ?? 0) * 100)} min={0} max={95} className={cn("field w-12 font-mono text-[11px] text-right", gradientHoverKey === "r0" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial inner radius percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, true); }} />
-                  <span className={cn("text-[10px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                  <span className={cn("w-6 shrink-0 text-[8px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>Inner</span>
+                  <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={0} max={95} value={Math.round((g.r0 ?? 0) * 100)} onChange={(e) => updateNodes(ids, { fill: { ...g, r0: Number(e.target.value) / 100 } }, false)} onPointerUp={() => useDesign.getState().commit()} />
+                  <NumField value={Math.round((g.r0 ?? 0) * 100)} min={0} max={95} className={cn("field w-10 font-mono text-[8px] text-right", gradientHoverKey === "r0" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial inner radius percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, true); }} />
+                  <span className={cn("text-[8px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                 </div>
               </div>
             )}
-            <div className="mt-2 flex flex-col gap-1 border-t border-border pt-2">
-              <div className="text-[10px] text-ink-dim">{g.type === "radial" ? "Stops along radial ray" : "Gradient stops"}</div>
+            <div className="mt-1.5 flex flex-col gap-0.5 border-t border-border pt-1.5">
+              <div className="text-[8px] text-ink-dim">{g.type === "radial" ? "Stops along radial ray" : "Gradient stops"}</div>
               {g.stops.map((stop, i) => ({ stop, i })).sort((a, b) => a.stop.offset - b.stop.offset).map(({ stop, i }, sortedIdx) => {
                 const active = gradientHoverStop === i || reorderDrag === i;
                 return (
@@ -380,7 +380,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
                   <HexColorField dense emphasized={active} label={`Stop ${i + 1}`} value={stop.color} onFocus={() => useDesign.getState().setGradientHoverStop(i)} onBlur={() => { if (reorderDrag !== i) useDesign.getState().setGradientHoverStop(null); }} onChange={(hex) => { rememberColor(hex); const stops = g.stops.map((s, j) => (j === i ? { ...s, color: hex } : s)); updateNodes(ids, { fill: { ...g, stops } }, true); }} />
                   <div className={cn("flex items-center gap-0.5 transition-all", active && "scale-110")}>
                     <NumField value={Math.round(stop.offset * 100)} min={0} max={100} className={cn("field w-11 font-mono text-[11px] text-right", active && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.55),0_0_16px_rgba(63,198,255,0.3)] scale-105")} aria-label={`Stop ${i + 1} offset percent`} onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, false); }} onCommit={(n) => { const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, true); }} />
-                    <span className={cn("text-[10px] transition-all", active ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", active ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                   <button type="button" className="ml-auto text-[10px] text-ink-dim hover:text-phosphor disabled:opacity-30" disabled={g.stops.length <= 2} onClick={() => { if (g.stops.length <= 2) return; const stops = g.stops.filter((_, j) => j !== i); updateNodes(ids, { fill: { ...g, stops } }, true); }} aria-label="Remove stop">Remove</button>
                   </div>
