@@ -72,7 +72,7 @@ function MixedAlignLegend({ nodes }: { nodes: TextNode[] }) {
         <button
           key={id}
           type="button"
-          className="flex h-7 items-center gap-1.5 rounded-full border border-phosphor/40 bg-surface-alt px-2 font-mono text-[8px] text-phosphor hover:bg-phosphor/10"
+          className="flex h-5 items-center gap-0.5 rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10"
           title={`Unify align to ${label} · ${count} layer${count === 1 ? "" : "s"}`}
           aria-label={`Set align to ${label}`}
           onClick={() => updateNodes(ids, { align: id }, true)}
@@ -195,8 +195,8 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
 
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Type · {nodes.length} layers</div>
-      <p className="mb-2 text-[10px] text-ink-dim">Family, weight, tracking, leading and align write onto every selected text layer. A mixed size slider scales from the key so the stack keeps its steps; type a size to flatten.</p>
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Type · {nodes.length} layers</div>
+      <p className="mb-1.5 text-[8px] text-ink-dim">Family, weight, tracking, leading and align write onto every selected text layer. A mixed size slider scales from the key so the stack keeps its steps; type a size to flatten.</p>
       <CopyMeter text={joinedCopy} />
       {mixedCopy && (
         <ul className="mt-1 space-y-0.5" aria-label="per-layer copy counts">
@@ -253,25 +253,25 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
         <div className="mb-1 text-[11px] text-ink-dim">{mixedAlign ? "Align · mixed" : "Align"}</div>
         <div className="flex gap-1" role="group" aria-label={mixedAlign ? "type align mixed" : "type align"}>
           {ALIGNS.map((a) => (
-            <button key={a} type="button" className={`h-8 flex-1 rounded-[8px] border text-xs capitalize ${!mixedAlign && keyNode.align === a ? "border-phosphor text-phosphor" : "border-border text-ink-dim"}`} onClick={() => patch({ align: a })}>{a}</button>
+            <button key={a} type="button" className={`h-5 flex-1 rounded-[6px] border text-[7px] capitalize ${!mixedAlign && keyNode.align === a ? "border-phosphor text-phosphor" : "border-border text-ink-dim"}`} onClick={() => patch({ align: a })}>{a}</button>
           ))}
         </div>
         {mixedAlign && <MixedAlignLegend nodes={nodes} />}
       </div>
-      <label className="mt-2 flex items-center gap-2 text-xs text-ink-dim">
+      <label className="mt-1.5 flex items-center gap-1.5 text-[8px] text-ink-dim">
         <input type="checkbox" aria-label={mixedCase ? "type uppercase mixed" : "type uppercase"} checked={!mixedCase && keyNode.uppercase} onChange={(e) => patch({ uppercase: e.target.checked })} />
         {mixedCase ? "Uppercase · mixed" : "Uppercase"}
       </label>
       {mixedStack && (
         <div className="mt-1.5 flex flex-wrap gap-1">
           {nodes.map((n) => (
-            <button key={n.id} type="button" className="flex h-6 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[8px] text-phosphor max-w-[120px] truncate" title={`Unify full type with ${n.name || "text"}: ${typeChipLabel(n, nodes)}`} aria-label={`Unify full type with ${n.name || "text"}: ${typeChipLabel(n, nodes)}`} onClick={() => stampType(n)}>{typeChipLabel(n, nodes)}</button>
+            <button key={n.id} type="button" className="flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate" title={`Unify full type with ${n.name || "text"}: ${typeChipLabel(n, nodes)}`} aria-label={`Unify full type with ${n.name || "text"}: ${typeChipLabel(n, nodes)}`} onClick={() => stampType(n)}>{typeChipLabel(n, nodes)}</button>
           ))}
         </div>
       )}
       <div className="mt-2 grid grid-cols-2 gap-1">
-        <button type="button" className="h-8 rounded-[8px] border border-phosphor/40 text-[10px] text-phosphor hover:bg-phosphor/10" onClick={() => stampType(keyNode)}>Match key</button>
-        <button type="button" className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => patch({ fontFamily: "Chakra Petch", fontWeight: 600, fontSize: 48, letterSpacing: 0, lineHeight: 1.1, align: "left", uppercase: false, opticalSize: undefined, fontWidth: undefined })}>Reset type</button>
+        <button type="button" className="h-5 rounded-[6px] border border-phosphor/40 text-[7px] text-phosphor hover:bg-phosphor/10" onClick={() => stampType(keyNode)}>Match key</button>
+        <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => patch({ fontFamily: "Chakra Petch", fontWeight: 600, fontSize: 48, letterSpacing: 0, lineHeight: 1.1, align: "left", uppercase: false, opticalSize: undefined, fontWidth: undefined })}>Reset type</button>
       </div>
     </section>
   );

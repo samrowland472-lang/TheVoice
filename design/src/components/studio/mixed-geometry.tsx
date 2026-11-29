@@ -25,10 +25,10 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
 
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Geometry · {nodes.length}
       </div>
-      <p className="mb-2 text-[10px] text-ink-dim">
+      <p className="mb-1.5 text-[8px] text-ink-dim">
         Mixed rotation and radius write onto every selected layer. A chip stamps that
         layer’s angle or corner.
       </p>

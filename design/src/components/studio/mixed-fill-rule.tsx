@@ -41,7 +41,7 @@ export function MixedFillRuleLegend({ paths }: { paths: PathNode[] }) {
         <button
           key={id}
           type="button"
-          className="flex h-6 items-center gap-1 rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[8px] text-phosphor"
+          className="flex h-5 items-center gap-0.5 rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor"
           title={`Unify fill rule to ${label} · ${count} layer${count === 1 ? "" : "s"}`}
           aria-label={`Set fill rule to ${label}`}
           onMouseEnter={() => ghostFillRule(id)}
@@ -69,10 +69,10 @@ export function MixedFillRule({ nodes }: { nodes: DesignNode[] }) {
 
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Fill rule · {paths.length}
       </div>
-      <p className="mb-2 text-[10px] text-ink-dim">
+      <p className="mb-1.5 text-[8px] text-ink-dim">
         Even-odd punches holes. Nonzero keeps overlapping rings as islands. Hover a chip to
         ghost the rule on the artboard.
       </p>
@@ -108,7 +108,7 @@ export function MixedFillRule({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`fill-rule-${n.id}`}
                 type="button"
-                className="flex h-6 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[8px] text-phosphor max-w-[120px] truncate"
+                className="flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate"
                 title={`Unify fill rule with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify fill rule with ${n.name || n.kind}: ${label}`}
                 onMouseEnter={() => ghostFillRule(rule)}

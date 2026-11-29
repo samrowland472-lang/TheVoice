@@ -110,14 +110,14 @@ export function MixedFilters({ nodes }: { nodes: DesignNode[] }) {
       <div className="mt-1 grid grid-cols-2 gap-0.5">
         <button
           type="button"
-          className="h-6 rounded-[6px] border border-phosphor/40 text-[8px] text-phosphor hover:bg-phosphor/10"
+          className="h-5 rounded-[6px] border border-phosphor/40 text-[7px] text-phosphor hover:bg-phosphor/10"
           onClick={() => patchImageFilters(ids, cloneFilters(photos[photos.length - 1].filters), true)}
         >
           Match key
         </button>
         <button
           type="button"
-          className="h-6 rounded-[6px] border border-border text-[8px] text-ink-dim hover:border-phosphor hover:text-ink"
+          className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
           onClick={() => patchImageFilters(ids, { ...DEFAULT_FILTERS }, true)}
         >
           Reset all
