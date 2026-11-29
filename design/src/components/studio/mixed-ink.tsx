@@ -435,7 +435,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         {mixedStroke && <MixedStrokeChips nodes={nodes} />}
       </Field>
       <Field label={mixedOpacity ? "Opacity · mixed" : "Opacity"}>
-        <input type="range" className={cn("range-phosphor w-full", mixedOpacity && "ghost opacity-70")} min={0} max={100} value={Math.round(first.opacity * 100)} aria-label={mixedOpacity ? "selection opacity mixed ghost" : "selection opacity"} onChange={(e) => { const opacity = Number(e.target.value) / 100; updateNodes(ids, { opacity }, false); }} onPointerDown={() => setOpacityScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { setOpacityScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => setOpacityScrubId(null)} onLostPointerCapture={() => setOpacityScrubId(null)} />
+        <input type="range" className={cn("range-phosphor h-1 w-full", mixedOpacity && "ghost opacity-70")} min={0} max={100} value={Math.round(first.opacity * 100)} aria-label={mixedOpacity ? "selection opacity mixed ghost" : "selection opacity"} onChange={(e) => { const opacity = Number(e.target.value) / 100; updateNodes(ids, { opacity }, false); }} onPointerDown={() => setOpacityScrubId(nodes[0]?.id ?? null)} onPointerUp={() => { setOpacityScrubId(null); useDesign.getState().commit(); }} onPointerCancel={() => setOpacityScrubId(null)} onLostPointerCapture={() => setOpacityScrubId(null)} />
         {mixedOpacity && <MixedOpacityChips nodes={nodes} />}
       </Field>
       <Field label={mixedBlend ? "Blend · mixed" : "Blend"}>

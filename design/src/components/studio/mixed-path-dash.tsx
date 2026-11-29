@@ -242,10 +242,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         values onto the rest of the pick.
       </p>
       <Field label={mixedWidth ? "Width · mixed" : `Width ${Math.round(width)}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <input
             type="range"
-            className={cn("range-phosphor min-w-0 flex-1", mixedWidth && "opacity-70")}
+            className={cn("range-phosphor h-1 min-w-0 flex-1", mixedWidth && "opacity-70")}
             min={0}
             max={48}
             step={1}
@@ -266,7 +266,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeWidthScrubId(null)}
           />
           <NumField
-            className="field w-16 font-mono"
+            className="field w-10 text-[8px] font-mono"
             value={width}
             mixed={mixedWidth}
             min={0}
@@ -340,10 +340,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         })}
       </div>
       <Field label={mixed ? "Dash · mixed" : `Dash ${Math.round(value)}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <input
             type="range"
-            className={cn("range-phosphor min-w-0 flex-1", mixed && "opacity-70")}
+            className={cn("range-phosphor h-1 min-w-0 flex-1", mixed && "opacity-70")}
             min={0}
             max={48}
             step={1}
@@ -364,7 +364,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashScrubId(null)}
           />
           <NumField
-            className="field w-16 font-mono"
+            className="field w-10 text-[8px] font-mono"
             value={value}
             mixed={mixed}
             min={0}
@@ -463,10 +463,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       <Field label={mixedOffset ? "Offset · mixed" : `Offset ${Math.round(offset)}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <input
             type="range"
-            className={cn("range-phosphor min-w-0 flex-1", mixedOffset && "opacity-70")}
+            className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOffset && "opacity-70")}
             min={-48}
             max={48}
             step={1}
@@ -491,7 +491,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onBlur={() => useDesign.getState().setPathDashHoverKey(null)}
           />
           <NumField
-            className="field w-16 font-mono"
+            className="field w-10 text-[8px] font-mono"
             value={offset}
             mixed={mixedOffset}
             min={-96}
