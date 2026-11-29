@@ -3184,6 +3184,108 @@ function drawPathPointAlignPreview(
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  // Denser on-canvas align edge live plate near bottom-right of the node:
+  // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+  // with small align glyph + edge name. Complements denser blend/cap/fill-rule plates.
+  {
+    const zoom = vp.zoom;
+    const edge = preview.edge;
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : String(edge);
+    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    const etw = ctx.measureText(edgeLabel).width;
+    const glyphW = 10 / zoom;
+    const plateW = etw + glyphW + 14 / zoom;
+    const plateH = 16 / zoom;
+    const px = n.x + n.w + 4 / zoom;
+    const py = n.y + n.h - plateH / 2;
+
+    ctx.save();
+    // Dual-glow rings (tighter)
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 3.2 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
+    } else {
+      ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = 5.5 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
+    } else {
+      ctx.rect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom);
+    }
+    ctx.stroke();
+
+    // Plate fill
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(6, 23, 15, 0.88)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
+    } else {
+      ctx.rect(px, py, plateW, plateH);
+    }
+    ctx.fill();
+
+    // Crisp phosphor border
+    ctx.strokeStyle = "#a8f0ff";
+    ctx.lineWidth = 1.2 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
+    } else {
+      ctx.rect(px, py, plateW, plateH);
+    }
+    ctx.stroke();
+
+    // Small align glyph (bars or arrow depending on edge)
+    const gx = px + 4 / zoom;
+    const gy = py + plateH / 2;
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.lineWidth = 1.1 / zoom;
+    ctx.lineCap = "round";
+    if (edge === "left" || edge === "right" || edge === "center") {
+      // vertical bars for horizontal align
+      ctx.beginPath();
+      ctx.moveTo(gx + (edge === "left" ? 1 : edge === "right" ? 7 : 4) / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + (edge === "left" ? 1 : edge === "right" ? 7 : 4) / zoom, gy + 4 / zoom);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(gx + 2 / zoom, gy);
+      ctx.lineTo(gx + 8 / zoom, gy);
+      ctx.stroke();
+    } else if (edge === "top" || edge === "bottom" || edge === "middle") {
+      // horizontal bars for vertical align
+      ctx.beginPath();
+      ctx.moveTo(gx, gy + (edge === "top" ? -3 : edge === "bottom" ? 3 : 0) / zoom);
+      ctx.lineTo(gx + 8 / zoom, gy + (edge === "top" ? -3 : edge === "bottom" ? 3 : 0) / zoom);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(gx + 4 / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + 4 / zoom, gy + 4 / zoom);
+      ctx.stroke();
+    } else {
+      // distribute: simple dots
+      ctx.beginPath();
+      ctx.arc(gx + 2 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
+      ctx.arc(gx + 5 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
+      ctx.arc(gx + 8 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Label text
+    ctx.fillStyle = "#a8f0ff";
+    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(edgeLabel, gx + glyphW + 2 / zoom, gy);
+    ctx.restore();
+  }
   // Phosphor spine for distribute previews
   if (preview.edge === "dist-h" || preview.edge === "dist-v") {
     const axis = preview.edge === "dist-h" ? "h" : "v";
