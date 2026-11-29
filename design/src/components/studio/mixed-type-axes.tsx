@@ -104,7 +104,7 @@ export function MixedAxisSliders({
             <span className="mb-1 block">
               {mixed ? `${ui.label} \u00b7 mixed` : `${ui.label} ${formatNum(value)}${autoSuffix}`}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <input
                 type="range"
                 className="range-phosphor min-w-0 flex-1"
@@ -136,7 +136,7 @@ export function MixedAxisSliders({
             {ui.auto && (
               <button
                 type="button"
-                className="mt-1 h-7 rounded-[8px] border border-border px-2 text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+                className="mt-0.5 h-5 rounded-[6px] border border-border px-1.5 text-[8px] text-ink-dim hover:border-phosphor hover:text-ink"
                 onClick={() => patch(patchFor(tag, undefined))}
               >
                 {ui.auto}

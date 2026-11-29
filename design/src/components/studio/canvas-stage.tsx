@@ -4124,6 +4124,115 @@ function drawAxisScrubChips(
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
+
+    // Denser on-canvas axis live preview plate near bottom-right:
+    // compact glyph + numeric readout.
+    const plateLabel = String(display);
+    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    const ptw = ctx.measureText(plateLabel).width;
+    const glyphW = 12 / zoom;
+    const plateW = ptw + glyphW + 14 / zoom;
+    const plateH = 16 / zoom;
+    const px = n.x + n.w + 4 / zoom;
+    const py = n.y + n.h - plateH / 2;
+
+    ctx.save();
+    // Dual-glow rings (tighter)
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 3.2 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
+    } else {
+      ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = 5.5 / zoom;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
+    } else {
+      ctx.rect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Plate fill
+    ctx.fillStyle = "rgba(6, 23, 15, 0.88)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
+    } else {
+      ctx.rect(px, py, plateW, plateH);
+    }
+    ctx.fill();
+
+    // Crisp phosphor border
+    ctx.strokeStyle = "#a8f0ff";
+    ctx.lineWidth = 1.2 / zoom;
+    ctx.stroke();
+
+    // Compact axis glyph
+    const gx = px + 4 / zoom;
+    const gy = py + plateH / 2;
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.lineWidth = 1.4 / zoom;
+    ctx.beginPath();
+    if (scrubTag === "opsz") {
+      // small optical A-like
+      ctx.moveTo(gx + 2 / zoom, gy + 4 / zoom);
+      ctx.lineTo(gx + 6 / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + 10 / zoom, gy + 4 / zoom);
+      ctx.moveTo(gx + 3.5 / zoom, gy + 1 / zoom);
+      ctx.lineTo(gx + 8.5 / zoom, gy + 1 / zoom);
+    } else if (scrubTag === "wdth") {
+      // horizontal stretch bars
+      ctx.moveTo(gx + 1 / zoom, gy);
+      ctx.lineTo(gx + 11 / zoom, gy);
+      ctx.moveTo(gx + 2 / zoom, gy - 3 / zoom);
+      ctx.lineTo(gx + 10 / zoom, gy - 3 / zoom);
+      ctx.moveTo(gx + 2 / zoom, gy + 3 / zoom);
+      ctx.lineTo(gx + 10 / zoom, gy + 3 / zoom);
+    } else if (scrubTag === "slnt") {
+      // slanted line
+      ctx.moveTo(gx + 3 / zoom, gy + 4 / zoom);
+      ctx.lineTo(gx + 9 / zoom, gy - 4 / zoom);
+    } else if (scrubTag === "ital") {
+      // italic I slash
+      ctx.moveTo(gx + 4 / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + 8 / zoom, gy + 4 / zoom);
+      ctx.moveTo(gx + 3 / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + 7 / zoom, gy - 4 / zoom);
+      ctx.moveTo(gx + 5 / zoom, gy + 4 / zoom);
+      ctx.lineTo(gx + 9 / zoom, gy + 4 / zoom);
+    } else if (scrubTag === "GRAD") {
+      // grade steps
+      ctx.moveTo(gx + 2 / zoom, gy + 2 / zoom);
+      ctx.lineTo(gx + 5 / zoom, gy + 2 / zoom);
+      ctx.lineTo(gx + 5 / zoom, gy - 1 / zoom);
+      ctx.lineTo(gx + 8 / zoom, gy - 1 / zoom);
+      ctx.lineTo(gx + 8 / zoom, gy - 4 / zoom);
+      ctx.lineTo(gx + 11 / zoom, gy - 4 / zoom);
+    } else if (scrubTag === "SOFT") {
+      // soft arc
+      ctx.arc(gx + 6 / zoom, gy, 4 / zoom, 0.2 * Math.PI, 0.8 * Math.PI);
+    } else {
+      // WONK zigzag
+      ctx.moveTo(gx + 1 / zoom, gy);
+      ctx.lineTo(gx + 4 / zoom, gy - 3 / zoom);
+      ctx.lineTo(gx + 7 / zoom, gy + 3 / zoom);
+      ctx.lineTo(gx + 10 / zoom, gy);
+    }
+    ctx.stroke();
+
+    // Numeric readout
+    ctx.fillStyle = "#a8f0ff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(plateLabel, gx + glyphW + 2 / zoom, gy);
+    ctx.restore();
   }
   ctx.restore();
 }
