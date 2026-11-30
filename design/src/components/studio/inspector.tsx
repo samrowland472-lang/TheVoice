@@ -328,7 +328,7 @@ export function Inspector() {
                 <Field label="Opacity">
                   <input
                     type="range"
-                    className="range-phosphor w-full"
+                    className="range-phosphor h-1 w-full"
                     min={0}
                     max={1}
                     step={0.01}
@@ -403,7 +403,7 @@ export function Inspector() {
                     <Field label={`Radius ${Math.round(node.radius)}`}>
                       <input
                         type="range"
-                        className="range-phosphor w-full"
+                        className="range-phosphor h-1 w-full"
                         min={0}
                         max={Math.min(node.w, node.h) / 2}
                         value={node.radius}
@@ -429,7 +429,7 @@ export function Inspector() {
                 <Field label={mixedOpacity ? "Opacity · mixed" : `Opacity ${Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}`}>
                   <input
                     type="range"
-                    className={cn("range-phosphor w-full", mixedOpacity && "opacity-70")}
+                    className={cn("range-phosphor h-1 w-full", mixedOpacity && "opacity-70")}
                     min={0}
                     max={1}
                     step={0.01}

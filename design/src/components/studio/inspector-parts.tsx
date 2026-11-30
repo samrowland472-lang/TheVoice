@@ -877,10 +877,10 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
           updateNodes([node.id], { stroke: hex, strokeWidth: Math.max(width, 1) }, true);
         }}
       />
-      <div className="mt-1.5 flex items-center gap-2">
-        <span className="text-[10px] text-ink-dim">Width</span>
+      <div className="mt-1 flex items-center gap-1">
+        <span className="text-[8px] text-ink-dim">Width</span>
         <NumField
-          className="field w-16 font-mono"
+          className="field w-10 text-[8px] font-mono"
           value={width}
           min={0}
           aria-label="stroke width"
@@ -957,10 +957,10 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label={`Dash ${Math.round(dash)}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <input
             type="range"
-            className="range-phosphor min-w-0 flex-1"
+            className="range-phosphor h-1 min-w-0 flex-1"
             min={0}
             max={48}
             step={1}
@@ -981,7 +981,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashScrubId(null)}
           />
           <NumField
-            className="field w-16 font-mono"
+            className="field w-10 text-[8px] font-mono"
             value={dash}
             min={0}
             max={96}
@@ -1062,10 +1062,10 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label={`Offset ${Math.round(offset)}`}>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <input
             type="range"
-            className="range-phosphor min-w-0 flex-1"
+            className="range-phosphor h-1 min-w-0 flex-1"
             min={-48}
             max={48}
             step={1}
@@ -1086,7 +1086,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashOffsetScrubId(null)}
           />
           <NumField
-            className="field w-16 font-mono"
+            className="field w-10 text-[8px] font-mono"
             value={offset}
             min={-96}
             max={96}

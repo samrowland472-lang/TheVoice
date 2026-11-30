@@ -1,4 +1,6 @@
 ## Done
+- 2026-11-30T03:10Z — Single-node primary density pass: photo filter and crop ranges now h-1, section headers text-[8px], reset button h-5 / text-[7px]. Opacity and radius ranges densified to h-1. Stroke dash/offset ranges h-1 / gap-1 with w-10 text-[8px] NumFields; width NumField densified to match. Complements prior mixed density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-11-30T02:10Z — Denser mixed geometry primary rows for rotation and radius: Rotate and Radius ranges now h-1 / gap-1 with w-10 text-[8px] NumFields, matching the sides/head and stroke density. Complements existing denser on-canvas rotation/radius live plates (compact needle and corner glyphs + readouts). Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-30T00:05Z — Denser mixed geometry primary rows for sides and arrow head: Sides and Head ranges now h-1 / gap-1 with w-10 text-[8px] NumFields, matching the stroke width/dash/offset density. Complements existing denser on-canvas sides/head-scale live plates (compact polygon/arrow glyphs + readouts). Typecheck, build, smoke clean (hub content visible, canvas present).

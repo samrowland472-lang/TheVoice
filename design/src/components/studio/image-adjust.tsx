@@ -42,7 +42,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
 
   return (
     <section className="space-y-2 border-b border-border px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Photo</div>
+      <div className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">Photo</div>
       {FILTERS.map((f) => {
         const value = filters[f.key];
         const shown = f.key === "blur" ? value : Math.round(value * 100);
@@ -50,7 +50,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
           <Field key={f.key} label={`${f.label} ${shown}`}>
             <input
               type="range"
-              className="range-phosphor w-full"
+              className="range-phosphor h-1 w-full"
               data-fill-range="photo"
               style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - f.min) / (f.max - f.min || 1)))) } as CSSProperties}
               min={f.min}
@@ -74,7 +74,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
           </Field>
         );
       })}
-      <div className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Crop</div>
+      <div className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">Crop</div>
       <p className="font-mono text-[9px] text-ink-faint">Drag the photo corners on the board to crop the frame. Shift locks aspect. Alt+arrows nudge an edge.</p>
       {(
         [
@@ -87,7 +87,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
         <Field key={key} label={`Crop ${key} ${Math.round(value * 100)}`}>
           <input
             type="range"
-            className="range-phosphor w-full"
+            className="range-phosphor h-1 w-full"
             data-fill-range="crop"
             style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - 0.01) / (1 - 0.01)))) } as CSSProperties}
             min={0.01}
@@ -113,14 +113,14 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
       <div className="grid grid-cols-2 gap-1">
         <button
           type="button"
-          className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+          className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
           onClick={() => patchImage(img.id, { filters: { ...DEFAULT_FILTERS }, crop: null }, true)}
         >
           Reset photo
         </button>
         <button
           type="button"
-          className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+          className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
           onClick={() => patchImage(img.id, { crop: null }, true)}
         >
           Full frame
