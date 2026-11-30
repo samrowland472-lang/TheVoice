@@ -843,10 +843,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       )}
       {polygons.length > 0 && (
         <Field label={mixedSides ? "Sides · mixed" : `Sides ${sidesValue}`}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <input
               type="range"
-              className={cn("range-phosphor min-w-0 flex-1", mixedSides && "opacity-70")}
+              className={cn("range-phosphor h-1 min-w-0 flex-1", mixedSides && "opacity-70")}
               min={3}
               max={16}
               step={1}
@@ -871,7 +871,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               onLostPointerCapture={() => useDesign.getState().setSidesScrubId(null)}
             />
             <NumField
-              className="field w-16 font-mono"
+              className="field w-10 text-[8px] font-mono"
               value={sidesValue}
               mixed={mixedSides}
               min={3}
@@ -904,10 +904,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       )}
       {arrows.length > 0 && (
         <Field label={mixedHead ? "Head · mixed" : `Head ${Math.round(headValue * 100)}%`}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <input
               type="range"
-              className={cn("range-phosphor min-w-0 flex-1", mixedHead && "opacity-70")}
+              className={cn("range-phosphor h-1 min-w-0 flex-1", mixedHead && "opacity-70")}
               min={0.4}
               max={2.4}
               step={0.05}
@@ -932,7 +932,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               onLostPointerCapture={() => useDesign.getState().setHeadScaleScrubId(null)}
             />
             <NumField
-              className="field w-16 font-mono"
+              className="field w-10 text-[8px] font-mono"
               value={Math.round(headValue * 100)}
               mixed={mixedHead}
               min={20}
