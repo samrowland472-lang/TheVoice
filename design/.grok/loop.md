@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-30T08:06Z — Denser filter secondary controls: compact NumFields (w-10 text-[8px]) added beside Brightness/Contrast/Saturate/Blur ranges in both single-node Photo inspector and mixed Photos section. Values shown as % (or raw for blur); commit clamps and drives the same filterHoverKey emphasis as ranges. Matches geometry/stroke density. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T07:06Z — Polish single-node stroke density: named dash presets (Solid/Dash/Dot/Long/Gap) densified to h-5 / text-[7px] / gap-0.5 / px-1 matching numeric chips; Brand and Recent swatches in StrokeEditor now compact (size-3.5, tighter gaps); opacity % label densified to text-[8px]. Complements prior stroke primary density and on-canvas plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T06:15Z — Single-node stroke primary density: Stroke section header text-[8px], opacity NumField and % densified to w-10 text-[8px]. Width, dash, offset, line-cap and line-join preset/numeric chips now h-5 / text-[7px] / gap-0.5 with tighter padding (matches mixed density). Complements existing denser ranges and on-canvas stroke plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
@@ -75,6 +76,9 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
+- Polish remaining crop secondary density or NumFields if sparse
+- Further on-canvas plate consistency for any larger glyphs
+- Type or shadow density pass if primary rows still loose
 - Denser filter secondary controls if still large
 - Polish any remaining larger on-canvas plates for consistency
 - Further mixed or single-node density on remaining sparse primary rows (stroke named presets done this pass)
@@ -175,6 +179,9 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
+- Polish remaining crop secondary density or NumFields if sparse
+- Further on-canvas plate consistency for any larger glyphs
+- Type or shadow density pass if primary rows still loose
 - Denser on-canvas plates for remaining path or filter hover properties
 - Further mixed primary density (stroke width/opacity primary rows if still sparse)
 ## Backlog

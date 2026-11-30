@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { nextFromRangeKey } from "./range-keys";
 import { cn } from "@/lib/utils";
 import { Field } from "./inspector-parts";
+import { NumField } from "./num-field";
 
 const SLIDERS = [
   { key: "brightness" as const, label: "Brightness", min: 0, max: 2, step: 0.01 },
@@ -57,35 +58,53 @@ export function MixedFilters({ nodes }: { nodes: DesignNode[] }) {
         const mixed = new Set(photos.map((n) => normalizeFilters(n.filters)[f.key])).size > 1;
         const value = first[f.key];
         const shown = f.key === "blur" ? value : Math.round(value * 100);
+        const numMin = f.key === "blur" ? f.min : f.min * 100;
+        const numMax = f.key === "blur" ? f.max : f.max * 100;
         return (
           <Field
             key={f.key}
-            label={mixed ? `${f.label} · mixed` : `${f.label} ${shown}`}
+            label={mixed ? `${f.label} · mixed` : `${f.label} ${shown}${f.key === "blur" ? "" : "%"}`}
           >
-            <input
-              type="range"
-              className={cn("range-phosphor w-full", mixed && "opacity-70")}
-              data-fill-range="photo-mixed"
-              style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - f.min) / (f.max - f.min || 1)))) } as CSSProperties}
-              min={f.min}
-              max={f.max}
-              step={f.step}
-              aria-label={mixed ? `selection ${f.label.toLowerCase()} mixed` : `selection ${f.label.toLowerCase()}`}
-              value={value}
-              onChange={(e) => patchImageFilters(ids, { [f.key]: Number(e.target.value) })}
-              onPointerUp={() => useDesign.getState().commit()}
-              onMouseEnter={() => useDesign.getState().setFilterHoverKey(f.key)}
-              onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
-              onMouseLeave={() => useDesign.getState().setFilterHoverKey(null)}
-              onBlur={() => useDesign.getState().setFilterHoverKey(null)}
-              onKeyDown={(e) => {
-                const next = nextFromRangeKey(e, value, f.min, f.max, f.step);
-                if (next != null) {
-                  patchImageFilters(ids, { [f.key]: next });
-                  useDesign.getState().commit();
-                }
-              }}
-            />
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className={cn("range-phosphor h-1 min-w-0 flex-1", mixed && "opacity-70")}
+                data-fill-range="photo-mixed"
+                style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - f.min) / (f.max - f.min || 1)))) } as CSSProperties}
+                min={f.min}
+                max={f.max}
+                step={f.step}
+                aria-label={mixed ? `selection ${f.label.toLowerCase()} mixed` : `selection ${f.label.toLowerCase()}`}
+                value={value}
+                onChange={(e) => patchImageFilters(ids, { [f.key]: Number(e.target.value) })}
+                onPointerUp={() => useDesign.getState().commit()}
+                onMouseEnter={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onMouseLeave={() => useDesign.getState().setFilterHoverKey(null)}
+                onBlur={() => useDesign.getState().setFilterHoverKey(null)}
+                onKeyDown={(e) => {
+                  const next = nextFromRangeKey(e, value, f.min, f.max, f.step);
+                  if (next != null) {
+                    patchImageFilters(ids, { [f.key]: next });
+                    useDesign.getState().commit();
+                  }
+                }}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={shown}
+                mixed={mixed}
+                min={numMin}
+                max={numMax}
+                aria-label={`selection ${f.label.toLowerCase()} value`}
+                onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onCommit={(n) => {
+                  const raw = f.key === "blur" ? n : n / 100;
+                  const clamped = Math.max(f.min, Math.min(f.max, raw));
+                  patchImageFilters(ids, { [f.key]: clamped }, true);
+                }}
+              />
+            </div>
           </Field>
         );
       })}

@@ -9,6 +9,7 @@ import type { BitmapAdjust, DesignNode, ImageNode, PaintNode } from "@/lib/desig
 import type { CSSProperties } from "react";
 import { nextFromRangeKey } from "./range-keys";
 import { Field } from "./inspector-parts";
+import { NumField } from "./num-field";
 
 const FILTERS = [
   { key: "brightness" as const, label: "Brightness", min: 0, max: 2, step: 0.01 },
@@ -46,31 +47,48 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
       {FILTERS.map((f) => {
         const value = filters[f.key];
         const shown = f.key === "blur" ? value : Math.round(value * 100);
+        const numMin = f.key === "blur" ? f.min : f.min * 100;
+        const numMax = f.key === "blur" ? f.max : f.max * 100;
         return (
-          <Field key={f.key} label={`${f.label} ${shown}`}>
-            <input
-              type="range"
-              className="range-phosphor h-1 w-full"
-              data-fill-range="photo"
-              style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - f.min) / (f.max - f.min || 1)))) } as CSSProperties}
-              min={f.min}
-              max={f.max}
-              step={f.step}
-              aria-label={f.label}
-              value={value}
-              onChange={(e) =>
-                patchImage(img.id, { filters: { ...filters, [f.key]: Number(e.target.value) } })
-              }
-              onPointerUp={() => useDesign.getState().commit()}
-              onMouseEnter={() => useDesign.getState().setFilterHoverKey(f.key)}
-              onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
-              onMouseLeave={() => useDesign.getState().setFilterHoverKey(null)}
-              onBlur={() => useDesign.getState().setFilterHoverKey(null)}
-              onKeyDown={(e) => {
-                const next = nextFromRangeKey(e, value, f.min, f.max, f.step);
-                if (next != null) patchImage(img.id, { filters: { ...filters, [f.key]: next } }, true);
-              }}
-            />
+          <Field key={f.key} label={`${f.label} ${shown}${f.key === "blur" ? "" : "%"}`}>
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className="range-phosphor h-1 min-w-0 flex-1"
+                data-fill-range="photo"
+                style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - f.min) / (f.max - f.min || 1)))) } as CSSProperties}
+                min={f.min}
+                max={f.max}
+                step={f.step}
+                aria-label={f.label}
+                value={value}
+                onChange={(e) =>
+                  patchImage(img.id, { filters: { ...filters, [f.key]: Number(e.target.value) } })
+                }
+                onPointerUp={() => useDesign.getState().commit()}
+                onMouseEnter={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onMouseLeave={() => useDesign.getState().setFilterHoverKey(null)}
+                onBlur={() => useDesign.getState().setFilterHoverKey(null)}
+                onKeyDown={(e) => {
+                  const next = nextFromRangeKey(e, value, f.min, f.max, f.step);
+                  if (next != null) patchImage(img.id, { filters: { ...filters, [f.key]: next } }, true);
+                }}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={shown}
+                min={numMin}
+                max={numMax}
+                aria-label={`${f.label} value`}
+                onFocus={() => useDesign.getState().setFilterHoverKey(f.key)}
+                onCommit={(n) => {
+                  const raw = f.key === "blur" ? n : n / 100;
+                  const clamped = Math.max(f.min, Math.min(f.max, raw));
+                  patchImage(img.id, { filters: { ...filters, [f.key]: clamped } }, true);
+                }}
+              />
+            </div>
           </Field>
         );
       })}
