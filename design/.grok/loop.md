@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-30T11:15Z — Crop secondary density pass: Crop X/Y/W/H ranges now h-1 / gap-1 with w-10 text-[8px] NumFields in ImageAdjust. Description densified to text-[8px]. Matches prior filter/geometry/stroke density. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T10:05Z — Shadow primary density pass: Blur/X/Y/Spread ranges now h-1 / gap-1 with w-10 text-[8px] NumFields in ShadowEditor (single and mixed). Header densified to text-[8px], preview to size-5, Clear/Add button to h-5 / text-[7px], inset label to text-[8px]. Matches prior type/stroke/geometry density. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T09:10Z — Type primary density pass: Size/Weight/Tracking/Leading (and Optical/Width axes) ranges now h-1 / gap-1 with w-10 text-[8px] NumFields in both single-node TextFields and mixed Type section. Display/Body and Align buttons densified to h-5 / text-[7px] / gap-0.5. Matches prior geometry/stroke/filter density. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T08:06Z — Denser filter secondary controls: compact NumFields (w-10 text-[8px]) added beside Brightness/Contrast/Saturate/Blur ranges in both single-node Photo inspector and mixed Photos section. Values shown as % (or raw for blur); commit clamps and drives the same filterHoverKey emphasis as ranges. Matches geometry/stroke density. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -78,11 +79,11 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Polish remaining crop secondary density or NumFields if sparse
 - Further on-canvas plate consistency for any larger glyphs
-- Denser filter secondary controls if still large
 - Polish any remaining larger on-canvas plates for consistency
-- Further mixed or single-node density on remaining sparse primary rows (shadow primary density done this pass)
+- Further mixed or single-node density on remaining sparse primary rows
+- Denser secondary controls for any remaining sparse inspectors (crop done this pass)
+- Path point or geometry secondary density if sparse
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
 23. Inspector fields for linear length and offset (done)

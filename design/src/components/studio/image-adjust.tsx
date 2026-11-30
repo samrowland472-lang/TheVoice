@@ -93,7 +93,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
         );
       })}
       <div className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">Crop</div>
-      <p className="font-mono text-[9px] text-ink-faint">Drag the photo corners on the board to crop the frame. Shift locks aspect. Alt+arrows nudge an edge.</p>
+      <p className="font-mono text-[8px] text-ink-faint">Drag the photo corners on the board to crop the frame. Shift locks aspect. Alt+arrows nudge an edge.</p>
       {(
         [
           ["x", crop.x],
@@ -101,33 +101,50 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
           ["w", crop.w],
           ["h", crop.h],
         ] as const
-      ).map(([key, value]) => (
-        <Field key={key} label={`Crop ${key} ${Math.round(value * 100)}`}>
-          <input
-            type="range"
-            className="range-phosphor h-1 w-full"
-            data-fill-range="crop"
-            style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - 0.01) / (1 - 0.01)))) } as CSSProperties}
-            min={0.01}
-            max={1}
-            step={0.01}
-            aria-label={`Crop ${key}`}
-            value={value}
-            onChange={(e) =>
-              patchImage(img.id, { crop: normalizeCrop({ ...crop, [key]: Number(e.target.value) }) })
-            }
-            onPointerUp={() => useDesign.getState().commit()}
-            onMouseEnter={() => useDesign.getState().setCropHoverKey(key)}
-            onFocus={() => useDesign.getState().setCropHoverKey(key)}
-            onMouseLeave={() => useDesign.getState().setCropHoverKey(null)}
-            onBlur={() => useDesign.getState().setCropHoverKey(null)}
-            onKeyDown={(e) => {
-              const next = nextFromRangeKey(e, value, 0.01, 1, 0.01);
-              if (next != null) patchImage(img.id, { crop: normalizeCrop({ ...crop, [key]: next }) }, true);
-            }}
-          />
-        </Field>
-      ))}
+      ).map(([key, value]) => {
+        const shown = Math.round(value * 100);
+        return (
+          <Field key={key} label={`Crop ${key} ${shown}`}>
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className="range-phosphor h-1 min-w-0 flex-1"
+                data-fill-range="crop"
+                style={{ "--fill-percent": String(Math.max(0, Math.min(1, (value - 0.01) / (1 - 0.01)))) } as CSSProperties}
+                min={0.01}
+                max={1}
+                step={0.01}
+                aria-label={`Crop ${key}`}
+                value={value}
+                onChange={(e) =>
+                  patchImage(img.id, { crop: normalizeCrop({ ...crop, [key]: Number(e.target.value) }) })
+                }
+                onPointerUp={() => useDesign.getState().commit()}
+                onMouseEnter={() => useDesign.getState().setCropHoverKey(key)}
+                onFocus={() => useDesign.getState().setCropHoverKey(key)}
+                onMouseLeave={() => useDesign.getState().setCropHoverKey(null)}
+                onBlur={() => useDesign.getState().setCropHoverKey(null)}
+                onKeyDown={(e) => {
+                  const next = nextFromRangeKey(e, value, 0.01, 1, 0.01);
+                  if (next != null) patchImage(img.id, { crop: normalizeCrop({ ...crop, [key]: next }) }, true);
+                }}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={shown}
+                min={1}
+                max={100}
+                aria-label={`Crop ${key} value`}
+                onFocus={() => useDesign.getState().setCropHoverKey(key)}
+                onCommit={(n) => {
+                  const raw = Math.max(0.01, Math.min(1, n / 100));
+                  patchImage(img.id, { crop: normalizeCrop({ ...crop, [key]: raw }) }, true);
+                }}
+              />
+            </div>
+          </Field>
+        );
+      })}
       <div className="grid grid-cols-2 gap-1">
         <button
           type="button"
