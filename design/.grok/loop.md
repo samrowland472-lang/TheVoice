@@ -1,4 +1,5 @@
 ## Done
+- 2026-11-30T07:06Z — Polish single-node stroke density: named dash presets (Solid/Dash/Dot/Long/Gap) densified to h-5 / text-[7px] / gap-0.5 / px-1 matching numeric chips; Brand and Recent swatches in StrokeEditor now compact (size-3.5, tighter gaps); opacity % label densified to text-[8px]. Complements prior stroke primary density and on-canvas plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 - 2026-11-30T06:15Z — Single-node stroke primary density: Stroke section header text-[8px], opacity NumField and % densified to w-10 text-[8px]. Width, dash, offset, line-cap and line-join preset/numeric chips now h-5 / text-[7px] / gap-0.5 with tighter padding (matches mixed density). Complements existing denser ranges and on-canvas stroke plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-30T05:04Z — Denser on-canvas size/scale live plate: compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while scrubbing size. Small aspect-correct box glyph + W × H readout. Matches denser rotation/radius/stroke/opacity plates. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -76,7 +77,7 @@
 ## Next recommended
 - Denser filter secondary controls if still large
 - Polish any remaining larger on-canvas plates for consistency
-- Further mixed or single-node density on remaining sparse primary rows
+- Further mixed or single-node density on remaining sparse primary rows (stroke named presets done this pass)
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
 23. Inspector fields for linear length and offset (done)

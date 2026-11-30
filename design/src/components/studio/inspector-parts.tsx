@@ -476,7 +476,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                     updateNodes([node.id], { fill: { ...fill, llen: v } }, true);
                   }}
                 />
-                <span className="shrink-0 text-[10px] text-ink-dim" aria-hidden="true">%</span>
+                <span className="shrink-0 text-[8px] text-ink-dim" aria-hidden="true">%</span>
               </div>
             </Field>
             <div className="grid grid-cols-2 gap-2">
@@ -866,12 +866,14 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
         <span className="shrink-0 text-[10px] text-ink-dim" aria-hidden="true">%</span>
       </div>
       <BrandSwatches
+        compact
         onPick={(hex) => {
           rememberColor(hex);
           updateNodes([node.id], { stroke: hex, strokeWidth: Math.max(width, 1) }, true);
         }}
       />
       <RecentSwatches
+        compact
         onPick={(hex) => {
           rememberColor(hex);
           updateNodes([node.id], { stroke: hex, strokeWidth: Math.max(width, 1) }, true);
@@ -991,7 +993,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
         </div>
       </Field>
 
-      <div className="mt-1 flex flex-wrap gap-1" aria-label="dash named presets">
+      <div className="mt-1 flex flex-wrap gap-0.5" aria-label="dash named presets">
         {[
           { label: "Solid", dash: 0, offset: 0 },
           { label: "Dash", dash: 8, offset: 0 },
@@ -1005,7 +1007,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={preset.label}
               type="button"
               className={cn(
-                "rounded border px-1.5 py-0.5 text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1 text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
