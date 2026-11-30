@@ -1,4 +1,6 @@
 ## Done
+- 2026-11-30T02:10Z — Denser mixed geometry primary rows for rotation and radius: Rotate and Radius ranges now h-1 / gap-1 with w-10 text-[8px] NumFields, matching the sides/head and stroke density. Complements existing denser on-canvas rotation/radius live plates (compact needle and corner glyphs + readouts). Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-11-30T00:05Z — Denser mixed geometry primary rows for sides and arrow head: Sides and Head ranges now h-1 / gap-1 with w-10 text-[8px] NumFields, matching the stroke width/dash/offset density. Complements existing denser on-canvas sides/head-scale live plates (compact polygon/arrow glyphs + readouts). Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-29T22:07Z — Denser on-canvas stroke width/dash/offset live plates: compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected outline while scrubbing Width, Dash, or Offset. Small thick-line / dashed-line / phase-tick glyphs + numeric readouts. Mixed primary rows densified (h-1 ranges, gap-1, w-10 text-[8px] NumFields) for stroke width/dash/offset and opacity. Complements prior filter/fill-rule/path density. Typecheck, build, smoke clean (hub content visible, canvas present).
