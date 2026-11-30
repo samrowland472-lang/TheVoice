@@ -213,7 +213,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
               updateNodes([node.id], { opacity: op }, true);
             }}
           />
-          <span className="shrink-0 text-[10px] text-ink-dim" aria-hidden="true">%</span>
+          <span className="shrink-0 text-[8px] text-ink-dim" aria-hidden="true">%</span>
         </div>
       )}
       {!gradient && (
@@ -831,10 +831,10 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
 
   return (
     <>
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-[11px] text-ink-dim">Stroke</span>
+      <div className="mt-2 flex items-center justify-between">
+        <span className="text-[8px] text-ink-dim">Stroke</span>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <div className="min-w-0 flex-1">
           <HexColorField
             label="Stroke"
@@ -851,7 +851,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
           value={Math.round(node.opacity * 100)}
           min={0}
           max={100}
-          className="field w-12 font-mono text-[11px] text-right"
+          className="field w-10 font-mono text-[8px] text-right"
           aria-label="Stroke opacity percent"
           onDraft={(n) => {
             if (n == null || !Number.isFinite(n)) return;
@@ -900,7 +900,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-2 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -932,7 +932,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={w}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1 font-mono text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -1037,7 +1037,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={d}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1 font-mono text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -1104,7 +1104,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={o}
               type="button"
               className={cn(
-                "flex h-7 items-center justify-center rounded border px-2 font-mono text-[10px] transition-colors",
+                "flex h-5 items-center justify-center rounded border px-1 font-mono text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -1160,7 +1160,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-1.5 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",
@@ -1217,7 +1217,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               key={preset.id}
               type="button"
               className={cn(
-                "flex h-7 items-center gap-1 rounded border px-1.5 text-[10px] transition-colors",
+                "flex h-5 items-center gap-0.5 rounded border px-1 text-[7px] transition-colors",
                 active
                   ? "border-phosphor bg-phosphor/15 text-phosphor"
                   : "border-border text-ink-dim hover:bg-surface hover:text-ink",

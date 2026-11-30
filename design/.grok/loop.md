@@ -1,4 +1,6 @@
 ## Done
+- 2026-11-30T06:15Z — Single-node stroke primary density: Stroke section header text-[8px], opacity NumField and % densified to w-10 text-[8px]. Width, dash, offset, line-cap and line-join preset/numeric chips now h-5 / text-[7px] / gap-0.5 with tighter padding (matches mixed density). Complements existing denser ranges and on-canvas stroke plates. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-11-30T05:04Z — Denser on-canvas size/scale live plate: compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow) near the bottom-right of each selected node while scrubbing size. Small aspect-correct box glyph + W × H readout. Matches denser rotation/radius/stroke/opacity plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-30T03:10Z — Single-node primary density pass: photo filter and crop ranges now h-1, section headers text-[8px], reset button h-5 / text-[7px]. Opacity and radius ranges densified to h-1. Stroke dash/offset ranges h-1 / gap-1 with w-10 text-[8px] NumFields; width NumField densified to match. Complements prior mixed density. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -72,9 +74,9 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further single-node primary density for stroke/opacity if sparse
 - Denser filter secondary controls if still large
 - Polish any remaining larger on-canvas plates for consistency
+- Further mixed or single-node density on remaining sparse primary rows
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
 23. Inspector fields for linear length and offset (done)
