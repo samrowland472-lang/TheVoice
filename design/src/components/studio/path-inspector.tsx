@@ -139,20 +139,20 @@ export function PathInspector({ node }: { node: PathNode }) {
 
   return (
     <Section title="Path">
-      <div data-path-inspector className="space-y-2">
-        <div className="flex items-center justify-between text-[11px] text-ink-dim">
+      <div data-path-inspector className="space-y-1">
+        <div className="flex items-center justify-between text-[8px] text-ink-dim">
           <span>
             {node.points.length} point{node.points.length === 1 ? "" : "s"}
             {holes.length ? ` · ${holes.length} hole${holes.length === 1 ? "" : "s"}` : ""}
           </span>
-          <span className="font-mono text-[10px]">{node.closed ? "closed" : "open"}</span>
+          <span className="font-mono text-[8px]">{node.closed ? "closed" : "open"}</span>
         </div>
-        <div className="grid grid-cols-2 gap-1">
+        <div className="grid grid-cols-2 gap-0.5">
           <button
             type="button"
             disabled={node.points.length < 3}
             className={cn(
-              "h-8 rounded-[8px] text-[10px]",
+              "h-5 rounded-[6px] text-[7px]",
               node.closed ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
               node.points.length < 3 && "opacity-40",
             )}
@@ -162,21 +162,21 @@ export function PathInspector({ node }: { node: PathNode }) {
           </button>
           <button
             type="button"
-            className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
             onClick={smoothAll}
           >
             Smooth
           </button>
           <button
             type="button"
-            className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
             onClick={cornerAll}
           >
             Corner
           </button>
           <button
             type="button"
-            className="h-8 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
             onClick={() => useDesign.getState().popLastPathPoint()}
           >
             Drop last
@@ -225,11 +225,11 @@ export function PathInspector({ node }: { node: PathNode }) {
             setStudioStatus(smooth ? `Smoothed ${outerIdx.length} points` : `Cornered ${outerIdx.length} points`);
           };
           return (
-            <div className="mt-1 flex gap-1">
+            <div className="mt-1 flex gap-0.5">
               <button
                 type="button"
                 className={cn(
-                  "h-7 flex-1 rounded-[8px] text-[10px] transition-[box-shadow,background-color]",
+                  "h-5 flex-1 rounded-[6px] text-[7px] transition-[box-shadow,background-color]",
                   fullSmooth && "bg-phosphor/15 text-phosphor shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_28%,transparent),0_0_0_2px_color-mix(in_srgb,var(--color-phosphor)_12%,transparent)]",
                   partialSmooth && "bg-phosphor/10 text-phosphor/80 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_20%,transparent)] [box-shadow:0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_40%,transparent),0_0_0_3px_color-mix(in_srgb,var(--color-phosphor)_15%,transparent)]",
                   !fullSmooth && !partialSmooth && "border border-border text-ink-dim",
@@ -249,7 +249,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               <button
                 type="button"
                 className={cn(
-                  "h-7 flex-1 rounded-[8px] text-[10px] transition-[box-shadow,background-color]",
+                  "h-5 flex-1 rounded-[6px] text-[7px] transition-[box-shadow,background-color]",
                   fullCorner && "bg-phosphor/15 text-phosphor shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_28%,transparent),0_0_0_2px_color-mix(in_srgb,var(--color-phosphor)_12%,transparent)]",
                   partialSmooth && "bg-phosphor/10 text-phosphor/80 [box-shadow:0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_40%,transparent),0_0_0_3px_color-mix(in_srgb,var(--color-phosphor)_15%,transparent)]",
                   !fullCorner && !partialSmooth && "border border-border text-ink-dim",
@@ -279,7 +279,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                   key={i}
                   data-point={`path-${i}`}
                   className={cn(
-                    "rounded-[8px] border px-2 py-1.5 transition-[box-shadow,border-color,background-color]",
+                    "rounded-[6px] border px-1.5 py-1 transition-[box-shadow,border-color,background-color]",
                     selected
                       ? "border-phosphor/70 bg-phosphor/12 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_32%,transparent),0_0_0_3px_color-mix(in_srgb,var(--color-phosphor)_16%,transparent)]"
                       : "border-border",
@@ -287,16 +287,16 @@ export function PathInspector({ node }: { node: PathNode }) {
                 >
                   <button
                     type="button"
-                    className="mb-1 flex w-full items-center justify-between text-left text-[10px] text-ink-dim"
+                    className="mb-1 flex w-full items-center justify-between text-left text-[8px] text-ink-dim"
                     onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
                     onClick={() => setPathEditHit({ index: i, arm: "anchor" })}
                   >
                     <span className={cn("font-mono", selected ? "text-phosphor" : "text-ink")}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={selected ? "text-phosphor/80" : ""}>{pt.smooth !== false ? "smooth" : "corner"}</span>
                   </button>
-                  <div className="grid grid-cols-2 gap-1">
+                  <div className="grid grid-cols-2 gap-0.5">
                     <NumField
-                      className="field font-mono"
+                      className="field font-mono text-[8px]"
                       value={Math.round(pt.x)}
                       aria-label={`point ${i + 1} x`}
                       data-path-axis="x"
@@ -304,7 +304,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                       onCommit={(n) => patchPoint(i, { ...pt, x: n })}
                     />
                     <NumField
-                      className="field font-mono"
+                      className="field font-mono text-[8px]"
                       value={Math.round(pt.y)}
                       aria-label={`point ${i + 1} y`}
                       data-path-axis="y"
@@ -314,20 +314,20 @@ export function PathInspector({ node }: { node: PathNode }) {
                   </div>
                   {(pt.smooth !== false || pt.in || pt.out) && (
                     <div className="mt-1 space-y-1 border-t border-border/50 pt-1">
-                      <div className="flex items-center justify-between text-[9px] text-ink-dim">
+                      <div className="flex items-center justify-between text-[7px] text-ink-dim">
                         <span>Handles</span>
                         <button
                           type="button"
-                          className="rounded px-1 text-[9px] text-ink-dim hover:text-phosphor"
+                          className="rounded px-1 text-[7px] text-ink-dim hover:text-phosphor"
                           onClick={() => patchPoint(i, { ...pt, in: null, out: null, smooth: false })}
                         >
                           Clear
                         </button>
                       </div>
-                      <div className="grid grid-cols-4 gap-0.5 text-[9px]">
+                      <div className="grid grid-cols-4 gap-0.5 text-[7px]">
                         <span className="col-span-1 self-center text-ink-dim">In</span>
                         <NumField
-                          className="field font-mono text-[10px]"
+                          className="field font-mono text-[8px]"
                           value={Math.round(pt.in?.x ?? 0)}
                           aria-label={`point ${i + 1} in x`}
                           onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
@@ -337,7 +337,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                           }}
                         />
                         <NumField
-                          className="field font-mono text-[10px]"
+                          className="field font-mono text-[8px]"
                           value={Math.round(pt.in?.y ?? 0)}
                           aria-label={`point ${i + 1} in y`}
                           onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
@@ -347,10 +347,10 @@ export function PathInspector({ node }: { node: PathNode }) {
                           }}
                         />
                       </div>
-                      <div className="grid grid-cols-4 gap-0.5 text-[9px]">
+                      <div className="grid grid-cols-4 gap-0.5 text-[7px]">
                         <span className="col-span-1 self-center text-ink-dim">Out</span>
                         <NumField
-                          className="field font-mono text-[10px]"
+                          className="field font-mono text-[8px]"
                           value={Math.round(pt.out?.x ?? 0)}
                           aria-label={`point ${i + 1} out x`}
                           onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
@@ -360,7 +360,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                           }}
                         />
                         <NumField
-                          className="field font-mono text-[10px]"
+                          className="field font-mono text-[8px]"
                           value={Math.round(pt.out?.y ?? 0)}
                           aria-label={`point ${i + 1} out y`}
                           onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
@@ -372,11 +372,11 @@ export function PathInspector({ node }: { node: PathNode }) {
                       </div>
                     </div>
                   )}
-                  <div className="mt-1 grid grid-cols-2 gap-1">
+                  <div className="mt-1 grid grid-cols-2 gap-0.5">
                     <button
                       type="button"
                       className={cn(
-                        "h-7 rounded-[8px] text-[10px] transition-[box-shadow,background-color]",
+                        "h-5 rounded-[6px] text-[7px] transition-[box-shadow,background-color]",
                         pt.smooth !== false
                           ? "bg-phosphor/15 text-phosphor shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_28%,transparent),0_0_0_2px_color-mix(in_srgb,var(--color-phosphor)_12%,transparent)]"
                           : "border border-border text-ink-dim",
@@ -388,7 +388,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                     </button>
                     <button
                       type="button"
-                      className="h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+                      className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
                       onFocus={() => setPathEditHit({ index: i, arm: "anchor" })}
                       onClick={() => deletePoint(i)}
                     >
@@ -403,32 +403,32 @@ export function PathInspector({ node }: { node: PathNode }) {
 
         <Field label="Holes">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[10px] text-ink-dim">
+            <span className="text-[8px] text-ink-dim">
               {holes.length ? `${holes.length} cutout${holes.length === 1 ? "" : "s"}` : "none"}
             </span>
             <button
               type="button"
-              className="h-7 rounded-[8px] border border-border px-2 text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+              className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
               onClick={addHole}
             >
               Add hole
             </button>
           </div>
           {holes.length === 0 ? null : (
-            <ul className="max-h-64 space-y-2 overflow-auto scrollbar-thin">
+            <ul className="max-h-64 space-y-1 overflow-auto scrollbar-thin">
               {holes.map((ring, h) => {
                 const rule = holeFillRule(node, h);
                 const holeHit = hit && hit.hole === h ? hit.index : -1;
                 return (
-                  <li key={h} className="rounded-[8px] border border-border p-1.5">
+                  <li key={h} className="rounded-[6px] border border-border p-1">
                     <div
                       data-select-hole={h}
                       data-hole={h}
-                      className="mb-1 flex items-center justify-between gap-1"
+                      className="mb-1 flex items-center justify-between gap-0.5"
                     >
                       <button
                         type="button"
-                        className="flex min-w-0 flex-1 items-center justify-between text-left text-[10px] text-ink-dim"
+                        className="flex min-w-0 flex-1 items-center justify-between text-left text-[8px] text-ink-dim"
                         onFocus={() => setPathEditHit({ index: 0, arm: "anchor", hole: h })}
                         onClick={() => setPathEditHit({ index: 0, arm: "anchor", hole: h })}
                       >
@@ -438,17 +438,17 @@ export function PathInspector({ node }: { node: PathNode }) {
                       <button
                         type="button"
                         data-delete-hole
-                        className="h-6 rounded-[6px] border border-border px-1.5 text-[9px] text-ink-dim hover:border-phosphor hover:text-ink"
+                        className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
                         onClick={() => removeHole(h)}
                       >
                         Delete
                       </button>
                     </div>
-                    <div data-hole-fill className="mb-1 grid grid-cols-2 gap-1">
+                    <div data-hole-fill className="mb-1 grid grid-cols-2 gap-0.5">
                       <button
                         type="button"
                         className={cn(
-                          "h-6 rounded-[6px] text-[9px]",
+                          "h-5 rounded-[6px] text-[7px]",
                           rule === "evenodd" ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
                         )}
                         onClick={() => setHoleRule(h, "evenodd")}
@@ -458,7 +458,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                       <button
                         type="button"
                         className={cn(
-                          "h-6 rounded-[6px] text-[9px]",
+                          "h-5 rounded-[6px] text-[7px]",
                           rule === "nonzero" ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
                         )}
                         onClick={() => setHoleRule(h, "nonzero")}
@@ -481,13 +481,13 @@ export function PathInspector({ node }: { node: PathNode }) {
                                 : "border-border/70",
                             )}
                           >
-                            <div className="mb-0.5 flex items-center justify-between text-[9px] text-ink-dim">
+                            <div className="mb-0.5 flex items-center justify-between text-[7px] text-ink-dim">
                               <span className={cn("font-mono", selected ? "text-phosphor" : "")}>{String(i + 1).padStart(2, "0")}</span>
                               <span className={selected ? "text-phosphor/80" : ""}>{pt.smooth !== false ? "smooth" : "corner"}</span>
                             </div>
-                            <div className="grid grid-cols-2 gap-1">
+                            <div className="grid grid-cols-2 gap-0.5">
                               <NumField
-                                className="field font-mono text-[10px]"
+                                className="field font-mono text-[8px]"
                                 value={Math.round(pt.x)}
                                 aria-label={`hole ${h + 1} point ${i + 1} x`}
                                 data-path-axis="x"
@@ -495,7 +495,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                                 onCommit={(n) => patchHolePoint(h, i, { ...pt, x: n })}
                               />
                               <NumField
-                                className="field font-mono text-[10px]"
+                                className="field font-mono text-[8px]"
                                 value={Math.round(pt.y)}
                                 aria-label={`hole ${h + 1} point ${i + 1} y`}
                                 data-path-axis="y"
@@ -518,7 +518,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                                 <div className="grid grid-cols-4 gap-0.5">
                                   <span className="self-center text-[8px] text-ink-dim">In</span>
                                   <NumField
-                                    className="field font-mono text-[9px]"
+                                    className="field font-mono text-[7px]"
                                     value={Math.round(pt.in?.x ?? 0)}
                                     aria-label={`hole ${h + 1} point ${i + 1} in x`}
                                     onFocus={() => setPathEditHit({ index: i, arm: "anchor", hole: h })}
@@ -528,7 +528,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                                     }}
                                   />
                                   <NumField
-                                    className="field font-mono text-[9px]"
+                                    className="field font-mono text-[7px]"
                                     value={Math.round(pt.in?.y ?? 0)}
                                     aria-label={`hole ${h + 1} point ${i + 1} in y`}
                                     onFocus={() => setPathEditHit({ index: i, arm: "anchor", hole: h })}
@@ -541,7 +541,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                                 <div className="grid grid-cols-4 gap-0.5">
                                   <span className="self-center text-[8px] text-ink-dim">Out</span>
                                   <NumField
-                                    className="field font-mono text-[9px]"
+                                    className="field font-mono text-[7px]"
                                     value={Math.round(pt.out?.x ?? 0)}
                                     aria-label={`hole ${h + 1} point ${i + 1} out x`}
                                     onFocus={() => setPathEditHit({ index: i, arm: "anchor", hole: h })}
@@ -551,7 +551,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                                     }}
                                   />
                                   <NumField
-                                    className="field font-mono text-[9px]"
+                                    className="field font-mono text-[7px]"
                                     value={Math.round(pt.out?.y ?? 0)}
                                     aria-label={`hole ${h + 1} point ${i + 1} out y`}
                                     onFocus={() => setPathEditHit({ index: i, arm: "anchor", hole: h })}
@@ -563,11 +563,11 @@ export function PathInspector({ node }: { node: PathNode }) {
                                 </div>
                               </div>
                             )}
-                            <div className="mt-0.5 grid grid-cols-2 gap-1">
+                            <div className="mt-0.5 grid grid-cols-2 gap-0.5">
                               <button
                                 type="button"
                                 className={cn(
-                                  "h-6 rounded-[6px] text-[9px] transition-[box-shadow,background-color]",
+                                  "h-5 rounded-[6px] text-[7px] transition-[box-shadow,background-color]",
                                   pt.smooth !== false
                                     ? "bg-phosphor/15 text-phosphor shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-phosphor)_28%,transparent),0_0_0_2px_color-mix(in_srgb,var(--color-phosphor)_12%,transparent)]"
                                     : "border border-border text-ink-dim",
@@ -579,7 +579,7 @@ export function PathInspector({ node }: { node: PathNode }) {
                               </button>
                               <button
                                 type="button"
-                                className="h-6 rounded-[6px] border border-border text-[9px] text-ink-dim hover:border-phosphor hover:text-ink"
+                                className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
                                 onFocus={() => setPathEditHit({ index: i, arm: "anchor", hole: h })}
                                 onClick={() => deleteHolePoint(h, i)}
                               >
