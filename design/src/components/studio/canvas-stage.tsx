@@ -5160,45 +5160,46 @@ function drawSizeScrubPlate(
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
 
-    // Larger on-canvas scale live preview plate near bottom-right:
-    // aspect-correct box glyph + W × H readout so the size change is obvious.
+    // Denser on-canvas scale live preview plate near bottom-right:
+    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // with small aspect-correct box glyph + W × H readout.
     const plateLabel = `${Math.round(n.w)} × ${Math.round(n.h)}`;
-    ctx.font = `${Math.max(11, 14 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyph = 10 / zoom;
-    const plateW = ptw + glyph + 22 / zoom;
-    const plateH = 22 / zoom;
-    const px = n.x + n.w + 6 / zoom;
+    const glyph = 7 / zoom;
+    const plateW = ptw + glyph + 14 / zoom;
+    const plateH = 16 / zoom;
+    const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
     ctx.save();
-    // Dual-glow rings
+    // Dual-glow rings (tighter)
     ctx.strokeStyle = "#3fc6ff";
-    ctx.globalAlpha = 0.55;
-    ctx.lineWidth = 4.2 / zoom;
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 3.2 / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom, 4 / zoom);
+      ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
     } else {
-      ctx.rect(px - 3 / zoom, py - 3 / zoom, plateW + 6 / zoom, plateH + 6 / zoom);
+      ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
     }
     ctx.stroke();
-    ctx.globalAlpha = 0.22;
-    ctx.lineWidth = 7 / zoom;
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = 5.5 / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom, 5 / zoom);
+      ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
     } else {
-      ctx.rect(px - 5.5 / zoom, py - 5.5 / zoom, plateW + 11 / zoom, plateH + 11 / zoom);
+      ctx.rect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom);
     }
     ctx.stroke();
 
     // Plate fill
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "rgba(10, 14, 16, 0.92)";
+    ctx.fillStyle = "rgba(6, 23, 15, 0.88)";
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(px, py, plateW, plateH, 3 / zoom);
+      ctx.roundRect(px, py, plateW, plateH, 2.5 / zoom);
     } else {
       ctx.rect(px, py, plateW, plateH);
     }
@@ -5206,11 +5207,11 @@ function drawSizeScrubPlate(
 
     // Crisp phosphor border
     ctx.strokeStyle = "#a8f0ff";
-    ctx.lineWidth = 1.4 / zoom;
+    ctx.lineWidth = 1.2 / zoom;
     ctx.stroke();
 
     // Small aspect-correct box glyph
-    const gx = px + 6 / zoom;
+    const gx = px + 4 / zoom;
     const gy = py + (plateH - glyph) / 2;
     const aspect = n.w / Math.max(1, n.h);
     let gw = glyph;
@@ -5220,7 +5221,7 @@ function drawSizeScrubPlate(
     const ox = gx + (glyph - gw) / 2;
     const oy = gy + (glyph - gh) / 2;
     ctx.strokeStyle = "#3fc6ff";
-    ctx.lineWidth = 1.3 / zoom;
+    ctx.lineWidth = 1.0 / zoom;
     ctx.strokeRect(ox, oy, gw, gh);
     ctx.fillStyle = "rgba(63, 198, 255, 0.35)";
     ctx.fillRect(ox, oy, gw, gh);
@@ -5229,7 +5230,7 @@ function drawSizeScrubPlate(
     ctx.fillStyle = "#e8f7ff";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(plateLabel, gx + glyph + 6 / zoom, py + plateH / 2);
+    ctx.fillText(plateLabel, gx + glyph + 3 / zoom, py + plateH / 2);
 
     ctx.restore();
   }
