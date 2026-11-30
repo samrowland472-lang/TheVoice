@@ -234,14 +234,14 @@ export function LayersPanel() {
   return (
     <div data-layers-panel className="flex min-h-0 flex-col">
       <div className="flex items-baseline justify-between px-3 py-2">
-        <div className="font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Layers</div>
-        <div className="font-mono text-[10px] tracking-wide text-ink-faint">
+        <div className="font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">Layers</div>
+        <div className="font-mono text-[8px] tracking-wide text-ink-faint">
           {doc.nodes.length}
           {selection.length > 0 ? ` · ${selection.length} selected` : ""}
         </div>
       </div>
       <div className="px-2 pb-2">
-        <label className="relative flex h-8 items-center">
+        <label className="relative flex h-7 items-center">
           <Search className="pointer-events-none absolute left-2 size-3.5 text-ink-faint" />
           <input
             ref={searchRef}
@@ -291,7 +291,7 @@ export function LayersPanel() {
             }}
             placeholder="Filter layers" title="Cmd/Ctrl+F to focus · ↑↓ jump matches"
             aria-label="Filter layers"
-            className="field h-8 w-full pl-7 pr-14 text-xs"
+            className="field h-7 w-full pl-7 pr-14 text-[10px]"
           />
           <button
             type="button"
@@ -310,7 +310,7 @@ export function LayersPanel() {
           {query && (
             <button
               type="button"
-              className="absolute right-1 grid size-6 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
+              className="absolute right-1 grid size-5 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
               aria-label="Clear filter"
               onClick={() => setQuery("")}
             >
@@ -318,10 +318,10 @@ export function LayersPanel() {
             </button>
           )}
         </label>
-        <div className="mt-1.5 flex gap-1">
+        <div className="mt-1 flex gap-0.5">
           <button
             type="button"
-            className="h-7 flex-1 rounded-[6px] border border-border font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink disabled:opacity-30"
+            className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink disabled:opacity-30"
             disabled={!canGroup}
             onClick={() => groupSelection()}
           >
@@ -329,14 +329,14 @@ export function LayersPanel() {
           </button>
           <button
             type="button"
-            className="h-7 flex-1 rounded-[6px] border border-border font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
+            className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
             onClick={() => ungroupSelection()}
           >
             Ungroup
           </button>
           <button
             type="button"
-            className="h-7 flex-1 rounded-[6px] border border-border font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink disabled:opacity-30"
+            className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink disabled:opacity-30"
             disabled={!selection.length}
             onClick={() => useDesign.getState().duplicateSelected()}
             title="Duplicate selection (Cmd+D)"
@@ -346,7 +346,7 @@ export function LayersPanel() {
           {selection.length >= 2 && (
             <button
               type="button"
-              className="h-7 flex-1 rounded-[6px] border border-border font-mono text-[10px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
+              className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
               onClick={() => useDesign.getState().reverseStacking()}
               title="Reverse stacking order of selected layers (within each parent)"
             >
@@ -357,7 +357,7 @@ export function LayersPanel() {
         {isolateSnapshot ? (
           <button
             type="button"
-            className="mt-1.5 h-7 w-full rounded-[6px] bg-phosphor/10 px-2 font-mono text-[10px] tracking-[0.16em] text-phosphor uppercase hover:bg-phosphor/20"
+            className="mt-1 h-5 w-full rounded-[6px] bg-phosphor/10 px-2 font-mono text-[7px] tracking-[0.16em] text-phosphor uppercase hover:bg-phosphor/20"
             onClick={() => toggleIsolate(selection.length ? selection : doc.nodes.map((n) => n.id))}
           >
             Show all
@@ -366,14 +366,14 @@ export function LayersPanel() {
         <OpacityQuickStrip />
         <TypeQuickStrip />
         {filtering && (
-          <p className="mt-1 px-1 font-mono text-[10px] tracking-wide text-ink-faint" title="↑↓ jump · Enter select · Esc clear">
+          <p className="mt-1 px-1 font-mono text-[8px] tracking-wide text-ink-faint" title="↑↓ jump · Enter select · Esc clear">
             {layers.length === 0
               ? "No matches"
               : `${matchIndex + 1} of ${layers.length} match${layers.length === 1 ? "" : "es"}${caseSensitive ? " · Aa" : ""} · ↑↓ jump`}
           </p>
         )}
         {dragIds && !filtering && (
-          <p className="mt-1 px-1 font-mono text-[10px] tracking-wide text-ink-faint">
+          <p className="mt-1 px-1 font-mono text-[8px] tracking-wide text-ink-faint">
             Centre nests. Edge keeps that row's parent.
           </p>
         )}
@@ -1190,7 +1190,7 @@ function TypeQuickStrip() {
 
   return (
     <div data-type-strip className={cn("group/strip mt-2 rounded-[8px] border border-border bg-surface px-2 transition-colors", collapsed ? "py-1" : "py-1.5")}>
-      <div className={cn("flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-ink-faint uppercase", !collapsed && "mb-1")}>
+      <div className={cn("flex items-center justify-between font-mono text-[8px] tracking-[0.14em] text-ink-faint uppercase", !collapsed && "mb-1")}>
         <button
           type="button"
           className="flex items-center gap-1 hover:text-phosphor"
@@ -1423,11 +1423,11 @@ function TypeQuickStrip() {
       </div>
       {!collapsed && (
       <>
-      <div className="mb-1.5 flex items-center gap-2">
+      <div className="mb-1.5 flex items-center gap-1">
         <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Size</span>
         <input
           type="range"
-          className="range-phosphor min-w-0 flex-1"
+          className="range-phosphor h-1 min-w-0 flex-1"
           min={8}
           max={160}
           step={1}
@@ -1457,7 +1457,7 @@ function TypeQuickStrip() {
           value={Math.round(size)}
           min={8}
           max={160}
-          className="h-6 w-12 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-right text-ink"
+          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { fontSize: n } as Partial<DesignNode>);
             remember("size", n);
@@ -1465,11 +1465,11 @@ function TypeQuickStrip() {
           }}
         />
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Track</span>
         <input
           type="range"
-          className="range-phosphor min-w-0 flex-1"
+          className="range-phosphor h-1 min-w-0 flex-1"
           min={-8}
           max={40}
           step={0.25}
@@ -1499,7 +1499,7 @@ function TypeQuickStrip() {
           value={tracking}
           min={-8}
           max={40}
-          className="h-6 w-12 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-right text-ink"
+          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { letterSpacing: n } as Partial<DesignNode>);
             remember("track", n);
@@ -1507,11 +1507,11 @@ function TypeQuickStrip() {
           }}
         />
       </div>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div className="mt-1.5 flex items-center gap-1">
         <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Lead</span>
         <input
           type="range"
-          className="range-phosphor min-w-0 flex-1"
+          className="range-phosphor h-1 min-w-0 flex-1"
           min={0.7}
           max={2}
           step={0.02}
@@ -1541,7 +1541,7 @@ function TypeQuickStrip() {
           value={Number(leading.toFixed(2))}
           min={0.7}
           max={2}
-          className="h-6 w-12 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-right text-ink"
+          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { lineHeight: n } as Partial<DesignNode>);
             remember("lead", n);
@@ -1549,11 +1549,11 @@ function TypeQuickStrip() {
           }}
         />
       </div>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div className="mt-1.5 flex items-center gap-1">
         <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Weight</span>
         <input
           type="range"
-          className="range-phosphor min-w-0 flex-1"
+          className="range-phosphor h-1 min-w-0 flex-1"
           min={100}
           max={900}
           step={100}
@@ -1583,7 +1583,7 @@ function TypeQuickStrip() {
           value={Math.round(weight)}
           min={100}
           max={900}
-          className="h-6 w-12 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-right text-ink"
+          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { fontWeight: n } as Partial<DesignNode>);
             remember("weight", n);
@@ -1591,7 +1591,7 @@ function TypeQuickStrip() {
           }}
         />
       </div>
-      <div className="mt-1.5 flex items-center gap-2">
+      <div className="mt-1.5 flex items-center gap-1">
         <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Family</span>
         <select
           className="h-6 min-w-0 flex-1 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-ink"
@@ -1630,14 +1630,14 @@ function OpacityQuickStrip() {
   const scrubTarget = nodes[0]?.id ?? null;
   return (
     <div className="mt-2 rounded-[8px] border border-border bg-surface px-2 py-1.5">
-      <div className="mb-1 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-ink-faint uppercase">
+      <div className="mb-1 flex items-center justify-between font-mono text-[8px] tracking-[0.14em] text-ink-faint uppercase">
         <span>Opacity</span>
         <span className={mixed ? "text-phosphor" : "text-ink-dim"}>{mixed ? "Mixed" : `${Math.round(value * 100)}%`}</span>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <input
           type="range"
-          className="range-phosphor min-w-0 flex-1"
+          className="range-phosphor h-1 min-w-0 flex-1"
           min={0}
           max={1}
           step={0.01}
@@ -1663,7 +1663,7 @@ function OpacityQuickStrip() {
           value={Math.round(value * 100)}
           min={0}
           max={100}
-          className="h-6 w-12 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-right text-ink"
+          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
           onCommit={(pct) => {
             const opacity = Math.max(0, Math.min(1, pct / 100));
             updateNodes(selection, { opacity });
@@ -1696,7 +1696,7 @@ function HistoryList() {
 
   return (
     <div className="shrink-0 border-t border-border">
-      <div className="px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">History</div>
+      <div className="px-3 py-1.5 font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">History</div>
       <ul className="max-h-36 overflow-auto px-2 pb-2 scrollbar-thin">
         {future
           .map((_, i) => i)
@@ -1705,7 +1705,7 @@ function HistoryList() {
             <li key={`f${idx}`}>
               <button
                 type="button"
-                className="flex h-8 w-full items-center rounded-[8px] px-2 text-left text-[11px] text-ink-faint hover:bg-surface-alt hover:text-ink"
+                className="flex h-6 w-full items-center rounded-[6px] px-2 text-left text-[9px] text-ink-faint hover:bg-surface-alt hover:text-ink"
                 onClick={() => restoreHistory("future", idx)}
               >
                 Redo {idx + 1}
@@ -1713,7 +1713,7 @@ function HistoryList() {
             </li>
           ))}
         <li>
-          <span className="flex h-8 items-center rounded-[8px] bg-phosphor/10 px-2 text-[11px] text-phosphor">Now</span>
+          <span className="flex h-6 items-center rounded-[6px] bg-phosphor/10 px-2 text-[9px] text-phosphor">Now</span>
         </li>
         {past
           .map((_, i) => i)
@@ -1722,7 +1722,7 @@ function HistoryList() {
             <li key={`p${idx}`}>
               <button
                 type="button"
-                className="flex h-8 w-full items-center rounded-[8px] px-2 text-left text-[11px] text-ink-dim hover:bg-surface-alt hover:text-ink"
+                className="flex h-6 w-full items-center rounded-[6px] px-2 text-left text-[9px] text-ink-dim hover:bg-surface-alt hover:text-ink"
                 onClick={() => restoreHistory("past", idx)}
               >
                 Step {idx + 1}
@@ -1737,7 +1737,7 @@ function HistoryList() {
         <div className="flex gap-1 px-2 pb-2">
           <button
             type="button"
-            className="h-7 flex-1 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink disabled:opacity-30"
+            className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink disabled:opacity-30"
             disabled={!past.length}
             onClick={undo}
           >
@@ -1745,7 +1745,7 @@ function HistoryList() {
           </button>
           <button
             type="button"
-            className="h-7 flex-1 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink disabled:opacity-30"
+            className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink disabled:opacity-30"
             disabled={!future.length}
             onClick={redo}
           >
