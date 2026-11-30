@@ -1,4 +1,6 @@
 ## Done
+- 2026-11-30T23:09Z — Path point and handle on-canvas coordinate plates densified: numeric previews for path point X/Y and handle length/axis now draw compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the proposed tip with small axis or length glyphs + readout. Matches denser plates used for size, rotation, align, blend, and other live controls. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-11-30T21:05Z — Layers panel primary density pass: headers densified to text-[8px], action buttons (Group/Ungroup/Duplicate/Rev) and Isolate to h-5 / text-[7px] / gap-0.5, search to h-7, opacity range to h-1 with w-10 text-[8px] NumField, history list items and undo/redo to compact h-6 / h-5. Matches inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-30T12:10Z — Path inspector density pass: PointRow and path-inspector primary/secondary controls densified to h-5 / text-[7px] / gap-0.5 / text-[8px] labels and NumFields (matching prior geometry/stroke/crop density). Headers, action buttons (Open/Close/Smooth/Corner/Drop), point rows, hole controls, and align/distribute chips tightened. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -82,10 +84,9 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further on-canvas plate consistency for any larger glyphs
-- Polish remaining mixed or single-node sparse primary rows (layers density done this pass)
+- Further on-canvas plate consistency for any remaining larger glyphs
+- Polish remaining mixed or single-node sparse primary rows
 - Denser secondary controls for any remaining sparse inspectors
-- Path point on-canvas coordinate plates if sparse
 - Geometry secondary density polish if any remain
 
 ## Backlog
@@ -185,10 +186,9 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further on-canvas plate consistency for any larger glyphs
-- Polish remaining mixed or single-node sparse primary rows (layers density done this pass)
+- Further on-canvas plate consistency for any remaining larger glyphs
+- Polish remaining mixed or single-node sparse primary rows
 - Denser secondary controls for any remaining sparse inspectors
-- Path point on-canvas coordinate plates if sparse
 - Geometry secondary density polish if any remain
 
 ## Backlog
