@@ -1440,8 +1440,8 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] text-ink-dim">
+      <div className="flex items-center justify-between gap-1">
+        <span className="text-[8px] text-ink-dim">
           {mixedOn
             ? "Shadow \u00b7 mixed"
             : sh
@@ -1450,19 +1450,19 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 : "Shadow \u00b7 drop"
               : "Shadow off"}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {(sh || mixedOn) && (
             <span
               aria-hidden="true"
               title={inset ? "Inset preview" : "Drop preview"}
-              className="inline-block size-7 shrink-0 rounded-[6px] border border-border bg-surface-alt"
+              className="inline-block size-5 shrink-0 rounded-[4px] border border-border bg-surface-alt"
               data-shadow-preview={inset ? "inset" : "drop"}
               style={{ boxShadow: shadowPreviewCss(ghost) }}
             />
           )}
           <button
             type="button"
-            className="text-[10px] text-phosphor"
+            className="h-5 px-1 text-[7px] text-phosphor border border-phosphor/30 rounded"
             onClick={() => updateNodes(ids, { shadow: anyOn ? null : { ...DEFAULT_SHADOW } }, true)}
           >
             {anyOn ? "Clear" : "Add"}
@@ -1470,7 +1470,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
         </div>
       </div>
       {(sh || multi) && (
-        <div className="mt-2 flex flex-col gap-2">
+        <div className="mt-1 flex flex-col gap-1">
           <Field label={mixedColor ? "Colour \u00b7 mixed" : "Colour"}>
             <HexColorField
               label="Shadow"
@@ -1484,89 +1484,133 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
             />
           </Field>
           <Field label={mixedBlur ? "Blur \u00b7 mixed" : `Blur ${ghost.blur}`}>
-            <input
-              type="range"
-              className={cn("range-phosphor w-full", mixedBlur && "opacity-70")}
-              data-fill-range="shadow-blur"
-              style={{ "--fill-percent": String(Math.max(0, Math.min(1, (mixedBlur ? 0 : ghost.blur) / 80))) } as CSSProperties}
-              min={0}
-              max={80}
-              value={mixedBlur ? 0 : ghost.blur}
-              aria-label={mixedBlur ? "layer shadow blur mixed" : "layer shadow blur"}
-              onChange={(e) => stampAll((cur) => stampShadowBlur(cur, Number(e.target.value)))}
-              onPointerDown={() => useDesign.getState().setShadowBlurScrubId(nodes[0]?.id ?? null)}
-              onPointerUp={() => {
-                useDesign.getState().setShadowBlurScrubId(null);
-                commit();
-              }}
-              onPointerCancel={() => useDesign.getState().setShadowBlurScrubId(null)}
-              onLostPointerCapture={() => useDesign.getState().setShadowBlurScrubId(null)}
-              onKeyDown={(e) => {
-                const curVal = mixedBlur ? 0 : ghost.blur;
-                const next = nextFromRangeKey(e, curVal, 0, 80, 1);
-                if (next != null) {
-                  stampAll((cur) => stampShadowBlur(cur, next));
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className={cn("range-phosphor h-1 min-w-0 flex-1", mixedBlur && "opacity-70")}
+                data-fill-range="shadow-blur"
+                style={{ "--fill-percent": String(Math.max(0, Math.min(1, (mixedBlur ? 0 : ghost.blur) / 80))) } as CSSProperties}
+                min={0}
+                max={80}
+                value={mixedBlur ? 0 : ghost.blur}
+                aria-label={mixedBlur ? "layer shadow blur mixed" : "layer shadow blur"}
+                onChange={(e) => stampAll((cur) => stampShadowBlur(cur, Number(e.target.value)))}
+                onPointerDown={() => useDesign.getState().setShadowBlurScrubId(nodes[0]?.id ?? null)}
+                onPointerUp={() => {
+                  useDesign.getState().setShadowBlurScrubId(null);
                   commit();
-                }
-              }}
-            />
+                }}
+                onPointerCancel={() => useDesign.getState().setShadowBlurScrubId(null)}
+                onLostPointerCapture={() => useDesign.getState().setShadowBlurScrubId(null)}
+                onKeyDown={(e) => {
+                  const curVal = mixedBlur ? 0 : ghost.blur;
+                  const next = nextFromRangeKey(e, curVal, 0, 80, 1);
+                  if (next != null) {
+                    stampAll((cur) => stampShadowBlur(cur, next));
+                    commit();
+                  }
+                }}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={mixedBlur ? 0 : ghost.blur}
+                mixed={mixedBlur}
+                min={0}
+                max={80}
+                aria-label="shadow blur"
+                onCommit={(n) => stampAll((cur) => stampShadowBlur(cur, Math.max(0, Math.min(80, n))), true)}
+              />
+            </div>
           </Field>
           <Field label={mixedOx ? "X \u00b7 mixed" : `X ${ghost.ox}`}>
-            <input
-              type="range"
-              className={cn("range-phosphor w-full", mixedOx && "opacity-70")}
-              min={-40}
-              max={40}
-              value={mixedOx ? 0 : ghost.ox}
-              aria-label={mixedOx ? "layer shadow x mixed" : "layer shadow x"}
-              onChange={(e) => stampAll((cur) => stampShadowOx(cur, Number(e.target.value)))}
-              onPointerDown={() => useDesign.getState().setShadowOxScrubId(nodes[0]?.id ?? null)}
-              onPointerUp={() => {
-                useDesign.getState().setShadowOxScrubId(null);
-                commit();
-              }}
-              onPointerCancel={() => useDesign.getState().setShadowOxScrubId(null)}
-              onLostPointerCapture={() => useDesign.getState().setShadowOxScrubId(null)}
-            />
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOx && "opacity-70")}
+                min={-40}
+                max={40}
+                value={mixedOx ? 0 : ghost.ox}
+                aria-label={mixedOx ? "layer shadow x mixed" : "layer shadow x"}
+                onChange={(e) => stampAll((cur) => stampShadowOx(cur, Number(e.target.value)))}
+                onPointerDown={() => useDesign.getState().setShadowOxScrubId(nodes[0]?.id ?? null)}
+                onPointerUp={() => {
+                  useDesign.getState().setShadowOxScrubId(null);
+                  commit();
+                }}
+                onPointerCancel={() => useDesign.getState().setShadowOxScrubId(null)}
+                onLostPointerCapture={() => useDesign.getState().setShadowOxScrubId(null)}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={mixedOx ? 0 : ghost.ox}
+                mixed={mixedOx}
+                min={-40}
+                max={40}
+                aria-label="shadow x"
+                onCommit={(n) => stampAll((cur) => stampShadowOx(cur, Math.max(-40, Math.min(40, n))), true)}
+              />
+            </div>
           </Field>
           <Field label={mixedOy ? "Y \u00b7 mixed" : `Y ${ghost.oy}`}>
-            <input
-              type="range"
-              className={cn("range-phosphor w-full", mixedOy && "opacity-70")}
-              min={-40}
-              max={40}
-              value={mixedOy ? 0 : ghost.oy}
-              aria-label={mixedOy ? "layer shadow y mixed" : "layer shadow y"}
-              onChange={(e) => stampAll((cur) => stampShadowOy(cur, Number(e.target.value)))}
-              onPointerDown={() => useDesign.getState().setShadowOyScrubId(nodes[0]?.id ?? null)}
-              onPointerUp={() => {
-                useDesign.getState().setShadowOyScrubId(null);
-                commit();
-              }}
-              onPointerCancel={() => useDesign.getState().setShadowOyScrubId(null)}
-              onLostPointerCapture={() => useDesign.getState().setShadowOyScrubId(null)}
-            />
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOy && "opacity-70")}
+                min={-40}
+                max={40}
+                value={mixedOy ? 0 : ghost.oy}
+                aria-label={mixedOy ? "layer shadow y mixed" : "layer shadow y"}
+                onChange={(e) => stampAll((cur) => stampShadowOy(cur, Number(e.target.value)))}
+                onPointerDown={() => useDesign.getState().setShadowOyScrubId(nodes[0]?.id ?? null)}
+                onPointerUp={() => {
+                  useDesign.getState().setShadowOyScrubId(null);
+                  commit();
+                }}
+                onPointerCancel={() => useDesign.getState().setShadowOyScrubId(null)}
+                onLostPointerCapture={() => useDesign.getState().setShadowOyScrubId(null)}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={mixedOy ? 0 : ghost.oy}
+                mixed={mixedOy}
+                min={-40}
+                max={40}
+                aria-label="shadow y"
+                onCommit={(n) => stampAll((cur) => stampShadowOy(cur, Math.max(-40, Math.min(40, n))), true)}
+              />
+            </div>
           </Field>
           <Field label={mixedSpread ? "Spread \u00b7 mixed" : `Spread ${spread}`}>
-            <input
-              type="range"
-              className={cn("range-phosphor w-full", mixedSpread && "opacity-70")}
-              min={0}
-              max={40}
-              value={mixedSpread ? 0 : spread}
-              aria-label={mixedSpread ? "layer shadow spread mixed" : "layer shadow spread"}
-              onChange={(e) => stampAll((cur) => stampShadowSpread(cur, Number(e.target.value)))}
-              onPointerDown={() => useDesign.getState().setShadowSpreadScrubId(nodes[0]?.id ?? null)}
-              onPointerUp={() => {
-                useDesign.getState().setShadowSpreadScrubId(null);
-                commit();
-              }}
-              onPointerCancel={() => useDesign.getState().setShadowSpreadScrubId(null)}
-              onLostPointerCapture={() => useDesign.getState().setShadowSpreadScrubId(null)}
-            />
+            <div className="flex items-center gap-1">
+              <input
+                type="range"
+                className={cn("range-phosphor h-1 min-w-0 flex-1", mixedSpread && "opacity-70")}
+                min={0}
+                max={40}
+                value={mixedSpread ? 0 : spread}
+                aria-label={mixedSpread ? "layer shadow spread mixed" : "layer shadow spread"}
+                onChange={(e) => stampAll((cur) => stampShadowSpread(cur, Number(e.target.value)))}
+                onPointerDown={() => useDesign.getState().setShadowSpreadScrubId(nodes[0]?.id ?? null)}
+                onPointerUp={() => {
+                  useDesign.getState().setShadowSpreadScrubId(null);
+                  commit();
+                }}
+                onPointerCancel={() => useDesign.getState().setShadowSpreadScrubId(null)}
+                onLostPointerCapture={() => useDesign.getState().setShadowSpreadScrubId(null)}
+              />
+              <NumField
+                className="field w-10 text-[8px] font-mono"
+                value={mixedSpread ? 0 : spread}
+                mixed={mixedSpread}
+                min={0}
+                max={40}
+                aria-label="shadow spread"
+                onCommit={(n) => stampAll((cur) => stampShadowSpread(cur, Math.max(0, Math.min(40, n))), true)}
+              />
+            </div>
           </Field>
           <Field label={mixedInset ? "Inset \u00b7 mixed" : inset ? "Inset" : "Drop"}>
-            <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+            <label className="flex items-center gap-1 text-[8px] text-ink-dim">
               <input
                 type="checkbox"
                 checked={mixedInset ? false : inset}
