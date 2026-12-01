@@ -211,8 +211,8 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
   const mixedInset = new Set(nodes.map((n) => shadowInset(n.shadow))).size > 1;
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Ink · {nodes.length}</div>
-      <p className="mb-2 text-[10px] text-ink-dim">Mixed sliders stay live — they ghost the first drop and write only the field you drag.</p>
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Ink · {nodes.length}</div>
+      <p className="mb-1.5 text-[8px] text-ink-dim">Mixed sliders stay live — they ghost the first drop and write only the field you drag.</p>
       <Field label={fillLabel}>
         {keyIsGradient && (
           <MixedGradientStopBar
@@ -271,8 +271,8 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
                 <span className="shrink-0 text-[8px] text-ink-dim">%</span>
               </div>
               <div className="grid grid-cols-2 gap-1">
-                <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OX</span><NumField value={Math.round((g.lox ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
-                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OY</span><NumField value={Math.round((g.loy ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[10px] text-ink-dim">%</span></div>
+                <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OX</span><NumField value={Math.round((g.lox ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, lox: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[8px] text-ink-dim">%</span></div>
+                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} ><span className="text-[8px] text-ink-dim">OY</span><NumField value={Math.round((g.loy ?? 0.5) * 100)} min={0} max={100} className="field w-10 font-mono text-[8px] text-right" aria-label="Linear offset Y percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, loy: Math.max(0, Math.min(100, n)) / 100 } }, true); }} /><span className="text-[8px] text-ink-dim">%</span></div>
               </div>
               </>
             )}
@@ -379,10 +379,10 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
                   </button>
                   <HexColorField dense emphasized={active} label={`Stop ${i + 1}`} value={stop.color} onFocus={() => useDesign.getState().setGradientHoverStop(i)} onBlur={() => { if (reorderDrag !== i) useDesign.getState().setGradientHoverStop(null); }} onChange={(hex) => { rememberColor(hex); const stops = g.stops.map((s, j) => (j === i ? { ...s, color: hex } : s)); updateNodes(ids, { fill: { ...g, stops } }, true); }} />
                   <div className={cn("flex items-center gap-0.5 transition-all", active && "scale-110")}>
-                    <NumField value={Math.round(stop.offset * 100)} min={0} max={100} className={cn("field w-11 font-mono text-[11px] text-right", active && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.55),0_0_16px_rgba(63,198,255,0.3)] scale-105")} aria-label={`Stop ${i + 1} offset percent`} onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, false); }} onCommit={(n) => { const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, true); }} />
+                    <NumField value={Math.round(stop.offset * 100)} min={0} max={100} className={cn("field w-10 font-mono text-[8px] text-right", active && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.55),0_0_16px_rgba(63,198,255,0.3)] scale-105")} aria-label={`Stop ${i + 1} offset percent`} onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, false); }} onCommit={(n) => { const off = Math.max(0, Math.min(1, n / 100)); const stops = g.stops.map((s, j) => (j === i ? { ...s, offset: off } : s)); updateNodes(ids, { fill: { ...g, stops } }, true); }} />
                     <span className={cn("text-[8px] transition-all", active ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
-                  <button type="button" className="ml-auto text-[10px] text-ink-dim hover:text-phosphor disabled:opacity-30" disabled={g.stops.length <= 2} onClick={() => { if (g.stops.length <= 2) return; const stops = g.stops.filter((_, j) => j !== i); updateNodes(ids, { fill: { ...g, stops } }, true); }} aria-label="Remove stop">Remove</button>
+                  <button type="button" className="ml-auto text-[8px] text-ink-dim hover:text-phosphor disabled:opacity-30" disabled={g.stops.length <= 2} onClick={() => { if (g.stops.length <= 2) return; const stops = g.stops.filter((_, j) => j !== i); updateNodes(ids, { fill: { ...g, stops } }, true); }} aria-label="Remove stop">Remove</button>
                   </div>
                   <div className="flex flex-col gap-0.5 pl-5 pt-0.5">
                     <input
@@ -419,7 +419,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
                 </div>
                 );
               })}
-              <button type="button" className="self-start text-[10px] text-phosphor" onClick={() => { const sorted = [...g.stops].sort((a, b) => a.offset - b.offset); let at = 0.5; let maxGap = 0; for (let k = 0; k < sorted.length - 1; k++) { const gap = sorted[k + 1].offset - sorted[k].offset; if (gap > maxGap) { maxGap = gap; at = (sorted[k].offset + sorted[k + 1].offset) / 2; } } const color = sorted[0]?.color ?? "#d9f5e3"; const stops = [...g.stops, { offset: at, color }].sort((a, b) => a.offset - b.offset); updateNodes(ids, { fill: { ...g, stops } }, true); }}>Add stop</button>
+              <button type="button" className="self-start text-[8px] text-phosphor" onClick={() => { const sorted = [...g.stops].sort((a, b) => a.offset - b.offset); let at = 0.5; let maxGap = 0; for (let k = 0; k < sorted.length - 1; k++) { const gap = sorted[k + 1].offset - sorted[k].offset; if (gap > maxGap) { maxGap = gap; at = (sorted[k].offset + sorted[k + 1].offset) / 2; } } const color = sorted[0]?.color ?? "#d9f5e3"; const stops = [...g.stops, { offset: at, color }].sort((a, b) => a.offset - b.offset); updateNodes(ids, { fill: { ...g, stops } }, true); }}>Add stop</button>
             </div>
           </div>
           );
@@ -429,7 +429,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
       <Field label={mixedStroke ? "Stroke · mixed" : "Stroke"}>
         <MixedHexField value={first.stroke === "transparent" ? "#3fc6ff" : first.stroke} mixed={mixedStrokeColor} ariaLabel="selection stroke" onCommit={(hex) => { rememberColor(hex); updateNodes(ids, { stroke: hex, strokeWidth: Math.max(first.strokeWidth, 1) }, true); }} onPointerDown={() => useDesign.getState().setStrokeColorDragging(true)} onPointerUp={() => useDesign.getState().setStrokeColorDragging(false)} />
         <div className="mt-1.5 flex items-center gap-2">
-          <span className="text-[10px] text-ink-dim">{mixedStrokeWidth ? "Width · mixed" : "Width"}</span>
+          <span className="text-[8px] text-ink-dim">{mixedStrokeWidth ? "Width · mixed" : "Width"}</span>
           <NumField className="field w-16 font-mono" value={first.strokeWidth} mixed={mixedStrokeWidth} min={0} max={64} aria-label="selection stroke width" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { strokeWidth: Math.max(0, n) }, false); }} onCommit={(n) => { updateNodes(ids, { strokeWidth: Math.max(0, n) }, true); }} />
         </div>
         {mixedStroke && <MixedStrokeChips nodes={nodes} />}
@@ -444,14 +444,14 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
       </Field>
       <div className="mt-2 flex flex-wrap gap-2">
         <Field label={mixedVis ? "Visible · mixed" : "Visible"}>
-          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedVis && "ghost")} checked={first.visible} aria-label={mixedVis ? "selection visible mixed ghost" : "selection visible"} onChange={(e) => updateNodes(ids, { visible: e.target.checked }, true)} />
             Show
           </label>
           {mixedVis && <MixedVisibilityChips nodes={nodes} />}
         </Field>
         <Field label={mixedLock ? "Lock · mixed" : "Lock"}>
-          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedLock && "ghost")} checked={first.locked} aria-label={mixedLock ? "selection locked mixed ghost" : "selection locked"} onChange={(e) => updateNodes(ids, { locked: e.target.checked }, true)} />
             Lock
           </label>
@@ -459,7 +459,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         </Field>
       </div>
       <div className="mt-2 border-t border-border pt-2">
-        <div className="mb-1 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Shadow</div>
+        <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Shadow</div>
         {mixedShadow && (
           <div className="mb-2 flex flex-wrap gap-1">
             {nodes.map((n) => (
@@ -490,7 +490,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
           </Field>
         </div>
         <Field label={mixedInset ? "Inset · mixed" : shadowInset(ghost) ? "Inset" : "Drop"}>
-          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedInset && "ghost")} checked={shadowInset(ghost)} aria-label={mixedInset ? "selection shadow inset mixed ghost" : "selection shadow inset"} onMouseEnter={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onFocus={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onMouseLeave={() => useDesign.getState().setStrokeGhost(null)} onBlur={() => useDesign.getState().setStrokeGhost(null)} onChange={(e) => { const inset = e.target.checked; mapShadows((sh) => stampShadowInset(sh, inset), true); }} />
             Inset
           </label>

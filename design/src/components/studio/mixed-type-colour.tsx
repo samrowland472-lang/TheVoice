@@ -24,17 +24,17 @@ export function MixedTypeColour({
   }
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Type colour · {nodes.length}
       </div>
-      <p className="mb-2 text-[10px] text-ink-dim">
+      <p className="mb-1.5 text-[8px] text-ink-dim">
         Writes onto type only — shapes in the same selection keep their own fill.
       </p>
       <Field label={mixed ? "Type colour · mixed" : "Type colour"}>
         <div className="flex gap-2">
           <input
             type="color"
-            className={cn("h-8 w-12 shrink-0 rounded-[8px] border border-border", mixed && "opacity-60")}
+            className={cn("h-6 w-8 shrink-0 rounded-[6px] border border-border", mixed && "opacity-60")}
             value={hex === "transparent" ? "#3fc6ff" : hex}
             aria-label={mixed ? "type colour mixed" : "type colour"}
             onChange={(e) => writeFill(e.target.value)}
@@ -64,7 +64,7 @@ export function MixedTypeColour({
         <RecentSwatches onPick={(hex) => writeFill(hex)} />
         <button
           type="button"
-          className="mt-1 text-[10px] text-phosphor"
+          className="mt-1 text-[8px] text-phosphor"
           onClick={() => writeFill(key.fill)}
         >
           Apply key type colour to all type
