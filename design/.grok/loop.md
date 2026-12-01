@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T12:05Z — Inspector rail toggle density: header padding densified to px-2.5 / py-1.5; Rail/Open button to h-5 / text-[8px] / px-1 / rounded-[6px]; collapsed note padding matched. Completes remaining sparse primary header controls. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T11:06Z — Mixed Ink / Type colour inspector density: section headers and notes densified to text-[8px] / tracking-[0.18em] / mb-1.5; type colour picker to h-6 w-8 rounded-[6px]; stop offset NumField, Width label, Remove/Add stop, and lock/visibility labels to text-[8px]. Matches prior mixed density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T10:15Z — Stroke inspector density: mixed Stroke section header and note densified to text-[8px] / tracking-[0.18em] / mb-1.5. Matches prior inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -102,10 +104,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
 - Polish remaining mixed or single-node sparse primary rows if any left
 - Further on-canvas measurement or coordinate plate polish if sparse
+- Denser secondary controls for any remaining sparse inspectors
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)

@@ -115,13 +115,13 @@ export function Inspector() {
       className={cn("flex flex-col text-sm", rail && "opacity-90")}
       data-inspector-rail={rail ? "1" : "0"}
     >
-      <div className="flex items-center justify-between border-b border-border px-3 py-2">
+      <div className="flex items-center justify-between border-b border-border px-2.5 py-1.5">
         <span className="font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
           {selectedNodes.length === 0 ? "Artboard" : selectedNodes.length === 1 ? node!.kind : `${selectedNodes.length} layers`}
         </span>
         <button
           type="button"
-          className="h-6 rounded-[6px] border border-border px-1.5 font-mono text-[9px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
+          className="h-5 rounded-[6px] border border-border px-1 font-mono text-[8px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
           aria-label={rail ? "expand inspector" : "collapse inspector to rail"}
           aria-pressed={rail}
           onClick={() => setInspectorRail(!rail)}
@@ -131,7 +131,7 @@ export function Inspector() {
       </div>
 
       {rail ? (
-        <div className="px-3 py-2 text-[8px] text-ink-dim">
+        <div className="px-2.5 py-1.5 text-[8px] text-ink-dim">
           Inspector collapsed. Equal-gap size lives on the canvas tick.
         </div>
       ) : (
