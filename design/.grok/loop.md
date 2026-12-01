@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T08:07Z — On-canvas plate glyph consistency completion: radius, size/scale, and rotation live plates now use uniform glyphW = 10 / zoom (radius and size box glyphs densified from 9/7; rotation circle diameter set to 10). Plate widths and dual-glow rings matched to other plates. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T06:06Z — On-canvas plate glyph consistency: all live preview plates (type size/leading/weight/tracking, crop, dash/offset, cap/join, blend, fill-rule, path, align, and others) now use uniform glyphW = 10 / zoom. Former 12px and 14px glyphs densified to match the tightest plates. Plate width calculations and dual-glow rings unchanged. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T05:06Z — Appearance / Group / Shape inspector density pass: Opacity ranges now paired with compact percent NumField (w-10 text-[8px]) in single and mixed Shared sections; Blend selects densified to h-5 / text-[8px]; Group note and Shape kind labels densified to text-[8px]. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -94,10 +96,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further on-canvas plate consistency for any remaining larger glyphs
 - Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
 - Polish remaining mixed or single-node sparse primary rows if any left
+- Further on-canvas measurement or coordinate plate polish if sparse
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)

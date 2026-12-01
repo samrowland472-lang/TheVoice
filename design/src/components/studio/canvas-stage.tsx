@@ -5125,8 +5125,8 @@ function drawRadiusScrubChips(
     const plateLabel = `${r}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyph = 9 / zoom;
-    const plateW = ptw + glyph + 12 / zoom;
+    const glyphW = 10 / zoom;
+    const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
@@ -5171,15 +5171,15 @@ function drawRadiusScrubChips(
 
     // Rounded-corner glyph
     const gx = px + 3.5 / zoom;
-    const gy = py + (plateH - glyph) / 2;
-    const rr = Math.max(0.8 / zoom, Math.min(glyph / 2, r * 0.12 / zoom));
+    const gy = py + (plateH - glyphW) / 2;
+    const rr = Math.max(0.8 / zoom, Math.min(glyphW / 2, r * 0.12 / zoom));
     ctx.strokeStyle = "#3fc6ff";
     ctx.lineWidth = 1.1 / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(gx, gy, glyph, glyph, rr);
+      ctx.roundRect(gx, gy, glyphW, glyphW, rr);
     } else {
-      ctx.rect(gx, gy, glyph, glyph);
+      ctx.rect(gx, gy, glyphW, glyphW);
     }
     ctx.stroke();
 
@@ -5187,7 +5187,7 @@ function drawRadiusScrubChips(
     ctx.fillStyle = "#e8f7ff";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(plateLabel, gx + glyph + 2.5 / zoom, py + plateH / 2);
+    ctx.fillText(plateLabel, gx + glyphW + 2.5 / zoom, py + plateH / 2);
 
     ctx.restore();
   }
@@ -5336,8 +5336,8 @@ function drawSizeScrubPlate(
     const plateLabel = `${Math.round(n.w)} × ${Math.round(n.h)}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyph = 7 / zoom;
-    const plateW = ptw + glyph + 14 / zoom;
+    const glyphW = 10 / zoom;
+    const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
@@ -5382,14 +5382,14 @@ function drawSizeScrubPlate(
 
     // Small aspect-correct box glyph
     const gx = px + 4 / zoom;
-    const gy = py + (plateH - glyph) / 2;
+    const gy = py + (plateH - glyphW) / 2;
     const aspect = n.w / Math.max(1, n.h);
-    let gw = glyph;
-    let gh = glyph;
-    if (aspect > 1) gh = glyph / aspect;
-    else gw = glyph * aspect;
-    const ox = gx + (glyph - gw) / 2;
-    const oy = gy + (glyph - gh) / 2;
+    let gw = glyphW;
+    let gh = glyphW;
+    if (aspect > 1) gh = glyphW / aspect;
+    else gw = glyphW * aspect;
+    const ox = gx + (glyphW - gw) / 2;
+    const oy = gy + (glyphW - gh) / 2;
     ctx.strokeStyle = "#3fc6ff";
     ctx.lineWidth = 1.0 / zoom;
     ctx.strokeRect(ox, oy, gw, gh);
@@ -5400,7 +5400,7 @@ function drawSizeScrubPlate(
     ctx.fillStyle = "#e8f7ff";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(plateLabel, gx + glyph + 3 / zoom, py + plateH / 2);
+    ctx.fillText(plateLabel, gx + glyphW + 3 / zoom, py + plateH / 2);
 
     ctx.restore();
   }
@@ -5457,8 +5457,8 @@ function drawRotationScrubChips(
     const plateLabel = `${deg}°`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphR = 5.5 / zoom;
-    const plateW = ptw + glyphR * 2 + 12 / zoom;
+    const glyphR = 5 / zoom;
+    const plateW = ptw + glyphR * 2 + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
