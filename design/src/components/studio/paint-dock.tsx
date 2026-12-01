@@ -20,16 +20,16 @@ export function PaintDock() {
   const scatterLabel = liveScatter < 0.05 ? "Off" : liveScatter.toFixed(1);
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-border bg-surface px-3 py-2">
+    <div className="flex flex-wrap items-center gap-2 border-t border-border bg-surface px-2.5 py-1.5">
       <BrushPreview brush={{ ...brush, color: liveColor }} />
-      <div className="flex gap-1 overflow-x-auto">
+      <div className="flex gap-0.5 overflow-x-auto">
         {BRUSHES.filter((b) => (tool === "eraser" ? b.id === "eraser" : b.id !== "eraser")).map((b) => (
           <button
             key={b.id}
             type="button"
             onClick={() => setBrush({ id: b.id })}
             className={cn(
-              "h-8 rounded-[8px] px-3 text-xs",
+              "h-6 rounded-[6px] px-2 text-[9px]",
               brush.id === b.id ? "bg-phosphor text-phosphor-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
             )}
           >
@@ -37,22 +37,22 @@ export function PaintDock() {
           </button>
         ))}
       </div>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Size {brush.size}
         <input
           type="range"
-          className="range-phosphor w-24"
+          className="range-phosphor w-20"
           min={2}
           max={120}
           value={brush.size}
           onChange={(e) => setBrush({ size: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Flow {Math.round(brush.opacity * 100)}
         <input
           type="range"
-          className="range-phosphor w-20"
+          className="range-phosphor w-16"
           min={0.05}
           max={1}
           step={0.05}
@@ -60,11 +60,11 @@ export function PaintDock() {
           onChange={(e) => setBrush({ opacity: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Hard {hardnessPct}
         <input
           type="range"
-          className="range-phosphor w-20"
+          className="range-phosphor w-16"
           min={0.05}
           max={1}
           step={0.05}
@@ -73,11 +73,11 @@ export function PaintDock() {
           onChange={(e) => setBrush({ hardness: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Space {spacingPct}
         <input
           type="range"
-          className="range-phosphor w-16"
+          className="range-phosphor w-14"
           min={0.04}
           max={1}
           step={0.02}
@@ -86,11 +86,11 @@ export function PaintDock() {
           onChange={(e) => setBrush({ spacing: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Scatter {scatterLabel}
         <input
           type="range"
-          className="range-phosphor w-20"
+          className="range-phosphor w-16"
           min={0}
           max={3}
           step={0.1}
@@ -99,20 +99,20 @@ export function PaintDock() {
           onChange={(e) => setBrush({ scatter: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Color
         <input
           type="color"
-          className="h-7 w-8 cursor-pointer rounded-[6px] border border-border bg-transparent"
+          className="h-5 w-7 cursor-pointer rounded-[6px] border border-border bg-transparent"
           value={liveColor}
           aria-label="Brush colour"
           onChange={(e) => { rememberColor(e.target.value); setBrush({ color: e.target.value }); }}
         />
       </label>
-      <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
         Mirror
         <select
-          className="h-8 rounded-[8px] border border-border bg-surface-alt px-2 text-xs text-ink"
+          className="h-6 rounded-[6px] border border-border bg-surface-alt px-1.5 text-[9px] text-ink"
           value={brush.symmetry}
           onChange={(e) => setBrush({ symmetry: e.target.value as typeof brush.symmetry })}
         >

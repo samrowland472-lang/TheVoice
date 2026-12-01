@@ -34,7 +34,7 @@ export function BrushPreview({ brush }: { brush: BrushSettings }) {
       ref={ref}
       width={160}
       height={36}
-      className="h-9 w-40 rounded-[8px] border border-border bg-surface-alt"
+      className="h-7 w-32 rounded-[6px] border border-border bg-surface-alt"
       aria-label="Brush stroke preview"
     />
   );
