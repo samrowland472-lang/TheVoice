@@ -53,11 +53,11 @@ function ToolButton({ t, active, onPick }: { t: (typeof TOOLS)[number]; active: 
       aria-pressed={active}
       onClick={() => onPick(t.id)}
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-[12px] transition-colors",
+        "flex size-8 shrink-0 items-center justify-center rounded-[8px] transition-colors",
         active ? "bg-phosphor text-phosphor-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
       )}
     >
-      <Icon className="size-4" strokeWidth={1.75} />
+      <Icon className="size-3.5" strokeWidth={1.75} />
     </button>
   );
 }
@@ -71,7 +71,7 @@ export function ToolRail() {
   const overflowActive = overflow.some((t) => t.id === tool);
 
   return (
-    <div className="relative flex gap-1 overflow-x-auto p-2 md:w-14 md:flex-col md:overflow-y-auto md:overflow-x-hidden md:border-r md:border-border">
+    <div className="relative flex gap-1 overflow-x-auto p-1.5 md:w-12 md:flex-col md:overflow-y-auto md:overflow-x-hidden md:border-r md:border-border">
       <div className="hidden flex-col gap-1 md:flex">
         {TOOLS.map((t) => (
           <ToolButton key={t.id} t={t} active={tool === t.id} onPick={setTool} />
@@ -87,15 +87,15 @@ export function ToolRail() {
           aria-expanded={more}
           onClick={() => setMore((v) => !v)}
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-[12px]",
+            "flex size-8 shrink-0 items-center justify-center rounded-[8px]",
             more || overflowActive ? "bg-phosphor text-phosphor-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
           )}
         >
-          <Ellipsis className="size-4" />
+          <Ellipsis className="size-3.5" />
         </button>
       </div>
       {more && (
-        <div className="absolute bottom-14 left-2 z-30 grid grid-cols-4 gap-1 rounded-[16px] border border-border bg-surface p-2 shadow-lg md:hidden">
+        <div className="absolute bottom-12 left-1.5 z-30 grid grid-cols-4 gap-1 rounded-[12px] border border-border bg-surface p-1.5 shadow-lg md:hidden">
           {overflow.map((t) => (
             <ToolButton
               key={t.id}

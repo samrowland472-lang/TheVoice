@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T19:09Z — Tool rail density: primary and overflow tool buttons densified from size-10 / rounded-[12px] / icon size-4 to size-8 / rounded-[8px] / icon size-3.5; rail padding to p-1.5 and width md:w-12; mobile more popup tighter. Matches prior inspector and panel density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T12:05Z — Inspector rail toggle density: header padding densified to px-2.5 / py-1.5; Rail/Open button to h-5 / text-[8px] / px-1 / rounded-[6px]; collapsed note padding matched. Completes remaining sparse primary header controls. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T11:06Z — Mixed Ink / Type colour inspector density: section headers and notes densified to text-[8px] / tracking-[0.18em] / mb-1.5; type colour picker to h-6 w-8 rounded-[6px]; stop offset NumField, Width label, Remove/Add stop, and lock/visibility labels to text-[8px]. Matches prior mixed density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
