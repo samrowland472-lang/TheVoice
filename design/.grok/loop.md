@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T21:10Z — Layers panel density: header padding densified to px-2.5 / py-1.5; search field to h-6 / text-[9px] with smaller icons and Aa/clear buttons; layer rows to h-7 / rounded-[6px] / text-[10px]; grip, chevron, eye, lock, and reorder icons densified to size-3 / size-5; rename field to h-6. Matches prior tool rail and inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T19:09Z — Tool rail density: primary and overflow tool buttons densified from size-10 / rounded-[12px] / icon size-4 to size-8 / rounded-[8px] / icon size-3.5; rail padding to p-1.5 and width md:w-12; mobile more popup tighter. Matches prior inspector and panel density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T12:05Z — Inspector rail toggle density: header padding densified to px-2.5 / py-1.5; Rail/Open button to h-5 / text-[8px] / px-1 / rounded-[6px]; collapsed note padding matched. Completes remaining sparse primary header controls. Typecheck, build, smoke clean (hub content visible, canvas present).

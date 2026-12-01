@@ -233,7 +233,7 @@ export function LayersPanel() {
 
   return (
     <div data-layers-panel className="flex min-h-0 flex-col">
-      <div className="flex items-baseline justify-between px-3 py-2">
+      <div className="flex items-baseline justify-between px-2.5 py-1.5">
         <div className="font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">Layers</div>
         <div className="font-mono text-[8px] tracking-wide text-ink-faint">
           {doc.nodes.length}
@@ -241,8 +241,8 @@ export function LayersPanel() {
         </div>
       </div>
       <div className="px-2 pb-2">
-        <label className="relative flex h-7 items-center">
-          <Search className="pointer-events-none absolute left-2 size-3.5 text-ink-faint" />
+        <label className="relative flex h-6 items-center">
+          <Search className="pointer-events-none absolute left-2 size-3 text-ink-faint" />
           <input
             ref={searchRef}
             type="search"
@@ -291,11 +291,11 @@ export function LayersPanel() {
             }}
             placeholder="Filter layers" title="Cmd/Ctrl+F to focus · ↑↓ jump matches"
             aria-label="Filter layers"
-            className="field h-7 w-full pl-7 pr-14 text-[10px]"
+            className="field h-6 w-full pl-6 pr-12 text-[9px]"
           />
           <button
             type="button"
-            className={`absolute right-7 grid size-6 place-items-center rounded-[6px] font-mono text-[10px] tracking-tight ${
+            className={`absolute right-6 grid size-5 place-items-center rounded-[6px] font-mono text-[8px] tracking-tight ${
               caseSensitive
                 ? "bg-phosphor/20 text-phosphor ring-1 ring-phosphor/60"
                 : "text-ink-faint hover:text-ink"
@@ -310,11 +310,11 @@ export function LayersPanel() {
           {query && (
             <button
               type="button"
-              className="absolute right-1 grid size-5 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
+              className="absolute right-1 grid size-4 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
               aria-label="Clear filter"
               onClick={() => setQuery("")}
             >
-              <X className="size-3.5" />
+              <X className="size-3" />
             </button>
           )}
         </label>
@@ -413,7 +413,7 @@ export function LayersPanel() {
               )}
               <div
                 className={cn(
-                  "group flex h-9 items-center gap-0.5 rounded-[8px] px-0.5 text-xs",
+                  "group flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[10px]",
                   active ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt",
                   dragging && "opacity-40",
                   into && !blocked && "ring-1 ring-phosphor shadow-[0_0_10px_1px_color-mix(in_srgb,var(--color-phosphor)_60%,transparent)]",
@@ -423,7 +423,7 @@ export function LayersPanel() {
               >
                 <span
                   className={cn(
-                    "grid size-7 shrink-0 place-items-center text-ink-faint touch-none select-none",
+                    "grid size-5 shrink-0 place-items-center text-ink-faint touch-none select-none",
                     filtering ? "cursor-default opacity-40" : "cursor-grab active:cursor-grabbing",
                   )}
                   aria-label="Reorder layer"
@@ -476,21 +476,21 @@ export function LayersPanel() {
                     releaseStudioStatus();
                   }}
                 >
-                  <GripVertical className="size-3.5" />
+                  <GripVertical className="size-3" />
                 </span>
                 {group ? (
                   <button
                     type="button"
-                    className="grid size-6 shrink-0 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
+                    className="grid size-5 shrink-0 place-items-center rounded-[6px] text-ink-faint hover:text-ink"
                     aria-label={n.collapsed ? "Expand group" : "Collapse group"}
                     onClick={() => updateNodes([n.id], { collapsed: !n.collapsed }, true)}
                   >
-                    <ChevronRight className={cn("size-3.5 transition-transform", !n.collapsed && "rotate-90")} />
+                    <ChevronRight className={cn("size-3 transition-transform", !n.collapsed && "rotate-90")} />
                   </button>
                 ) : null}
                 {editingId === n.id ? (
                   <input
-                    className="field mx-1 h-7 min-w-0 flex-1 px-1.5 font-sans text-xs"
+                    className="field mx-1 h-6 min-w-0 flex-1 px-1.5 font-sans text-[10px]"
                     value={draftName}
                     autoFocus
                     aria-label="Layer name"
@@ -929,7 +929,7 @@ export function LayersPanel() {
                   }}
                   aria-label={n.visible ? "Hide" : "Show"}
                 >
-                  {n.visible ? <Eye className="mx-auto size-3.5" /> : <EyeOff className="mx-auto size-3.5" />}
+                  {n.visible ? <Eye className="mx-auto size-3" /> : <EyeOff className="mx-auto size-3" />}
                 </button>
                 <button
                   type="button"
@@ -937,7 +937,7 @@ export function LayersPanel() {
                   onClick={() => updateNodes([n.id], { locked: !n.locked }, true)}
                   aria-label={n.locked ? "Unlock" : "Lock"}
                 >
-                  {n.locked ? <Lock className="mx-auto size-3.5" /> : <Unlock className="mx-auto size-3.5" />}
+                  {n.locked ? <Lock className="mx-auto size-3" /> : <Unlock className="mx-auto size-3" />}
                 </button>
                 <button
                   type="button"
@@ -945,7 +945,7 @@ export function LayersPanel() {
                   onClick={() => reorder(n.id, "up")}
                   aria-label="Bring forward"
                 >
-                  <ChevronUp className="size-3.5" />
+                  <ChevronUp className="size-3" />
                 </button>
                 <button
                   type="button"
@@ -953,7 +953,7 @@ export function LayersPanel() {
                   onClick={() => reorder(n.id, "down")}
                   aria-label="Send back"
                 >
-                  <ChevronDown className="size-3.5" />
+                  <ChevronDown className="size-3" />
                 </button>
               </div>
             </li>
