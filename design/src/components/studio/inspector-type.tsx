@@ -463,7 +463,7 @@ export function TypeAxes({ node }: { node: TextNode }) {
             <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={opsz.min} max={opsz.max} step={1} aria-label="type optical size" value={opszValue} onChange={(e) => updateNodes([node.id], { opticalSize: Number(e.target.value) } as Partial<DesignNode>)} onPointerDown={() => useDesign.getState().setAxisScrubTag("opsz")} onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)} onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)} />
             <NumField className="field w-10 text-[8px] font-mono" value={opszValue} min={opsz.min} max={opsz.max} aria-label="type optical size" onCommit={(n) => updateNodes([node.id], { opticalSize: n } as Partial<DesignNode>, true)} />
           </div>
-          <button type="button" className="mt-1 h-7 rounded-[8px] border border-border px-2 text-[10px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.opticalSize; return next; }) }, dirty: true }); }}>Auto from size</button>
+          <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.opticalSize; return next; }) }, dirty: true }); }}>Auto from size</button>
         </Field>
       }
       {wdth && (
@@ -489,7 +489,7 @@ export function ContrastMeter({ node }: { node: TextNode }) {
   const level = ratio == null ? "fail" : wcagLevel(ratio, large);
   const suggested = bestInk(ground, brand.colors.map((c) => c.hex));
   return (
-    <div className="flex items-center justify-between gap-2 text-[10px] text-ink-dim">
+    <div className="flex items-center justify-between gap-2 text-[8px] text-ink-dim">
       <span>Contrast {ratio == null ? "\u2014" : ratio.toFixed(1)} \u00b7 {level.toUpperCase()}</span>
       {level === "fail" && (
         <button type="button" className="text-phosphor" onClick={() => useDesign.getState().updateNodes([node.id], { fill: suggested } as Partial<DesignNode>, true)}>Fix ink</button>
@@ -505,16 +505,16 @@ export function LinkedRow({ nodeId, linkId }: { nodeId: string; linkId?: string 
   const doc = useDesign((s) => s.doc);
   const siblings = (doc?.nodes ?? []).filter((n) => linkId && n.linkId === linkId);
   return (
-    <div className="flex items-center justify-between gap-2 text-[11px] text-ink-dim">
+    <div className="flex items-center justify-between gap-2 text-[8px] text-ink-dim">
       <span>{linkId ? `Linked \u00b7 ${siblings.length}` : "Standalone"}</span>
       <div className="flex gap-1">
         {linkId && siblings.length > 1 && (
-          <button type="button" className="h-7 rounded-[8px] border border-border px-2 text-[10px] hover:border-phosphor hover:text-ink" onClick={() => select(siblings.map((n) => n.id))}>Select all</button>
+          <button type="button" className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] hover:border-phosphor hover:text-ink" onClick={() => select(siblings.map((n) => n.id))}>Select all</button>
         )}
         {linkId ? (
-          <button type="button" className="h-7 rounded-[8px] border border-border px-2 text-[10px] hover:border-phosphor hover:text-ink" onClick={() => { select([nodeId]); unlinkSelected(); }}>Unlink</button>
+          <button type="button" className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] hover:border-phosphor hover:text-ink" onClick={() => { select([nodeId]); unlinkSelected(); }}>Unlink</button>
         ) : (
-          <button type="button" className="h-7 rounded-[8px] border border-border px-2 text-[10px] hover:border-phosphor hover:text-ink" onClick={() => { select([nodeId]); duplicateLinked(); }}>Instance</button>
+          <button type="button" className="h-5 rounded-[6px] border border-border px-1.5 text-[7px] hover:border-phosphor hover:text-ink" onClick={() => { select([nodeId]); duplicateLinked(); }}>Instance</button>
         )}
       </div>
     </div>

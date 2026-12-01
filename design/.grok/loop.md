@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T09:08Z — Type inspector secondary density: Optical-size “Auto from size” button, Contrast meter, and Linked/Instance row (Select all / Unlink / Instance) densified to h-5 / text-[7–8px] / rounded-[6px]. Matches prior inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T08:07Z — On-canvas plate glyph consistency completion: radius, size/scale, and rotation live plates now use uniform glyphW = 10 / zoom (radius and size box glyphs densified from 9/7; rotation circle diameter set to 10). Plate widths and dual-glow rings matched to other plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T06:06Z — On-canvas plate glyph consistency: all live preview plates (type size/leading/weight/tracking, crop, dash/offset, cap/join, blend, fill-rule, path, align, and others) now use uniform glyphW = 10 / zoom. Former 12px and 14px glyphs densified to match the tightest plates. Plate width calculations and dual-glow rings unchanged. Typecheck, build, smoke clean (hub content visible, canvas present).
