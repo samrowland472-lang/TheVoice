@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T10:15Z — Stroke inspector density: mixed Stroke section header and note densified to text-[8px] / tracking-[0.18em] / mb-1.5. Matches prior inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T09:08Z — Type inspector secondary density: Optical-size “Auto from size” button, Contrast meter, and Linked/Instance row (Select all / Unlink / Instance) densified to h-5 / text-[7–8px] / rounded-[6px]. Matches prior inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T08:07Z — On-canvas plate glyph consistency completion: radius, size/scale, and rotation live plates now use uniform glyphW = 10 / zoom (radius and size box glyphs densified from 9/7; rotation circle diameter set to 10). Plate widths and dual-glow rings matched to other plates. Typecheck, build, smoke clean (hub content visible, canvas present).

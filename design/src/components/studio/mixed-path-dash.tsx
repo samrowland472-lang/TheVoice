@@ -233,10 +233,10 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
 
   return (
     <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Stroke · {outlines.length}
       </div>
-      <p className="mb-2 text-[10px] text-ink-dim">
+      <p className="mb-1.5 text-[8px] text-ink-dim">
         Width, dash, cap, join, miter, sides, and arrow head write onto selected outlines — paths, rectangles, ellipses, lines,
         polygons, stars, and arrows. Scrub any of those for a live phosphor overlay. Zero dash is a solid stroke. A chip stamps that outline’s
         values onto the rest of the pick.
