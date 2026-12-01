@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T05:06Z — Appearance / Group / Shape inspector density pass: Opacity ranges now paired with compact percent NumField (w-10 text-[8px]) in single and mixed Shared sections; Blend selects densified to h-5 / text-[8px]; Group note and Shape kind labels densified to text-[8px]. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T04:06Z — Align / Distribute / Transform inspector density pass: shared Field labels densified to text-[8px] / tighter margin; Align target/edge/commit buttons, Distribute axis/Natural/Commit buttons and gap NumField to h-5 / text-[7-8px] / rounded-[6px]; ranges to h-1; Transform X/Y/W/H NumFields compact text-[8px]; collapsed note and header tracking densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T03:08Z — Print / Guides inspector density pass: bleed edge chips, Marks, bleed presets, Add V/H/Clear/Even/Gap/Lock/Dash/Tight buttons densified to h-5 / text-[7px] / gap-0.5; per-guide label/color/dash/lock controls to h-5 / text-[7px]/[8px]; headers and status text to text-[8px]; shared Section header densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -91,9 +93,9 @@
 
 ## Next recommended
 - Further on-canvas plate consistency for any remaining larger glyphs
-- Polish remaining mixed or single-node sparse primary rows (Appearance, Group, Shape)
 - Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
+- Polish remaining mixed or single-node sparse primary rows if any left
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
