@@ -1628,8 +1628,8 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
 
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block text-[11px] text-ink-dim">
-      <span className="mb-1 block">{label}</span>
+    <label className="block text-[8px] text-ink-dim">
+      <span className="mb-0.5 block">{label}</span>
       {children}
     </label>
   );

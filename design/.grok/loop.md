@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T04:06Z — Align / Distribute / Transform inspector density pass: shared Field labels densified to text-[8px] / tighter margin; Align target/edge/commit buttons, Distribute axis/Natural/Commit buttons and gap NumField to h-5 / text-[7-8px] / rounded-[6px]; ranges to h-1; Transform X/Y/W/H NumFields compact text-[8px]; collapsed note and header tracking densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T03:08Z — Print / Guides inspector density pass: bleed edge chips, Marks, bleed presets, Add V/H/Clear/Even/Gap/Lock/Dash/Tight buttons densified to h-5 / text-[7px] / gap-0.5; per-guide label/color/dash/lock controls to h-5 / text-[7px]/[8px]; headers and status text to text-[8px]; shared Section header densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T00:11Z — On-canvas measurement plate consistency: length hover, distribute-gap cursor label, path-point rotate angle badge, knife piece labels, and eyedropper preview densified to match denser style (10px font, 16px height, dual-glow phosphor rings, tighter padding). Complements existing denser scrub/coordinate plates. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -89,7 +91,7 @@
 
 ## Next recommended
 - Further on-canvas plate consistency for any remaining larger glyphs
-- Polish remaining mixed or single-node sparse primary rows
+- Polish remaining mixed or single-node sparse primary rows (Appearance, Group, Shape)
 - Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
 
