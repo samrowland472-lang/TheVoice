@@ -93,13 +93,13 @@ export function InspectorPrint() {
   const pairs = guidePairs(displayGuides);
 
   const bleedChips = (
-    <div className="flex flex-wrap gap-1" data-testid="bleed-edge-chips">
+    <div className="flex flex-wrap gap-0.5" data-testid="bleed-edge-chips">
       {EDGE_CHIPS.map(([edge, label]) => (
         <button
           key={edge}
           type="button"
           className={cn(
-            "inline-flex h-7 min-w-0 items-center gap-1 rounded-[8px] border px-1.5 font-mono text-[10px]",
+            "inline-flex h-5 min-w-0 items-center gap-0.5 rounded-[6px] border px-1 font-mono text-[7px]",
             edges[edge] > 0
               ? "border-phosphor/40 bg-phosphor/10 text-phosphor"
               : "border-border text-ink-dim",
@@ -124,11 +124,11 @@ export function InspectorPrint() {
   return (
     <>
       <section className="border-b border-border py-3" data-print-rail={rail ? "1" : "0"}>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Print</div>
+        <div className="mb-1.5 flex items-center justify-between gap-1">
+          <div className="font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Print</div>
           <button
             type="button"
-            className="h-6 rounded-[6px] border border-border px-1.5 font-mono text-[9px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[4px] border border-border px-1 font-mono text-[7px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
             aria-pressed={rail}
             aria-label={rail ? "expand print panel" : "collapse print panel to rail"}
             onClick={() => setRailMode(!rail)}
@@ -137,12 +137,12 @@ export function InspectorPrint() {
           </button>
         </div>
         {rail ? (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 className={cn(
-                  "h-7 shrink-0 rounded-[8px] border px-2 text-[10px]",
+                  "h-5 shrink-0 rounded-[6px] border px-1.5 text-[7px]",
                   printMarks ? "border-phosphor/40 bg-phosphor/10 text-phosphor" : "border-border text-ink-dim",
                 )}
                 aria-pressed={Boolean(printMarks)}
@@ -154,8 +154,8 @@ export function InspectorPrint() {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
-            <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+          <div className="flex flex-col gap-1.5">
+            <label className="flex items-center gap-1 text-[8px] text-ink-dim">
               <input type="checkbox" checked={Boolean(printMarks)} onChange={togglePrintMarks} />
               Print marks
             </label>
@@ -166,7 +166,7 @@ export function InspectorPrint() {
                     key={p.id}
                     type="button"
                     className={cn(
-                      "h-7 rounded-[8px] text-[10px]",
+                      "h-5 rounded-[6px] text-[7px]",
                       uniform === p.px ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
                     )}
                     onClick={() => setBleed(p.px)}
@@ -193,17 +193,17 @@ export function InspectorPrint() {
         )}
       </section>
       <Section title="Guides">
-        <div className="mb-2 grid grid-cols-3 gap-1">
+        <div className="mb-1.5 grid grid-cols-3 gap-0.5">
           <button
             type="button"
-            className="h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
             onClick={() => addGuide("x", Math.round(doc.artboard.width / 2))}
           >
             Add V
           </button>
           <button
             type="button"
-            className="h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
             onClick={() => addGuide("y", Math.round(doc.artboard.height / 2))}
           >
             Add H
@@ -212,7 +212,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             onClick={() => clearGuides()}
@@ -223,7 +223,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!canDistributeGuides(guides, guideSelection ?? [])}
             className={cn(
-              "h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !canDistributeGuides(guides, guideSelection ?? []) && "opacity-40",
             )}
             title="Space selected guides of the same axis evenly between the first and last"
@@ -250,14 +250,14 @@ export function InspectorPrint() {
                 useDesign.getState().setGuideGapPreview?.(n != null && n >= 1 ? n : null);
               }}
               min={1}
-              className="h-7 w-14 rounded-[8px] border border-border bg-transparent px-1 font-mono text-[10px] text-ink"
+              className="h-5 w-12 rounded-[6px] border border-border bg-transparent px-1 font-mono text-[8px] text-ink"
               aria-label="guide equal gap"
             />
             <button
               type="button"
               disabled={!canSpaceGuidesByGap(guides, guideSelection ?? [])}
               className={cn(
-                "h-7 flex-1 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+                "h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
                 !canSpaceGuidesByGap(guides, guideSelection ?? []) && "opacity-40",
               )}
               title="Space selected guides of the same axis by the entered gap, anchoring the first"
@@ -274,7 +274,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!(guideSelection ?? []).length}
             className={cn(
-              "h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !(guideSelection ?? []).length && "opacity-40",
             )}
             title="Lock selected guides"
@@ -286,7 +286,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!(guideSelection ?? []).length}
             className={cn(
-              "h-7 rounded-[8px] border border-border text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !(guideSelection ?? []).length && "opacity-40",
             )}
             title="Unlock selected guides"
@@ -298,7 +298,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-7 rounded-[8px] border border-border px-1.5 font-mono text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border px-1 font-mono text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             title="Set dash on selected guides (or all if none selected)"
@@ -313,7 +313,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-7 rounded-[8px] border border-border px-1.5 font-mono text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border px-1 font-mono text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             title="Set tight dash on selected guides (or all if none selected)"
@@ -328,7 +328,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-7 rounded-[8px] border border-border px-1.5 font-mono text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border px-1 font-mono text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             title="Set solid on selected guides (or all if none selected)"
@@ -343,7 +343,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-7 rounded-[8px] border border-border px-1.5 font-mono text-[10px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[6px] border border-border px-1 font-mono text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             title="Clear dash override on selected guides (or all if none selected)"
@@ -355,14 +355,14 @@ export function InspectorPrint() {
             None
           </button>
         </div>
-        <div className="mb-2 flex flex-wrap gap-1">
+        <div className="mb-1.5 flex flex-wrap gap-0.5">
           {GUIDE_COLORS.map((c) => (
             <button
               key={c.id}
               type="button"
               disabled={!guides.length}
               className={cn(
-                "h-6 w-6 shrink-0 rounded-[4px] border border-border hover:border-phosphor",
+                "h-5 w-5 shrink-0 rounded-[4px] border border-border hover:border-phosphor",
                 !guides.length && "opacity-40",
               )}
               style={{ background: c.hex }}
@@ -378,7 +378,7 @@ export function InspectorPrint() {
             type="button"
             disabled={!guides.length}
             className={cn(
-              "h-6 rounded-[4px] border border-border px-1.5 font-mono text-[9px] text-ink-dim hover:border-phosphor hover:text-ink",
+              "h-5 rounded-[4px] border border-border px-1 font-mono text-[7px] text-ink-dim hover:border-phosphor hover:text-ink",
               !guides.length && "opacity-40",
             )}
             title="Clear color override on selected guides (or all if none selected)"
@@ -390,7 +390,7 @@ export function InspectorPrint() {
             Clear
           </button>
         </div>
-        <div className="mb-2 flex flex-wrap gap-1">
+        <div className="mb-1.5 flex flex-wrap gap-0.5">
           {GUIDE_LOOK_PRESETS.map((preset) => {
             const relevant = (guideSelection?.length ? guideSelection : guides.map((g) => g.id))
               .map((id) => guides.find((g) => g.id === id))
@@ -410,7 +410,7 @@ export function InspectorPrint() {
                 type="button"
                 disabled={!guides.length}
                 className={cn(
-                  "h-6 rounded-[4px] border px-1.5 font-mono text-[8px] text-ink hover:border-phosphor",
+                  "h-5 rounded-[4px] border px-1 font-mono text-[7px] text-ink hover:border-phosphor",
                   fullActive && "ring-2 ring-phosphor/90 ring-offset-1 ring-offset-surface",
                   partial && "ring-2 ring-phosphor/50 ring-offset-1 ring-offset-surface [ring-style:dashed]",
                   !guides.length && "opacity-40",
@@ -446,18 +446,18 @@ export function InspectorPrint() {
           })}
         </div>
         {probe ? (
-          <p className="mb-1 font-mono text-[10px] text-phosphor">{formatGuideProbe(probe)}</p>
+          <p className="mb-1 font-mono text-[8px] text-phosphor">{formatGuideProbe(probe)}</p>
         ) : null}
         {pairs.length ? (
-          <p className={cn("mb-1 font-mono text-[10px]", previewingGap || previewingDistribute || !!guideLookPreview ? "text-phosphor" : "text-ink-dim")}>
+          <p className={cn("mb-1 font-mono text-[8px]", previewingGap || previewingDistribute || !!guideLookPreview ? "text-phosphor" : "text-ink-dim")}>
             {previewingGap || previewingDistribute || !!guideLookPreview ? "preview  " : ""}
             {pairs.map(formatGuidePair).join("  ·  ")}
           </p>
         ) : null}
         {guides.length === 0 ? (
-          <p className="text-[10px] text-ink-dim">Drag a ruler onto the board, or add a guide here.</p>
+          <p className="text-[8px] text-ink-dim">Drag a ruler onto the board, or add a guide here.</p>
         ) : (
-          <ul className="space-y-1">
+          <ul className="space-y-0.5">
             {guides.map((g) => (
               <li
                 key={g.id}
@@ -487,7 +487,7 @@ export function InspectorPrint() {
                   defaultValue={g.label ?? ""}
                   placeholder="label"
                   maxLength={32}
-                  className="h-7 min-w-[4.5rem] flex-1 rounded-[6px] border border-border bg-transparent px-1 font-mono text-[10px] text-ink placeholder:text-ink-dim/50 focus:border-phosphor focus:outline-none"
+                  className="h-5 min-w-[3.5rem] flex-1 rounded-[4px] border border-border bg-transparent px-1 font-mono text-[8px] text-ink placeholder:text-ink-dim/50 focus:border-phosphor focus:outline-none"
                   aria-label="guide label"
                   title="Optional name for this guide"
                   onClick={(e) => e.stopPropagation()}
@@ -508,7 +508,7 @@ export function InspectorPrint() {
                 />
                 <button
                   type="button"
-                  className="h-7 w-7 shrink-0 rounded-[6px] border border-border"
+                  className="h-5 w-5 shrink-0 rounded-[4px] border border-border"
                   style={{ background: resolveGuideStroke(g).color }}
                   aria-label="cycle guide color"
                   title="Cycle color override (click same to clear)"
@@ -528,7 +528,7 @@ export function InspectorPrint() {
                 <button
                   type="button"
                   className={cn(
-                    "h-7 shrink-0 rounded-[6px] border border-border px-1 font-mono text-[9px]",
+                    "h-5 shrink-0 rounded-[4px] border border-border px-0.5 font-mono text-[7px]",
                     g.dash ? "border-phosphor text-phosphor" : "text-ink-dim",
                   )}
                   aria-label="cycle guide dash"
@@ -551,7 +551,7 @@ export function InspectorPrint() {
                 <button
                   type="button"
                   className={cn(
-                    "h-7 shrink-0 rounded-[8px] border border-border px-1.5 text-[10px]",
+                    "h-5 shrink-0 rounded-[6px] border border-border px-1 text-[7px]",
                     g.locked ? "border-phosphor text-phosphor" : "text-ink-dim hover:border-phosphor hover:text-ink",
                   )}
                   aria-label="lock guide"
@@ -566,7 +566,7 @@ export function InspectorPrint() {
                 <button
                   type="button"
                   className={cn(
-                    "h-7 shrink-0 rounded-[8px] border border-border px-1.5 text-[10px]",
+                    "h-5 shrink-0 rounded-[6px] border border-border px-1 text-[7px]",
                     g.hidden ? "border-phosphor text-phosphor" : "text-ink-dim hover:border-phosphor hover:text-ink",
                   )}
                   aria-label="hide guide"
@@ -580,7 +580,7 @@ export function InspectorPrint() {
                 </button>
                 <button
                   type="button"
-                  className="h-7 shrink-0 rounded-[8px] border border-border px-1.5 text-[10px] text-ink-dim hover:border-phosphor hover:text-ink"
+                  className="h-5 shrink-0 rounded-[6px] border border-border px-1 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
                   aria-label="remove guide"
                   onClick={() => removeGuide(g.id)}
                 >
@@ -601,7 +601,7 @@ function GuideDragHandle({ guide }: { guide: { id: string; axis: "x" | "y"; pos:
   return (
     <button
       type="button"
-      className="w-5 shrink-0 cursor-grab rounded-[6px] text-[10px] text-phosphor active:cursor-grabbing"
+      className="w-4 shrink-0 cursor-grab rounded-[4px] text-[8px] text-phosphor active:cursor-grabbing"
       aria-label={`drag ${guide.axis === "x" ? "vertical" : "horizontal"} guide`}
       title="Drag to move — snaps to objects"
       onPointerDown={(e) => {

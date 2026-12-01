@@ -1637,9 +1637,9 @@ export function Field({ label, children }: { label: string; children: React.Reac
 
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-b border-border py-3">
-      <div className="mb-2 font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">{title}</div>
-      <div className="flex flex-col gap-2">{children}</div>
+    <section className="border-b border-border py-2.5">
+      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{title}</div>
+      <div className="flex flex-col gap-1.5">{children}</div>
     </section>
   );
 }

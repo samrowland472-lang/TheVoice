@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T03:08Z — Print / Guides inspector density pass: bleed edge chips, Marks, bleed presets, Add V/H/Clear/Even/Gap/Lock/Dash/Tight buttons densified to h-5 / text-[7px] / gap-0.5; per-guide label/color/dash/lock controls to h-5 / text-[7px]/[8px]; headers and status text to text-[8px]; shared Section header densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T00:11Z — On-canvas measurement plate consistency: length hover, distribute-gap cursor label, path-point rotate angle badge, knife piece labels, and eyedropper preview densified to match denser style (10px font, 16px height, dual-glow phosphor rings, tighter padding). Complements existing denser scrub/coordinate plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-11-30T23:09Z — Path point and handle on-canvas coordinate plates densified: numeric previews for path point X/Y and handle length/axis now draw compact phosphor-bordered plates (16px height, 10px font, tighter dual-glow) near the proposed tip with small axis or length glyphs + readout. Matches denser plates used for size, rotation, align, blend, and other live controls. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -86,10 +88,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
+- Further on-canvas plate consistency for any remaining larger glyphs
 - Polish remaining mixed or single-node sparse primary rows
 - Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
-- Further inspector density for any sparse secondary controls
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)
