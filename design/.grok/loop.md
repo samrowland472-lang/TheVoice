@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T06:06Z — On-canvas plate glyph consistency: all live preview plates (type size/leading/weight/tracking, crop, dash/offset, cap/join, blend, fill-rule, path, align, and others) now use uniform glyphW = 10 / zoom. Former 12px and 14px glyphs densified to match the tightest plates. Plate width calculations and dual-glow rings unchanged. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T05:06Z — Appearance / Group / Shape inspector density pass: Opacity ranges now paired with compact percent NumField (w-10 text-[8px]) in single and mixed Shared sections; Blend selects densified to h-5 / text-[8px]; Group note and Shape kind labels densified to text-[8px]. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T04:06Z — Align / Distribute / Transform inspector density pass: shared Field labels densified to text-[8px] / tighter margin; Align target/edge/commit buttons, Distribute axis/Natural/Commit buttons and gap NumField to h-5 / text-[7-8px] / rounded-[6px]; ranges to h-1; Transform X/Y/W/H NumFields compact text-[8px]; collapsed note and header tracking densified. Matches prior inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).

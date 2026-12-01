@@ -4089,7 +4089,7 @@ function drawStrokeCapJoinChips(
       const capJoinLabel = label;
       ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const ctw = ctx.measureText(capJoinLabel).width;
-      const glyphW = 12 / zoom;
+      const glyphW = 10 / zoom;
       const plateW = ctw + glyphW + 14 / zoom;
       const plateH = 16 / zoom;
       const px = n.x + n.w + 4 / zoom;
@@ -4187,7 +4187,7 @@ function drawStrokeCapJoinChips(
       const ruleLabel = label;
       ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const rtw = ctx.measureText(ruleLabel).width;
-      const glyphW = 12 / zoom;
+      const glyphW = 10 / zoom;
       const plateW = rtw + glyphW + 14 / zoom;
       const plateH = 16 / zoom;
       const px = n.x + n.w + 4 / zoom;
@@ -4383,7 +4383,7 @@ function drawOpacityScrubEdge(
     const plateLabel = `${pct}%`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -4520,7 +4520,7 @@ function drawAxisScrubChips(
     const plateLabel = String(display);
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -4696,7 +4696,7 @@ function drawFilterHoverChips(
     const plateLabel = hoverKey === "blur" ? `${display}` : `${display}%`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -4867,7 +4867,7 @@ function drawTypeHoverChips(
     }
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -5008,7 +5008,7 @@ function drawCropHoverChips(
     const plateLabel = `${pct}%`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -5642,7 +5642,7 @@ function drawStrokeWidthScrubChips(
     const plateLabel = `${sw}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -5766,7 +5766,7 @@ function drawStrokeDashScrubChips(
     const plateLabel = `${dash}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 14 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -5893,7 +5893,7 @@ function drawStrokeDashOffsetScrubChips(
     const plateLabel = `${off}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 14 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -6030,7 +6030,7 @@ function drawMiterLimitScrubChips(
     const plateLabel = `${mit}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -7033,7 +7033,7 @@ function drawSidesScrubChips(
     const plateLabel = `${sides}`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
@@ -7156,7 +7156,7 @@ function drawHeadScaleScrubChips(
     const plateLabel = `${Math.round(hScale * 100)}%`;
     ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 12 / zoom;
+    const glyphW = 10 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
     const plateH = 16 / zoom;
     const px = n.x + n.w + 4 / zoom;
