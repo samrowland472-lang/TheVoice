@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-01T22:08Z — AI Director panel density: outer padding densified to px-2.5 / py-1.5; header to text-[8px] / tracking-[0.18em]; prompt field to min-h-12 / text-[9px]; mode toggles and action/preview buttons to h-5 / text-[8px] / rounded-[6px]; preview card to rounded-[6px] / p-1.5 with denser rows (h-6 / text-[9px] / size-2.5 swatches). Matches prior layers, tool rail, and inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T21:10Z — Layers panel density: header padding densified to px-2.5 / py-1.5; search field to h-6 / text-[9px] with smaller icons and Aa/clear buttons; layer rows to h-7 / rounded-[6px] / text-[10px]; grip, chevron, eye, lock, and reorder icons densified to size-3 / size-5; rename field to h-6. Matches prior tool rail and inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T19:09Z — Tool rail density: primary and overflow tool buttons densified from size-10 / rounded-[12px] / icon size-4 to size-8 / rounded-[8px] / icon size-3.5; rail padding to p-1.5 and width md:w-12; mobile more popup tighter. Matches prior inspector and panel density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -108,10 +110,11 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Geometry secondary density polish if any remain
-- Polish remaining mixed or single-node sparse primary rows if any left
-- Further on-canvas measurement or coordinate plate polish if sparse
-- Denser secondary controls for any remaining sparse inspectors
+- Further geometry or remaining sparse inspector secondary density if any
+- Polish any leftover single-node primary rows
+- On-canvas plate or measurement consistency polish
+- Denser secondary controls in any remaining sparse panels
+
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)

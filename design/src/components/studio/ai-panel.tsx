@@ -125,22 +125,22 @@ export function AiPanel() {
   }
 
   return (
-    <div className="border-t border-border px-3 py-3">
-      <div className="font-mono text-[10px] tracking-[0.2em] text-ink-faint uppercase">Director</div>
+    <div className="border-t border-border px-2.5 py-1.5">
+      <div className="font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Director</div>
       <textarea
-        className="field mt-2 min-h-16 w-full text-sm"
+        className="field mt-1.5 min-h-12 w-full text-[9px]"
         value={prompt}
         onChange={(e) => setPrompt(e.target.value)}
         placeholder="Describe a layout, a tone, or an image"
       />
-      <div className="mt-2 flex gap-1">
+      <div className="mt-1.5 flex gap-1">
         {(["append", "replace"] as const).map((id) => (
           <button
             key={id}
             type="button"
             onClick={() => setMode(id)}
             className={cn(
-              "h-8 flex-1 rounded-[8px] text-[10px] font-medium uppercase tracking-wide",
+              "h-5 flex-1 rounded-[6px] text-[8px] font-medium uppercase tracking-wide",
               mode === id ? "bg-phosphor text-phosphor-ink" : "border border-border text-ink-dim hover:text-ink",
             )}
           >
@@ -148,36 +148,36 @@ export function AiPanel() {
           </button>
         ))}
       </div>
-      <div className="mt-2 flex flex-col gap-1.5">
-        <Button size="sm" variant="primary" disabled={busy} onClick={() => void layout()}>
+      <div className="mt-1.5 flex flex-col gap-1">
+        <Button size="sm" variant="primary" disabled={busy} onClick={() => void layout()} className="h-5 px-2 text-[8px] rounded-[6px]">
           {busy ? "Working…" : "Magic layout"}
         </Button>
-        <Button size="sm" disabled={busy} onClick={() => void rewrite()}>
+        <Button size="sm" disabled={busy} onClick={() => void rewrite()} className="h-5 px-2 text-[8px] rounded-[6px]">
           Rewrite copy
         </Button>
-        <Button size="sm" disabled={busy} onClick={() => void image()}>
+        <Button size="sm" disabled={busy} onClick={() => void image()} className="h-5 px-2 text-[8px] rounded-[6px]">
           Generate image
         </Button>
       </div>
       {preview && (
-        <div className="mt-3 rounded-[12px] border border-border bg-surface-alt p-2">
-          <div className="font-mono text-[10px] tracking-[0.16em] text-phosphor uppercase">
+        <div className="mt-1.5 rounded-[6px] border border-border bg-surface-alt p-1.5">
+          <div className="font-mono text-[8px] tracking-[0.18em] text-phosphor uppercase">
             Preview · {preview.length} layers · {mode}
           </div>
-          <ul className="mt-2 max-h-32 overflow-auto scrollbar-thin">
+          <ul className="mt-1 max-h-28 overflow-auto scrollbar-thin">
             {preview.map((n) => (
-              <li key={n.id} className="flex h-7 items-center gap-2 text-[11px] text-ink-dim">
-                <span className="size-3 rounded-sm border border-border" style={{ background: typeof n.fill === "string" ? n.fill : "#3fc6ff" }} />
+              <li key={n.id} className="flex h-6 items-center gap-1.5 text-[9px] text-ink-dim">
+                <span className="size-2.5 rounded-sm border border-border" style={{ background: typeof n.fill === "string" ? n.fill : "#3fc6ff" }} />
                 <span className="truncate">{n.name || n.kind}</span>
-                <span className="ml-auto font-mono text-[9px] text-ink-faint uppercase">{n.kind}</span>
+                <span className="ml-auto font-mono text-[8px] text-ink-faint uppercase">{n.kind}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex gap-1">
-            <Button size="sm" variant="primary" className="flex-1" onClick={applyPreview}>
+          <div className="mt-1 flex gap-1">
+            <Button size="sm" variant="primary" className="h-5 flex-1 px-2 text-[8px] rounded-[6px]" onClick={applyPreview}>
               Apply
             </Button>
-            <Button size="sm" className="flex-1" onClick={() => setPreview(null)}>
+            <Button size="sm" className="h-5 flex-1 px-2 text-[8px] rounded-[6px]" onClick={() => setPreview(null)}>
               Discard
             </Button>
           </div>
