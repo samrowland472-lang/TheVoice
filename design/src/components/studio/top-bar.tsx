@@ -276,7 +276,7 @@ export function TopBar() {
               <option value={2}>2×</option>
               <option value={3}>3×</option>
             </select>
-            <ExportPreview doc={doc} scale={scale} />
+            <ExportPreview doc={doc} scale={scale} selection={selection} />
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
               PNG
             </Button>
@@ -393,8 +393,10 @@ export function TopBar() {
 }
 
 
-function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
+function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: number; selection: string[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
+  const isSel = selection.length > 0 && previewDoc !== doc;
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -403,8 +405,8 @@ function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
     const dpr = window.devicePixelRatio || 1;
     const maxW = 168;
     const maxH = 96;
-    const aw = Math.max(1, doc.artboard.width);
-    const ah = Math.max(1, doc.artboard.height);
+    const aw = Math.max(1, previewDoc.artboard.width);
+    const ah = Math.max(1, previewDoc.artboard.height);
     const fit = Math.min(maxW / aw, maxH / ah);
     const cssW = Math.max(32, Math.round(aw * fit));
     const cssH = Math.max(24, Math.round(ah * fit));
@@ -414,15 +416,15 @@ function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
     canvas.style.height = `${cssH}px`;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawDocument(ctx, doc, {
+    drawDocument(ctx, previewDoc, {
       dpr,
       viewport: { zoom: fit, x: 0, y: 0 },
       skipChrome: true,
     });
-  }, [doc]);
+  }, [previewDoc]);
 
-  const outW = Math.round(doc.artboard.width * scale);
-  const outH = Math.round(doc.artboard.height * scale);
+  const outW = Math.round(previewDoc.artboard.width * scale);
+  const outH = Math.round(previewDoc.artboard.height * scale);
   const glow = 0.18 + scale * 0.12;
   const ring = 0.35 + scale * 0.15;
   return (
@@ -438,9 +440,15 @@ function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
         <div className="absolute -right-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
           {scale}×
         </div>
+        {isSel && (
+          <div className="absolute -left-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
+            SEL
+          </div>
+        )}
       </div>
       <div className="font-mono text-[8px] leading-none tracking-wide text-phosphor">
         {outW}×{outH}
+        {isSel ? " sel" : ""}
       </div>
     </div>
   );

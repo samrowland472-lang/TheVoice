@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T22:32Z — Selection-aware export preview: when layers are selected, the Export panel thumbnail renders the tight crop of those nodes (via cropSelectionDocument) instead of the full artboard, with a compact SEL badge and "sel" size readout. Full artboard remains the default when nothing is selected. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T20:07Z — Export preview polish: scale-aware phosphor frame (border/glow intensity rises with 1×/2×/3×) plus a compact ×N badge on the thumbnail. Output size readout remains live. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
