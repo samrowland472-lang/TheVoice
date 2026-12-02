@@ -21,8 +21,8 @@ export function BooleanButtons() {
   }).length;
   if (count < 2) return null;
   return (
-    <div className="mt-1.5 px-2.5">
-      <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
+    <div className="mt-1 px-2">
+      <div className="mb-0.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Boolean{count > 2 ? ` · ${count}` : ""}
       </div>
       <div className="grid grid-cols-2 gap-0.5">
@@ -31,7 +31,7 @@ export function BooleanButtons() {
             key={op}
             type="button"
             className={cn(
-              "h-6 rounded-[6px] border text-[9px]",
+              "h-5 rounded-[5px] border text-[8px]",
               booleanPreview === op
                 ? "border-phosphor bg-phosphor/15 text-phosphor"
                 : "border-border text-ink-dim hover:border-phosphor hover:text-ink",

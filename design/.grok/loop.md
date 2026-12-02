@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T12:05Z — Secondary chrome density consistency: densified GroupNameChip (on-canvas rename) from h-6 / text-[11px] / rounded-[6px] to h-5 / text-[9px] / rounded-[5px]; BooleanButtons from h-6 / text-[9px] to h-5 / text-[8px]; CampaignStrip chips, inputs, and readout from h-6 / text-[9px] / h-8 container to h-5 / text-[8px] / h-7; eyedropper preview plate from text-[10px] / size-4 to text-[9px] / size-3.5 with tighter gap. Aligns remaining secondary and on-canvas affordances with phosphor-on-ground density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T11:04Z — Shared Section + swatch density consistency: densified the shared Section component (used by Align, Distribute, Transform, Appearance, Type, Path, Image, Group, Shape, Shared, Print marks, Guides) from py-2.5 / mb-1.5 / gap-1.5 to py-1.5 / mb-1 / gap-1, matching the recent mixed-inspector densification. Brand/recent swatches densified from size-6 / gap-1.5 to size-5 / gap-1. Aligns primary inspector rhythm with phosphor-on-ground density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
@@ -241,10 +244,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further on-canvas plate consistency for any remaining larger glyphs
+- Further sparse secondary controls or dialog density if any remain
 - Polish remaining mixed or single-node sparse primary rows
-- Denser secondary controls for any remaining sparse inspectors
 - Geometry secondary density polish if any remain
+- Export preview or type rhythm depth
 
 ## Backlog
 24. Reorder gradient stops by dragging past each other (done this pass)

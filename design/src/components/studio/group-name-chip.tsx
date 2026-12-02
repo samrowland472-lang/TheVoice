@@ -40,7 +40,7 @@ export function GroupNameChip() {
           autoFocus
           value={renameDraft}
           aria-label="Group name"
-          className="h-6 min-w-[72px] rounded-[6px] border border-phosphor bg-ground px-1.5 font-mono text-[11px] text-ink outline-none"
+          className="h-5 min-w-[64px] rounded-[5px] border border-phosphor bg-ground px-1 font-mono text-[9px] text-ink outline-none"
           onChange={(e) => setRenameDraft(e.target.value)}
           onBlur={() => commit()}
           onKeyDown={(e) => {
@@ -57,7 +57,7 @@ export function GroupNameChip() {
       ) : (
         <button
           type="button"
-          className="h-6 max-w-[220px] truncate rounded-[6px] border border-phosphor/40 bg-ground/90 px-1.5 font-mono text-[11px] tracking-wide text-phosphor hover:border-phosphor"
+          className="h-5 max-w-[200px] truncate rounded-[5px] border border-phosphor/40 bg-ground/90 px-1 font-mono text-[9px] tracking-wide text-phosphor hover:border-phosphor"
           title="Double-click to rename"
           onDoubleClick={() => {
             setRenameDraft(selectedGroup.name || "Group");

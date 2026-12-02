@@ -3076,14 +3076,14 @@ export default function CanvasStage() {
       />
       {eyedropperPreview && (
         <div
-          className="pointer-events-none absolute z-50 flex items-center gap-1 rounded border border-phosphor/70 bg-ground/95 px-1 py-0.5 text-[10px] text-ink shadow-lg"
+          className="pointer-events-none absolute z-50 flex items-center gap-0.5 rounded-[5px] border border-phosphor/70 bg-ground/95 px-1 py-0.5 text-[9px] text-ink shadow-lg"
           style={{
             left: Math.min(Math.max(eyedropperPreview.sx + 18, 8), (wrapRef.current?.clientWidth ?? 800) - 120),
             top: Math.min(Math.max(eyedropperPreview.sy + 18, 8), (wrapRef.current?.clientHeight ?? 600) - 36),
           }}
         >
           <div
-            className="size-4 rounded border border-phosphor/40"
+            className="size-3.5 rounded border border-phosphor/40"
             style={{
               background: eyedropperPreview.hex
                 ? eyedropperPreview.hex
