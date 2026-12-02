@@ -1637,21 +1637,21 @@ export function Field({ label, children }: { label: string; children: React.Reac
 
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-b border-border py-2.5">
-      <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{title}</div>
-      <div className="flex flex-col gap-1.5">{children}</div>
+    <section className="border-b border-border py-1.5">
+      <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{title}</div>
+      <div className="flex flex-col gap-1">{children}</div>
     </section>
   );
 }
 
 export function Swatches({ colors, onPick }: { colors: { name: string; hex: string }[]; onPick: (c: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-1">
       {colors.map((c) => (
         <button
           key={c.hex}
           type="button"
-          className="size-6 rounded-full border border-border"
+          className="size-5 rounded-full border border-border"
           style={{ background: c.hex }}
           onClick={() => onPick(c.hex)}
           aria-label={c.name}

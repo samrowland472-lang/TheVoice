@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T11:04Z — Shared Section + swatch density consistency: densified the shared Section component (used by Align, Distribute, Transform, Appearance, Type, Path, Image, Group, Shape, Shared, Print marks, Guides) from py-2.5 / mb-1.5 / gap-1.5 to py-1.5 / mb-1 / gap-1, matching the recent mixed-inspector densification. Brand/recent swatches densified from size-6 / gap-1.5 to size-5 / gap-1. Aligns primary inspector rhythm with phosphor-on-ground density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T10:15Z — Mixed inspector section density consistency: densified remaining mixed-selection inspector sections (ink, filters, type, type-colour, fill-rule, path-dash, print, image-adjust) from py-3 to py-1.5 (and matching space-y where present). Aligns with prior mixed-geometry, layers, and chrome densification for tighter phosphor-on-ground rhythm. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
