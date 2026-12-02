@@ -46,7 +46,7 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
     <Field label={label}>
       <input
         type="range"
-        className="range-phosphor w-full"
+        className="range-phosphor h-1 w-full"
         min={10}
         max={400}
         step={1}

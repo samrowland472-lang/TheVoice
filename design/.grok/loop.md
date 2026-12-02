@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T03:05Z — Mixed geometry inspector density: section padding densified from py-3 to py-1.5; header and note margins to mb-1. ScaleScrub range densified to h-1 for consistency with other phosphor ranges. Matches prior inspector, layers, and chrome density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T02:05Z — Present notes panel density: notes drawer padding densified to px-2.5 / py-1.5; header and jump labels to text-[8px] / tracking-[0.18em]; word/char readout to text-[8px]; textarea to text-[10px] leading-snug. Matches prior present chrome, campaign strip, and inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-02T01:05Z — Campaign strip + present chrome density: campaign strip densified from h-9 / h-7 buttons / text-[10px] / rounded-[8px] to h-8 / h-6 / text-[9px] / rounded-[6px] with tighter padding/gaps; present chrome header from h-12 / gap-3 / px-3 / text-sm to h-9 / gap-1.5 / px-2 / text-xs with denser Exit/Prev/Next buttons and readouts; present chip menus and status strip matched (text-[9px], tighter py). Aligns with prior top-bar, layers, tool rail, and inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
