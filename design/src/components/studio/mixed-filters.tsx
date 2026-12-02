@@ -46,7 +46,7 @@ export function MixedFilters({ nodes }: { nodes: DesignNode[] }) {
   const mixedAll = new Set(photos.map((n) => filterKey(n.filters))).size > 1;
 
   return (
-    <section className="border-b border-border py-3">
+    <section className="border-b border-border py-1.5">
       <div className="mb-2 font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">
         Photos · {photos.length}
       </div>

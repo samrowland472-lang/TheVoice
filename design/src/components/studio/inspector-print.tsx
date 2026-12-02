@@ -123,7 +123,7 @@ export function InspectorPrint() {
 
   return (
     <>
-      <section className="border-b border-border py-3" data-print-rail={rail ? "1" : "0"}>
+      <section className="border-b border-border py-1.5" data-print-rail={rail ? "1" : "0"}>
         <div className="mb-1.5 flex items-center justify-between gap-1">
           <div className="font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Print</div>
           <button

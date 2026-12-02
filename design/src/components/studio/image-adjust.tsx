@@ -42,7 +42,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
   const css = cssFilterStyle(filters);
 
   return (
-    <section className="space-y-2 border-b border-border px-3 py-3">
+    <section className="space-y-1.5 border-b border-border px-3 py-1.5">
       <div className="font-mono text-[8px] uppercase tracking-wide text-ink-faint">Photo</div>
       {FILTERS.map((f) => {
         const value = filters[f.key];

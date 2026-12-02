@@ -210,7 +210,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
   const mixedSpread = new Set(nodes.map((n) => shadowSpread(n.shadow))).size > 1;
   const mixedInset = new Set(nodes.map((n) => shadowInset(n.shadow))).size > 1;
   return (
-    <section className="border-b border-border py-3">
+    <section className="border-b border-border py-1.5">
       <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Ink · {nodes.length}</div>
       <p className="mb-1.5 text-[8px] text-ink-dim">Mixed sliders stay live — they ghost the first drop and write only the field you drag.</p>
       <Field label={fillLabel}>

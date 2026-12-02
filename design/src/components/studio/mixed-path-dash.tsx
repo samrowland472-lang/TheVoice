@@ -232,7 +232,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
   const headValue = ("headScale" in first ? first.headScale : undefined) ?? 1;
 
   return (
-    <section className="border-b border-border py-3">
+    <section className="border-b border-border py-1.5">
       <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Stroke · {outlines.length}
       </div>

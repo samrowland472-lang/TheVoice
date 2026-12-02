@@ -68,7 +68,7 @@ export function MixedFillRule({ nodes }: { nodes: DesignNode[] }) {
   const value = pathFillRule(first);
 
   return (
-    <section className="border-b border-border py-3">
+    <section className="border-b border-border py-1.5">
       <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Fill rule · {paths.length}
       </div>
