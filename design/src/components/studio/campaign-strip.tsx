@@ -50,10 +50,10 @@ export function CampaignStrip() {
 
   if (!doc.campaignId) {
     return (
-      <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border px-3">
+      <div className="flex h-8 shrink-0 items-center gap-1 border-b border-border px-1.5">
         <button
           type="button"
-          className="font-mono text-[10px] tracking-[0.16em] text-ink-faint uppercase hover:text-phosphor"
+          className="font-mono text-[9px] tracking-[0.16em] text-ink-faint uppercase hover:text-phosphor"
           onClick={() => makeCampaign()}
         >
           Campaign · story + square + banner
@@ -63,13 +63,13 @@ export function CampaignStrip() {
   }
 
   return (
-    <div className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto border-b border-border px-2">
+    <div className="flex h-8 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border px-1.5">
       {pages.map((p) => (
         <div key={p.id} className="relative shrink-0">
           {renaming === p.id ? (
             <input
               autoFocus
-              className="h-7 w-28 rounded-[8px] border border-phosphor bg-surface px-2 font-mono text-[10px] text-ink"
+              className="h-6 w-24 rounded-[6px] border border-phosphor bg-surface px-1.5 font-mono text-[9px] text-ink"
               value={draft}
               aria-label="Rename campaign page"
               onChange={(e) => setDraft(e.target.value)}
@@ -126,7 +126,7 @@ export function CampaignStrip() {
               }}
               title="Alt+Left / Alt+Right to reorder"
               className={cn(
-                "h-7 shrink-0 cursor-grab rounded-[8px] px-2 font-mono text-[10px] uppercase tracking-wide active:cursor-grabbing",
+                "h-6 shrink-0 cursor-grab rounded-[6px] px-1.5 font-mono text-[9px] uppercase tracking-wide active:cursor-grabbing",
                 p.id === doc.id ? "bg-phosphor text-phosphor-ink" : "text-ink-dim hover:text-ink",
                 dragging === p.id && "opacity-50",
               )}
@@ -137,11 +137,11 @@ export function CampaignStrip() {
             </button>
           )}
           {menuId === p.id && (
-            <div role="menu" className="absolute left-0 top-8 z-30 min-w-36 border border-border bg-surface py-1 shadow-lg">
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { setRenaming(p.id); setDraft(p.name ?? shortFormat(p.formatId)); setMenuId(null); }}>Rename</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { const pageId = duplicateCampaignPage(); setMenuId(null); if (pageId) go(pageId); }}>Duplicate</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { unlinkCampaignPage(p.id); setMenuId(null); }}>Unlink</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => {
+            <div role="menu" className="absolute left-0 top-7 z-30 min-w-32 border border-border bg-surface py-0.5 shadow-lg">
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { setRenaming(p.id); setDraft(p.name ?? shortFormat(p.formatId)); setMenuId(null); }}>Rename</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { const pageId = duplicateCampaignPage(); setMenuId(null); if (pageId) go(pageId); }}>Duplicate</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { unlinkCampaignPage(p.id); setMenuId(null); }}>Unlink</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => {
                 if (pages.length <= 1 && !confirmDeleteLast()) { setMenuId(null); return; }
                 const next = removeCampaignPage(p.id);
                 setMenuId(null);
@@ -152,8 +152,8 @@ export function CampaignStrip() {
           )}
         </div>
       ))}
-      <button type="button" className="h-7 shrink-0 rounded-[8px] px-2 font-mono text-[10px] uppercase tracking-wide text-ink-faint hover:text-phosphor" onClick={() => { const pageId = duplicateCampaignPage(); if (pageId) go(pageId); }} aria-label="Duplicate campaign page">Duplicate</button>
-      <select className="h-7 rounded-[8px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-ink-dim" value="" aria-label="Add campaign page" onChange={(e) => { const id = e.target.value; if (!id) return; const pageId = addCampaignPage(id); if (pageId) go(pageId); }}>
+      <button type="button" className="h-6 shrink-0 rounded-[6px] px-1.5 font-mono text-[9px] uppercase tracking-wide text-ink-faint hover:text-phosphor" onClick={() => { const pageId = duplicateCampaignPage(); if (pageId) go(pageId); }} aria-label="Duplicate campaign page">Duplicate</button>
+      <select className="h-6 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink-dim" value="" aria-label="Add campaign page" onChange={(e) => { const id = e.target.value; if (!id) return; const pageId = addCampaignPage(id); if (pageId) go(pageId); }}>
         <option value="">+ page</option>
         {FORMATS.filter((f) => !used.has(f.id)).map((f) => (
           <option key={f.id} value={f.id}>{f.label}</option>
@@ -186,7 +186,7 @@ function CampaignStripReadout() {
   const readout = campaignReadoutFromSizes(sizes);
   return (
     <span
-      className="ml-auto shrink-0 font-mono text-[10px] tracking-wide text-phosphor"
+      className="ml-auto shrink-0 font-mono text-[9px] tracking-wide text-phosphor"
       title={`Campaign stack ${readout.stackWidth}×${readout.stackHeight} with 48px gaps`}
       aria-label="Campaign readout"
       data-campaign-readout

@@ -61,7 +61,7 @@ export function PresentChipRail({
           {renaming === p.id ? (
             <input
               autoFocus
-              className="h-6 w-24 rounded-[6px] border border-phosphor bg-surface px-1.5 font-mono text-[10px] text-ink"
+              className="h-6 w-20 rounded-[6px] border border-phosphor bg-surface px-1 font-mono text-[9px] text-ink"
               value={draft}
               aria-label="Rename campaign page"
               onChange={(e) => setDraft(e.target.value)}
@@ -141,11 +141,11 @@ export function PresentChipRail({
             />
           )}
           {menuId === p.id && (
-            <div role="menu" className="absolute left-0 top-5 z-40 min-w-36 border border-border bg-surface py-1 shadow-lg">
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { setRenaming(p.id); setDraft(p.name ?? shortFormat(p.formatId)); setMenuId(null); }}>Rename</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { save(); const pageId = duplicateCampaignPage(); setMenuId(null); if (pageId) onGo(pageId); }}>Duplicate</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { unlinkCampaignPage(p.id); setMenuId(null); }}>Unlink</button>
-              <button type="button" role="menuitem" className="block w-full px-3 py-1.5 text-left font-mono text-[10px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => {
+            <div role="menu" className="absolute left-0 top-5 z-40 min-w-32 border border-border bg-surface py-0.5 shadow-lg">
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { setRenaming(p.id); setDraft(p.name ?? shortFormat(p.formatId)); setMenuId(null); }}>Rename</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { save(); const pageId = duplicateCampaignPage(); setMenuId(null); if (pageId) onGo(pageId); }}>Duplicate</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => { unlinkCampaignPage(p.id); setMenuId(null); }}>Unlink</button>
+              <button type="button" role="menuitem" className="block w-full px-2 py-1 text-left font-mono text-[9px] uppercase tracking-wide text-ink-dim hover:bg-surface-alt hover:text-phosphor" onClick={() => {
                 if (pages.length <= 1 && !window.confirm("Delete the last page in this set? The board will be removed.")) { setMenuId(null); return; }
                 const next = removeCampaignPage(p.id);
                 setMenuId(null);
