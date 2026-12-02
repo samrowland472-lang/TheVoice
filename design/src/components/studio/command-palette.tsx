@@ -154,14 +154,14 @@ export function CommandPalette({
       <div
         role="dialog"
         aria-label="Command palette"
-        className="w-full max-w-lg overflow-hidden rounded-[20px] border border-border bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+        className="w-full max-w-md overflow-hidden rounded-[12px] border border-border bg-surface shadow-[0_16px_48px_rgba(0,0,0,0.5)]"
       >
         <input
           ref={inputRef}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={mode === "shortcuts" ? "Filter shortcuts…" : placeholder}
-          className="h-12 w-full border-b border-border bg-transparent px-4 text-sm text-ink outline-none placeholder:text-ink-faint"
+          className="h-8 w-full border-b border-border bg-transparent px-3 text-xs text-ink outline-none placeholder:text-ink-faint"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault();
@@ -185,12 +185,12 @@ export function CommandPalette({
             }
           }}
         />
-        <div className="max-h-[min(52vh,420px)] overflow-auto py-2 scrollbar-thin">
+        <div className="max-h-[min(52vh,380px)] overflow-auto py-1 scrollbar-thin">
           {mode === "commands" ? (
             <>
               {groups.map((g) => (
                 <div key={g} className="px-2 pb-2">
-                  <div className="px-2 py-1 font-mono text-[10px] tracking-[0.18em] text-ink-faint uppercase">{g}</div>
+                  <div className="px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{g}</div>
                   {filtered
                     .filter((c) => c.group === g)
                     .map((c) => {
@@ -202,44 +202,44 @@ export function CommandPalette({
                           onMouseEnter={() => setI(idx)}
                           onClick={() => run(c)}
                           className={cn(
-                            "flex h-9 w-full items-center justify-between rounded-[10px] px-3 text-left text-sm",
+                            "flex h-7 w-full items-center justify-between rounded-[6px] px-2 text-left text-xs",
                             idx === i ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
                           )}
                         >
                           <span>{c.label}</span>
-                          {c.hint && <span className="font-mono text-[10px] text-ink-faint">{c.hint}</span>}
+                          {c.hint && <span className="font-mono text-[9px] text-ink-faint">{c.hint}</span>}
                         </button>
                       );
                     })}
                 </div>
               ))}
               {filtered.length === 0 && (
-                <p className="px-4 py-8 text-center text-sm text-ink-faint">Nothing matches.</p>
+                <p className="px-3 py-6 text-center text-xs text-ink-faint">Nothing matches.</p>
               )}
             </>
           ) : (
             <>
               {filteredShortcuts.map((g) => (
                 <div key={g.group} className="px-2 pb-2">
-                  <div className="px-2 py-1 font-mono text-[10px] tracking-[0.18em] text-ink-faint uppercase">{g.group}</div>
+                  <div className="px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{g.group}</div>
                   {g.items.map((item) => (
                     <div
                       key={item.keys + item.label}
-                      className="flex h-9 w-full items-center justify-between rounded-[10px] px-3 text-sm text-ink-dim"
+                      className="flex h-7 w-full items-center justify-between rounded-[6px] px-2 text-xs text-ink-dim"
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[10px] text-phosphor">{item.keys}</span>
+                      <span className="font-mono text-[9px] text-phosphor">{item.keys}</span>
                     </div>
                   ))}
                 </div>
               ))}
               {filteredShortcuts.length === 0 && (
-                <p className="px-4 py-8 text-center text-sm text-ink-faint">No matching shortcuts.</p>
+                <p className="px-3 py-6 text-center text-xs text-ink-faint">No matching shortcuts.</p>
               )}
             </>
           )}
         </div>
-        <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[10px] text-ink-faint uppercase">
+        <div className="flex items-center justify-between border-t border-border px-3 py-1.5 font-mono text-[9px] text-ink-faint uppercase">
           <span>
             {mode === "commands" ? "↑↓ Move · Enter run" : "Filter above"}
           </span>

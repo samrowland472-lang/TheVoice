@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T04:03Z — Command palette, canvas menu, and boolean buttons density: palette input densified from h-12 / text-sm / px-4 to h-8 / text-xs / px-3; items from h-9 / text-sm / rounded-[10px] to h-7 / text-xs / rounded-[6px]; group labels to text-[8px]; dialog max-w-md / rounded-[12px]. Canvas context menu from h-9 / text-sm / px-3 / rounded-[12px] to h-7 / text-xs / px-2 / rounded-[8px] with tighter min-width and shadow. Boolean ops from h-8 / text-[10px] / rounded-[8px] / px-3 to h-6 / text-[9px] / rounded-[6px] / px-2.5 with mono header. Aligns remaining menus and secondary controls with prior top-bar, layers, inspector, and chrome density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T03:05Z — Mixed geometry inspector density: section padding densified from py-3 to py-1.5; header and note margins to mb-1. ScaleScrub range densified to h-1 for consistency with other phosphor ranges. Matches prior inspector, layers, and chrome density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
@@ -121,10 +124,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
-- Further geometry or remaining sparse inspector secondary density if any
-- Polish any leftover single-node primary rows
 - On-canvas plate or measurement consistency polish
-- Remaining sparse chrome or secondary controls density if any
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview or type rhythm depth
 
 
 ## Backlog

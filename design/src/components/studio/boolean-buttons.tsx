@@ -21,17 +21,17 @@ export function BooleanButtons() {
   }).length;
   if (count < 2) return null;
   return (
-    <div className="mt-2 px-3">
-      <div className="mb-1 text-[10px] uppercase tracking-wide text-ink-dim">
+    <div className="mt-1.5 px-2.5">
+      <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
         Boolean{count > 2 ? ` · ${count}` : ""}
       </div>
-      <div className="grid grid-cols-2 gap-1">
+      <div className="grid grid-cols-2 gap-0.5">
         {OPS.map(({ op, label }) => (
           <button
             key={op}
             type="button"
             className={cn(
-              "h-8 rounded-[8px] border text-[10px]",
+              "h-6 rounded-[6px] border text-[9px]",
               booleanPreview === op
                 ? "border-phosphor bg-phosphor/15 text-phosphor"
                 : "border-border text-ink-dim hover:border-phosphor hover:text-ink",
