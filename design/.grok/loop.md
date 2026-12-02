@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T13:06Z — Type rhythm depth: TypeRhythmPreview canvas now renders a faint phosphor sample of the live text (or "Aa") sitting on the rhythm baseline, scaled to the strip and respecting ghosted weight, size, family, tracking, and the chosen baseline alignment (hanging/alphabetic/middle). Ticks and density marks now relate to real type metrics. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T12:05Z — Secondary chrome density consistency: densified GroupNameChip (on-canvas rename) from h-6 / text-[11px] / rounded-[6px] to h-5 / text-[9px] / rounded-[5px]; BooleanButtons from h-6 / text-[9px] to h-5 / text-[8px]; CampaignStrip chips, inputs, and readout from h-6 / text-[9px] / h-8 container to h-5 / text-[8px] / h-7; eyedropper preview plate from text-[10px] / size-4 to text-[9px] / size-3.5 with tighter gap. Aligns remaining secondary and on-canvas affordances with phosphor-on-ground density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done

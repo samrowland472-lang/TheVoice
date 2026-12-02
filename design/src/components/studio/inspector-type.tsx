@@ -275,7 +275,20 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       }
       ctx.restore();
     }
-  }, [node, typeGhost, ghosted.fontSize, ghosted.lineHeight, ghosted.letterSpacing, ghosted.fontWeight, showPerGlyphTicks, showWeightTickThickness, showGlyphDensityScale, glyphDensityScaleFactor, reverseTypeLeading]);
+
+    // Faint sample type sitting on the rhythm baseline so ticks relate to real metrics
+    ctx.save();
+    const previewSize = Math.min(Math.max(size * 0.38, 11), 20);
+    ctx.font = `${ghosted.fontWeight} ${previewSize}px ${ghosted.fontFamily}`;
+    ctx.letterSpacing = `${(ghosted.letterSpacing || 0) * 0.55}px`;
+    ctx.fillStyle = "rgba(63,198,255,0.48)";
+    const baselineAlign = typeBaseline === "hanging" ? "top" : typeBaseline === "middle" ? "middle" : "alphabetic";
+    ctx.textBaseline = baselineAlign;
+    const sampleText = ((node.text || "Type").replace(/\s+/g, " ").trim().slice(0, 18)) || "Aa";
+    const textY = typeBaseline === "hanging" ? y - previewSize * 0.72 : typeBaseline === "middle" ? y : y;
+    ctx.fillText(sampleText, left + 3, textY);
+    ctx.restore();
+  }, [node, typeGhost, ghosted.fontSize, ghosted.lineHeight, ghosted.letterSpacing, ghosted.fontWeight, ghosted.fontFamily, showPerGlyphTicks, showWeightTickThickness, showGlyphDensityScale, glyphDensityScaleFactor, reverseTypeLeading, typeBaseline]);
 
   return (
     <div className="mt-2">
