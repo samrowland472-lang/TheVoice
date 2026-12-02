@@ -90,7 +90,7 @@ export function PresentNotesPanel(props: {
 
   return (
     <div
-      className="relative flex shrink-0 flex-col border-t border-border bg-ground px-3 py-2"
+      className="relative flex shrink-0 flex-col border-t border-border bg-ground px-2.5 py-1.5"
       style={{ height }}
     >
       <div
@@ -106,8 +106,8 @@ export function PresentNotesPanel(props: {
       >
         <div className="mx-auto h-0.5 w-10 rounded-full bg-phosphor/40" />
       </div>
-      <div className="mb-1 flex items-center gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-wide text-ink-dim">Speaker notes</span>
+      <div className="mb-1 flex items-center gap-1.5">
+        <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-dim">Speaker notes</span>
         <PresentNotesJump
           last={last}
           liveId={props.liveId}
@@ -118,13 +118,13 @@ export function PresentNotesPanel(props: {
           }}
           fallback={props.liveName}
         />
-        <span className="ml-auto font-mono text-[10px] text-ink-faint">
+        <span className="ml-auto font-mono text-[8px] text-ink-faint">
           {words}w · {chars}c{speak ? ` · ${speak}` : ""}
         </span>
       </div>
       <textarea
         ref={props.notesRef}
-        className="min-h-0 flex-1 resize-none bg-transparent font-mono text-sm text-ink outline-none placeholder:text-ink-faint"
+        className="min-h-0 flex-1 resize-none bg-transparent font-mono text-[10px] leading-snug text-ink outline-none placeholder:text-ink-faint"
         value={props.notes}
         placeholder="Speaker notes for this frame…"
         aria-label="Speaker notes"
