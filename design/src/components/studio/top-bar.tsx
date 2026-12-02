@@ -423,10 +423,21 @@ function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
 
   const outW = Math.round(doc.artboard.width * scale);
   const outH = Math.round(doc.artboard.height * scale);
+  const glow = 0.18 + scale * 0.12;
+  const ring = 0.35 + scale * 0.15;
   return (
     <div className="mb-1.5 flex flex-col items-center gap-0.5" data-export-preview>
-      <div className="relative rounded-[4px] border border-phosphor/45 bg-black/40 p-0.5 shadow-[0_0_6px_rgba(63,198,255,0.22)]">
+      <div
+        className="relative rounded-[4px] border bg-black/40 p-0.5"
+        style={{
+          borderColor: `rgba(63,198,255,${ring})`,
+          boxShadow: `0 0 ${4 + scale * 3}px rgba(63,198,255,${glow})`,
+        }}
+      >
         <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
+        <div className="absolute -right-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
+          {scale}×
+        </div>
       </div>
       <div className="font-mono text-[8px] leading-none tracking-wide text-phosphor">
         {outW}×{outH}

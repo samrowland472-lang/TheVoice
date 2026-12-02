@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T20:07Z — Export preview polish: scale-aware phosphor frame (border/glow intensity rises with 1×/2×/3×) plus a compact ×N badge on the thumbnail. Output size readout remains live. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T19:12Z — Export preview: live phosphor-framed artboard thumbnail in the Export panel. Canvas draws the current document (via drawDocument, fitted to the plate) and shows the scaled output size (width×height px) that updates with the 1×/2×/3× selector. Compact density matching the rest of the panel. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
