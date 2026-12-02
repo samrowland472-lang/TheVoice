@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-02T09:04Z — On-canvas measurement chip density consistency: densified the complementary top-right phosphor value chips (size, rotation, filters, type, crop, etc.) from 11px font / 14px height to 9px / 12px with tighter padding, dual-glow, and corner radius. Matches the recent bottom-right live plate density (14px/9px). Emphasized (focused) chips remain larger for affordance. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-02T07:15Z — On-canvas live plate density: densified the compact phosphor-bordered live preview plates (scale, align, path numeric, filters, type, crop, radius, shadow, size, rotation, etc.) from 16px height / 10px font to 14px / 9px, with matching tighter glyph widths. Aligns on-canvas measurement and property plates with the recent UI chrome density (export, menus, inspectors). Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
