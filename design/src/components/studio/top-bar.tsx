@@ -259,6 +259,12 @@ export function TopBar() {
         </Button>
         {exportOpen && (
           <div className="absolute top-9 right-0 z-40 w-48 rounded-[8px] border border-border bg-surface p-1.5 shadow-lg">
+            <div className="mb-1.5 rounded-[6px] border border-phosphor/30 bg-surface-alt px-1.5 py-1 font-mono text-[8px] leading-tight text-phosphor">
+              <div className="tracking-[0.12em] uppercase text-ink-faint">Export</div>
+              <div>
+                {doc.artboard.width}×{doc.artboard.height} @ {scale}×
+              </div>
+            </div>
             <select
               className="mb-1.5 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
               value={scale}
@@ -399,7 +405,7 @@ function CampaignExportReadout() {
   const format = FORMATS.find((f) => f.id === doc.artboard.formatId)?.label ?? doc.artboard.formatId;
   return (
     <div
-      className="mt-2 rounded-[8px] border border-phosphor/40 bg-surface-alt px-2 py-1.5 font-mono text-[10px] leading-snug tracking-wide text-phosphor"
+      className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-surface-alt px-1.5 py-1 font-mono text-[8px] leading-tight tracking-wide text-phosphor"
       data-campaign-readout
       aria-label="Campaign readout"
     >

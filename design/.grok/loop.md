@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T06:05Z — Export menu preview + campaign readout density: added compact phosphor export chip at top of dropdown showing artboard size and current scale (text-[8px], rounded-[6px], tight py). CampaignExportReadout densified from mt-2 / rounded-[8px] / px-2 / py-1.5 / text-[10px] to mt-1.5 / rounded-[6px] / px-1.5 / py-1 / text-[8px] leading-tight. Aligns export chrome with prior top-bar, present, and inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T04:03Z — Command palette, canvas menu, and boolean buttons density: palette input densified from h-12 / text-sm / px-4 to h-8 / text-xs / px-3; items from h-9 / text-sm / rounded-[10px] to h-7 / text-xs / rounded-[6px]; group labels to text-[8px]; dialog max-w-md / rounded-[12px]. Canvas context menu from h-9 / text-sm / px-3 / rounded-[12px] to h-7 / text-xs / px-2 / rounded-[8px] with tighter min-width and shadow. Boolean ops from h-8 / text-[10px] / rounded-[8px] / px-3 to h-6 / text-[9px] / rounded-[6px] / px-2.5 with mono header. Aligns remaining menus and secondary controls with prior top-bar, layers, inspector, and chrome density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
