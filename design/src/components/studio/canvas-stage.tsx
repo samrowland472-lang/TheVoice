@@ -480,7 +480,7 @@ export default function CanvasStage() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.translate(viewport.x, viewport.y);
       ctx.scale(zoom, zoom);
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       const pad = 4 / zoom;
@@ -999,7 +999,7 @@ export default function CanvasStage() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.translate(viewport.x, viewport.y);
       ctx.scale(zoom, zoom);
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       const pad = 4 / zoom;
@@ -3222,17 +3222,17 @@ function drawPathPointAlignPreview(
   }
   ctx.setLineDash([]);
   // Denser on-canvas align edge live plate near bottom-right of the node:
-  // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+  // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
   // with small align glyph + edge name. Complements denser blend/cap/fill-rule plates.
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
     const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : String(edge);
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = etw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -3317,7 +3317,7 @@ function drawPathPointAlignPreview(
 
     // Label text
     ctx.fillStyle = "#a8f0ff";
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(edgeLabel, gx + glyphW + 2 / zoom, gy);
@@ -3427,16 +3427,16 @@ function drawPathPointNumericPreview(
   ctx.setLineDash([]);
 
   // Denser on-canvas path point coordinate live plate near the proposed point:
-  // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+  // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
   // with small axis glyph + coordinate readout. Matches other denser plates.
   const zoom = vp.zoom;
   const val = Math.round(preview.axis === "x" ? preview.toX : preview.toY);
   const label = `${preview.axis.toUpperCase()} ${val}`;
-  ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
   const ptw = ctx.measureText(label).width;
-  const glyphW = 10 / zoom;
+  const glyphW = 9 / zoom;
   const plateW = ptw + glyphW + 14 / zoom;
-  const plateH = 16 / zoom;
+  const plateH = 14 / zoom;
   const pad = 6 / zoom;
   const px = tx + pad;
   const py = ty - plateH - pad;
@@ -3517,7 +3517,7 @@ function drawPathPointNumericPreview(
 
   // Label text
   ctx.fillStyle = "#a8f0ff";
-  ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText(label, gx + glyphW + 2 / zoom, gy);
@@ -3613,7 +3613,7 @@ function drawPathPointHandleNumericPreview(
   ctx.setLineDash([]);
 
   // Denser on-canvas path handle coordinate / length live plate near the proposed tip:
-  // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+  // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
   // with small glyph + readout. Matches denser path point and other plates.
   const zoom = vp.zoom;
   let label: string;
@@ -3624,11 +3624,11 @@ function drawPathPointHandleNumericPreview(
     const val = Math.round(preview.axis === "x" ? preview.toX : preview.toY);
     label = `${preview.axis.toUpperCase()} ${val}`;
   }
-  ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
   const ptw = ctx.measureText(label).width;
-  const glyphW = 10 / zoom;
+  const glyphW = 9 / zoom;
   const plateW = ptw + glyphW + 14 / zoom;
-  const plateH = 16 / zoom;
+  const plateH = 14 / zoom;
   const pad = 5 / zoom;
   const px = tx + pad;
   const py = ty - plateH - pad;
@@ -3723,7 +3723,7 @@ function drawPathPointHandleNumericPreview(
 
   // Label text
   ctx.fillStyle = "#a8f0ff";
-  ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText(label, gx + glyphW + 2 / zoom, gy);
@@ -4007,11 +4007,11 @@ function drawStrokeCapJoinChips(
     // compact phosphor-bordered plate with small blend glyph + mode name.
     if (hasBlend) {
       const modeLabel = label;
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const mtw = ctx.measureText(modeLabel).width;
-      const glyphW = 10 / zoom;
+      const glyphW = 9 / zoom;
       const plateW = mtw + glyphW + 14 / zoom;
-      const plateH = 16 / zoom;
+      const plateH = 14 / zoom;
       const px = n.x + n.w + 4 / zoom;
       const py = n.y + n.h - plateH / 2;
 
@@ -4076,7 +4076,7 @@ function drawStrokeCapJoinChips(
 
       // Mode name
       ctx.fillStyle = "#a8f0ff";
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText(modeLabel, gx + glyphW + 2 / zoom, gy);
@@ -4087,11 +4087,11 @@ function drawStrokeCapJoinChips(
     // compact phosphor-bordered plate with small glyph + name.
     if (hasCap || hasJoin) {
       const capJoinLabel = label;
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const ctw = ctx.measureText(capJoinLabel).width;
-      const glyphW = 10 / zoom;
+      const glyphW = 9 / zoom;
       const plateW = ctw + glyphW + 14 / zoom;
-      const plateH = 16 / zoom;
+      const plateH = 14 / zoom;
       const px = n.x + n.w + 4 / zoom;
       const py = n.y + n.h - plateH / 2;
 
@@ -4173,7 +4173,7 @@ function drawStrokeCapJoinChips(
 
       // Label text
       ctx.fillStyle = "#a8f0ff";
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText(capJoinLabel, gx + glyphW + 2 / zoom, gy);
@@ -4181,15 +4181,15 @@ function drawStrokeCapJoinChips(
     }
 
     // Denser on-canvas fill-rule live preview plate near bottom-right:
-    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
     // with small ring/disc glyph + name readout. Complements denser blend/cap plates.
     if (hasFillRule) {
       const ruleLabel = label;
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const rtw = ctx.measureText(ruleLabel).width;
-      const glyphW = 10 / zoom;
+      const glyphW = 9 / zoom;
       const plateW = rtw + glyphW + 14 / zoom;
-      const plateH = 16 / zoom;
+      const plateH = 14 / zoom;
       const px = n.x + n.w + 4 / zoom;
       const py = n.y + n.h - plateH / 2;
 
@@ -4265,7 +4265,7 @@ function drawStrokeCapJoinChips(
 
       // Label text
       ctx.fillStyle = "#a8f0ff";
-      ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText(ruleLabel, gx + glyphW + 2 / zoom, gy);
@@ -4381,11 +4381,11 @@ function drawOpacityScrubEdge(
     // Denser on-canvas opacity live plate near bottom-right:
     // compact glyph (stacked bars) + numeric readout.
     const plateLabel = `${pct}%`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -4450,7 +4450,7 @@ function drawOpacityScrubEdge(
 
     // Numeric readout
     ctx.fillStyle = "#a8f0ff";
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(plateLabel, gx + glyphW + 2 / zoom, gy);
@@ -4518,11 +4518,11 @@ function drawAxisScrubChips(
     // Denser on-canvas axis live preview plate near bottom-right:
     // compact glyph + numeric readout.
     const plateLabel = String(display);
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -4694,11 +4694,11 @@ function drawFilterHoverChips(
     // Denser on-canvas filter live preview plate near bottom-right:
     // compact glyph + numeric readout.
     const plateLabel = hoverKey === "blur" ? `${display}` : `${display}%`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -4865,11 +4865,11 @@ function drawTypeHoverChips(
     } else {
       plateLabel = t.letterSpacing.toFixed(2);
     }
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5006,11 +5006,11 @@ function drawCropHoverChips(
     // Denser on-canvas crop live preview plate near bottom-right:
     // compact crop-frame glyph + percent readout.
     const plateLabel = `${pct}%`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5123,11 +5123,11 @@ function drawRadiusScrubChips(
     // Denser on-canvas radius live preview plate near bottom-right:
     // compact rounded-corner glyph + readout.
     const plateLabel = `${r}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5331,14 +5331,14 @@ function drawSizeScrubPlate(
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
 
     // Denser on-canvas scale live preview plate near bottom-right:
-    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
     // with small aspect-correct box glyph + W × H readout.
     const plateLabel = `${Math.round(n.w)} × ${Math.round(n.h)}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5455,11 +5455,11 @@ function drawRotationScrubChips(
     // compact phosphor-bordered plate with small radial glyph + degree readout.
     const deg = Math.round(n.rotation);
     const plateLabel = `${deg}°`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
     const glyphR = 5 / zoom;
     const plateW = ptw + glyphR * 2 + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5637,14 +5637,14 @@ function drawStrokeWidthScrubChips(
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
 
     // Denser on-canvas stroke-width live plate near bottom-right:
-    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
     // with small thick-line glyph + numeric readout. Complements denser filter/fill-rule plates.
     const plateLabel = `${sw}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5761,14 +5761,14 @@ function drawStrokeDashScrubChips(
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
 
     // Denser on-canvas dash live plate near bottom-right:
-    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
     // with small dashed-line glyph + numeric readout. Complements denser stroke-width plate.
     const plateLabel = `${dash}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -5888,14 +5888,14 @@ function drawStrokeDashOffsetScrubChips(
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
 
     // Denser on-canvas dash-offset live plate near bottom-right:
-    // compact phosphor-bordered plate (16px height, 10px font, tighter dual-glow)
+    // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
     // with small dashed-line + phase tick glyph + numeric readout.
     const plateLabel = `${off}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -6028,11 +6028,11 @@ function drawMiterLimitScrubChips(
     // Denser on-canvas miter-limit live preview plate near bottom-right:
     // compact sharp corner glyph + readout.
     const plateLabel = `${mit}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -7031,11 +7031,11 @@ function drawSidesScrubChips(
     // Denser on-canvas sides live preview plate near bottom-right:
     // compact polygon glyph + readout.
     const plateLabel = `${sides}`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -7154,11 +7154,11 @@ function drawHeadScaleScrubChips(
     // Denser on-canvas head-scale live preview plate near bottom-right:
     // compact arrow-head glyph + percent readout.
     const plateLabel = `${Math.round(hScale * 100)}%`;
-    ctx.font = `${Math.max(8, 10 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 10 / zoom;
+    const glyphW = 9 / zoom;
     const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 16 / zoom;
+    const plateH = 14 / zoom;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 

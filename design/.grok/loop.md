@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T07:15Z — On-canvas live plate density: densified the compact phosphor-bordered live preview plates (scale, align, path numeric, filters, type, crop, radius, shadow, size, rotation, etc.) from 16px height / 10px font to 14px / 9px, with matching tighter glyph widths. Aligns on-canvas measurement and property plates with the recent UI chrome density (export, menus, inspectors). Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T06:05Z — Export menu preview + campaign readout density: added compact phosphor export chip at top of dropdown showing artboard size and current scale (text-[8px], rounded-[6px], tight py). CampaignExportReadout densified from mt-2 / rounded-[8px] / px-2 / py-1.5 / text-[10px] to mt-1.5 / rounded-[6px] / px-1.5 / py-1 / text-[8px] leading-tight. Aligns export chrome with prior top-bar, present, and inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
