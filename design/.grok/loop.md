@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-02T19:12Z — Export preview: live phosphor-framed artboard thumbnail in the Export panel. Canvas draws the current document (via drawDocument, fitted to the plate) and shows the scaled output size (width×height px) that updates with the 1×/2×/3× selector. Compact density matching the rest of the panel. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T13:06Z — Type rhythm depth: TypeRhythmPreview canvas now renders a faint phosphor sample of the live text (or "Aa") sitting on the rhythm baseline, scaled to the strip and respecting ghosted weight, size, family, tracking, and the chosen baseline alignment (hanging/alphabetic/middle). Ticks and density marks now relate to real type metrics. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
@@ -147,7 +150,7 @@
 - On-canvas plate or measurement consistency polish
 - Polish any leftover single-node primary rows
 - Further sparse secondary controls or dialog density if any
-- Export preview or type rhythm depth
+- Selection-aware export preview (show crop/selection slice when relevant)
 
 
 ## Backlog

@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Crop, Download, Grid3x3, Maximize2, Minus, Plus, Redo2, Ruler, Save, Scan, Search, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { campaignPages } from "@/lib/design/campaign";
 import { campaignDocsFromIndex, campaignReadoutFromSizes, downloadCampaignPdf, downloadCampaignSvg } from "@/lib/design/export-campaign";
 import { downloadDataUrl, downloadPrintPdf, downloadSvg, exportJpeg, exportPng, exportPrintPng, slug } from "@/lib/design/export";
+import { drawDocument } from "@/lib/design/render";
 import {
   cropIsolateDocument,
   cropSelectionDocument,
@@ -266,7 +267,7 @@ export function TopBar() {
               </div>
             </div>
             <select
-              className="mb-1.5 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
+              className="mb-1 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
               value={scale}
               onChange={(e) => setScale(Number(e.target.value))}
               aria-label="Export scale"
@@ -275,6 +276,7 @@ export function TopBar() {
               <option value={2}>2×</option>
               <option value={3}>3×</option>
             </select>
+            <ExportPreview doc={doc} scale={scale} />
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
               PNG
             </Button>
@@ -387,6 +389,49 @@ export function TopBar() {
         )}
       </div>
     </header>
+  );
+}
+
+
+function ExportPreview({ doc, scale }: { doc: DesignDocument; scale: number }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const maxW = 168;
+    const maxH = 96;
+    const aw = Math.max(1, doc.artboard.width);
+    const ah = Math.max(1, doc.artboard.height);
+    const fit = Math.min(maxW / aw, maxH / ah);
+    const cssW = Math.max(32, Math.round(aw * fit));
+    const cssH = Math.max(24, Math.round(ah * fit));
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.width = `${cssW}px`;
+    canvas.style.height = `${cssH}px`;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawDocument(ctx, doc, {
+      dpr,
+      viewport: { zoom: fit, x: 0, y: 0 },
+      skipChrome: true,
+    });
+  }, [doc]);
+
+  const outW = Math.round(doc.artboard.width * scale);
+  const outH = Math.round(doc.artboard.height * scale);
+  return (
+    <div className="mb-1.5 flex flex-col items-center gap-0.5" data-export-preview>
+      <div className="relative rounded-[4px] border border-phosphor/45 bg-black/40 p-0.5 shadow-[0_0_6px_rgba(63,198,255,0.22)]">
+        <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
+      </div>
+      <div className="font-mono text-[8px] leading-none tracking-wide text-phosphor">
+        {outW}×{outH}
+      </div>
+    </div>
   );
 }
 
