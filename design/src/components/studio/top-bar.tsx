@@ -172,26 +172,27 @@ export function TopBar() {
   }
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-1 border-b border-border px-2 md:gap-2 md:px-3">
+    <header className="flex h-10 shrink-0 items-center gap-0.5 border-b border-border px-1.5 md:gap-1 md:px-2">
       <Button
         variant="ghost"
         size="icon-sm"
+        className="size-7 rounded-[6px]"
         onClick={() => {
           markStayOnHub();
           void navigate({ to: "/" });
         }}
         aria-label="Back"
       >
-        <ArrowLeft className="size-4" />
+        <ArrowLeft className="size-3.5" />
       </Button>
       <input
         value={doc.name}
         onChange={(e) => rename(e.target.value)}
-        className="min-w-0 flex-1 bg-transparent text-sm font-medium text-ink outline-none md:max-w-xs"
+        className="min-w-0 flex-1 bg-transparent text-xs font-medium text-ink outline-none md:max-w-xs"
       />
       {dirty && <span className="hidden font-mono text-[10px] text-ink-faint uppercase md:inline">Unsaved</span>}
       <select
-        className="hidden h-8 max-w-[140px] rounded-[8px] border border-border bg-surface-alt px-2 text-xs text-ink md:block"
+        className="hidden h-6 max-w-[120px] rounded-[6px] border border-border bg-surface-alt px-1.5 text-[10px] text-ink md:block"
         value={doc.artboard.formatId}
         onChange={(e) => resizeArtboard(e.target.value, true)}
         aria-label="Magic resize"
@@ -203,63 +204,63 @@ export function TopBar() {
         ))}
       </select>
       <div className="hidden items-center gap-0.5 md:flex">
-        <Button variant="ghost" size="icon-sm" onClick={() => useDesign.getState().requestZoom(Math.max(0.05, zoom / 1.15))} aria-label="Zoom out">
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={() => useDesign.getState().requestZoom(Math.max(0.05, zoom / 1.15))} aria-label="Zoom out">
           <Minus className="size-3.5" />
         </Button>
         <button
           type="button"
-          className="min-w-[3.25rem] rounded-[8px] px-1.5 py-1 font-mono text-[11px] text-ink-faint tabular-nums hover:bg-surface-alt hover:text-ink"
+          className="min-w-[2.75rem] rounded-[6px] px-1 py-0.5 font-mono text-[9px] text-ink-faint tabular-nums hover:bg-surface-alt hover:text-ink"
           onClick={() => useDesign.getState().requestZoom(1)}
           title="100%"
           aria-label={`Zoom ${Math.round(zoom * 100)} percent, click for 100%`}
         >
           {Math.round(zoom * 100)}%
         </button>
-        <Button variant="ghost" size="icon-sm" onClick={() => useDesign.getState().requestZoom(Math.min(8, zoom * 1.15))} aria-label="Zoom in">
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={() => useDesign.getState().requestZoom(Math.min(8, zoom * 1.15))} aria-label="Zoom in">
           <Plus className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={() => useDesign.getState().requestFit()} aria-label="Fit artboard" title="Fit (0)">
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={() => useDesign.getState().requestFit()} aria-label="Fit artboard" title="Fit (0)">
           <Maximize2 className="size-3.5" />
         </Button>
       </div>
-      <Button variant="ghost" size="icon-sm" onClick={() => setPaletteOpen(true)} aria-label="Command palette">
-        <Search className="size-4" />
+      <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={() => setPaletteOpen(true)} aria-label="Command palette">
+        <Search className="size-3.5" />
       </Button>
       <div className="hidden items-center gap-1 md:flex">
-        <Button variant="ghost" size="icon-sm" onClick={toggleGrid} aria-label="Toggle grid" aria-pressed={grid}>
-          <Grid3x3 className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={toggleGrid} aria-label="Toggle grid" aria-pressed={grid}>
+          <Grid3x3 className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={toggleRulers} aria-label="Toggle rulers" aria-pressed={rulers}>
-          <Ruler className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={toggleRulers} aria-label="Toggle rulers" aria-pressed={rulers}>
+          <Ruler className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={toggleSafeArea} aria-label="Toggle safe area" aria-pressed={safeArea}>
-          <Scan className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={toggleSafeArea} aria-label="Toggle safe area" aria-pressed={safeArea}>
+          <Scan className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={togglePrintMarks} aria-label="Toggle print marks" aria-pressed={printMarks}>
-          <Crop className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={togglePrintMarks} aria-label="Toggle print marks" aria-pressed={printMarks}>
+          <Crop className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={togglePresent} aria-label="Present">
-          <Maximize2 className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={togglePresent} aria-label="Present">
+          <Maximize2 className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={undo} aria-label="Undo">
-          <Undo2 className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={undo} aria-label="Undo">
+          <Undo2 className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={redo} aria-label="Redo">
-          <Redo2 className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={redo} aria-label="Redo">
+          <Redo2 className="size-3.5" />
         </Button>
-        <Button variant="ghost" size="icon-sm" onClick={() => save()} aria-label="Save">
-          <Save className="size-4" />
+        <Button variant="ghost" size="icon-sm" className="size-7 rounded-[6px]" onClick={() => save()} aria-label="Save">
+          <Save className="size-3.5" />
         </Button>
       </div>
       <div className="relative">
-        <Button size="sm" onClick={() => setExportOpen((v) => !v)} aria-expanded={exportOpen} aria-label="Export">
+        <Button size="sm" className="h-6 rounded-[6px] px-2 text-[10px]" onClick={() => setExportOpen((v) => !v)} aria-expanded={exportOpen} aria-label="Export">
           <Download className="size-3.5" />
           <span className="hidden sm:inline">Export</span>
         </Button>
         {exportOpen && (
-          <div className="absolute top-11 right-0 z-40 w-52 rounded-[12px] border border-border bg-surface p-2 shadow-lg">
+          <div className="absolute top-9 right-0 z-40 w-48 rounded-[8px] border border-border bg-surface p-1.5 shadow-lg">
             <select
-              className="mb-2 h-8 w-full rounded-[8px] border border-border bg-surface-alt px-1 font-mono text-[11px] text-ink"
+              className="mb-1.5 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
               value={scale}
               onChange={(e) => setScale(Number(e.target.value))}
               aria-label="Export scale"
@@ -268,18 +269,18 @@ export function TopBar() {
               <option value={2}>2×</option>
               <option value={3}>3×</option>
             </select>
-            <Button size="sm" className="mb-1 w-full" onClick={() => exportFile("png")}>
+            <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
               PNG
             </Button>
-            <Button size="sm" className="mb-1 w-full" onClick={() => exportFile("jpg")}>
+            <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("jpg")}>
               JPG
             </Button>
-            <Button size="sm" className="mb-1 w-full" onClick={() => exportFile("svg")}>
+            <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("svg")}>
               SVG
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={selection.length === 0}
               onClick={() => exportFile("sel-png")}
             >
@@ -287,7 +288,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={selection.length === 0}
               onClick={() => exportFile("sel-svg")}
             >
@@ -295,7 +296,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={selection.length === 0}
               onClick={() => exportFile("crop-png")}
             >
@@ -303,7 +304,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={selection.length === 0}
               onClick={() => exportFile("crop-svg")}
             >
@@ -311,7 +312,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={!isolateSnapshot}
               onClick={() => exportFile("iso-png")}
             >
@@ -319,7 +320,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={!isolateSnapshot}
               onClick={() => exportFile("iso-svg")}
             >
@@ -327,7 +328,7 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={!isolateSnapshot}
               onClick={() => exportFile("iso-crop-png")}
             >
@@ -335,22 +336,22 @@ export function TopBar() {
             </Button>
             <Button
               size="sm"
-              className="mb-1 w-full"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={!isolateSnapshot}
               onClick={() => exportFile("iso-crop-svg")}
             >
               Isolate crop SVG
             </Button>
-            <Button size="sm" className="mb-1 w-full" variant="primary" onClick={() => exportFile("print")}>
+            <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" variant="primary" onClick={() => exportFile("print")}>
               Print PNG
             </Button>
-            <Button size="sm" className="w-full" variant="primary" onClick={() => exportFile("pdf")}>
+            <Button size="sm" className="h-6 w-full rounded-[6px] px-2 text-[9px]" variant="primary" onClick={() => exportFile("pdf")}>
               Print PDF
             </Button>
-            <div className="mt-2 border-t border-border pt-2">
-              <div className="mb-1 font-mono text-[10px] tracking-wide text-ink-faint uppercase">Social preset</div>
+            <div className="mt-1.5 border-t border-border pt-1.5">
+              <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Social preset</div>
               <select
-                className="mb-1 h-8 w-full rounded-[8px] border border-border bg-surface-alt px-1 font-mono text-[11px] text-ink"
+                className="mb-1 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
                 value={socialPreset}
                 onChange={(e) => setSocialPreset(e.target.value)}
                 aria-label="Social export preset"
@@ -361,17 +362,17 @@ export function TopBar() {
                   </option>
                 ))}
               </select>
-              <Button size="sm" className="w-full" onClick={() => exportSocial(socialPreset)}>
+              <Button size="sm" className="h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportSocial(socialPreset)}>
                 Export PNG
               </Button>
             </div>
             {doc.campaignId && (
               <>
                 <CampaignExportReadout />
-                <Button size="sm" className="mt-1 w-full" onClick={() => exportFile("campaign-svg")}>
+                <Button size="sm" className="mt-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("campaign-svg")}>
                   Campaign SVG
                 </Button>
-                <Button size="sm" className="mt-1 w-full" variant="primary" onClick={() => exportFile("campaign-pdf")}>
+                <Button size="sm" className="mt-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" variant="primary" onClick={() => exportFile("campaign-pdf")}>
                   Campaign PDF
                 </Button>
               </>

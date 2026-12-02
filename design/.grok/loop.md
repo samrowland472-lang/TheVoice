@@ -1,4 +1,6 @@
 ## Done
+- 2026-12-02T00:09Z — Top bar density: header densified from h-14 / px-2–3 to h-10 / px-1.5–2; name field to text-xs; format select to h-6 / text-[10px] / rounded-[6px]; zoom readout to text-[9px] / rounded-[6px]; icon buttons to size-7 / rounded-[6px] with size-3.5 icons; Export button and menu densified (h-6 / text-[9–10px] / rounded-[6px], tighter padding and gaps, social section matched). Aligns chrome with prior tool rail, layers, paint dock, and inspector density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
 - 2026-12-01T23:07Z — Paint dock density: outer padding densified to px-2.5 / py-1.5; brush buttons to h-6 / rounded-[6px] / text-[9px]; range labels to text-[9px] with tighter gaps and shorter sliders; colour picker to h-5 w-7; mirror select to h-6 / text-[9px] / rounded-[6px]; brush preview canvas to h-7 w-32 / rounded-[6px]. Matches prior layers, tool rail, inspector, and AI Director density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 - 2026-12-01T22:08Z — AI Director panel density: outer padding densified to px-2.5 / py-1.5; header to text-[8px] / tracking-[0.18em]; prompt field to min-h-12 / text-[9px]; mode toggles and action/preview buttons to h-5 / text-[8px] / rounded-[6px]; preview card to rounded-[6px] / p-1.5 with denser rows (h-6 / text-[9px] / size-2.5 swatches). Matches prior layers, tool rail, and inspector density passes. Typecheck, build, smoke clean (hub content visible, canvas present).
@@ -112,10 +114,10 @@
 - 2026-11-25T05:09Z — On-canvas linear gradient length / offset handle.
 
 ## Next recommended
+- Campaign strip or present chrome density if remaining sparse
 - Further geometry or remaining sparse inspector secondary density if any
 - Polish any leftover single-node primary rows
 - On-canvas plate or measurement consistency polish
-- Denser secondary controls in any remaining sparse panels
 
 
 ## Backlog
