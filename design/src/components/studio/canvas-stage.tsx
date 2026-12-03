@@ -3994,11 +3994,11 @@ function drawStrokeCapJoinChips(
       label = `Join ${title(ghost.lineJoin!)}`;
     }
 
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom, hasBlend);
@@ -4311,11 +4311,11 @@ function drawOpacityScrubEdge(
     // Live percent chip near top-right of the node
     const pct = Math.round((n.opacity ?? 1) * 100);
     const label = `${pct}%`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -4506,11 +4506,11 @@ function drawAxisScrubChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
     // Live value chip near top-right
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -4682,11 +4682,11 @@ function drawFilterHoverChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
     // Live value chip near top-right
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -4844,11 +4844,11 @@ function drawTypeHoverChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
     // Live value chip near top-right
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -4994,11 +4994,11 @@ function drawCropHoverChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
     // Live value chip near top-right
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5111,11 +5111,11 @@ function drawRadiusScrubChips(
     // Small chip near top-right
     const r = Math.round(n.radius);
     const label = `Radius ${r}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5227,11 +5227,11 @@ function drawShadowBlurScrubChips(
     ctx.strokeRect(x, y, w, h);
     const blur = n.shadow?.blur ?? 0;
     const label = `Blur ${Math.round(blur)}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5273,11 +5273,11 @@ function drawLiveScrubChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
     const label = labelFor(n);
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5321,11 +5321,11 @@ function drawSizeScrubPlate(
 
     // Small dimension chip near top-right
     const label = `${Math.round(n.w)}×${Math.round(n.h)}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5442,11 +5442,11 @@ function drawRotationScrubChips(
 
     // Small percent/degree chip near top-right
     const label = `Rotate ${Math.round(n.rotation)}°`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5627,11 +5627,11 @@ function drawStrokeWidthScrubChips(
     // Small chip near top-right
     const sw = Math.round((n as { strokeWidth?: number }).strokeWidth ?? 0);
     const label = `Width ${sw}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5751,11 +5751,11 @@ function drawStrokeDashScrubChips(
     // Small chip near top-right
     const dash = Math.round((n as { strokeDash?: number }).strokeDash ?? 0);
     const label = `Dash ${dash}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -5878,11 +5878,11 @@ function drawStrokeDashOffsetScrubChips(
     // Small chip near top-right
     const off = Math.round((n as { strokeDashOffset?: number }).strokeDashOffset ?? 0);
     const label = `Offset ${off}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -6016,11 +6016,11 @@ function drawMiterLimitScrubChips(
     // Small chip near top-right
     const mit = Math.round((n as { miterLimit?: number }).miterLimit ?? 4);
     const label = `Miter ${mit}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -6829,9 +6829,9 @@ function drawGradientAngleScrubChips(
       }
     } else {
       const label = `∠${angle}° · ${llen}% · ${lox},${loy}`;
-      ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
       const tw = ctx.measureText(label).width;
-      const chipW = tw + 8 / zoom;
+      const chipW = tw + 6 / zoom;
       drawPhosphorValueChip(ctx, label, x + w - chipW, y - 2 / zoom, zoom);
     }
   }
@@ -7019,11 +7019,11 @@ function drawSidesScrubChips(
     // Small chip near top-right
     const sides = Math.round(((n as { sides?: number }).sides) ?? 5);
     const label = `Sides ${sides}`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);
@@ -7142,11 +7142,11 @@ function drawHeadScaleScrubChips(
     // Small chip near top-right
     const hScale = ((n as { headScale?: number }).headScale) ?? 1;
     const label = `Head ${Math.round(hScale * 100)}%`;
-    ctx.font = `${Math.max(9, 11 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
     const tw = ctx.measureText(label).width;
-    const chipW = tw + 8 / zoom;
+    const chipW = tw + 6 / zoom;
     const cx = x + w - chipW;
     const cy = y - 2 / zoom;
     drawPhosphorValueChip(ctx, label, cx, cy, zoom);

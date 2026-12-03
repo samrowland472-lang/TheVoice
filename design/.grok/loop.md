@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-03T02:05Z — On-canvas value chip measurement consistency: pre-measure font for top-right phosphor value chips updated from 11px to denser 9px (Math.max(7.5, 9 / zoom)), and chip width pad aligned from +8 to +6 to match the actual rendered denser plate in drawPhosphorValueChip. Positioning now tracks the live denser size exactly for size, rotation, filters, type, crop, stroke, blend, and related chips. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-03T01:10Z — Export preview crop polish: selection crop marks are now drawn on the canvas (precise 6px L-brackets at 1× dpr, independent of CSS overlay) and the size readout shows the cropped output plus the original artboard dimensions when a selection is active (e.g. 120×80 sel · 800×600). SEL·N badge, scale badge, and phosphor frame remain. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
