@@ -266,16 +266,19 @@ export function TopBar() {
                 {doc.artboard.width}×{doc.artboard.height} @ {scale}×
               </div>
             </div>
-            <select
-              className="mb-1 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
-              value={scale}
-              onChange={(e) => setScale(Number(e.target.value))}
-              aria-label="Export scale"
-            >
-              <option value={1}>1×</option>
-              <option value={2}>2×</option>
-              <option value={3}>3×</option>
-            </select>
+            <div className="mb-1 flex items-center gap-1.5">
+              <input
+                type="range"
+                min={1}
+                max={4}
+                step={1}
+                value={scale}
+                onChange={(e) => setScale(Number(e.target.value))}
+                aria-label="Export scale"
+                className="h-1.5 flex-1 accent-phosphor"
+              />
+              <span className="w-6 shrink-0 text-right font-mono text-[9px] text-phosphor">{scale}×</span>
+            </div>
             <ExportPreview doc={doc} scale={scale} selection={selection} />
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
               PNG
@@ -453,7 +456,7 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
       ctx.stroke();
       ctx.restore();
     }
-  }, [previewDoc, isSel]);
+  }, [previewDoc, isSel, scale]);
 
   const outW = Math.round(previewDoc.artboard.width * scale);
   const outH = Math.round(previewDoc.artboard.height * scale);
@@ -478,9 +481,9 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
           </div>
         )}
       </div>
-      <div className="font-mono text-[8px] leading-none tracking-wide text-phosphor">
+      <div className="rounded-[3px] border border-phosphor/50 bg-black/50 px-1 py-px font-mono text-[9px] leading-none tracking-wide text-phosphor">
         {outW}×{outH}
-        {isSel ? ` sel · ${doc.artboard.width}×${doc.artboard.height}` : ""}
+        {isSel ? ` · sel` : ""}
       </div>
     </div>
   );

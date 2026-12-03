@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T12:15Z — Export preview depth: replaced discrete scale select with a live phosphor range scrubber (1–4×) in the export menu. Preview canvas and output size chip now update continuously as the slider moves; size readout is denser with a bordered phosphor plate. Complements existing selection crop frame and scale badge. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Interactive crop handles in export preview
+
+## Done
 - 2026-12-03T11:08Z — Live position readout during on-canvas node move: while dragging a node, an emphasized phosphor X,Y chip appears upright near the top-left corner showing the live origin coordinates. Complements existing live size (scale) and angle (rotate) readouts. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
