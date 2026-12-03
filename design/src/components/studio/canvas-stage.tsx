@@ -384,7 +384,7 @@ export default function CanvasStage() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawDocument(ctx, doc, { viewport, dpr });
-    drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover);
+    drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate");
     if (selection.length === 1) {
       const n = doc.nodes.find((x) => x.id === selection[0]);
       if (n && n.visible && isBitmap(n)) {
@@ -903,7 +903,7 @@ export default function CanvasStage() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawDocument(ctx, doc, { viewport, dpr });
-      drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover);
+      drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate");
       if (selection.length === 1) {
         const n = doc.nodes.find((x) => x.id === selection[0]);
         if (n && n.visible && isBitmap(n)) {
@@ -7471,6 +7471,7 @@ function drawSelection(
   showLengths = false,
   rotateAngle: number | null = null,
   alignHover: AlignEdge | null = null,
+  onCanvasTransform = false,
 ) {
   const selected = nodes.filter((n) => selection.includes(n.id) && n.visible);
   if (!selected.length) return;
@@ -7941,15 +7942,21 @@ function drawSelection(
         const state = useDesign.getState();
         const liveTransform =
           (state.sizeScrubId && selection.includes(state.sizeScrubId)) ||
-          (state.rotationScrubId && selection.includes(state.rotationScrubId));
-        ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+          (state.rotationScrubId && selection.includes(state.rotationScrubId)) ||
+          onCanvasTransform;
+        const denser = !liveTransform;
+        const fontPx = denser
+          ? Math.max(7.5, 9 / vp.zoom)
+          : Math.max(10, 13.5 / vp.zoom);
+        ctx.font = `${fontPx}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
         const tw = ctx.measureText(sizeLabel).width;
-        const chipW = tw + 6 / vp.zoom;
+        const padX = (denser ? 4.5 : 10) / vp.zoom;
+        const chipW = tw + padX;
         const cx = ux + uw - chipW;
         const cy = uy - 2 / vp.zoom;
-        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, true);
+        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, denser);
         if (liveTransform && roots.length > 1) {
           const countLabel = `${roots.length} nodes`;
           const ctw = ctx.measureText(countLabel).width;
@@ -7978,15 +7985,20 @@ function drawSelection(
         const sizeLabel = `${Math.round(n.w)}×${Math.round(n.h)}`;
         const state = useDesign.getState();
         const liveTransform =
-          state.sizeScrubId === n.id || state.rotationScrubId === n.id;
-        ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+          state.sizeScrubId === n.id || state.rotationScrubId === n.id || onCanvasTransform;
+        const denser = !liveTransform;
+        const fontPx = denser
+          ? Math.max(7.5, 9 / vp.zoom)
+          : Math.max(10, 13.5 / vp.zoom);
+        ctx.font = `${fontPx}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
         const tw = ctx.measureText(sizeLabel).width;
-        const chipW = tw + 6 / vp.zoom;
+        const padX = (denser ? 4.5 : 10) / vp.zoom;
+        const chipW = tw + padX;
         const cx = ux + uw - chipW;
         const cy = uy - 2 / vp.zoom;
-        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, true);
+        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, denser);
       }
     }
   }

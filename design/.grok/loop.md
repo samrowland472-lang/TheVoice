@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T07:14Z — Live size chip emphasis during on-canvas scale/rotate handle drag: multi union and single oriented W×H phosphor chips now grow brighter/larger (emphasize style) while dragging an on-canvas resize or rotate handle, in addition to inspector scrubs. Pre-measure uses matching larger font so the chip stays right-aligned. Complements existing denser idle chips and N-nodes secondary. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live angle readout during rotate)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T06:05Z — Live multi/single size chip emphasis during scale/rotate scrub: when a size or rotation scrub is active on the selection, the rotation-aware union (multi) or oriented bounds (single) phosphor size chip gains emphasize glow/brightness, and multi-select adds a denser secondary "N nodes" chip. Complements existing per-node scrub plates. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
