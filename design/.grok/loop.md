@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-03T01:10Z — Export preview crop polish: selection crop marks are now drawn on the canvas (precise 6px L-brackets at 1× dpr, independent of CSS overlay) and the size readout shows the cropped output plus the original artboard dimensions when a selection is active (e.g. 120×80 sel · 800×600). SEL·N badge, scale badge, and phosphor frame remain. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-03T00:07Z — Export preview selection depth: when a crop is active, the thumbnail gains phosphor corner crop marks (6px L-brackets on all four corners) and the SEL badge now reads SEL·N (layer count in the crop). Scale badge, size readout, and glow intensity remain. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done

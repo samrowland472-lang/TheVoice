@@ -421,7 +421,39 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
       viewport: { zoom: fit, x: 0, y: 0 },
       skipChrome: true,
     });
-  }, [previewDoc]);
+    if (isSel) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(63,198,255,0.85)";
+      ctx.lineWidth = 1 * dpr;
+      const m = 3 * dpr;
+      const len = 6 * dpr;
+      // top-left
+      ctx.beginPath();
+      ctx.moveTo(m, m + len);
+      ctx.lineTo(m, m);
+      ctx.lineTo(m + len, m);
+      ctx.stroke();
+      // top-right
+      ctx.beginPath();
+      ctx.moveTo(canvas.width - m, m + len);
+      ctx.lineTo(canvas.width - m, m);
+      ctx.lineTo(canvas.width - m - len, m);
+      ctx.stroke();
+      // bottom-left
+      ctx.beginPath();
+      ctx.moveTo(m, canvas.height - m - len);
+      ctx.lineTo(m, canvas.height - m);
+      ctx.lineTo(m + len, canvas.height - m);
+      ctx.stroke();
+      // bottom-right
+      ctx.beginPath();
+      ctx.moveTo(canvas.width - m, canvas.height - m - len);
+      ctx.lineTo(canvas.width - m, canvas.height - m);
+      ctx.lineTo(canvas.width - m - len, canvas.height - m);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }, [previewDoc, isSel]);
 
   const outW = Math.round(previewDoc.artboard.width * scale);
   const outH = Math.round(previewDoc.artboard.height * scale);
@@ -437,14 +469,6 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
         }}
       >
         <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
-        {isSel && (
-          <>
-            <div className="pointer-events-none absolute left-0 top-0 h-[6px] w-[6px] border-l border-t border-phosphor/80" />
-            <div className="pointer-events-none absolute right-0 top-0 h-[6px] w-[6px] border-r border-t border-phosphor/80" />
-            <div className="pointer-events-none absolute bottom-0 left-0 h-[6px] w-[6px] border-b border-l border-phosphor/80" />
-            <div className="pointer-events-none absolute bottom-0 right-0 h-[6px] w-[6px] border-b border-r border-phosphor/80" />
-          </>
-        )}
         <div className="absolute -right-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
           {scale}×
         </div>
@@ -456,7 +480,7 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
       </div>
       <div className="font-mono text-[8px] leading-none tracking-wide text-phosphor">
         {outW}×{outH}
-        {isSel ? " sel" : ""}
+        {isSel ? ` sel · ${doc.artboard.width}×${doc.artboard.height}` : ""}
       </div>
     </div>
   );
