@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T06:05Z — Live multi/single size chip emphasis during scale/rotate scrub: when a size or rotation scrub is active on the selection, the rotation-aware union (multi) or oriented bounds (single) phosphor size chip gains emphasize glow/brightness, and multi-select adds a denser secondary "N nodes" chip. Complements existing per-node scrub plates. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (live during on-canvas handle scale/rotate or more chip density)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T05:04Z — Multi-selection rotation-aware union bounds + single-node size chip parity: multi-select dashed phosphor outline and W×H chip now use the axis-aligned union of each node's rotated corners (via nodeCorners) instead of local boxes. Single selected non-path nodes gain a matching denser phosphor size chip (local W×H) positioned at the top-right of their oriented bounds. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

@@ -7938,6 +7938,10 @@ function drawSelection(
         const ux = minX, uy = minY, uw = maxX - minX, uh = maxY - minY;
         drawPhosphorSelectionOutline(ctx, ux, uy, uw, uh, vp.zoom, true);
         const sizeLabel = `${Math.round(uw)}×${Math.round(uh)}`;
+        const state = useDesign.getState();
+        const liveTransform =
+          (state.sizeScrubId && selection.includes(state.sizeScrubId)) ||
+          (state.rotationScrubId && selection.includes(state.rotationScrubId));
         ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
@@ -7945,7 +7949,15 @@ function drawSelection(
         const chipW = tw + 6 / vp.zoom;
         const cx = ux + uw - chipW;
         const cy = uy - 2 / vp.zoom;
-        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, false, true);
+        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, true);
+        if (liveTransform && roots.length > 1) {
+          const countLabel = `${roots.length} nodes`;
+          const ctw = ctx.measureText(countLabel).width;
+          const cChipW = ctw + 6 / vp.zoom;
+          const ccx = ux + uw - cChipW;
+          const ccy = cy + 16 / vp.zoom;
+          drawPhosphorValueChip(ctx, countLabel, ccx, ccy, vp.zoom, false, true);
+        }
       }
     }
   }
@@ -7964,6 +7976,9 @@ function drawSelection(
       if (Number.isFinite(minX)) {
         const ux = minX, uy = minY, uw = maxX - minX, uh = maxY - minY;
         const sizeLabel = `${Math.round(n.w)}×${Math.round(n.h)}`;
+        const state = useDesign.getState();
+        const liveTransform =
+          state.sizeScrubId === n.id || state.rotationScrubId === n.id;
         ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
@@ -7971,7 +7986,7 @@ function drawSelection(
         const chipW = tw + 6 / vp.zoom;
         const cx = ux + uw - chipW;
         const cy = uy - 2 / vp.zoom;
-        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, false, true);
+        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, liveTransform, true);
       }
     }
   }
