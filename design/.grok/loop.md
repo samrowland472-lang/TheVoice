@@ -1,4 +1,7 @@
 ## Done
+- 2026-12-03T00:07Z — Export preview selection depth: when a crop is active, the thumbnail gains phosphor corner crop marks (6px L-brackets on all four corners) and the SEL badge now reads SEL·N (layer count in the crop). Scale badge, size readout, and glow intensity remain. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-02T22:32Z — Selection-aware export preview: when layers are selected, the Export panel thumbnail renders the tight crop of those nodes (via cropSelectionDocument) instead of the full artboard, with a compact SEL badge and "sel" size readout. Full artboard remains the default when nothing is selected. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done

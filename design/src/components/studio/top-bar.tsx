@@ -437,12 +437,20 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
         }}
       >
         <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
+        {isSel && (
+          <>
+            <div className="pointer-events-none absolute left-0 top-0 h-[6px] w-[6px] border-l border-t border-phosphor/80" />
+            <div className="pointer-events-none absolute right-0 top-0 h-[6px] w-[6px] border-r border-t border-phosphor/80" />
+            <div className="pointer-events-none absolute bottom-0 left-0 h-[6px] w-[6px] border-b border-l border-phosphor/80" />
+            <div className="pointer-events-none absolute bottom-0 right-0 h-[6px] w-[6px] border-b border-r border-phosphor/80" />
+          </>
+        )}
         <div className="absolute -right-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
           {scale}×
         </div>
         {isSel && (
           <div className="absolute -left-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
-            SEL
+            SEL·{previewDoc.nodes.length}
           </div>
         )}
       </div>
