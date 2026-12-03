@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T08:05Z — Live angle readout during on-canvas node rotate: while dragging the rotate handle, an emphasized phosphor ° chip appears upright beside the handle showing the live snapped angle. Complements existing size-chip emphasis on scale/rotate. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live size during scale)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T07:14Z — Live size chip emphasis during on-canvas scale/rotate handle drag: multi union and single oriented W×H phosphor chips now grow brighter/larger (emphasize style) while dragging an on-canvas resize or rotate handle, in addition to inspector scrubs. Pre-measure uses matching larger font so the chip stays right-aligned. Complements existing denser idle chips and N-nodes secondary. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

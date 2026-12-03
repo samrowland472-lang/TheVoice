@@ -2616,6 +2616,7 @@ export default function CanvasStage() {
       deg = snap15(deg, e.shiftKey);
       updateNodes([d.id], { rotation: deg }, false);
       setStudioStatus(`Rotate ${Math.round(deg)}°`);
+      setRotateAngle(deg);
       return;
     }
     if (d.type === "gradient-angle") {
@@ -7920,6 +7921,19 @@ function drawSelection(
     ctx.lineWidth = 1.2 / vp.zoom;
     ctx.stroke();
     ctx.restore();
+    // Live angle readout chip during on-canvas node rotate (upright, emphasized)
+    if (rotateAngle != null && onCanvasTransform) {
+      const c = nodeCenter(n);
+      const localHx = n.x + n.w / 2;
+      const localHy = n.y - 28 / vp.zoom;
+      const world = rotatePoint(localHx, localHy, c.x, c.y, n.rotation);
+      const label = `${Math.round(rotateAngle)}°`;
+      const offX = 22 / vp.zoom;
+      const lx = world.x + offX;
+      const ly = world.y;
+      // Position chip bottom-aligned so it sits beside the handle
+      drawPhosphorValueChip(ctx, label, lx, ly + 8 / vp.zoom, vp.zoom, true, false);
+    }
   }
   // Multi-selection union bounds + size chip (rotation-aware measurement)
   if (selection.length > 1 && pathPointSelection.length === 0) {
