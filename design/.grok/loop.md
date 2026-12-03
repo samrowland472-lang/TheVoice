@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T05:04Z — Multi-selection rotation-aware union bounds + single-node size chip parity: multi-select dashed phosphor outline and W×H chip now use the axis-aligned union of each node's rotated corners (via nodeCorners) instead of local boxes. Single selected non-path nodes gain a matching denser phosphor size chip (local W×H) positioned at the top-right of their oriented bounds. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (live during scale/rotate or more chip density)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T04:05Z — Multi-selection union bounds + size chip: when two or more nodes are selected, a dashed phosphor outline draws the axis-aligned union bounds and a denser phosphor value chip (consistent 9px measurement, +6 pad) shows the overall W×H near the top-right of the group. Complements individual outlines and distribute handles. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

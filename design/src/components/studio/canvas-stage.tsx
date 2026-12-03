@@ -16,7 +16,7 @@ import { fillChipLabel, strokeChipLabel } from "@/lib/design/ink";
 import { applyHandle, hitHandle, hitTop, type Handle } from "@/lib/design/hit";
 import { applyCropHandle, drawCropHandles, hitCropHandle, sourceBoxFor, type CropHandle } from "@/lib/design/crop-handles";
 import { isBitmap } from "@/lib/design/types";
-import { nodeCenter, degToRad, rotatePoint } from "@/lib/design/geometry";
+import { nodeCenter, degToRad, rotatePoint, nodeCorners } from "@/lib/design/geometry";
 import { makeShape, makeText } from "@/lib/design/store";
 import { setStudioStatus, holdStudioStatus } from "@/lib/design/studio-status";
 import {
@@ -7920,21 +7920,50 @@ function drawSelection(
     ctx.stroke();
     ctx.restore();
   }
-  // Multi-selection union bounds + size chip (measurement consistency)
+  // Multi-selection union bounds + size chip (rotation-aware measurement)
   if (selection.length > 1 && pathPointSelection.length === 0) {
     const roots = nodes.filter((n) => selection.includes(n.id) && n.visible);
     if (roots.length > 1) {
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       for (const n of roots) {
-        minX = Math.min(minX, n.x);
-        minY = Math.min(minY, n.y);
-        maxX = Math.max(maxX, n.x + n.w);
-        maxY = Math.max(maxY, n.y + n.h);
+        const corners = nodeCorners(n);
+        for (const p of corners) {
+          minX = Math.min(minX, p.x);
+          minY = Math.min(minY, p.y);
+          maxX = Math.max(maxX, p.x);
+          maxY = Math.max(maxY, p.y);
+        }
       }
       if (Number.isFinite(minX)) {
         const ux = minX, uy = minY, uw = maxX - minX, uh = maxY - minY;
         drawPhosphorSelectionOutline(ctx, ux, uy, uw, uh, vp.zoom, true);
         const sizeLabel = `${Math.round(uw)}×${Math.round(uh)}`;
+        ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "bottom";
+        const tw = ctx.measureText(sizeLabel).width;
+        const chipW = tw + 6 / vp.zoom;
+        const cx = ux + uw - chipW;
+        const cy = uy - 2 / vp.zoom;
+        drawPhosphorValueChip(ctx, sizeLabel, cx, cy, vp.zoom, false, true);
+      }
+    }
+  }
+  // Single-node size chip parity (persistent when selected, matching multi density)
+  if (selection.length === 1 && pathPointSelection.length === 0) {
+    const n = nodes.find((nn) => nn.id === selection[0] && nn.visible);
+    if (n && !isPath(n)) {
+      const corners = nodeCorners(n);
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of corners) {
+        minX = Math.min(minX, p.x);
+        minY = Math.min(minY, p.y);
+        maxX = Math.max(maxX, p.x);
+        maxY = Math.max(maxY, p.y);
+      }
+      if (Number.isFinite(minX)) {
+        const ux = minX, uy = minY, uw = maxX - minX, uh = maxY - minY;
+        const sizeLabel = `${Math.round(n.w)}×${Math.round(n.h)}`;
         ctx.font = `${Math.max(7.5, 9 / vp.zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
