@@ -55,6 +55,7 @@ export function TopBar() {
   const selection = useDesign((s) => s.selection);
   const isolateSnapshot = useDesign((s) => s.isolateSnapshot);
   const [scale, setScale] = useState(2);
+  const [crop, setCrop] = useState<{x:number;y:number;w:number;h:number} | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [socialPreset, setSocialPreset] = useState("ig-post");
 
@@ -133,7 +134,26 @@ export function TopBar() {
     } else if (kind === "campaign-pdf") {
       downloadCampaignPdf(campaign, doc.name, scale);
     } else {
-      downloadDataUrl(exportPng(doc, scale), `${slug(doc.name)}.png`);
+      let url = exportPng(doc, scale);
+      if (crop) {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * crop.w);
+          c.height = Math.round(img.height * crop.h);
+          const ctx = c.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, crop.x * img.width, crop.y * img.height, crop.w * img.width, crop.h * img.height, 0, 0, c.width, c.height);
+            downloadDataUrl(c.toDataURL("image/png"), `${slug(doc.name)}.png`);
+          }
+        };
+        img.src = url;
+        toast.success(`Exported PNG @${scale}× · cropped`);
+        setExportOpen(false);
+        return;
+      }
+      downloadDataUrl(url, `${slug(doc.name)}.png`);
+      // cropped or full handled above
     }
     toast.success(
       kind === "campaign-pdf"
@@ -275,11 +295,11 @@ export function TopBar() {
                 value={scale}
                 onChange={(e) => setScale(Number(e.target.value))}
                 aria-label="Export scale"
-                className="h-1.5 flex-1 accent-phosphor"
+                className="range-phosphor h-1.5 flex-1" data-fill-range style={{ ["--fill-percent" as any]: String((scale - 1) / 3) }}
               />
               <span className="w-6 shrink-0 text-right font-mono text-[9px] text-phosphor">{scale}×</span>
             </div>
-            <ExportPreview doc={doc} scale={scale} selection={selection} />
+            <ExportPreview doc={doc} scale={scale} selection={selection} crop={crop} setCrop={setCrop} />
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
               PNG
             </Button>
@@ -396,7 +416,7 @@ export function TopBar() {
 }
 
 
-function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: number; selection: string[] }) {
+function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDocument; scale: number; selection: string[]; crop: {x:number;y:number;w:number;h:number} | null; setCrop: (c: {x:number;y:number;w:number;h:number} | null) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
   const isSel = selection.length > 0 && previewDoc !== doc;
@@ -424,6 +444,18 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
       viewport: { zoom: fit, x: 0, y: 0 },
       skipChrome: true,
     });
+    if (crop) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(63,198,255,0.9)";
+      ctx.lineWidth = 1 * dpr;
+      ctx.setLineDash([4 * dpr, 3 * dpr]);
+      const cx = crop.x * canvas.width;
+      const cy = crop.y * canvas.height;
+      const cw = crop.w * canvas.width;
+      const ch = crop.h * canvas.height;
+      ctx.strokeRect(cx, cy, cw, ch);
+      ctx.restore();
+    }
     if (isSel) {
       ctx.save();
       ctx.strokeStyle = "rgba(63,198,255,0.85)";
@@ -456,10 +488,12 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
       ctx.stroke();
       ctx.restore();
     }
-  }, [previewDoc, isSel, scale]);
+  }, [previewDoc, isSel, scale, crop]);
 
-  const outW = Math.round(previewDoc.artboard.width * scale);
-  const outH = Math.round(previewDoc.artboard.height * scale);
+  const baseW = crop ? Math.round(previewDoc.artboard.width * crop.w) : previewDoc.artboard.width;
+  const baseH = crop ? Math.round(previewDoc.artboard.height * crop.h) : previewDoc.artboard.height;
+  const outW = Math.round(baseW * scale);
+  const outH = Math.round(baseH * scale);
   const glow = 0.18 + scale * 0.12;
   const ring = 0.35 + scale * 0.15;
   return (
@@ -472,6 +506,40 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
         }}
       >
         <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
+        {[[0,0,"nw"],[1,0,"ne"],[1,1,"se"],[0,1,"sw"]].map(([px,py,k]) => {
+          const cx = crop ? crop.x + (px as number)*crop.w : (px as number);
+          const cy = crop ? crop.y + (py as number)*crop.h : (py as number);
+          return (
+            <div
+              key={k}
+              className="absolute size-2 -ml-1 -mt-1 cursor-nwse-resize rounded-full border border-phosphor bg-phosphor/40"
+              style={{ left: `${cx*100}%`, top: `${cy*100}%` }}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                const startX = e.clientX;
+                const startY = e.clientY;
+                const startCrop = crop || {x:0,y:0,w:1,h:1};
+                const move = (ev: PointerEvent) => {
+                  const dx = (ev.clientX - startX) / 160;
+                  const dy = (ev.clientY - startY) / 90;
+                  let nx = startCrop.x, ny = startCrop.y, nw = startCrop.w, nh = startCrop.h;
+                  if (k === "nw") { nx += dx; ny += dy; nw -= dx; nh -= dy; }
+                  if (k === "ne") { ny += dy; nw += dx; nh -= dy; }
+                  if (k === "se") { nw += dx; nh += dy; }
+                  if (k === "sw") { nx += dx; nw -= dx; nh += dy; }
+                  nw = Math.max(0.05, Math.min(1 - nx, nw));
+                  nh = Math.max(0.05, Math.min(1 - ny, nh));
+                  nx = Math.max(0, Math.min(1 - nw, nx));
+                  ny = Math.max(0, Math.min(1 - nh, ny));
+                  setCrop({x:nx, y:ny, w:nw, h:nh});
+                };
+                const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+                window.addEventListener("pointermove", move);
+                window.addEventListener("pointerup", up);
+              }}
+            />
+          );
+        })}
         <div className="absolute -right-1 -top-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor">
           {scale}×
         </div>
@@ -482,7 +550,7 @@ function ExportPreview({ doc, scale, selection }: { doc: DesignDocument; scale: 
         )}
       </div>
       <div className="rounded-[3px] border border-phosphor/50 bg-black/50 px-1 py-px font-mono text-[9px] leading-none tracking-wide text-phosphor">
-        {outW}×{outH}
+        {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop` : ""}
         {isSel ? ` · sel` : ""}
       </div>
     </div>

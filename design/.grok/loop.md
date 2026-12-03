@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T13:10Z — Export preview interactive crop: phosphor range scrubber now uses filled range-phosphor track (live fill from 1–4×). Added draggable corner handles on the preview canvas for a custom crop frame (dashed phosphor stroke). Size readout and PNG export respect the crop (post-crops the high-res canvas). Complements existing selection crop and scale badge. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Crop handle density / aspect lock in export preview
+
+## Done
 - 2026-12-03T12:15Z — Export preview depth: replaced discrete scale select with a live phosphor range scrubber (1–4×) in the export menu. Preview canvas and output size chip now update continuously as the slider moves; size readout is denser with a bordered phosphor plate. Complements existing selection crop frame and scale badge. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
