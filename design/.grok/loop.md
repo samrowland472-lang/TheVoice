@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T04:05Z — Multi-selection union bounds + size chip: when two or more nodes are selected, a dashed phosphor outline draws the axis-aligned union bounds and a denser phosphor value chip (consistent 9px measurement, +6 pad) shows the overall W×H near the top-right of the group. Complements individual outlines and distribute handles. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (single-node size chip parity or rotation-aware bounds)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T02:05Z — On-canvas value chip measurement consistency: pre-measure font for top-right phosphor value chips updated from 11px to denser 9px (Math.max(7.5, 9 / zoom)), and chip width pad aligned from +8 to +6 to match the actual rendered denser plate in drawPhosphorValueChip. Positioning now tracks the live denser size exactly for size, rotation, filters, type, crop, stroke, blend, and related chips. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
