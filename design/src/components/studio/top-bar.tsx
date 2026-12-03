@@ -583,6 +583,16 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         >
           {aspectLock ? "LOCK" : "FREE"}
         </button>
+        {crop && (
+          <button
+            type="button"
+            className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
+            onClick={() => setCrop(null)}
+            title="Clear crop frame"
+          >
+            CLR
+          </button>
+        )}
       </div>
       <div className="rounded-[3px] border border-phosphor/50 bg-black/50 px-1 py-px font-mono text-[9px] leading-none tracking-wide text-phosphor">
         {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop · ${aspect}` : ""}

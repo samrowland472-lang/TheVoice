@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T23:04Z — Export preview crop clear: phosphor CLR chip appears at bottom-left of the preview when a crop frame is active. Click clears the crop (resets to full frame) while keeping the denser handles, FREE/LOCK aspect, and live size/aspect readout. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Crop reset / clear in export preview (done) → next: keyboard clear or double-click canvas to clear
+
+## Done
 - 2026-12-03T20:05Z — Export preview crop density + aspect lock: added mid-edge handles (N/E/S/W) alongside denser corner handles (phosphor dual-glow). FREE/LOCK toggle (or hold Shift) constrains corner drags to the starting aspect. Size chip now shows live aspect ratio when cropped. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
