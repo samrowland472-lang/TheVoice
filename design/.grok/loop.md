@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-03T10:07Z — Live size readout during on-canvas node scale: while dragging a resize handle, an emphasized phosphor W×H chip appears upright beside the active handle showing the live snapped size. Complements existing size-chip emphasis and the live angle readout on rotate. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Export preview depth (e.g. live scale preview or crop handles)
+
+## Done
 - 2026-12-03T08:05Z — Live angle readout during on-canvas node rotate: while dragging the rotate handle, an emphasized phosphor ° chip appears upright beside the handle showing the live snapped angle. Complements existing size-chip emphasis on scale/rotate. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

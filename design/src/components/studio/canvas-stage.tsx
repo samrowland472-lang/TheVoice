@@ -236,6 +236,7 @@ export default function CanvasStage() {
   }, [stopColorTarget]);
   const [scaleFlip, setScaleFlip] = useState<{ x: boolean; y: boolean } | null>(null);
   const [rotateAngle, setRotateAngle] = useState<number | null>(null);
+  const [liveSize, setLiveSize] = useState<{ w: number; h: number; handle: string } | null>(null);
   const [rotateHover, setRotateHover] = useState<{
     cx: number;
     cy: number;
@@ -384,7 +385,7 @@ export default function CanvasStage() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawDocument(ctx, doc, { viewport, dpr });
-    drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate");
+    drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate", liveSize);
     if (selection.length === 1) {
       const n = doc.nodes.find((x) => x.id === selection[0]);
       if (n && n.visible && isBitmap(n)) {
@@ -882,7 +883,7 @@ export default function CanvasStage() {
       ctx.fillText(text, lx, ly);
       ctx.restore();
     }
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -903,7 +904,7 @@ export default function CanvasStage() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawDocument(ctx, doc, { viewport, dpr });
-      drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate");
+      drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate", liveSize);
       if (selection.length === 1) {
         const n = doc.nodes.find((x) => x.id === selection[0]);
         if (n && n.visible && isBitmap(n)) {
@@ -1354,7 +1355,7 @@ export default function CanvasStage() {
     });
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
 
   function onDoubleClick(e: React.MouseEvent) {
     if (!doc) return;
@@ -2536,6 +2537,10 @@ export default function CanvasStage() {
       const local = localDelta(d.orig, docPt.x - d.startX, docPt.y - d.startY);
       const patch = applyHandle(d.orig, d.handle, local.dx, local.dy);
       updateNodes([d.id], patch, false);
+      const nw = Math.max(4, patch.w ?? d.orig.w);
+      const nh = Math.max(4, patch.h ?? d.orig.h);
+      setLiveSize({ w: nw, h: nh, handle: d.handle });
+      setStudioStatus(`Size ${Math.round(nw)}×${Math.round(nh)}`);
       return;
     }
     if (d.type === "crop") {
@@ -2869,6 +2874,7 @@ export default function CanvasStage() {
     setMarquee(null);
     setScaleFlip(null);
     setRotateAngle(null);
+    setLiveSize(null);
     setLengthHover(null);
     setRotateHover(null);
     setScaleHover(null);
@@ -7473,6 +7479,7 @@ function drawSelection(
   rotateAngle: number | null = null,
   alignHover: AlignEdge | null = null,
   onCanvasTransform = false,
+  liveSize: { w: number; h: number; handle: string } | null = null,
 ) {
   const selected = nodes.filter((n) => selection.includes(n.id) && n.visible);
   if (!selected.length) return;
@@ -7932,6 +7939,22 @@ function drawSelection(
       const lx = world.x + offX;
       const ly = world.y;
       // Position chip bottom-aligned so it sits beside the handle
+      drawPhosphorValueChip(ctx, label, lx, ly + 8 / vp.zoom, vp.zoom, true, false);
+    }
+    // Live size readout chip during on-canvas node scale (upright, emphasized, beside active handle)
+    if (liveSize != null && onCanvasTransform && selection.length === 1 && selection[0] === n.id) {
+      const c = nodeCenter(n);
+      const box = { x: n.x, y: n.y, w: n.w, h: n.h };
+      const hp = handlePoint(box, liveSize.handle as ResizeHandle);
+      const world = rotatePoint(hp.x, hp.y, c.x, c.y, n.rotation);
+      const label = `${Math.round(liveSize.w)}×${Math.round(liveSize.h)}`;
+      // Offset outward from centre so chip sits beside the handle
+      const dx = world.x - c.x;
+      const dy = world.y - c.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const off = 26 / vp.zoom;
+      const lx = world.x + (dx / len) * off;
+      const ly = world.y + (dy / len) * off;
       drawPhosphorValueChip(ctx, label, lx, ly + 8 / vp.zoom, vp.zoom, true, false);
     }
   }
