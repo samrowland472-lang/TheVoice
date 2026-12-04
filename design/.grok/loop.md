@@ -1,4 +1,12 @@
 ## Done
+- 2026-12-04T22:07Z — Export preview absolute px crop fields: toggle PX/% on the X/Y/W/H numeric row switches between percent and absolute artboard pixels. Inputs, arrow nudge (Shift ×10), aspect lock, and bottom readout all respect the mode. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (live chips for all edges)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with absolute px when PX mode is on
+
 - 2026-12-04T13:10Z — Export preview live denser %·px measurement chips during handle drag: dragging any crop handle now draws dual-glow phosphor plates for the primary affected edges (x/y/w/h) showing live percentage · absolute pixels. Supports multi-edge (up to 2). CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
