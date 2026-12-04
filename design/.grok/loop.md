@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T04:05Z — Export preview crop handles keyboard focus: Tab cycles the eight phosphor handles (nw→ne→se→sw→n→e→s→w). Focused handle gets dual-glow ring + scale parity with hover. Alt+arrows now prefers the focused handle for edge nudge (falls back to hover). CLR chip title mentions Tab. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard arrow nudge of focused crop handle without Alt (or fine control)
+
+## Done
 - 2026-12-04T02:01Z — Export preview edge-specific crop nudge: hovering a crop handle (phosphor scale + glow) then Alt+arrows adjusts that edge (1% steps, Shift for 5%). Without hover, Alt+Shift+arrows expands the matching side (Left=left edge, Right=right, etc.). Plain Alt+arrows still translates the frame. CLR chip title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

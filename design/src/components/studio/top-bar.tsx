@@ -420,6 +420,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [aspectLock, setAspectLock] = useState(false);
   const [hoverHandle, setHoverHandle] = useState<string | null>(null);
+  const [focusedHandle, setFocusedHandle] = useState<string | null>(null);
   const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
   const isSel = selection.length > 0 && previewDoc !== doc;
   useEffect(() => {
@@ -489,7 +490,8 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   }, [previewDoc, isSel, scale, crop]);
 
   // Keyboard clear (Esc / Delete / Backspace) and Alt+arrows nudge while export preview is open.
-  // Alt+arrows moves the frame; Alt+Shift+arrows or a hovered handle + Alt+arrows adjusts the matching edge.
+  // Alt+arrows moves the frame; Alt+Shift+arrows or a focused/hovered handle + Alt+arrows adjusts the matching edge.
+  // Tab cycles focus among the eight crop handles.
   useEffect(() => {
     if (!crop) return;
     const onKey = (e: KeyboardEvent) => {
@@ -502,7 +504,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         e.preventDefault();
         const step = e.shiftKey ? 0.05 : 0.01;
         let { x, y, w, h } = crop;
-        const edge = hoverHandle && (e.shiftKey || true) ? hoverHandle : null; // prefer hovered handle
+        const edge = (focusedHandle || hoverHandle) && (e.shiftKey || true) ? (focusedHandle || hoverHandle) : null; // prefer focused, then hovered
         // If no hover, Alt+Shift still does edge in arrow direction
         const doEdge = Boolean(edge) || e.shiftKey;
         if (doEdge) {
@@ -535,7 +537,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [crop, setCrop, hoverHandle]);
+  }, [crop, setCrop, hoverHandle, focusedHandle]);
 
   const baseW = crop ? Math.round(previewDoc.artboard.width * crop.w) : previewDoc.artboard.width;
   const baseH = crop ? Math.round(previewDoc.artboard.height * crop.h) : previewDoc.artboard.height;
@@ -579,8 +581,13 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           return (
             <div
               key={k}
-              className={`absolute -ml-1 -mt-1 rounded-full border border-phosphor ${isCorner ? "size-2.5 bg-phosphor/50 shadow-[0_0_6px_rgba(63,198,255,0.7)]" : "size-1.5 bg-phosphor/30"} ${hoverHandle === k ? "scale-125 bg-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)]" : ""}`}
+              tabIndex={0}
+              role="button"
+              aria-label={`Crop ${k} handle`}
+              className={`absolute -ml-1 -mt-1 rounded-full border border-phosphor outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${isCorner ? "size-2.5 bg-phosphor/50 shadow-[0_0_6px_rgba(63,198,255,0.7)]" : "size-1.5 bg-phosphor/30"} ${hoverHandle === k || focusedHandle === k ? "scale-125 bg-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)]" : ""} ${focusedHandle === k ? "ring-2 ring-phosphor" : ""}`}
               style={{ left: `${cx * 100}%`, top: `${cy * 100}%`, cursor }}
+              onFocus={() => setFocusedHandle(k)}
+              onBlur={() => setFocusedHandle(null)}
               onPointerEnter={() => setHoverHandle(k)}
               onPointerLeave={() => setHoverHandle(null)}
               onPointerDown={(e) => {
@@ -646,7 +653,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows move · hover handle + Alt+arrows or Alt+Shift+arrows edge nudge"
+            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows move · Tab to cycle handles · focused/hover handle + Alt+arrows or Alt+Shift+arrows edge nudge"
           >
             CLR
           </button>
