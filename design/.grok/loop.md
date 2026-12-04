@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T09:03Z — Export preview aspect-aware numeric crop entry + Enter commit: with LOCK active, typing W or H in the absolute % fields scales the other dimension to preserve aspect (clamped inside the board). Enter blurs the field to commit focus. CLR chip title notes LOCK keeps aspect. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with numeric entry or absolute set
+
+## Done
 - 2026-12-04T08:05Z — Export preview crop absolute numeric entry: when a crop frame is active, four phosphor number fields appear under the readout for X / Y / W / H percentages (0.1% steps). Typing sets absolute origin and size (clamped so frame stays inside the board); live dual-glow readout emphasizes on change. CLR chip title mentions the fields. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

@@ -677,7 +677,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields below"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields below (LOCK keeps aspect)"
           >
             CLR
           </button>
@@ -704,6 +704,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
               if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
               nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
             }}
+            onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
             className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
             aria-label="Crop X percent"
           />
@@ -723,6 +724,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
               if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
               nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
             }}
+            onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
             className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
             aria-label="Crop Y percent"
           />
@@ -736,12 +738,23 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             onChange={(e) => {
               const pct = Number(e.target.value);
               if (!Number.isFinite(pct)) return;
-              const nw = Math.max(0.01, Math.min(1 - crop.x, pct / 100));
-              setCrop({ ...crop, w: nw });
+              let nw = Math.max(0.01, Math.min(1 - crop.x, pct / 100));
+              let nh = crop.h;
+              if (aspectLock && crop.h > 0 && crop.w > 0) {
+                const aspect = crop.w / crop.h;
+                nh = nw / aspect;
+                if (nh > 1 - crop.y) {
+                  nh = Math.max(0.01, 1 - crop.y);
+                  nw = Math.max(0.01, Math.min(1 - crop.x, nh * aspect));
+                }
+                nh = Math.max(0.01, Math.min(1 - crop.y, nh));
+              }
+              setCrop({ ...crop, w: nw, h: nh });
               setLiveNudge(true);
               if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
               nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
             }}
+            onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
             className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
             aria-label="Crop W percent"
           />
@@ -755,12 +768,23 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             onChange={(e) => {
               const pct = Number(e.target.value);
               if (!Number.isFinite(pct)) return;
-              const nh = Math.max(0.01, Math.min(1 - crop.y, pct / 100));
-              setCrop({ ...crop, h: nh });
+              let nh = Math.max(0.01, Math.min(1 - crop.y, pct / 100));
+              let nw = crop.w;
+              if (aspectLock && crop.h > 0 && crop.w > 0) {
+                const aspect = crop.w / crop.h;
+                nw = nh * aspect;
+                if (nw > 1 - crop.x) {
+                  nw = Math.max(0.01, 1 - crop.x);
+                  nh = Math.max(0.01, Math.min(1 - crop.y, nw / aspect));
+                }
+                nw = Math.max(0.01, Math.min(1 - crop.x, nw));
+              }
+              setCrop({ ...crop, w: nw, h: nh });
               setLiveNudge(true);
               if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
               nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
             }}
+            onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
             className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
             aria-label="Crop H percent"
           />
