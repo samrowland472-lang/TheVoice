@@ -419,6 +419,7 @@ export function TopBar() {
 function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDocument; scale: number; selection: string[]; crop: {x:number;y:number;w:number;h:number} | null; setCrop: (c: {x:number;y:number;w:number;h:number} | null) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [aspectLock, setAspectLock] = useState(false);
+  const [hoverHandle, setHoverHandle] = useState<string | null>(null);
   const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
   const isSel = selection.length > 0 && previewDoc !== doc;
   useEffect(() => {
@@ -487,7 +488,8 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     }
   }, [previewDoc, isSel, scale, crop]);
 
-  // Keyboard clear (Esc / Delete / Backspace) and Alt+arrows nudge while export preview is open
+  // Keyboard clear (Esc / Delete / Backspace) and Alt+arrows nudge while export preview is open.
+  // Alt+arrows moves the frame; Alt+Shift+arrows or a hovered handle + Alt+arrows adjusts the matching edge.
   useEffect(() => {
     if (!crop) return;
     const onKey = (e: KeyboardEvent) => {
@@ -500,16 +502,40 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         e.preventDefault();
         const step = e.shiftKey ? 0.05 : 0.01;
         let { x, y, w, h } = crop;
-        if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - step));
-        if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + step));
-        if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - step));
-        if (e.key === "ArrowDown") y = Math.max(0, Math.min(1 - h, y + step));
+        const edge = hoverHandle && (e.shiftKey || true) ? hoverHandle : null; // prefer hovered handle
+        // If no hover, Alt+Shift still does edge in arrow direction
+        const doEdge = Boolean(edge) || e.shiftKey;
+        if (doEdge) {
+          const target = edge || (e.key === "ArrowLeft" ? "w" : e.key === "ArrowRight" ? "e" : e.key === "ArrowUp" ? "n" : "s");
+          if (target === "w" || target === "nw" || target === "sw") {
+            const nx = Math.max(0, x - step);
+            const dw = x - nx;
+            w = Math.min(1 - nx, w + dw);
+            x = nx;
+          } else if (target === "e" || target === "ne" || target === "se") {
+            w = Math.min(1 - x, w + step);
+          }
+          if (target === "n" || target === "nw" || target === "ne") {
+            const ny = Math.max(0, y - step);
+            const dh = y - ny;
+            h = Math.min(1 - ny, h + dh);
+            y = ny;
+          } else if (target === "s" || target === "sw" || target === "se") {
+            h = Math.min(1 - y, h + step);
+          }
+        } else {
+          // plain Alt+arrows: translate the frame
+          if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - step));
+          if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + step));
+          if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - step));
+          if (e.key === "ArrowDown") y = Math.max(0, Math.min(1 - h, y + step));
+        }
         setCrop({ x, y, w, h });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [crop, setCrop]);
+  }, [crop, setCrop, hoverHandle]);
 
   const baseW = crop ? Math.round(previewDoc.artboard.width * crop.w) : previewDoc.artboard.width;
   const baseH = crop ? Math.round(previewDoc.artboard.height * crop.h) : previewDoc.artboard.height;
@@ -553,8 +579,10 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           return (
             <div
               key={k}
-              className={`absolute -ml-1 -mt-1 rounded-full border border-phosphor ${isCorner ? "size-2.5 bg-phosphor/50 shadow-[0_0_6px_rgba(63,198,255,0.7)]" : "size-1.5 bg-phosphor/30"}`}
+              className={`absolute -ml-1 -mt-1 rounded-full border border-phosphor ${isCorner ? "size-2.5 bg-phosphor/50 shadow-[0_0_6px_rgba(63,198,255,0.7)]" : "size-1.5 bg-phosphor/30"} ${hoverHandle === k ? "scale-125 bg-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)]" : ""}`}
               style={{ left: `${cx * 100}%`, top: `${cy * 100}%`, cursor }}
+              onPointerEnter={() => setHoverHandle(k)}
+              onPointerLeave={() => setHoverHandle(null)}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 const startX = e.clientX;
@@ -618,7 +646,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows nudge"
+            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows move · hover handle + Alt+arrows or Alt+Shift+arrows edge nudge"
           >
             CLR
           </button>

@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T02:01Z — Export preview edge-specific crop nudge: hovering a crop handle (phosphor scale + glow) then Alt+arrows adjusts that edge (1% steps, Shift for 5%). Without hover, Alt+Shift+arrows expands the matching side (Left=left edge, Right=right, etc.). Plain Alt+arrows still translates the frame. CLR chip title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard focus for export crop handles (tab to cycle)
+
+## Done
 - 2026-12-04T01:04Z — Export preview crop frame keyboard nudge: Alt+arrows move the active crop frame (1% steps, Shift for 5%). Live readout now shows crop origin percentage. CLR chip title mentions the shortcut. Complements existing clear and density handles. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Done
