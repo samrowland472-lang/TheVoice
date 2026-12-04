@@ -487,6 +487,19 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     }
   }, [previewDoc, isSel, scale, crop]);
 
+  // Keyboard clear (Esc / Delete / Backspace) while export preview is open
+  useEffect(() => {
+    if (!crop) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Delete" || e.key === "Backspace") {
+        e.preventDefault();
+        setCrop(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [crop, setCrop]);
+
   const baseW = crop ? Math.round(previewDoc.artboard.width * crop.w) : previewDoc.artboard.width;
   const baseH = crop ? Math.round(previewDoc.artboard.height * crop.h) : previewDoc.artboard.height;
   const outW = Math.round(baseW * scale);
@@ -515,7 +528,13 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           boxShadow: `0 0 ${4 + scale * 3}px rgba(63,198,255,${glow})`,
         }}
       >
-        <canvas ref={canvasRef} className="block rounded-[2px]" aria-label="Export preview" />
+        <canvas
+          ref={canvasRef}
+          className="block rounded-[2px]"
+          aria-label="Export preview"
+          onDoubleClick={() => crop && setCrop(null)}
+          title={crop ? "Double-click to clear crop" : undefined}
+        />
         {handles.map(({ px, py, k, cursor }) => {
           const cx = crop ? crop.x + px * crop.w : px;
           const cy = crop ? crop.y + py * crop.h : py;
@@ -588,7 +607,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame"
+            title="Clear crop frame (Esc / Del / double-click)"
           >
             CLR
           </button>
