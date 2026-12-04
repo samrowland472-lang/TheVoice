@@ -423,6 +423,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   const [focusedHandle, setFocusedHandle] = useState<string | null>(null);
   const [liveNudge, setLiveNudge] = useState(false);
   const [focusedField, setFocusedField] = useState<"x" | "y" | "w" | "h" | null>(null);
+  const [draggingHandle, setDraggingHandle] = useState<string | null>(null);
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
   const isSel = selection.length > 0 && previewDoc !== doc;
@@ -545,6 +546,77 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         ctx.restore();
       }
 
+      // Live denser %·px chips during handle drag (primary edges affected)
+      if (draggingHandle && crop) {
+        const aw = previewDoc.artboard.width;
+        const ah = previewDoc.artboard.height;
+        const edges: Array<"x" | "y" | "w" | "h"> = [];
+        if (["w", "nw", "sw"].includes(draggingHandle)) edges.push("x");
+        if (["e", "ne", "se"].includes(draggingHandle)) edges.push("w");
+        if (["n", "nw", "ne"].includes(draggingHandle)) edges.push("y");
+        if (["s", "sw", "se"].includes(draggingHandle)) edges.push("h");
+        // Prefer size edges for corners if both
+        const unique = [...new Set(edges)];
+        for (const field of unique.slice(0, 2)) { // multi-edge support, max 2
+          const val = Math.round((crop as any)[field] * 1000) / 10;
+          let px = 0;
+          if (field === "x") px = Math.round(crop.x * aw);
+          else if (field === "y") px = Math.round(crop.y * ah);
+          else if (field === "w") px = Math.round(crop.w * aw);
+          else if (field === "h") px = Math.round(crop.h * ah);
+          const label = `${val}% · ${px}px`;
+          const fontSize = Math.max(6.5, 7.5 * dpr);
+          ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          const metrics = ctx.measureText(label);
+          const padX = 3.5 * dpr;
+          const padY = 1.8 * dpr;
+          const chipW = metrics.width + padX * 2;
+          const chipH = fontSize + padY * 2;
+          let chipX = 0;
+          let chipY = 0;
+          const margin = 5 * dpr;
+          if (field === "x") {
+            chipX = cx - chipW - margin;
+            chipY = cy + ch / 2 - chipH / 2;
+          } else if (field === "y") {
+            chipX = cx + cw / 2 - chipW / 2;
+            chipY = cy - chipH - margin;
+          } else if (field === "w") {
+            chipX = cx + cw + margin;
+            chipY = cy + ch / 2 - chipH / 2;
+          } else if (field === "h") {
+            chipX = cx + cw / 2 - chipW / 2;
+            chipY = cy + ch + margin;
+          }
+          chipX = Math.max(2, Math.min(canvas.width - chipW - 2, chipX));
+          chipY = Math.max(2, Math.min(canvas.height - chipH - 2, chipY));
+
+          ctx.save();
+          ctx.shadowColor = "rgba(63,198,255,0.85)";
+          ctx.shadowBlur = 8 * dpr;
+          ctx.fillStyle = "rgba(0,0,0,0.82)";
+          ctx.strokeStyle = "#3fc6ff";
+          ctx.lineWidth = 1.2 * dpr;
+          ctx.beginPath();
+          const r = 2.2 * dpr;
+          ctx.roundRect(chipX, chipY, chipW, chipH, r);
+          ctx.fill();
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 2.8 * dpr;
+          ctx.beginPath();
+          ctx.roundRect(chipX - 1.4 * dpr, chipY - 1.4 * dpr, chipW + 2.8 * dpr, chipH + 2.8 * dpr, r + 1);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "#3fc6ff";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.fillText(label, chipX + chipW / 2, chipY + chipH / 2);
+          ctx.restore();
+        }
+      }
+
       ctx.restore();
     }
     if (isSel) {
@@ -575,7 +647,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       ctx.stroke();
       ctx.restore();
     }
-  }, [previewDoc, isSel, scale, crop, focusedField]);
+  }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle]);
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
   // Focused handle + arrows edge-nudges (Shift for 5%, Ctrl/Cmd for 0.2%). Alt+arrows translates the frame (or edge if hovered/Shift).
@@ -683,6 +755,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
               onPointerLeave={() => setHoverHandle(null)}
               onPointerDown={(e) => {
                 e.stopPropagation();
+                setDraggingHandle(k);
                 const startX = e.clientX;
                 const startY = e.clientY;
                 const startCrop = crop || { x: 0, y: 0, w: 1, h: 1 };
@@ -715,7 +788,11 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                   ny = Math.max(0, Math.min(1 - nh, ny));
                   setCrop({ x: nx, y: ny, w: nw, h: nh });
                 };
-                const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+                const up = () => {
+                  window.removeEventListener("pointermove", move);
+                  window.removeEventListener("pointerup", up);
+                  setDraggingHandle(null);
+                };
                 window.addEventListener("pointermove", move);
                 window.addEventListener("pointerup", up);
               }}
@@ -769,7 +846,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits) · live denser %·px phosphor chip on focused edge"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits) · live denser %·px phosphor chips on focused edge or during handle drag"
           >
             CLR
           </button>
