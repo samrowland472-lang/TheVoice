@@ -1,11 +1,14 @@
 ## Done
+- 2026-12-04T01:04Z — Export preview crop frame keyboard nudge: Alt+arrows move the active crop frame (1% steps, Shift for 5%). Live readout now shows crop origin percentage. CLR chip title mentions the shortcut. Complements existing clear and density handles. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Done
 - 2026-12-04T00:03Z — Export preview crop clear via keyboard + double-click: Esc, Delete, or Backspace clears the active crop frame while the export menu is open. Double-clicking the preview canvas does the same. CLR chip title now mentions the shortcuts. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
 - Further on-canvas measurement polish (more chip density or live during other transforms)
 - Polish any leftover single-node primary rows
 - Further sparse secondary controls or dialog density if any
-- Keyboard nudge of crop frame edges (Alt+arrows already in image crop)
+- Edge-specific crop nudge (e.g. Alt+Shift or focused handle)
 
 ## Done
 - 2026-12-03T23:04Z — Export preview crop clear: phosphor CLR chip appears at bottom-left of the preview when a crop frame is active. Click clears the crop (resets to full frame) while keeping the denser handles, FREE/LOCK aspect, and live size/aspect readout. Typecheck, build, smoke clean (hub content visible, canvas present).

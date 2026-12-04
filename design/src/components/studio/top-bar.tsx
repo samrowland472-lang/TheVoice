@@ -487,13 +487,24 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     }
   }, [previewDoc, isSel, scale, crop]);
 
-  // Keyboard clear (Esc / Delete / Backspace) while export preview is open
+  // Keyboard clear (Esc / Delete / Backspace) and Alt+arrows nudge while export preview is open
   useEffect(() => {
     if (!crop) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         setCrop(null);
+        return;
+      }
+      if (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        e.preventDefault();
+        const step = e.shiftKey ? 0.05 : 0.01;
+        let { x, y, w, h } = crop;
+        if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - step));
+        if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + step));
+        if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - step));
+        if (e.key === "ArrowDown") y = Math.max(0, Math.min(1 - h, y + step));
+        setCrop({ x, y, w, h });
       }
     };
     window.addEventListener("keydown", onKey);
@@ -607,14 +618,14 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click)"
+            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows nudge"
           >
             CLR
           </button>
         )}
       </div>
       <div className="rounded-[3px] border border-phosphor/50 bg-black/50 px-1 py-px font-mono text-[9px] leading-none tracking-wide text-phosphor">
-        {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop · ${aspect}` : ""}
+        {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop ${Math.round(crop.x*100)}%,${Math.round(crop.y*100)}% · ${aspect}` : ""}
       </div>
     </div>
   );
