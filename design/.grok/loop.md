@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T11:05Z — Export preview denser live measurement chips on focused crop edges: focusing any X/Y/W/H numeric field now draws a compact dual-glow phosphor plate (black fill, phosphor stroke + shadow, mono label) beside the solid emphasized edge showing the live percentage. Chip position clamps inside the preview canvas. Complements the existing edge brightening and denser bottom readout. CLR title notes the live chip. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with numeric entry or absolute set
+
+## Done
 - 2026-12-04T10:05Z — Export preview focused numeric crop fields + arrow nudge + edge emphasis: focusing any X/Y/W/H field brightens the matching crop edge (solid phosphor) and densifies the bottom readout with origin+size percentages (active dimension in white). ArrowUp/Down on a focused field nudges ±0.1% (Shift ±1%), respecting LOCK aspect. Enter still commits. CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

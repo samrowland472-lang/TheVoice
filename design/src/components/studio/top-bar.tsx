@@ -460,7 +460,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       const cw = crop.w * canvas.width;
       const ch = crop.h * canvas.height;
       ctx.strokeRect(cx, cy, cw, ch);
-      // Emphasize the active numeric dimension with a solid brighter edge
+      // Emphasize the active numeric dimension with a solid brighter edge + denser live value chip
       if (focusedField) {
         ctx.setLineDash([]);
         ctx.strokeStyle = "#3fc6ff";
@@ -480,7 +480,57 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           ctx.lineTo(cx + cw, cy + ch);
         }
         ctx.stroke();
+
+        // Denser phosphor value chip beside the active edge
+        const val = Math.round((crop as any)[focusedField] * 1000) / 10;
+        const label = `${val}`;
+        const fontSize = Math.max(7, 8 * dpr);
+        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        const metrics = ctx.measureText(label);
+        const padX = 3 * dpr;
+        const padY = 1.5 * dpr;
+        const chipW = metrics.width + padX * 2;
+        const chipH = fontSize + padY * 2;
+        let chipX = 0;
+        let chipY = 0;
+        const margin = 4 * dpr;
+        if (focusedField === "x") {
+          chipX = cx - chipW - margin;
+          chipY = cy + ch / 2 - chipH / 2;
+        } else if (focusedField === "y") {
+          chipX = cx + cw / 2 - chipW / 2;
+          chipY = cy - chipH - margin;
+        } else if (focusedField === "w") {
+          chipX = cx + cw + margin;
+          chipY = cy + ch / 2 - chipH / 2;
+        } else if (focusedField === "h") {
+          chipX = cx + cw / 2 - chipW / 2;
+          chipY = cy + ch + margin;
+        }
+        // Clamp inside canvas
+        chipX = Math.max(2, Math.min(canvas.width - chipW - 2, chipX));
+        chipY = Math.max(2, Math.min(canvas.height - chipH - 2, chipY));
+
+        // Dual-glow plate
+        ctx.save();
+        ctx.shadowColor = "rgba(63,198,255,0.7)";
+        ctx.shadowBlur = 6 * dpr;
+        ctx.fillStyle = "rgba(0,0,0,0.75)";
+        ctx.strokeStyle = "#3fc6ff";
+        ctx.lineWidth = 1 * dpr;
+        ctx.beginPath();
+        const r = 2 * dpr;
+        ctx.roundRect(chipX, chipY, chipW, chipH, r);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#3fc6ff";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        ctx.fillText(label, chipX + chipW / 2, chipY + chipH / 2);
+        ctx.restore();
       }
+
       ctx.restore();
     }
     if (isSel) {
@@ -699,7 +749,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits) · live phosphor chip on focused edge"
           >
             CLR
           </button>
