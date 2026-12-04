@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T10:05Z — Export preview focused numeric crop fields + arrow nudge + edge emphasis: focusing any X/Y/W/H field brightens the matching crop edge (solid phosphor) and densifies the bottom readout with origin+size percentages (active dimension in white). ArrowUp/Down on a focused field nudges ±0.1% (Shift ±1%), respecting LOCK aspect. Enter still commits. CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with numeric entry or absolute set
+
+## Done
 - 2026-12-04T09:03Z — Export preview aspect-aware numeric crop entry + Enter commit: with LOCK active, typing W or H in the absolute % fields scales the other dimension to preserve aspect (clamped inside the board). Enter blurs the field to commit focus. CLR chip title notes LOCK keeps aspect. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
