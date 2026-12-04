@@ -481,19 +481,26 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         }
         ctx.stroke();
 
-        // Denser phosphor value chip beside the active edge
+        // Denser phosphor value chip beside the active edge (% + absolute px)
         const val = Math.round((crop as any)[focusedField] * 1000) / 10;
-        const label = `${val}`;
-        const fontSize = Math.max(7, 8 * dpr);
+        const aw = previewDoc.artboard.width;
+        const ah = previewDoc.artboard.height;
+        let px = 0;
+        if (focusedField === "x") px = Math.round(crop.x * aw);
+        else if (focusedField === "y") px = Math.round(crop.y * ah);
+        else if (focusedField === "w") px = Math.round(crop.w * aw);
+        else if (focusedField === "h") px = Math.round(crop.h * ah);
+        const label = `${val}% · ${px}px`;
+        const fontSize = Math.max(6.5, 7.5 * dpr);
         ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
         const metrics = ctx.measureText(label);
-        const padX = 3 * dpr;
-        const padY = 1.5 * dpr;
+        const padX = 3.5 * dpr;
+        const padY = 1.8 * dpr;
         const chipW = metrics.width + padX * 2;
         const chipH = fontSize + padY * 2;
         let chipX = 0;
         let chipY = 0;
-        const margin = 4 * dpr;
+        const margin = 5 * dpr;
         if (focusedField === "x") {
           chipX = cx - chipW - margin;
           chipY = cy + ch / 2 - chipH / 2;
@@ -511,19 +518,26 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         chipX = Math.max(2, Math.min(canvas.width - chipW - 2, chipX));
         chipY = Math.max(2, Math.min(canvas.height - chipH - 2, chipY));
 
-        // Dual-glow plate
+        // Dual-glow plate (stronger outer ring + inner)
         ctx.save();
-        ctx.shadowColor = "rgba(63,198,255,0.7)";
-        ctx.shadowBlur = 6 * dpr;
-        ctx.fillStyle = "rgba(0,0,0,0.75)";
+        ctx.shadowColor = "rgba(63,198,255,0.85)";
+        ctx.shadowBlur = 8 * dpr;
+        ctx.fillStyle = "rgba(0,0,0,0.82)";
         ctx.strokeStyle = "#3fc6ff";
-        ctx.lineWidth = 1 * dpr;
+        ctx.lineWidth = 1.2 * dpr;
         ctx.beginPath();
-        const r = 2 * dpr;
+        const r = 2.2 * dpr;
         ctx.roundRect(chipX, chipY, chipW, chipH, r);
         ctx.fill();
         ctx.stroke();
+        // second softer outer glow ring
         ctx.shadowBlur = 0;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 2.8 * dpr;
+        ctx.beginPath();
+        ctx.roundRect(chipX - 1.4 * dpr, chipY - 1.4 * dpr, chipW + 2.8 * dpr, chipH + 2.8 * dpr, r + 1);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
         ctx.fillStyle = "#3fc6ff";
         ctx.textBaseline = "middle";
         ctx.textAlign = "center";
@@ -713,11 +727,17 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           if (!h) return null;
           const cx = crop.x + h.px * crop.w;
           const cy = crop.y + h.py * crop.h;
+          const aw = previewDoc.artboard.width;
+          const ah = previewDoc.artboard.height;
+          const wPct = Math.round(crop.w * 1000) / 10;
+          const hPct = Math.round(crop.h * 1000) / 10;
+          const wPx = Math.round(crop.w * aw);
+          const hPx = Math.round(crop.h * ah);
           const label = (focusedHandle === "w" || focusedHandle === "e" || focusedHandle.includes("w") || focusedHandle.includes("e"))
-            ? `W ${Math.round(crop.w * 1000) / 10}%`
-            : `H ${Math.round(crop.h * 1000) / 10}%`;
+            ? `W ${wPct}% · ${wPx}px`
+            : `H ${hPct}% · ${hPx}px`;
           const corner = focusedHandle.length === 2;
-          const full = corner ? `W${Math.round(crop.w*1000)/10} H${Math.round(crop.h*1000)/10}` : label;
+          const full = corner ? `W${wPct}%·${wPx} H${hPct}%·${hPx}` : label;
           return (
             <div
               className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-[3px] border border-phosphor bg-black/80 px-1 py-px font-mono text-[7px] leading-none text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.8)]"
@@ -749,7 +769,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits) · live phosphor chip on focused edge"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields (arrows ±0.1% Shift ±1% · LOCK keeps aspect · Enter commits) · live denser %·px phosphor chip on focused edge"
           >
             CLR
           </button>

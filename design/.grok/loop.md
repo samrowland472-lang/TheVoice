@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T12:04Z — Export preview denser %·px measurement chips: focused crop edge chips now show live percentage and absolute pixels (e.g. 42.5% · 320px) with stronger dual-glow rings. Nudge handle chips also denser with %·px. CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (live chips during handle drag or multi-edge)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with numeric entry or absolute set
+
+## Done
 - 2026-12-04T11:05Z — Export preview denser live measurement chips on focused crop edges: focusing any X/Y/W/H numeric field now draws a compact dual-glow phosphor plate (black fill, phosphor stroke + shadow, mono label) beside the solid emphasized edge showing the live percentage. Chip position clamps inside the preview canvas. Complements the existing edge brightening and denser bottom readout. CLR title notes the live chip. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
