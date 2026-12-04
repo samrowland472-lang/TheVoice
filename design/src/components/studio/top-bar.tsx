@@ -489,8 +489,8 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     }
   }, [previewDoc, isSel, scale, crop]);
 
-  // Keyboard clear (Esc / Delete / Backspace) and Alt+arrows nudge while export preview is open.
-  // Alt+arrows moves the frame; Alt+Shift+arrows or a focused/hovered handle + Alt+arrows adjusts the matching edge.
+  // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
+  // Focused handle + arrows edge-nudges (Shift for larger step). Alt+arrows translates the frame (or edge if hovered/Shift).
   // Tab cycles focus among the eight crop handles.
   useEffect(() => {
     if (!crop) return;
@@ -500,15 +500,15 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         setCrop(null);
         return;
       }
-      if (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      if ((e.altKey || focusedHandle) && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
         e.preventDefault();
         const step = e.shiftKey ? 0.05 : 0.01;
         let { x, y, w, h } = crop;
-        const edge = (focusedHandle || hoverHandle) && (e.shiftKey || true) ? (focusedHandle || hoverHandle) : null; // prefer focused, then hovered
-        // If no hover, Alt+Shift still does edge in arrow direction
-        const doEdge = Boolean(edge) || e.shiftKey;
+        // Focused handle always edge-nudges (arrows alone). Hover prefers edge. Alt without focus translates unless Shift.
+        const edge = focusedHandle || (hoverHandle && (e.altKey || e.shiftKey) ? hoverHandle : null);
+        const doEdge = Boolean(focusedHandle) || Boolean(edge) || e.shiftKey;
         if (doEdge) {
-          const target = edge || (e.key === "ArrowLeft" ? "w" : e.key === "ArrowRight" ? "e" : e.key === "ArrowUp" ? "n" : "s");
+          const target = edge || focusedHandle || (e.key === "ArrowLeft" ? "w" : e.key === "ArrowRight" ? "e" : e.key === "ArrowUp" ? "n" : "s");
           if (target === "w" || target === "nw" || target === "sw") {
             const nx = Math.max(0, x - step);
             const dw = x - nx;
@@ -526,7 +526,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             h = Math.min(1 - y, h + step);
           }
         } else {
-          // plain Alt+arrows: translate the frame
+          // plain Alt+arrows (no focus/hover): translate the frame
           if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - step));
           if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + step));
           if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - step));
@@ -653,7 +653,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Alt+arrows move · Tab to cycle handles · focused/hover handle + Alt+arrows or Alt+Shift+arrows edge nudge"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge · Alt+arrows move frame"
           >
             CLR
           </button>
