@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-04T08:05Z — Export preview crop absolute numeric entry: when a crop frame is active, four phosphor number fields appear under the readout for X / Y / W / H percentages (0.1% steps). Typing sets absolute origin and size (clamped so frame stays inside the board); live dual-glow readout emphasizes on change. CLR chip title mentions the fields. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (more chip density or live during other transforms)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Aspect-aware numeric crop entry or keyboard commit of typed values
+
+## Done
 - 2026-12-04T06:07Z — Export preview keyboard crop fine control + live readout: Ctrl/Cmd+arrows nudges at 0.2% steps (Shift remains 5%). While a handle is focused and arrows are used, a phosphor chip appears beside the active handle showing live W/H %; the bottom readout emphasizes (brighter dual-glow) and shows origin + size to 0.1% precision. CLR chip title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

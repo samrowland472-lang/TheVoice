@@ -677,15 +677,96 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type absolute % in fields below"
           >
             CLR
           </button>
         )}
       </div>
       <div className={`rounded-[3px] border px-1 py-px font-mono text-[9px] leading-none tracking-wide ${liveNudge ? "border-phosphor bg-phosphor/15 text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.6)]" : "border-phosphor/50 bg-black/50 text-phosphor"}`}>
-        {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop ${Math.round(crop.x*1000)/10}%,${Math.round(crop.y*1000)/10}% · ${Math.round(crop.w*1000)/10}×${Math.round(crop.h*1000)/10}% · ${aspect}` : ""}
+        {outW}×{outH}{isSel ? ` · sel` : ""}{crop ? ` · crop` : ""}
       </div>
+      {crop && (
+        <div className="mt-0.5 flex flex-wrap items-center justify-center gap-1 font-mono text-[7px] leading-none text-phosphor">
+          <span className="text-ink-faint">X</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0}
+            max={100}
+            value={Math.round(crop.x * 1000) / 10}
+            onChange={(e) => {
+              const pct = Number(e.target.value);
+              if (!Number.isFinite(pct)) return;
+              const nx = Math.max(0, Math.min(1 - crop.w, pct / 100));
+              setCrop({ ...crop, x: nx });
+              setLiveNudge(true);
+              if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+              nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
+            }}
+            className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
+            aria-label="Crop X percent"
+          />
+          <span className="text-ink-faint">Y</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0}
+            max={100}
+            value={Math.round(crop.y * 1000) / 10}
+            onChange={(e) => {
+              const pct = Number(e.target.value);
+              if (!Number.isFinite(pct)) return;
+              const ny = Math.max(0, Math.min(1 - crop.h, pct / 100));
+              setCrop({ ...crop, y: ny });
+              setLiveNudge(true);
+              if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+              nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
+            }}
+            className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
+            aria-label="Crop Y percent"
+          />
+          <span className="text-ink-faint">W</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0.1}
+            max={100}
+            value={Math.round(crop.w * 1000) / 10}
+            onChange={(e) => {
+              const pct = Number(e.target.value);
+              if (!Number.isFinite(pct)) return;
+              const nw = Math.max(0.01, Math.min(1 - crop.x, pct / 100));
+              setCrop({ ...crop, w: nw });
+              setLiveNudge(true);
+              if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+              nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
+            }}
+            className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
+            aria-label="Crop W percent"
+          />
+          <span className="text-ink-faint">H</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0.1}
+            max={100}
+            value={Math.round(crop.h * 1000) / 10}
+            onChange={(e) => {
+              const pct = Number(e.target.value);
+              if (!Number.isFinite(pct)) return;
+              const nh = Math.max(0.01, Math.min(1 - crop.y, pct / 100));
+              setCrop({ ...crop, h: nh });
+              setLiveNudge(true);
+              if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+              nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
+            }}
+            className="w-9 rounded-[2px] border border-phosphor/40 bg-black/60 px-0.5 py-px text-center text-phosphor outline-none focus:border-phosphor focus:shadow-[0_0_4px_rgba(63,198,255,0.6)]"
+            aria-label="Crop H percent"
+          />
+          <span className="text-ink-faint">%</span>
+        </div>
+      )}
     </div>
   );
 }
