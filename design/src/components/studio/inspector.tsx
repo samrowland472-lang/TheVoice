@@ -298,7 +298,7 @@ export function Inspector() {
           {node && (
             <>
               <Section title="Transform">
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1">
                   <Field label="X"><NumField className="field w-full text-[8px] font-mono" value={node.x} onCommit={(v) => updateNodes([node.id], { x: v })} aria-label="x" /></Field>
                   <Field label="Y"><NumField className="field w-full text-[8px] font-mono" value={node.y} onCommit={(v) => updateNodes([node.id], { y: v })} aria-label="y" /></Field>
                   <Field label="W"><NumField className="field w-full text-[8px] font-mono" value={node.w} onCommit={(v) => { updateNodes([node.id], { w: Math.max(1, v) }); useDesign.getState().setSizeScrubId(null); }} onFocus={() => useDesign.getState().setSizeScrubId(node.id)} aria-label="w" /></Field>

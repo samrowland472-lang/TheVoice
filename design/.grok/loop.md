@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T11:05Z — Single-node primary Transform rows densified: X/Y/W/H grid gap reduced from gap-2 to gap-1 for tighter parity with mixed/multi secondary density (h-5 / text-[7px] style). Labels and fields remain compact mono. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+- Further densify Appearance primary rows (opacity/blend) if needed
+
+## Done
 - 2026-12-05T09:04Z — Export preview: keyboard shortcut P toggles absolute PX / percent mode while the preview is active (ignored when typing in a numeric field). Matches the field toggle and double-click on edge chips. Tooltips, CLR title, and the %/PX button now mention the P key. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
