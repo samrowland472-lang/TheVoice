@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T08:05Z — Export preview edge chips: double-click any of the four always-on %·px / px·% plates toggles absolute PX mode live (same as the field toggle). Subtle ring cue on plates while in PX mode. Tooltips and CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: keyboard shortcut for PX/% toggle while export preview focused
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T07:10Z — Export preview edge chips polish: smooth CSS transition (duration-200) on brighten/scale for hover/focus/drag, slightly stronger active glow, and refined inactive hover intermediate state. Individual chip tooltips clarified. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

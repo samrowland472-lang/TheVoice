@@ -659,7 +659,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                 key={field}
                 type="button"
                 tabIndex={0}
-                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_12px_rgba(63,198,255,0.95)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80 hover:border-phosphor/80 hover:bg-black/75"}`}
+                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_12px_rgba(63,198,255,0.95)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80 hover:border-phosphor/80 hover:bg-black/75"} ${absMode ? "ring-1 ring-phosphor/40" : ""}`}
                 style={style}
                 onFocus={() => setFocusedField(field)}
                 onBlur={() => setFocusedField((f) => (f === field ? null : f))}
@@ -668,6 +668,11 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                 onClick={() => {
                   setFocusedField(field);
                   fieldRefs.current[field]?.focus();
+                }}
+                onDoubleClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setAbsMode((v) => !v);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -703,7 +708,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                     nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
                   }
                 }}
-                title={`Focus ${field.toUpperCase()} field · ${label} · hover/focus brightens · Tab cycle · Enter focuses field · arrows nudge`}
+                title={`Focus ${field.toUpperCase()} field · ${label} · hover/focus brightens · Tab cycle · Enter focuses field · arrows nudge · double-click toggles % / PX`}
                 aria-label={`Crop ${field} measurement`}
               >
                 {label}
@@ -820,7 +825,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab or hover edge chips to focus/brighten the matching field (mode-mirrored %·px or px·%; brighter on focus/drag/hover)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab or hover edge chips to focus/brighten the matching field (mode-mirrored %·px or px·%; brighter on focus/drag/hover) · double-click edge chip toggles % / PX"
           >
             CLR
           </button>
