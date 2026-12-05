@@ -184,7 +184,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
         </button>
       </div>
       {!gradient && (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <div className="min-w-0 flex-1">
             <HexColorField
               dense
@@ -235,7 +235,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
       )}
       {gradient && (
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               className={cn(
@@ -261,7 +261,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             <div className="flex flex-col gap-1.5">
               <div className="grid grid-cols-2 gap-1">
                 <Field label="Centre X">
-                  <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                  <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
                       value={Math.round((fill.cx ?? 0.5) * 100)}
                       min={0}
@@ -285,7 +285,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                   </div>
                 </Field>
                 <Field label="Centre Y">
-                  <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                  <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
                       value={Math.round((fill.cy ?? 0.5) * 100)}
                       min={0}
@@ -311,7 +311,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
               </div>
               <div className="grid grid-cols-2 gap-1">
                 <Field label="Focal X">
-                  <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                  <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
                       value={Math.round((fill.fx ?? fill.cx ?? 0.5) * 100)}
                       min={0}
@@ -335,7 +335,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                   </div>
                 </Field>
                 <Field label="Focal Y">
-                  <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                  <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
                       value={Math.round((fill.fy ?? fill.cy ?? 0.5) * 100)}
                       min={0}
@@ -363,7 +363,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                 <div className="flex items-center gap-2" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <input
                     type="range"
-                    className="range-phosphor min-w-0 flex-1"
+                    className="range-phosphor h-1 min-w-0 flex-1"
                     min={0}
                     max={95}
                     value={Math.round((fill.r0 ?? 0) * 100)}
@@ -403,10 +403,10 @@ export function FillEditor({ node }: { node: DesignNode }) {
           {fill.type !== "radial" && (
             <>
             <Field label="Angle">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5">
                 <input
                   type="range"
-                  className="range-phosphor min-w-0 flex-1"
+                  className="range-phosphor h-1 min-w-0 flex-1"
                   min={0}
                   max={360}
                   value={fill.angle}
@@ -445,10 +445,10 @@ export function FillEditor({ node }: { node: DesignNode }) {
               </div>
             </Field>
             <Field label="Length">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5">
                 <input
                   type="range"
-                  className="range-phosphor min-w-0 flex-1"
+                  className="range-phosphor h-1 min-w-0 flex-1"
                   min={20}
                   max={300}
                   value={Math.round((fill.llen ?? 1) * 100)}
@@ -482,7 +482,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             </Field>
             <div className="grid grid-cols-2 gap-1">
               <Field label="Offset X">
-                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("offset")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("offset")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <NumField
                     value={Math.round((fill.lox ?? 0.5) * 100)}
                     min={0}
@@ -503,7 +503,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                 </div>
               </Field>
               <Field label="Offset Y">
-                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("offset")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("offset")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <NumField
                     value={Math.round((fill.loy ?? 0.5) * 100)}
                     min={0}
@@ -835,7 +835,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       <div className="mt-2 flex items-center justify-between">
         <span className="text-[8px] text-ink-dim">Stroke</span>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-0.5">
         <div className="min-w-0 flex-1">
           <HexColorField
             dense
@@ -959,7 +959,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label={`Dash ${Math.round(dash)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className="range-phosphor h-1 min-w-0 flex-1"
@@ -983,7 +983,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashScrubId(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono"
             value={dash}
             min={0}
             max={96}
@@ -1064,7 +1064,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label={`Offset ${Math.round(offset)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className="range-phosphor h-1 min-w-0 flex-1"
@@ -1088,7 +1088,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashOffsetScrubId(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono"
             value={offset}
             min={-96}
             max={96}
@@ -1132,7 +1132,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
 
       <Field label="Cap">
         <select
-          className="field"
+          className="field text-[7px] h-5"
           value={cap}
           aria-label="stroke line cap"
           onChange={(e) => {
@@ -1189,7 +1189,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
 
       <Field label="Join">
         <select
-          className="field"
+          className="field text-[7px] h-5"
           value={join}
           aria-label="stroke line join"
           onChange={(e) => {
@@ -1246,10 +1246,10 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
 
       {join === "miter" && (
         <Field label={`Miter ${Math.round(miter)}`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <input
               type="range"
-              className="range-phosphor min-w-0 flex-1"
+              className="range-phosphor h-1 min-w-0 flex-1"
               min={1}
               max={20}
               step={0.5}
@@ -1270,7 +1270,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               onLostPointerCapture={() => useDesign.getState().setMiterLimitScrubId(null)}
             />
             <NumField
-              className="field w-16 font-mono"
+              className="field w-9 text-[7px] font-mono"
               value={miter}
               min={1}
               max={32}
@@ -1450,7 +1450,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 : "Shadow \u00b7 drop"
               : "Shadow off"}
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           {(sh || mixedOn) && (
             <span
               aria-hidden="true"
@@ -1484,7 +1484,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
             />
           </Field>
           <Field label={mixedBlur ? "Blur \u00b7 mixed" : `Blur ${ghost.blur}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className={cn("range-phosphor h-1 min-w-0 flex-1", mixedBlur && "opacity-70")}
@@ -1512,7 +1512,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 }}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={mixedBlur ? 0 : ghost.blur}
                 mixed={mixedBlur}
                 min={0}
@@ -1523,7 +1523,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
             </div>
           </Field>
           <Field label={mixedOx ? "X \u00b7 mixed" : `X ${ghost.ox}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOx && "opacity-70")}
@@ -1541,7 +1541,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 onLostPointerCapture={() => useDesign.getState().setShadowOxScrubId(null)}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={mixedOx ? 0 : ghost.ox}
                 mixed={mixedOx}
                 min={-40}
@@ -1552,7 +1552,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
             </div>
           </Field>
           <Field label={mixedOy ? "Y \u00b7 mixed" : `Y ${ghost.oy}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOy && "opacity-70")}
@@ -1570,7 +1570,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 onLostPointerCapture={() => useDesign.getState().setShadowOyScrubId(null)}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={mixedOy ? 0 : ghost.oy}
                 mixed={mixedOy}
                 min={-40}
@@ -1581,7 +1581,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
             </div>
           </Field>
           <Field label={mixedSpread ? "Spread \u00b7 mixed" : `Spread ${spread}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className={cn("range-phosphor h-1 min-w-0 flex-1", mixedSpread && "opacity-70")}
@@ -1599,7 +1599,7 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 onLostPointerCapture={() => useDesign.getState().setShadowSpreadScrubId(null)}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={mixedSpread ? 0 : spread}
                 mixed={mixedSpread}
                 min={0}

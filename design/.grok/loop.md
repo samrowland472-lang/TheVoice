@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T21:05Z — Stroke secondary densified: Dash, Offset, and Miter NumFields now compact w-9 text-[7px] with gap-0.5 ranges (h-1); Cap/Join selects text-[7px] h-5. Matches primary Stroke/Fill density parity. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Geometry secondary density polish if any remain
+- Export preview or type rhythm depth
+
+## Done
 - 2026-12-05T14:05Z — Gradient dimension rows densified: linear Angle/Length ranges + NumFields and Offset X/Y, plus radial Centre/Focal/Inner radius NumFields now use compact w-9 text-[7px] fields and gap-1 (from w-12 text-[11px] / gap-2). Matches Transform/Appearance/Fill primary density parity. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
