@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T12:05Z — Appearance primary rows densified: single-node Opacity + Blend and multi Shared Opacity + Blend now sit side-by-side in a 2-col grid (gap-1). Opacity range + percent field tighter (gap-0.5, text-[7px], w-9); Blend select text-[7px] w-full. Matches Transform densification parity. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+- Further densify Fill/Stroke primary rows if needed
+
+## Done
 - 2026-12-05T11:05Z — Single-node primary Transform rows densified: X/Y/W/H grid gap reduced from gap-2 to gap-1 for tighter parity with mixed/multi secondary density (h-5 / text-[7px] style). Labels and fields remain compact mono. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

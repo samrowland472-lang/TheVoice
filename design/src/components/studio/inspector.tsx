@@ -325,55 +325,57 @@ export function Inspector() {
               </Section>
 
               <Section title="Appearance">
-                <Field label={`Opacity ${Math.round(node.opacity * 100)}%`}>
-                  <div className="flex items-center gap-1">
-                    <input
-                      type="range"
-                      className="range-phosphor h-1 min-w-0 flex-1"
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={node.opacity}
-                      data-opacity-range="inspector"
-                      onChange={(e) => setOpacity(Number(e.target.value))}
-                      onPointerDown={() => setOpacityScrubId(node.id)}
-                      onPointerUp={() => {
-                        setOpacityScrubId(null);
-                        useDesign.getState().commit();
+                <div className="grid grid-cols-2 gap-1">
+                  <Field label={`Opacity ${Math.round(node.opacity * 100)}%`}>
+                    <div className="flex items-center gap-0.5">
+                      <input
+                        type="range"
+                        className="range-phosphor h-1 min-w-0 flex-1"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        value={node.opacity}
+                        data-opacity-range="inspector"
+                        onChange={(e) => setOpacity(Number(e.target.value))}
+                        onPointerDown={() => setOpacityScrubId(node.id)}
+                        onPointerUp={() => {
+                          setOpacityScrubId(null);
+                          useDesign.getState().commit();
+                        }}
+                        onPointerCancel={() => setOpacityScrubId(null)}
+                        onLostPointerCapture={() => setOpacityScrubId(null)}
+                      />
+                      <NumField
+                        className="field w-9 text-[7px] font-mono"
+                        value={Math.round(node.opacity * 100)}
+                        min={0}
+                        max={100}
+                        aria-label="opacity percent"
+                        onCommit={(n) => setOpacity(Math.max(0, Math.min(1, n / 100)))}
+                      />
+                    </div>
+                  </Field>
+                  <Field label="Blend">
+                    <select
+                      className="field h-5 text-[7px] w-full"
+                      value={node.blend}
+                      onChange={(e) => {
+                        const v = e.target.value as DesignNode["blend"];
+                        setBlend(v);
+                        useDesign.getState().setStrokeGhost({ blend: v });
+                        setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
                       }}
-                      onPointerCancel={() => setOpacityScrubId(null)}
-                      onLostPointerCapture={() => setOpacityScrubId(null)}
-                    />
-                    <NumField
-                      className="field w-10 text-[8px] font-mono"
-                      value={Math.round(node.opacity * 100)}
-                      min={0}
-                      max={100}
-                      aria-label="opacity percent"
-                      onCommit={(n) => setOpacity(Math.max(0, Math.min(1, n / 100)))}
-                    />
-                  </div>
-                </Field>
-                <Field label="Blend">
-                  <select
-                    className="field h-5 text-[8px]"
-                    value={node.blend}
-                    onChange={(e) => {
-                      const v = e.target.value as DesignNode["blend"];
-                      setBlend(v);
-                      useDesign.getState().setStrokeGhost({ blend: v });
-                      setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
-                    }}
-                    onMouseEnter={() => useDesign.getState().setStrokeGhost({ blend: node.blend })}
-                    onFocus={() => useDesign.getState().setStrokeGhost({ blend: node.blend })}
-                    onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
-                    onBlur={() => useDesign.getState().setStrokeGhost(null)}
-                  >
-                    {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
-                      <option key={b} value={b}>{b}</option>
-                    ))}
-                  </select>
-                </Field>
+                      onMouseEnter={() => useDesign.getState().setStrokeGhost({ blend: node.blend })}
+                      onFocus={() => useDesign.getState().setStrokeGhost({ blend: node.blend })}
+                      onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+                      onBlur={() => useDesign.getState().setStrokeGhost(null)}
+                    >
+                      {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
+                        <option key={b} value={b}>{b}</option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
                 <FillEditor node={node} />
                 <StrokeEditor node={node} />
               </Section>
@@ -436,65 +438,67 @@ export function Inspector() {
           {multi && (
             <>
               <Section title="Shared">
-                <Field label={mixedOpacity ? "Opacity · mixed" : `Opacity ${Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}%`}>
-                  <div className="flex items-center gap-1">
-                    <input
-                      type="range"
-                      className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOpacity && "opacity-70")}
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={mixedOpacity ? 1 : selectedNodes[0]?.opacity ?? 1}
-                      aria-label={mixedOpacity ? "opacity mixed" : "opacity"}
-                      data-opacity-range="inspector"
-                      onChange={(e) => setOpacity(Number(e.target.value))}
-                      onPointerDown={() => setOpacityScrubId(selectedNodes[0]?.id ?? null)}
-                      onPointerUp={() => {
-                        setOpacityScrubId(null);
-                        useDesign.getState().commit();
-                      }}
-                      onPointerCancel={() => setOpacityScrubId(null)}
-                      onLostPointerCapture={() => setOpacityScrubId(null)}
-                    />
-                    {!mixedOpacity && (
-                      <NumField
-                        className="field w-10 text-[8px] font-mono"
-                        value={Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}
+                <div className="grid grid-cols-2 gap-1">
+                  <Field label={mixedOpacity ? "Opacity · mixed" : `Opacity ${Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}%`}>
+                    <div className="flex items-center gap-0.5">
+                      <input
+                        type="range"
+                        className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOpacity && "opacity-70")}
                         min={0}
-                        max={100}
-                        aria-label="opacity percent"
-                        onCommit={(n) => setOpacity(Math.max(0, Math.min(1, n / 100)))}
+                        max={1}
+                        step={0.01}
+                        value={mixedOpacity ? 1 : selectedNodes[0]?.opacity ?? 1}
+                        aria-label={mixedOpacity ? "opacity mixed" : "opacity"}
+                        data-opacity-range="inspector"
+                        onChange={(e) => setOpacity(Number(e.target.value))}
+                        onPointerDown={() => setOpacityScrubId(selectedNodes[0]?.id ?? null)}
+                        onPointerUp={() => {
+                          setOpacityScrubId(null);
+                          useDesign.getState().commit();
+                        }}
+                        onPointerCancel={() => setOpacityScrubId(null)}
+                        onLostPointerCapture={() => setOpacityScrubId(null)}
                       />
-                    )}
-                  </div>
-                </Field>
-                <Field label={mixedBlend ? "Blend · mixed" : "Blend"}>
-                  <select
-                    className="field h-5 text-[8px]"
-                    value={mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over"}
-                    aria-label={mixedBlend ? "blend mixed" : "blend"}
-                    onChange={(e) => {
-                      const v = e.target.value as DesignNode["blend"];
-                      setBlend(v);
-                      useDesign.getState().setStrokeGhost({ blend: v });
-                      setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
-                    }}
-                    onMouseEnter={() => {
-                      const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
-                      useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
-                    }}
-                    onFocus={() => {
-                      const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
-                      useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
-                    }}
-                    onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
-                    onBlur={() => useDesign.getState().setStrokeGhost(null)}
-                  >
-                    {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
-                      <option key={b} value={b}>{b}</option>
-                    ))}
-                  </select>
-                </Field>
+                      {!mixedOpacity && (
+                        <NumField
+                          className="field w-9 text-[7px] font-mono"
+                          value={Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}
+                          min={0}
+                          max={100}
+                          aria-label="opacity percent"
+                          onCommit={(n) => setOpacity(Math.max(0, Math.min(1, n / 100)))}
+                        />
+                      )}
+                    </div>
+                  </Field>
+                  <Field label={mixedBlend ? "Blend · mixed" : "Blend"}>
+                    <select
+                      className="field h-5 text-[7px] w-full"
+                      value={mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over"}
+                      aria-label={mixedBlend ? "blend mixed" : "blend"}
+                      onChange={(e) => {
+                        const v = e.target.value as DesignNode["blend"];
+                        setBlend(v);
+                        useDesign.getState().setStrokeGhost({ blend: v });
+                        setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
+                      }}
+                      onMouseEnter={() => {
+                        const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
+                        useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
+                      }}
+                      onFocus={() => {
+                        const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
+                        useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
+                      }}
+                      onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+                      onBlur={() => useDesign.getState().setStrokeGhost(null)}
+                    >
+                      {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
+                        <option key={b} value={b}>{b}</option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
               </Section>
 
               {texts.length >= 2 && <MixedType nodes={texts} />}
