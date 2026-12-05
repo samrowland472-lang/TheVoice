@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T09:04Z — Export preview: keyboard shortcut P toggles absolute PX / percent mode while the preview is active (ignored when typing in a numeric field). Matches the field toggle and double-click on edge chips. Tooltips, CLR title, and the %/PX button now mention the P key. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T08:05Z — Export preview edge chips: double-click any of the four always-on %·px / px·% plates toggles absolute PX mode live (same as the field toggle). Subtle ring cue on plates while in PX mode. Tooltips and CLR title updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

@@ -547,6 +547,14 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         setCrop(null);
         return;
       }
+      // Keyboard shortcut: P toggles absolute PX / percent mode while export preview is active (not typing in a field).
+      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+        const target = e.target as HTMLElement | null;
+        if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+        e.preventDefault();
+        setAbsMode((v) => !v);
+        return;
+      }
       if ((e.altKey || focusedHandle) && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
         e.preventDefault();
         let stepX = 0.01;
@@ -708,7 +716,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                     nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
                   }
                 }}
-                title={`Focus ${field.toUpperCase()} field · ${label} · hover/focus brightens · Tab cycle · Enter focuses field · arrows nudge · double-click toggles % / PX`}
+                title={`Focus ${field.toUpperCase()} field · ${label} · hover/focus brightens · Tab cycle · Enter focuses field · arrows nudge · double-click or P toggles % / PX`}
                 aria-label={`Crop ${field} measurement`}
               >
                 {label}
@@ -825,7 +833,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab or hover edge chips to focus/brighten the matching field (mode-mirrored %·px or px·%; brighter on focus/drag/hover) · double-click edge chip toggles % / PX"
+            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · P key or double-click edge chip · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab or hover edge chips to focus/brighten the matching field (mode-mirrored %·px or px·%; brighter on focus/drag/hover) · double-click edge chip or P toggles % / PX"
           >
             CLR
           </button>
@@ -1026,7 +1034,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className={`rounded-[2px] border px-0.5 py-px font-mono text-[7px] leading-none ${absMode ? "border-phosphor bg-phosphor/20 text-phosphor" : "border-phosphor/40 bg-black/70 text-ink-faint"}`}
             onClick={() => setAbsMode((v) => !v)}
-            title={absMode ? "Switch to percent" : "Switch to absolute pixels"}
+            title={absMode ? "Switch to percent (P)" : "Switch to absolute pixels (P)"}
             aria-pressed={absMode}
           >
             {absMode ? "PX" : "%"}
