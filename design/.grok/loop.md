@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T01:03Z — Export preview always-on denser %·px measurement chips for all four crop edges: every active crop draws dual-tone phosphor plates (percentage · absolute pixels) beside X/Y/W/H. Focused numeric field or currently dragged handle gets brighter stroke, larger plate, and stronger dual-glow; inactive edges stay quieter. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on
+
+## Done
 - 2026-12-05T00:18Z — Export preview keyboard crop nudge respects absolute PX mode: when PX/% toggle is on, focused-handle or Alt+arrow nudges use 1px (Shift 10px, Ctrl/Cmd 0.2px) converted axis-aware to artboard fractions instead of fixed percentages. % mode unchanged (1%/5%/0.2%). CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
