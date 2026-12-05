@@ -178,15 +178,16 @@ export function FillEditor({ node }: { node: DesignNode }) {
   return (
     <>
       <div className="flex items-center justify-between">
-        <span className="text-[11px] text-ink-dim">Fill</span>
-        <button type="button" className="text-[10px] text-phosphor" onClick={toggle}>
+        <span className="text-[8px] text-ink-dim">Fill</span>
+        <button type="button" className="text-[8px] text-phosphor" onClick={toggle}>
           {gradient ? "Solid" : "Gradient"}
         </button>
       </div>
       {!gradient && (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <div className="min-w-0 flex-1">
             <HexColorField
+              dense
               label="Fill"
               value={typeof fill === "string" && fill !== "transparent" ? fill : "#d9f5e3"}
               onChange={(hex) => {
@@ -201,7 +202,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             value={Math.round(node.opacity * 100)}
             min={0}
             max={100}
-            className="field w-12 font-mono text-[11px] text-right"
+            className="field w-9 font-mono text-[7px] text-right"
             aria-label="Fill opacity percent"
             onDraft={(n) => {
               if (n == null || !Number.isFinite(n)) return;
@@ -213,7 +214,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
               updateNodes([node.id], { opacity: op }, true);
             }}
           />
-          <span className="shrink-0 text-[8px] text-ink-dim" aria-hidden="true">%</span>
+          <span className="shrink-0 text-[7px] text-ink-dim" aria-hidden="true">%</span>
         </div>
       )}
       {!gradient && (
@@ -837,6 +838,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       <div className="flex items-center gap-1">
         <div className="min-w-0 flex-1">
           <HexColorField
+            dense
             label="Stroke"
             value={stroke === "transparent" || !stroke ? "#3fc6ff" : stroke}
             onChange={(hex) => {
@@ -851,7 +853,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
           value={Math.round(node.opacity * 100)}
           min={0}
           max={100}
-          className="field w-10 font-mono text-[8px] text-right"
+          className="field w-9 font-mono text-[7px] text-right"
           aria-label="Stroke opacity percent"
           onDraft={(n) => {
             if (n == null || !Number.isFinite(n)) return;
@@ -863,7 +865,15 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             updateNodes([node.id], { opacity: op }, true);
           }}
         />
-        <span className="shrink-0 text-[10px] text-ink-dim" aria-hidden="true">%</span>
+        <span className="shrink-0 text-[7px] text-ink-dim" aria-hidden="true">%</span>
+        <NumField
+          className="field w-9 text-[7px] font-mono"
+          value={width}
+          min={0}
+          aria-label="stroke width"
+          onCommit={(n) => updateNodes([node.id], { strokeWidth: n }, true)}
+        />
+        <span className="shrink-0 text-[7px] text-ink-dim" aria-hidden="true">w</span>
       </div>
       <BrandSwatches
         compact
@@ -879,16 +889,6 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
           updateNodes([node.id], { stroke: hex, strokeWidth: Math.max(width, 1) }, true);
         }}
       />
-      <div className="mt-1 flex items-center gap-1">
-        <span className="text-[8px] text-ink-dim">Width</span>
-        <NumField
-          className="field w-10 text-[8px] font-mono"
-          value={width}
-          min={0}
-          aria-label="stroke width"
-          onCommit={(n) => updateNodes([node.id], { strokeWidth: n }, true)}
-        />
-      </div>
       <div className="mt-1 flex flex-wrap gap-1" aria-label="stroke width presets">
         {[
           { id: 1, label: "Hair" },

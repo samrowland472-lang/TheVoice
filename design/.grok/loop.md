@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T13:05Z — Fill/Stroke primary rows densified: solid Fill color+opacity and Stroke color+opacity+width now use dense HexColorField (h-6/w-8, text-[10px]), tighter gap-1, compact NumFields (w-9 text-[7px]). Stroke width moved into the primary row with a small "w" cue. Headers tightened to text-[8px]. Matches Appearance densification parity. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+- Further densify gradient dimension rows or secondary stroke controls if needed
+
+## Done
 - 2026-12-05T12:05Z — Appearance primary rows densified: single-node Opacity + Blend and multi Shared Opacity + Blend now sit side-by-side in a 2-col grid (gap-1). Opacity range + percent field tighter (gap-0.5, text-[7px], w-9); Blend select text-[7px] w-full. Matches Transform densification parity. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
