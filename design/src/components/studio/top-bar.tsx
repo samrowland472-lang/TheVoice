@@ -534,8 +534,8 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle, absMode]);
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
-  // Focused handle + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
-  // Tab cycles focus among the eight crop handles. Live phosphor chip appears beside the active handle during nudge.
+  // Focused handle or edge chip + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
+  // Tab cycles focus among the eight crop handles and the four always-on edge chips. Live phosphor chip appears beside the active handle during nudge. Edge chips brighten when focused and Enter focuses the matching numeric field.
   useEffect(() => {
     if (!crop) return;
     const aw = Math.max(1, previewDoc.artboard.width);
@@ -656,13 +656,50 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
               <button
                 key={field}
                 type="button"
-                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80"}`}
+                tabIndex={0}
+                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80"}`}
                 style={style}
+                onFocus={() => setFocusedField(field)}
+                onBlur={() => setFocusedField((f) => (f === field ? null : f))}
                 onClick={() => {
                   setFocusedField(field);
                   fieldRefs.current[field]?.focus();
                 }}
-                title={`Focus ${field.toUpperCase()} field · ${label}`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    fieldRefs.current[field]?.focus();
+                    return;
+                  }
+                  if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const aw = Math.max(1, previewDoc.artboard.width);
+                    const ah = Math.max(1, previewDoc.artboard.height);
+                    const step = absMode
+                      ? ((e.ctrlKey || e.metaKey) ? 0.2 : e.shiftKey ? 10 : 1) / (field === "x" || field === "w" ? aw : ah)
+                      : ((e.ctrlKey || e.metaKey) ? 0.002 : e.shiftKey ? 0.05 : 0.01);
+                    let { x, y, w, h } = crop!;
+                    const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+                    if (field === "x") {
+                      const nx = Math.max(0, Math.min(1 - w, x + dir * step));
+                      setCrop({ ...crop!, x: nx });
+                    } else if (field === "y") {
+                      const ny = Math.max(0, Math.min(1 - h, y + dir * step));
+                      setCrop({ ...crop!, y: ny });
+                    } else if (field === "w") {
+                      const nw = Math.max(0.01, Math.min(1 - x, w + dir * step));
+                      setCrop({ ...crop!, w: nw });
+                    } else if (field === "h") {
+                      const nh = Math.max(0.01, Math.min(1 - y, h + dir * step));
+                      setCrop({ ...crop!, h: nh });
+                    }
+                    setLiveNudge(true);
+                    if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+                    nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
+                  }
+                }}
+                title={`Focus ${field.toUpperCase()} field · ${label} · Tab cycle · Enter focuses field · arrows nudge`}
                 aria-label={`Crop ${field} measurement`}
               >
                 {label}
@@ -779,7 +816,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click always-on edge chips to focus the matching field (mode-mirrored %·px or px·%; brighter on focus/drag)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab to edge chips to focus the matching field (mode-mirrored %·px or px·%; brighter on focus/drag)"
           >
             CLR
           </button>

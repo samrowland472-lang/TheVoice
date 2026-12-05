@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T05:05Z — Export preview edge chips now join the keyboard focus cycle: Tab reaches the four always-on %·px / px·% plates. Focused chip brightens (same dual-glow + scale as field/drag), Enter or Space focuses the matching X/Y/W/H numeric field, and arrow keys (with Shift/Ctrl steps, axis-aware PX or %) nudge that edge live. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T03:06Z — Export preview on-canvas crop measurement chips are now interactive DOM overlays: click any of the four always-on edge plates (%·px or px·% when PX mode) to focus the matching X/Y/W/H numeric field. Active (focused or dragged) plates stay brighter with stronger glow and slight scale; inactive stay quieter. Canvas still draws the crop frame and active edge strokes. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
