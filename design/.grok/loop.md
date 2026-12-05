@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T00:18Z — Export preview keyboard crop nudge respects absolute PX mode: when PX/% toggle is on, focused-handle or Alt+arrow nudges use 1px (Shift 10px, Ctrl/Cmd 0.2px) converted axis-aware to artboard fractions instead of fixed percentages. % mode unchanged (1%/5%/0.2%). CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further on-canvas measurement polish (live chips for all edges)
+- Polish any leftover single-node primary rows
+- Further sparse secondary controls or dialog density if any
+- Keyboard crop nudge with absolute px when PX mode is on (done)
+
+## Done
 - 2026-12-04T22:07Z — Export preview absolute px crop fields: toggle PX/% on the X/Y/W/H numeric row switches between percent and absolute artboard pixels. Inputs, arrow nudge (Shift ×10), aspect lock, and bottom readout all respect the mode. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

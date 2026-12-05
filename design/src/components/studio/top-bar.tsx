@@ -651,10 +651,12 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle]);
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
-  // Focused handle + arrows edge-nudges (Shift for 5%, Ctrl/Cmd for 0.2%). Alt+arrows translates the frame (or edge if hovered/Shift).
+  // Focused handle + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
   // Tab cycles focus among the eight crop handles. Live phosphor chip appears beside the active handle during nudge.
   useEffect(() => {
     if (!crop) return;
+    const aw = Math.max(1, previewDoc.artboard.width);
+    const ah = Math.max(1, previewDoc.artboard.height);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
@@ -663,7 +665,17 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       }
       if ((e.altKey || focusedHandle) && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
         e.preventDefault();
-        const step = (e.ctrlKey || e.metaKey) ? 0.002 : e.shiftKey ? 0.05 : 0.01;
+        let stepX = 0.01;
+        let stepY = 0.01;
+        if (absMode) {
+          const pxStep = (e.ctrlKey || e.metaKey) ? 0.2 : e.shiftKey ? 10 : 1;
+          stepX = pxStep / aw;
+          stepY = pxStep / ah;
+        } else {
+          const pctStep = (e.ctrlKey || e.metaKey) ? 0.002 : e.shiftKey ? 0.05 : 0.01;
+          stepX = pctStep;
+          stepY = pctStep;
+        }
         let { x, y, w, h } = crop;
         // Focused handle always edge-nudges (arrows alone). Hover prefers edge. Alt without focus translates unless Shift.
         const edge = focusedHandle || (hoverHandle && (e.altKey || e.shiftKey) ? hoverHandle : null);
@@ -671,27 +683,27 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         if (doEdge) {
           const target = edge || focusedHandle || (e.key === "ArrowLeft" ? "w" : e.key === "ArrowRight" ? "e" : e.key === "ArrowUp" ? "n" : "s");
           if (target === "w" || target === "nw" || target === "sw") {
-            const nx = Math.max(0, x - step);
+            const nx = Math.max(0, x - stepX);
             const dw = x - nx;
             w = Math.min(1 - nx, w + dw);
             x = nx;
           } else if (target === "e" || target === "ne" || target === "se") {
-            w = Math.min(1 - x, w + step);
+            w = Math.min(1 - x, w + stepX);
           }
           if (target === "n" || target === "nw" || target === "ne") {
-            const ny = Math.max(0, y - step);
+            const ny = Math.max(0, y - stepY);
             const dh = y - ny;
             h = Math.min(1 - ny, h + dh);
             y = ny;
           } else if (target === "s" || target === "sw" || target === "se") {
-            h = Math.min(1 - y, h + step);
+            h = Math.min(1 - y, h + stepY);
           }
         } else {
           // plain Alt+arrows (no focus/hover): translate the frame
-          if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - step));
-          if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + step));
-          if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - step));
-          if (e.key === "ArrowDown") y = Math.max(0, Math.min(1 - h, y + step));
+          if (e.key === "ArrowLeft") x = Math.max(0, Math.min(1 - w, x - stepX));
+          if (e.key === "ArrowRight") x = Math.max(0, Math.min(1 - w, x + stepX));
+          if (e.key === "ArrowUp") y = Math.max(0, Math.min(1 - h, y - stepY));
+          if (e.key === "ArrowDown") y = Math.max(0, Math.min(1 - h, y + stepY));
         }
         setCrop({ x, y, w, h });
         setLiveNudge(true);
@@ -701,7 +713,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [crop, setCrop, hoverHandle, focusedHandle]);
+  }, [crop, setCrop, hoverHandle, focusedHandle, absMode, previewDoc]);
 
   const baseW = crop ? Math.round(previewDoc.artboard.width * crop.w) : previewDoc.artboard.width;
   const baseH = crop ? Math.round(previewDoc.artboard.height * crop.h) : previewDoc.artboard.height;
@@ -847,7 +859,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (Shift 5% · Ctrl 0.2%) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · live denser %·px phosphor chips on focused edge or during handle drag"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · live denser %·px phosphor chips on focused edge or during handle drag"
           >
             CLR
           </button>
