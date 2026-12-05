@@ -509,7 +509,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         else if (field === "y") pxv = Math.round(crop.y * ah);
         else if (field === "w") pxv = Math.round(crop.w * aw);
         else if (field === "h") pxv = Math.round(crop.h * ah);
-        const label = `${val}% · ${pxv}px`;
+        const label = absMode ? `${pxv}px · ${val}%` : `${val}% · ${pxv}px`;
         const fontSize = Math.max(active ? 7 : 5.5, (active ? 7.5 : 6) * dpr);
         ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
         const metrics = ctx.measureText(label);
@@ -593,7 +593,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       ctx.stroke();
       ctx.restore();
     }
-  }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle]);
+  }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle, absMode]);
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
   // Focused handle + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
@@ -804,7 +804,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · always-on denser %·px chips on all four edges (stronger dual-glow on focused or dragged)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · always-on denser mode-mirrored chips on all four edges (%·px or px·% when PX; stronger dual-glow on focused or dragged)"
           >
             CLR
           </button>

@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T02:10Z — Export preview on-canvas crop chips mirror absolute PX mode: when the PX/% toggle is on, the four always-on edge plates show absolute pixels first (px · %), otherwise percent first (% · px). Active (focused field or dragged handle) plates keep the brighter stroke and stronger dual-glow. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T01:03Z — Export preview always-on denser %·px measurement chips for all four crop edges: every active crop draws dual-tone phosphor plates (percentage · absolute pixels) beside X/Y/W/H. Focused numeric field or currently dragged handle gets brighter stroke, larger plate, and stronger dual-glow; inactive edges stay quieter. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
