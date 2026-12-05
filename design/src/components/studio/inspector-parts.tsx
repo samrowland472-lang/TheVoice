@@ -235,7 +235,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
       )}
       {gradient && (
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <button
               type="button"
               className={cn(
@@ -259,7 +259,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
           </div>
           {fill.type === "radial" && (
             <div className="flex flex-col gap-1.5">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-1">
                 <Field label="Centre X">
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
@@ -267,7 +267,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       min={0}
                       max={100}
                       className={cn(
-                        "field w-12 font-mono text-[11px] text-right",
+                        "field w-9 font-mono text-[7px] text-right",
                         gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105",
                       )}
                       aria-label="Radial centre X percent"
@@ -291,7 +291,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       min={0}
                       max={100}
                       className={cn(
-                        "field w-12 font-mono text-[11px] text-right",
+                        "field w-9 font-mono text-[7px] text-right",
                         gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105",
                       )}
                       aria-label="Radial centre Y percent"
@@ -309,7 +309,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                   </div>
                 </Field>
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-1">
                 <Field label="Focal X">
                   <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("focal")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("focal")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <NumField
@@ -317,7 +317,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       min={0}
                       max={100}
                       className={cn(
-                        "field w-12 font-mono text-[11px] text-right",
+                        "field w-9 font-mono text-[7px] text-right",
                         gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105",
                       )}
                       aria-label="Radial focal X percent"
@@ -341,7 +341,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       min={0}
                       max={100}
                       className={cn(
-                        "field w-12 font-mono text-[11px] text-right",
+                        "field w-9 font-mono text-[7px] text-right",
                         gradientHoverKey === "focal" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105",
                       )}
                       aria-label="Radial focal Y percent"
@@ -381,7 +381,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                     min={0}
                     max={95}
                     className={cn(
-                      "field w-12 font-mono text-[11px] text-right",
+                      "field w-9 font-mono text-[7px] text-right",
                       gradientHoverKey === "r0" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105",
                     )}
                     aria-label="Radial inner radius percent"
@@ -403,7 +403,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
           {fill.type !== "radial" && (
             <>
             <Field label="Angle">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <input
                   type="range"
                   className="range-phosphor min-w-0 flex-1"
@@ -429,7 +429,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                   value={Math.round(fill.angle)}
                   min={0}
                   max={360}
-                  className="field w-12 font-mono text-[11px] text-right"
+                  className="field w-9 font-mono text-[7px] text-right"
                   aria-label="Gradient angle degrees"
                   onDraft={(n) => {
                     if (n == null || !Number.isFinite(n)) return;
@@ -445,7 +445,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
               </div>
             </Field>
             <Field label="Length">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <input
                   type="range"
                   className="range-phosphor min-w-0 flex-1"
@@ -465,7 +465,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                   value={Math.round((fill.llen ?? 1) * 100)}
                   min={20}
                   max={300}
-                  className="field w-12 font-mono text-[11px] text-right"
+                  className="field w-9 font-mono text-[7px] text-right"
                   aria-label="Linear gradient length percent"
                   onDraft={(n) => {
                     if (n == null || !Number.isFinite(n)) return;
@@ -480,14 +480,14 @@ export function FillEditor({ node }: { node: DesignNode }) {
                 <span className="shrink-0 text-[8px] text-ink-dim" aria-hidden="true">%</span>
               </div>
             </Field>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1">
               <Field label="Offset X">
                 <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("offset")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("offset")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <NumField
                     value={Math.round((fill.lox ?? 0.5) * 100)}
                     min={0}
                     max={100}
-                    className="field w-12 font-mono text-[11px] text-right"
+                    className="field w-9 font-mono text-[7px] text-right"
                     aria-label="Linear gradient offset X percent"
                     onDraft={(n) => {
                       if (n == null || !Number.isFinite(n)) return;
@@ -508,7 +508,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                     value={Math.round((fill.loy ?? 0.5) * 100)}
                     min={0}
                     max={100}
-                    className="field w-12 font-mono text-[11px] text-right"
+                    className="field w-9 font-mono text-[7px] text-right"
                     aria-label="Linear gradient offset Y percent"
                     onDraft={(n) => {
                       if (n == null || !Number.isFinite(n)) return;
@@ -1246,7 +1246,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
 
       {join === "miter" && (
         <Field label={`Miter ${Math.round(miter)}`}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <input
               type="range"
               className="range-phosphor min-w-0 flex-1"
