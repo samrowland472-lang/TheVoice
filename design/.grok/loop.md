@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T06:15Z — Export preview edge chips now brighten and scale on mouse hover (same dual-glow + scale as focus/drag). Hover sets the edge active so the plate reads as the live affordance; focus and drag unchanged. Tooltips updated to mention hover. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T05:05Z — Export preview edge chips now join the keyboard focus cycle: Tab reaches the four always-on %·px / px·% plates. Focused chip brightens (same dual-glow + scale as field/drag), Enter or Space focuses the matching X/Y/W/H numeric field, and arrow keys (with Shift/Ctrl steps, axis-aware PX or %) nudge that edge live. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

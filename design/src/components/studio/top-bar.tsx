@@ -423,6 +423,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   const [focusedHandle, setFocusedHandle] = useState<string | null>(null);
   const [liveNudge, setLiveNudge] = useState(false);
   const [focusedField, setFocusedField] = useState<"x" | "y" | "w" | "h" | null>(null);
+  const [hoveredEdge, setHoveredEdge] = useState<"x" | "y" | "w" | "h" | null>(null);
   const [draggingHandle, setDraggingHandle] = useState<string | null>(null);
   const [absMode, setAbsMode] = useState(false);
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -638,6 +639,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           const ah = Math.max(1, previewDoc.artboard.height);
           const activeEdges = new Set<"x" | "y" | "w" | "h">();
           if (focusedField) activeEdges.add(focusedField);
+          if (hoveredEdge) activeEdges.add(hoveredEdge);
           if (draggingHandle) {
             if (["w", "nw", "sw"].includes(draggingHandle)) activeEdges.add("x");
             if (["e", "ne", "se"].includes(draggingHandle)) activeEdges.add("w");
@@ -661,6 +663,8 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                 style={style}
                 onFocus={() => setFocusedField(field)}
                 onBlur={() => setFocusedField((f) => (f === field ? null : f))}
+                onMouseEnter={() => setHoveredEdge(field)}
+                onMouseLeave={() => setHoveredEdge(null)}
                 onClick={() => {
                   setFocusedField(field);
                   fieldRefs.current[field]?.focus();
@@ -699,7 +703,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                     nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
                   }
                 }}
-                title={`Focus ${field.toUpperCase()} field · ${label} · Tab cycle · Enter focuses field · arrows nudge`}
+                title={`Focus ${field.toUpperCase()} field · ${label} · hover brightens · Tab cycle · Enter focuses field · arrows nudge`}
                 aria-label={`Crop ${field} measurement`}
               >
                 {label}
@@ -816,7 +820,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab to edge chips to focus the matching field (mode-mirrored %·px or px·%; brighter on focus/drag)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab cycles handles + edge chips · arrows on focused handle or edge chip edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click or Tab or hover edge chips to focus/brighten the matching field (mode-mirrored %·px or px·%; brighter on focus/drag/hover)"
           >
             CLR
           </button>
