@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T03:06Z — Export preview on-canvas crop measurement chips are now interactive DOM overlays: click any of the four always-on edge plates (%·px or px·% when PX mode) to focus the matching X/Y/W/H numeric field. Active (focused or dragged) plates stay brighter with stronger glow and slight scale; inactive stay quieter. Canvas still draws the crop frame and active edge strokes. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: keyboard focus cycle that includes the edge chips
+- Live edge chips also during pure keyboard nudge (already covered by focused field)
+
+## Done
 - 2026-12-05T02:10Z — Export preview on-canvas crop chips mirror absolute PX mode: when the PX/% toggle is on, the four always-on edge plates show absolute pixels first (px · %), otherwise percent first (% · px). Active (focused field or dragged handle) plates keep the brighter stroke and stronger dual-glow. CLR tooltip updated. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

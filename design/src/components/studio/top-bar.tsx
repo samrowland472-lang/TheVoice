@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Crop, Download, Grid3x3, Maximize2, Minus, Plus, Redo2, Ruler, Save, Scan, Search, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -426,6 +426,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
   const [draggingHandle, setDraggingHandle] = useState<string | null>(null);
   const [absMode, setAbsMode] = useState(false);
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fieldRefs = useRef<Partial<Record<"x" | "y" | "w" | "h", HTMLInputElement | null>>>({});
   const previewDoc = selection.length > 0 ? cropSelectionDocument(doc, selection) ?? doc : doc;
   const isSel = selection.length > 0 && previewDoc !== doc;
   useEffect(() => {
@@ -498,69 +499,6 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           ctx.lineTo(cx + cw, cy + ch);
         }
         ctx.stroke();
-      }
-
-      const fields: Array<"x" | "y" | "w" | "h"> = ["x", "y", "w", "h"];
-      for (const field of fields) {
-        const active = activeEdges.has(field);
-        const val = Math.round((crop as any)[field] * 1000) / 10;
-        let pxv = 0;
-        if (field === "x") pxv = Math.round(crop.x * aw);
-        else if (field === "y") pxv = Math.round(crop.y * ah);
-        else if (field === "w") pxv = Math.round(crop.w * aw);
-        else if (field === "h") pxv = Math.round(crop.h * ah);
-        const label = absMode ? `${pxv}px · ${val}%` : `${val}% · ${pxv}px`;
-        const fontSize = Math.max(active ? 7 : 5.5, (active ? 7.5 : 6) * dpr);
-        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-        const metrics = ctx.measureText(label);
-        const padX = (active ? 3.5 : 2.4) * dpr;
-        const padY = (active ? 1.8 : 1.2) * dpr;
-        const chipW = metrics.width + padX * 2;
-        const chipH = fontSize + padY * 2;
-        let chipX = 0;
-        let chipY = 0;
-        const margin = (active ? 5 : 4) * dpr;
-        if (field === "x") {
-          chipX = cx - chipW - margin;
-          chipY = cy + ch / 2 - chipH / 2;
-        } else if (field === "y") {
-          chipX = cx + cw / 2 - chipW / 2;
-          chipY = cy - chipH - margin;
-        } else if (field === "w") {
-          chipX = cx + cw + margin;
-          chipY = cy + ch / 2 - chipH / 2;
-        } else if (field === "h") {
-          chipX = cx + cw / 2 - chipW / 2;
-          chipY = cy + ch + margin;
-        }
-        chipX = Math.max(2, Math.min(canvas.width - chipW - 2, chipX));
-        chipY = Math.max(2, Math.min(canvas.height - chipH - 2, chipY));
-
-        ctx.save();
-        ctx.shadowColor = active ? "rgba(63,198,255,0.9)" : "rgba(63,198,255,0.45)";
-        ctx.shadowBlur = (active ? 8 : 4) * dpr;
-        ctx.fillStyle = active ? "rgba(0,0,0,0.82)" : "rgba(0,0,0,0.62)";
-        ctx.strokeStyle = active ? "#3fc6ff" : "rgba(63,198,255,0.55)";
-        ctx.lineWidth = (active ? 1.2 : 0.8) * dpr;
-        ctx.beginPath();
-        const r = (active ? 2.2 : 1.6) * dpr;
-        ctx.roundRect(chipX, chipY, chipW, chipH, r);
-        ctx.fill();
-        ctx.stroke();
-        if (active) {
-          ctx.shadowBlur = 0;
-          ctx.globalAlpha = 0.45;
-          ctx.lineWidth = 2.8 * dpr;
-          ctx.beginPath();
-          ctx.roundRect(chipX - 1.4 * dpr, chipY - 1.4 * dpr, chipW + 2.8 * dpr, chipH + 2.8 * dpr, r + 1);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-        ctx.fillStyle = active ? "#3fc6ff" : "rgba(63,198,255,0.75)";
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "center";
-        ctx.fillText(label, chipX + chipW / 2, chipY + chipH / 2);
-        ctx.restore();
       }
 
       ctx.restore();
@@ -695,6 +633,43 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           onDoubleClick={() => crop && setCrop(null)}
           title={crop ? "Double-click to clear crop" : undefined}
         />
+        {crop && (() => {
+          const aw = Math.max(1, previewDoc.artboard.width);
+          const ah = Math.max(1, previewDoc.artboard.height);
+          const activeEdges = new Set<"x" | "y" | "w" | "h">();
+          if (focusedField) activeEdges.add(focusedField);
+          if (draggingHandle) {
+            if (["w", "nw", "sw"].includes(draggingHandle)) activeEdges.add("x");
+            if (["e", "ne", "se"].includes(draggingHandle)) activeEdges.add("w");
+            if (["n", "nw", "ne"].includes(draggingHandle)) activeEdges.add("y");
+            if (["s", "sw", "se"].includes(draggingHandle)) activeEdges.add("h");
+          }
+          const chips: Array<{ field: "x" | "y" | "w" | "h"; label: string; style: CSSProperties }> = [
+            { field: "x", label: absMode ? `${Math.round(crop.x * aw)}px · ${Math.round(crop.x * 1000) / 10}%` : `${Math.round(crop.x * 1000) / 10}% · ${Math.round(crop.x * aw)}px`, style: { left: `${crop.x * 100}%`, top: `${(crop.y + crop.h / 2) * 100}%`, transform: "translate(-100%, -50%)", marginLeft: "-4px" } },
+            { field: "y", label: absMode ? `${Math.round(crop.y * ah)}px · ${Math.round(crop.y * 1000) / 10}%` : `${Math.round(crop.y * 1000) / 10}% · ${Math.round(crop.y * ah)}px`, style: { left: `${(crop.x + crop.w / 2) * 100}%`, top: `${crop.y * 100}%`, transform: "translate(-50%, -100%)", marginTop: "-4px" } },
+            { field: "w", label: absMode ? `${Math.round(crop.w * aw)}px · ${Math.round(crop.w * 1000) / 10}%` : `${Math.round(crop.w * 1000) / 10}% · ${Math.round(crop.w * aw)}px`, style: { left: `${(crop.x + crop.w) * 100}%`, top: `${(crop.y + crop.h / 2) * 100}%`, transform: "translate(0%, -50%)", marginLeft: "4px" } },
+            { field: "h", label: absMode ? `${Math.round(crop.h * ah)}px · ${Math.round(crop.h * 1000) / 10}%` : `${Math.round(crop.h * 1000) / 10}% · ${Math.round(crop.h * ah)}px`, style: { left: `${(crop.x + crop.w / 2) * 100}%`, top: `${(crop.y + crop.h) * 100}%`, transform: "translate(-50%, 0%)", marginTop: "4px" } },
+          ];
+          return chips.map(({ field, label, style }) => {
+            const active = activeEdges.has(field);
+            return (
+              <button
+                key={field}
+                type="button"
+                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80"}`}
+                style={style}
+                onClick={() => {
+                  setFocusedField(field);
+                  fieldRefs.current[field]?.focus();
+                }}
+                title={`Focus ${field.toUpperCase()} field · ${label}`}
+                aria-label={`Crop ${field} measurement`}
+              >
+                {label}
+              </button>
+            );
+          });
+        })()}
         {handles.map(({ px, py, k, cursor }) => {
           const cx = crop ? crop.x + px * crop.w : px;
           const cy = crop ? crop.y + py * crop.h : py;
@@ -804,7 +779,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
             type="button"
             className="absolute -left-1 -bottom-1 rounded-[3px] border border-phosphor/60 bg-black/70 px-0.5 py-px font-mono text-[7px] leading-none text-phosphor"
             onClick={() => setCrop(null)}
-            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · always-on denser mode-mirrored chips on all four edges (%·px or px·% when PX; stronger dual-glow on focused or dragged)"
+            title="Clear crop frame (Esc / Del / double-click) · Tab to cycle handles · arrows on focused handle edge-nudge (%: Shift 5% Ctrl 0.2%; PX: 1px Shift 10px Ctrl 0.2px) · Alt+arrows move frame · type % or absolute px in fields (toggle PX/% · arrows ±0.1%/1px Shift ±1%/10px · LOCK keeps aspect · Enter commits) · click always-on edge chips to focus the matching field (mode-mirrored %·px or px·%; brighter on focus/drag)"
           >
             CLR
           </button>
@@ -891,6 +866,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         <div className="mt-0.5 flex flex-wrap items-center justify-center gap-1 font-mono text-[7px] leading-none text-phosphor">
           <span className="text-ink-faint">X</span>
           <input
+            ref={(el) => { fieldRefs.current.x = el; }}
             type="number"
             step={step}
             min={0}
@@ -918,6 +894,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           />
           <span className="text-ink-faint">Y</span>
           <input
+            ref={(el) => { fieldRefs.current.y = el; }}
             type="number"
             step={step}
             min={0}
@@ -945,6 +922,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           />
           <span className="text-ink-faint">W</span>
           <input
+            ref={(el) => { fieldRefs.current.w = el; }}
             type="number"
             step={step}
             min={absMode ? 1 : 0.1}
@@ -972,6 +950,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           />
           <span className="text-ink-faint">H</span>
           <input
+            ref={(el) => { fieldRefs.current.h = el; }}
             type="number"
             step={step}
             min={absMode ? 1 : 0.1}
