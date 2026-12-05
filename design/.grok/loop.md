@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-05T07:10Z — Export preview edge chips polish: smooth CSS transition (duration-200) on brighten/scale for hover/focus/drag, slightly stronger active glow, and refined inactive hover intermediate state. Individual chip tooltips clarified. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any
+- Polish any leftover single-node primary rows
+- Optional: live edge chips also during pure keyboard nudge (already covered by focused field)
+- On-canvas crop readout that mirrors absolute PX mode when the toggle is on (done)
+
+## Done
 - 2026-12-05T06:15Z — Export preview edge chips now brighten and scale on mouse hover (same dual-glow + scale as focus/drag). Hover sets the edge active so the plate reads as the live affordance; focus and drag unchanged. Tooltips updated to mention hover. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

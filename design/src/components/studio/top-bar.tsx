@@ -536,7 +536,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
   // Focused handle or edge chip + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
-  // Tab cycles focus among the eight crop handles and the four always-on edge chips. Live phosphor chip appears beside the active handle during nudge. Edge chips brighten when focused and Enter focuses the matching numeric field.
+  // Tab cycles focus among the eight crop handles and the four always-on edge chips. Live phosphor chip appears beside the active handle during nudge. Edge chips brighten + scale with smooth transition on focus, drag, or hover; Enter focuses the matching numeric field.
   useEffect(() => {
     if (!crop) return;
     const aw = Math.max(1, previewDoc.artboard.width);
@@ -659,7 +659,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                 key={field}
                 type="button"
                 tabIndex={0}
-                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80"}`}
+                className={`pointer-events-auto absolute z-20 rounded-[3px] border px-1 py-px font-mono text-[7px] leading-none shadow-[0_0_6px_rgba(63,198,255,0.6)] outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${active ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_12px_rgba(63,198,255,0.95)] scale-105" : "border-phosphor/55 bg-black/65 text-phosphor/80 hover:border-phosphor/80 hover:bg-black/75"}`}
                 style={style}
                 onFocus={() => setFocusedField(field)}
                 onBlur={() => setFocusedField((f) => (f === field ? null : f))}
@@ -703,7 +703,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
                     nudgeTimer.current = setTimeout(() => setLiveNudge(false), 900);
                   }
                 }}
-                title={`Focus ${field.toUpperCase()} field · ${label} · hover brightens · Tab cycle · Enter focuses field · arrows nudge`}
+                title={`Focus ${field.toUpperCase()} field · ${label} · hover/focus brightens · Tab cycle · Enter focuses field · arrows nudge`}
                 aria-label={`Crop ${field} measurement`}
               >
                 {label}
