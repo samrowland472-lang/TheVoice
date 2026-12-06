@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T12:05Z — Guide position and mixed-ink stroke width NumFields densified: guide position fields in the Guides list now use compact w-9 text-[7px] font-mono text-right (was flex-1). Mixed selection stroke width NumField also densified from w-16 to the same compact size. Matches secondary density parity of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Layers panel opacity edit field denser parity if needed
+
+## Done
 - 2026-12-06T10:03Z — Path stroke secondary densified: mixed-path-dash width, dash, offset, miter, sides, and head NumFields now use compact w-9 text-[7px] font-mono text-right with gap-0.5 ranges. Matches secondary density parity of other stroke controls. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

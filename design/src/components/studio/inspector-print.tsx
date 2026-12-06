@@ -470,7 +470,7 @@ export function InspectorPrint() {
               >
                 <GuideDragHandle guide={g} />
                 <NumField
-                  className="field min-w-0 flex-1 font-mono"
+                  className="field w-9 text-[7px] font-mono text-right"
                   value={g.pos}
                   aria-label={`${g.axis === "x" ? "vertical" : "horizontal"} guide`}
                   onCommit={(n) => {
