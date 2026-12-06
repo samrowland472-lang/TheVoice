@@ -592,7 +592,7 @@ export function LayersPanel() {
                         value={sizeDraft}
                         autoFocus
                         aria-label={`${n.name || n.kind} type size`}
-                        className="ml-1.5 inline-block h-5 w-10 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[9px] text-ink"
+                        className="ml-1.5 inline-block h-5 w-9 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[7px] text-right text-ink"
                         onClick={(e) => e.stopPropagation()}
                         onChange={(e) => setSizeDraft(e.target.value)}
                         onBlur={() => {
@@ -639,7 +639,7 @@ export function LayersPanel() {
                         value={trackDraft}
                         autoFocus
                         aria-label={`${n.name || n.kind} tracking`}
-                        className="ml-1.5 inline-block h-5 w-12 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[9px] text-ink"
+                        className="ml-1.5 inline-block h-5 w-9 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[7px] text-right text-ink"
                         onClick={(e) => e.stopPropagation()}
                         onChange={(e) => setTrackDraft(e.target.value)}
                         onBlur={() => {
@@ -686,7 +686,7 @@ export function LayersPanel() {
                         value={leadDraft}
                         autoFocus
                         aria-label={`${n.name || n.kind} leading`}
-                        className="ml-1.5 inline-block h-5 w-12 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[9px] text-ink"
+                        className="ml-1.5 inline-block h-5 w-9 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[7px] text-right text-ink"
                         onClick={(e) => e.stopPropagation()}
                         onChange={(e) => setLeadDraft(e.target.value)}
                         onBlur={() => {
@@ -733,7 +733,7 @@ export function LayersPanel() {
                         value={weightDraft}
                         autoFocus
                         aria-label={`${n.name || n.kind} weight`}
-                        className="ml-1.5 inline-block h-5 w-10 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[9px] text-ink"
+                        className="ml-1.5 inline-block h-5 w-9 rounded-[4px] border border-phosphor bg-surface px-1 font-mono text-[7px] text-right text-ink"
                         onClick={(e) => e.stopPropagation()}
                         onChange={(e) => setWeightDraft(e.target.value)}
                         onBlur={() => {
@@ -853,7 +853,7 @@ export function LayersPanel() {
                       value={opacityDraft}
                       autoFocus
                       aria-label={`${n.name || n.kind} opacity percent`}
-                      className="field h-6 w-12 px-1 font-mono text-[10px]"
+                      className="field h-5 w-9 px-1 font-mono text-[7px] text-right"
                       onChange={(e) => setOpacityDraft(e.target.value)}
                       onBlur={() => {
                         const pct = Math.max(0, Math.min(100, Number(opacityDraft) || 0));
@@ -874,7 +874,7 @@ export function LayersPanel() {
                   ) : (
                     <button
                       type="button"
-                      className="min-w-[2.5rem] rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor"
+                      className="min-w-[2.25rem] rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor"
                       title="Click to type opacity percent · Alt+0–9 tenths · Alt+Arrow 1% · Alt+Shift+0 full"
                       onClick={(e) => {
                         e.preventDefault();
@@ -1424,7 +1424,7 @@ function TypeQuickStrip() {
       {!collapsed && (
       <>
       <div className="mb-1.5 flex items-center gap-1">
-        <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Size</span>
+        <span className="w-8 shrink-0 font-mono text-[8px] text-ink-faint">Size</span>
         <input
           type="range"
           className="range-phosphor h-1 min-w-0 flex-1"
@@ -1457,7 +1457,7 @@ function TypeQuickStrip() {
           value={Math.round(size)}
           min={8}
           max={160}
-          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
+          className="h-5 w-9 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[7px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { fontSize: n } as Partial<DesignNode>);
             remember("size", n);
@@ -1466,7 +1466,7 @@ function TypeQuickStrip() {
         />
       </div>
       <div className="flex items-center gap-1">
-        <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Track</span>
+        <span className="w-8 shrink-0 font-mono text-[8px] text-ink-faint">Track</span>
         <input
           type="range"
           className="range-phosphor h-1 min-w-0 flex-1"
@@ -1499,7 +1499,7 @@ function TypeQuickStrip() {
           value={tracking}
           min={-8}
           max={40}
-          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
+          className="h-5 w-9 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[7px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { letterSpacing: n } as Partial<DesignNode>);
             remember("track", n);
@@ -1508,7 +1508,7 @@ function TypeQuickStrip() {
         />
       </div>
       <div className="mt-1.5 flex items-center gap-1">
-        <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Lead</span>
+        <span className="w-8 shrink-0 font-mono text-[8px] text-ink-faint">Lead</span>
         <input
           type="range"
           className="range-phosphor h-1 min-w-0 flex-1"
@@ -1541,7 +1541,7 @@ function TypeQuickStrip() {
           value={Number(leading.toFixed(2))}
           min={0.7}
           max={2}
-          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
+          className="h-5 w-9 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[7px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { lineHeight: n } as Partial<DesignNode>);
             remember("lead", n);
@@ -1550,7 +1550,7 @@ function TypeQuickStrip() {
         />
       </div>
       <div className="mt-1.5 flex items-center gap-1">
-        <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Weight</span>
+        <span className="w-8 shrink-0 font-mono text-[8px] text-ink-faint">Weight</span>
         <input
           type="range"
           className="range-phosphor h-1 min-w-0 flex-1"
@@ -1583,7 +1583,7 @@ function TypeQuickStrip() {
           value={Math.round(weight)}
           min={100}
           max={900}
-          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
+          className="h-5 w-9 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[7px] text-right text-ink"
           onCommit={(n) => {
             updateNodes(ids, { fontWeight: n } as Partial<DesignNode>);
             remember("weight", n);
@@ -1592,9 +1592,9 @@ function TypeQuickStrip() {
         />
       </div>
       <div className="mt-1.5 flex items-center gap-1">
-        <span className="w-10 shrink-0 font-mono text-[9px] text-ink-faint">Family</span>
+        <span className="w-8 shrink-0 font-mono text-[8px] text-ink-faint">Family</span>
         <select
-          className="h-6 min-w-0 flex-1 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[10px] text-ink"
+          className="h-5 min-w-0 flex-1 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-ink"
           value={family}
           aria-label="Type family"
           onChange={(e) => {
@@ -1663,7 +1663,7 @@ function OpacityQuickStrip() {
           value={Math.round(value * 100)}
           min={0}
           max={100}
-          className="h-5 w-10 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[8px] text-right text-ink"
+          className="h-5 w-9 shrink-0 rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[7px] text-right text-ink"
           onCommit={(pct) => {
             const opacity = Math.max(0, Math.min(1, pct / 100));
             updateNodes(selection, { opacity });
@@ -1673,7 +1673,7 @@ function OpacityQuickStrip() {
         <span className="shrink-0 font-mono text-[9px] text-ink-faint">%</span>
         <button
           type="button"
-          className="h-6 shrink-0 rounded-[6px] border border-border px-1.5 font-mono text-[9px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
+          className="h-5 shrink-0 rounded-[6px] border border-border px-1 font-mono text-[7px] tracking-wide text-ink-dim hover:border-phosphor hover:text-ink"
           title="Set opacity to 100% · Alt+Shift+0 · Alt+Arrow 1% steps"
           onClick={() => {
             updateNodes(selection, { opacity: 1 });
