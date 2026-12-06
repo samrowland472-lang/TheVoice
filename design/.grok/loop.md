@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T06:05Z — Export scale densified: the export dialog scale range now pairs with a compact w-9 text-[7px] NumField (gap-0.5). Typing a scale (1–4) commits immediately. Matches secondary density parity of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Bleed edge NumFields denser parity if needed
+
+## Done
 - 2026-12-06T05:05Z — Type primary densified: single-node Size/Weight/Tracking/Leading and Optical/Width axes, mixed Type size/weight/tracking/leading, mixed axes, and density-factor NumField now pair ranges with compact w-9 text-[7px] fields (gap-0.5). Matches Geometry/Scale/Stroke/Image secondary density parity. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

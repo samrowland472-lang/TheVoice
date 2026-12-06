@@ -18,6 +18,7 @@ import type { DesignDocument, ProjectMeta } from "@/lib/design/types";
 import { markStayOnHub } from "@/lib/design/persist";
 import { useDesign } from "@/lib/design/store";
 import { Button } from "@/components/ui/button";
+import { NumField } from "./num-field";
 
 function svgGroupExportNote(nodes: { kind: string; opacity: number; blend: string; visible: boolean; rotation?: number }[]) {
   const groups = nodes.filter((n) => n.kind === "group");
@@ -286,7 +287,7 @@ export function TopBar() {
                 {doc.artboard.width}×{doc.artboard.height} @ {scale}×
               </div>
             </div>
-            <div className="mb-1 flex items-center gap-1.5">
+            <div className="mb-1 flex items-center gap-0.5">
               <input
                 type="range"
                 min={1}
@@ -295,9 +296,16 @@ export function TopBar() {
                 value={scale}
                 onChange={(e) => setScale(Number(e.target.value))}
                 aria-label="Export scale"
-                className="range-phosphor h-1.5 flex-1" data-fill-range style={{ ["--fill-percent" as any]: String((scale - 1) / 3) }}
+                className="range-phosphor h-1 flex-1" data-fill-range style={{ ["--fill-percent" as any]: String((scale - 1) / 3) }}
               />
-              <span className="w-6 shrink-0 text-right font-mono text-[9px] text-phosphor">{scale}×</span>
+              <NumField
+                value={scale}
+                min={1}
+                max={4}
+                onCommit={(n) => setScale(Math.max(1, Math.min(4, Math.round(n))))}
+                className="field w-9 text-[7px] font-mono"
+                aria-label="Export scale"
+              />
             </div>
             <ExportPreview doc={doc} scale={scale} selection={selection} crop={crop} setCrop={setCrop} />
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("png")}>
