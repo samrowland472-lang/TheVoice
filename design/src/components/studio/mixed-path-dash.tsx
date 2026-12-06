@@ -242,7 +242,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         values onto the rest of the pick.
       </p>
       <Field label={mixedWidth ? "Width · mixed" : `Width ${Math.round(width)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixedWidth && "opacity-70")}
@@ -266,7 +266,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeWidthScrubId(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono text-right"
             value={width}
             mixed={mixedWidth}
             min={0}
@@ -340,7 +340,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         })}
       </div>
       <Field label={mixed ? "Dash · mixed" : `Dash ${Math.round(value)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixed && "opacity-70")}
@@ -364,7 +364,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onLostPointerCapture={() => useDesign.getState().setStrokeDashScrubId(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono text-right"
             value={value}
             mixed={mixed}
             min={0}
@@ -463,7 +463,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       <Field label={mixedOffset ? "Offset · mixed" : `Offset ${Math.round(offset)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixedOffset && "opacity-70")}
@@ -491,7 +491,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             onBlur={() => useDesign.getState().setPathDashHoverKey(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono text-right"
             value={offset}
             mixed={mixedOffset}
             min={-96}
@@ -744,7 +744,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       )}
       {(mixedJoin || join === "miter") && (
         <Field label={mixedMiter ? "Miter · mixed" : `Miter ${Math.round(miter)}`}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-0.5">
             <input
               type="range"
               className={cn("range-phosphor min-w-0 flex-1", mixedMiter && "opacity-70")}
@@ -772,7 +772,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               onLostPointerCapture={() => useDesign.getState().setMiterLimitScrubId(null)}
             />
             <NumField
-              className="field w-16 font-mono"
+              className="field w-9 text-[7px] font-mono text-right"
               value={miter}
               mixed={mixedMiter}
               min={1}
@@ -843,7 +843,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       )}
       {polygons.length > 0 && (
         <Field label={mixedSides ? "Sides · mixed" : `Sides ${sidesValue}`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <input
               type="range"
               className={cn("range-phosphor h-1 min-w-0 flex-1", mixedSides && "opacity-70")}
@@ -871,7 +871,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               onLostPointerCapture={() => useDesign.getState().setSidesScrubId(null)}
             />
             <NumField
-              className="field w-10 text-[8px] font-mono"
+              className="field w-9 text-[7px] font-mono text-right"
               value={sidesValue}
               mixed={mixedSides}
               min={3}
@@ -904,7 +904,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       )}
       {arrows.length > 0 && (
         <Field label={mixedHead ? "Head · mixed" : `Head ${Math.round(headValue * 100)}%`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <input
               type="range"
               className={cn("range-phosphor h-1 min-w-0 flex-1", mixedHead && "opacity-70")}
@@ -932,7 +932,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               onLostPointerCapture={() => useDesign.getState().setHeadScaleScrubId(null)}
             />
             <NumField
-              className="field w-10 text-[8px] font-mono"
+              className="field w-9 text-[7px] font-mono text-right"
               value={Math.round(headValue * 100)}
               mixed={mixedHead}
               min={20}

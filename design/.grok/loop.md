@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T10:03Z — Path stroke secondary densified: mixed-path-dash width, dash, offset, miter, sides, and head NumFields now use compact w-9 text-[7px] font-mono text-right with gap-0.5 ranges. Matches secondary density parity of other stroke controls. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Guide position NumFields denser parity if needed
+
+## Done
 - 2026-12-06T09:02Z — Bleed edge and guide gap NumFields densified: edge T/R/B/L and equal-gap fields now use compact w-9 text-[7px] font-mono text-right. Matches secondary density parity of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
