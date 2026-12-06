@@ -104,10 +104,10 @@ export function MixedAxisSliders({
             <span className="mb-1 block">
               {mixed ? `${ui.label} \u00b7 mixed` : `${ui.label} ${formatNum(value)}${autoSuffix}`}
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
-                className="range-phosphor min-w-0 flex-1"
+                className="range-phosphor h-1 min-w-0 flex-1"
                 min={axis.min}
                 max={axis.max}
                 step={ui.step}
@@ -124,7 +124,7 @@ export function MixedAxisSliders({
                 onBlur={() => { if (useDesign.getState().axisScrubTag !== tag) useDesign.getState().setAxisHoverTag(null); }}
               />
               <NumField
-                className="field w-16 font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={value}
                 mixed={mixed}
                 min={axis.min}

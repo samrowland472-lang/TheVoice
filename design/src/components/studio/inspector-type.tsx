@@ -40,27 +40,27 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
         </select>
       </Field>
       <Field label={`Size ${Math.round(node.fontSize)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-size" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.fontSize - 6) / (400 - 6)))) } as CSSProperties} min={6} max={400} step={1} aria-label="type size" value={node.fontSize} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("size")} onFocus={() => useDesign.getState().setTypeHoverKey("size")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.fontSize, 6, 400, 1); if (next != null) { useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); } }} />
-          <NumField className="field w-10 text-[8px] font-mono" value={node.fontSize} min={6} max={400} aria-label="type size" onCommit={(n) => updateNodes([node.id], { fontSize: n } as Partial<DesignNode>, true)} />
+          <NumField className="field w-9 text-[7px] font-mono" value={node.fontSize} min={6} max={400} aria-label="type size" onCommit={(n) => updateNodes([node.id], { fontSize: n } as Partial<DesignNode>, true)} />
         </div>
       </Field>
       <Field label={`Weight ${node.fontWeight}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-weight" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.fontWeight - 100) / (900 - 100)))) } as CSSProperties} min={100} max={900} step={100} aria-label="type weight" value={node.fontWeight} onChange={(e) => { const next = Math.min(900, Math.max(100, Math.round(Number(e.target.value) / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: next }); updateNodes([node.id], { fontWeight: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("weight")} onFocus={() => useDesign.getState().setTypeHoverKey("weight")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.fontWeight, 100, 900, 100); if (next != null) { const w = Math.min(900, Math.max(100, Math.round(next / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: w }); updateNodes([node.id], { fontWeight: w } as Partial<DesignNode>); } }} />
-          <NumField className="field w-10 text-[8px] font-mono" value={node.fontWeight} min={100} max={900} aria-label="type weight" onCommit={(n) => updateNodes([node.id], { fontWeight: Math.min(900, Math.max(100, Math.round(n / 100) * 100)) } as Partial<DesignNode>, true)} />
+          <NumField className="field w-9 text-[7px] font-mono" value={node.fontWeight} min={100} max={900} aria-label="type weight" onCommit={(n) => updateNodes([node.id], { fontWeight: Math.min(900, Math.max(100, Math.round(n / 100) * 100)) } as Partial<DesignNode>, true)} />
         </div>
       </Field>
       <Field label={`Tracking ${node.letterSpacing}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-tracking" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.letterSpacing - (-8)) / (40 - (-8))))) } as CSSProperties} min={-8} max={40} step={0.25} aria-label="type tracking" value={node.letterSpacing} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("tracking")} onFocus={() => useDesign.getState().setTypeHoverKey("tracking")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.letterSpacing, -8, 40, 0.25); if (next != null) { useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); } }} />
-          <NumField className="field w-10 text-[8px] font-mono" value={node.letterSpacing} min={-8} max={40} aria-label="type tracking" onCommit={(n) => updateNodes([node.id], { letterSpacing: n } as Partial<DesignNode>, true)} />
+          <NumField className="field w-9 text-[7px] font-mono" value={node.letterSpacing} min={-8} max={40} aria-label="type tracking" onCommit={(n) => updateNodes([node.id], { letterSpacing: n } as Partial<DesignNode>, true)} />
         </div>
       </Field>
       <Field label={`Leading ${node.lineHeight.toFixed(2)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-leading" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.lineHeight - 0.7) / (2 - 0.7)))) } as CSSProperties} min={0.7} max={2} step={0.02} aria-label="type leading" value={node.lineHeight} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ lineHeight: next }); updateNodes([node.id], { lineHeight: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("leading")} onFocus={() => useDesign.getState().setTypeHoverKey("leading")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.lineHeight, 0.7, 2, 0.02); if (next != null) { useDesign.getState().setTypeGhost({ lineHeight: next }); updateNodes([node.id], { lineHeight: next } as Partial<DesignNode>); } }} />
-          <NumField className="field w-10 text-[8px] font-mono" value={node.lineHeight} min={0.7} max={2} aria-label="type leading" onCommit={(n) => updateNodes([node.id], { lineHeight: n } as Partial<DesignNode>, true)} />
+          <NumField className="field w-9 text-[7px] font-mono" value={node.lineHeight} min={0.7} max={2} aria-label="type leading" onCommit={(n) => updateNodes([node.id], { lineHeight: n } as Partial<DesignNode>, true)} />
         </div>
       </Field>
       <TypeRhythmPreview node={node} />
@@ -384,7 +384,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
                 min={0.4}
                 max={2.5}
                 aria-label="Density scale factor exact"
-                className="h-5 w-10 shrink-0 rounded-[4px] border border-border/70 bg-surface/40 px-0.5 text-center font-mono text-[9px] tabular-nums text-phosphor"
+                className="h-5 w-9 shrink-0 rounded-[4px] border border-border/70 bg-surface/40 px-0.5 text-center font-mono text-[7px] tabular-nums text-phosphor"
                 onCommit={(n) => setGlyphDensityScaleFactor(n)}
               />
               <DensityFactorThumb
@@ -472,18 +472,18 @@ export function TypeAxes({ node }: { node: TextNode }) {
     <>
       {
         <Field label={`Optical ${Math.round(opszValue)}${node.opticalSize == null ? " · auto" : ""}`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={opsz.min} max={opsz.max} step={1} aria-label="type optical size" value={opszValue} onChange={(e) => updateNodes([node.id], { opticalSize: Number(e.target.value) } as Partial<DesignNode>)} onPointerDown={() => useDesign.getState().setAxisScrubTag("opsz")} onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)} onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)} />
-            <NumField className="field w-10 text-[8px] font-mono" value={opszValue} min={opsz.min} max={opsz.max} aria-label="type optical size" onCommit={(n) => updateNodes([node.id], { opticalSize: n } as Partial<DesignNode>, true)} />
+            <NumField className="field w-9 text-[7px] font-mono" value={opszValue} min={opsz.min} max={opsz.max} aria-label="type optical size" onCommit={(n) => updateNodes([node.id], { opticalSize: n } as Partial<DesignNode>, true)} />
           </div>
           <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.opticalSize; return next; }) }, dirty: true }); }}>Auto from size</button>
         </Field>
       }
       {wdth && (
         <Field label={`Width ${Math.round(wdthValue)}`}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={wdth.min} max={wdth.max} step={1} aria-label="type width" value={wdthValue} onChange={(e) => updateNodes([node.id], { fontWidth: Number(e.target.value) } as Partial<DesignNode>)} onPointerDown={() => useDesign.getState().setAxisScrubTag("wdth")} onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)} onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)} />
-            <NumField className="field w-10 text-[8px] font-mono" value={wdthValue} min={wdth.min} max={wdth.max} aria-label="type width" onCommit={(n) => updateNodes([node.id], { fontWidth: n } as Partial<DesignNode>, true)} />
+            <NumField className="field w-9 text-[7px] font-mono" value={wdthValue} min={wdth.min} max={wdth.max} aria-label="type width" onCommit={(n) => updateNodes([node.id], { fontWidth: n } as Partial<DesignNode>, true)} />
           </div>
         </Field>
       )}
