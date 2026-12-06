@@ -677,7 +677,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                     min={0}
                     max={100}
                     className={cn(
-                      "field w-11 font-mono text-[11px] text-right",
+                      "field w-9 font-mono text-[7px] text-right",
                       active && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)]",
                     )}
                     aria-label={`Stop ${i + 1} offset percent`}
@@ -712,7 +712,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                 <div className="flex flex-col gap-0.5 pl-5 pt-0.5">
                 <input
                   type="range"
-                  className="range-phosphor h-1.5 flex-1"
+                  className="range-phosphor h-1 flex-1"
                   min={0}
                   max={1}
                   step={0.01}
