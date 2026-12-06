@@ -34,7 +34,7 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
       </p>
       <ScaleScrub nodes={nodes} />
       <Field label={mixedRotation ? "Rotate · mixed" : `Rotate ${Math.round(first.rotation)}°`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixedRotation && "opacity-70")}
@@ -52,7 +52,7 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
             onLostPointerCapture={() => useDesign.getState().setRotationScrubId(null)}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono"
             value={first.rotation}
             min={-180}
             max={180}
@@ -81,7 +81,7 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       <Field label={mixedRadius ? "Radius · mixed" : `Radius ${Math.round(first.radius)}`}>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixedRadius && "opacity-70")}
@@ -115,7 +115,7 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
             }}
           />
           <NumField
-            className="field w-10 text-[8px] font-mono"
+            className="field w-9 text-[7px] font-mono"
             value={first.radius}
             min={0}
             max={Math.max(1, maxRadius)}

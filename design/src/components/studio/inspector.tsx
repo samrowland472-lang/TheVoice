@@ -305,21 +305,31 @@ export function Inspector() {
                   <Field label="H"><NumField className="field w-full text-[8px] font-mono" value={node.h} onCommit={(v) => { updateNodes([node.id], { h: Math.max(1, v) }); useDesign.getState().setSizeScrubId(null); }} onFocus={() => useDesign.getState().setSizeScrubId(node.id)} aria-label="h" /></Field>
                 </div>
                 <Field label={`Rotate ${Math.round(node.rotation)}°`}>
-                  <input
-                    type="range"
-                    className="range-phosphor h-1 w-full"
-                    min={-180}
-                    max={180}
-                    value={node.rotation}
-                    onChange={(e) => updateNodes([node.id], { rotation: Number(e.target.value) })}
-                    onPointerDown={() => useDesign.getState().setRotationScrubId(node.id)}
-                    onPointerUp={() => {
-                      useDesign.getState().setRotationScrubId(null);
-                      useDesign.getState().commit();
-                    }}
-                    onPointerCancel={() => useDesign.getState().setRotationScrubId(null)}
-                    onLostPointerCapture={() => useDesign.getState().setRotationScrubId(null)}
-                  />
+                  <div className="flex items-center gap-0.5">
+                    <input
+                      type="range"
+                      className="range-phosphor h-1 min-w-0 flex-1"
+                      min={-180}
+                      max={180}
+                      value={node.rotation}
+                      onChange={(e) => updateNodes([node.id], { rotation: Number(e.target.value) })}
+                      onPointerDown={() => useDesign.getState().setRotationScrubId(node.id)}
+                      onPointerUp={() => {
+                        useDesign.getState().setRotationScrubId(null);
+                        useDesign.getState().commit();
+                      }}
+                      onPointerCancel={() => useDesign.getState().setRotationScrubId(null)}
+                      onLostPointerCapture={() => useDesign.getState().setRotationScrubId(null)}
+                    />
+                    <NumField
+                      className="field w-9 text-[7px] font-mono"
+                      value={node.rotation}
+                      min={-180}
+                      max={180}
+                      aria-label="rotate"
+                      onCommit={(v) => updateNodes([node.id], { rotation: v }, true)}
+                    />
+                  </div>
                 </Field>
                 <ScaleScrub nodes={[node]} />
               </Section>
@@ -413,21 +423,31 @@ export function Inspector() {
                   {node.kind === "line" && <span className="text-[8px] text-ink-dim">Line</span>}
                   {node.kind === "rect" && (
                     <Field label={`Radius ${Math.round(node.radius)}`}>
-                      <input
-                        type="range"
-                        className="range-phosphor h-1 w-full"
-                        min={0}
-                        max={Math.min(node.w, node.h) / 2}
-                        value={node.radius}
-                        onChange={(e) => updateNodes([node.id], { radius: Number(e.target.value) })}
-                        onPointerDown={() => useDesign.getState().setRadiusScrubId(node.id)}
-                        onPointerUp={() => {
-                          useDesign.getState().setRadiusScrubId(null);
-                          useDesign.getState().commit();
-                        }}
-                        onPointerCancel={() => useDesign.getState().setRadiusScrubId(null)}
-                        onLostPointerCapture={() => useDesign.getState().setRadiusScrubId(null)}
-                      />
+                      <div className="flex items-center gap-0.5">
+                        <input
+                          type="range"
+                          className="range-phosphor h-1 min-w-0 flex-1"
+                          min={0}
+                          max={Math.min(node.w, node.h) / 2}
+                          value={node.radius}
+                          onChange={(e) => updateNodes([node.id], { radius: Number(e.target.value) })}
+                          onPointerDown={() => useDesign.getState().setRadiusScrubId(node.id)}
+                          onPointerUp={() => {
+                            useDesign.getState().setRadiusScrubId(null);
+                            useDesign.getState().commit();
+                          }}
+                          onPointerCancel={() => useDesign.getState().setRadiusScrubId(null)}
+                          onLostPointerCapture={() => useDesign.getState().setRadiusScrubId(null)}
+                        />
+                        <NumField
+                          className="field w-9 text-[7px] font-mono"
+                          value={node.radius}
+                          min={0}
+                          max={Math.min(node.w, node.h) / 2}
+                          aria-label="radius"
+                          onCommit={(v) => updateNodes([node.id], { radius: Math.max(0, v) }, true)}
+                        />
+                      </div>
                     </Field>
                   )}
                 </Section>

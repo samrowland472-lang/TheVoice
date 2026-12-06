@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T00:15Z — Geometry secondary densified: single-node Rotate and Radius ranges now pair with compact w-9 text-[7px] NumFields (gap-0.5); MixedGeometry Rotate/Radius NumFields tightened from w-10 text-[8px] to the same density. Matches Stroke/Appearance primary parity. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Export preview or type rhythm depth
+- Optional: ScaleScrub compact percent field parity
+
+## Done
 - 2026-12-05T21:05Z — Stroke secondary densified: Dash, Offset, and Miter NumFields now compact w-9 text-[7px] with gap-0.5 ranges (h-1); Cap/Join selects text-[7px] h-5. Matches primary Stroke/Fill density parity. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
