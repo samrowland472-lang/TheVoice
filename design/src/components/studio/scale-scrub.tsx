@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useDesign } from "@/lib/design/store";
 import type { DesignNode } from "@/lib/design/types";
 import { Field } from "./inspector-parts";
+import { NumField } from "./num-field";
 
 export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
   const [pct, setPct] = useState(100);
@@ -9,17 +10,23 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
   if (nodes.length === 0) return null;
   const first = nodes[0];
 
-  function begin() {
+  function snapshotOrigin() {
     const m = new Map<string, { x: number; y: number; w: number; h: number }>();
     for (const n of nodes) m.set(n.id, { x: n.x, y: n.y, w: n.w, h: n.h });
     origin.current = m;
+  }
+
+  function begin() {
+    snapshotOrigin();
     setPct(100);
     useDesign.getState().setSizeScrubId(first.id);
   }
   function apply(nextPct: number) {
+    if (!origin.current.size) {
+      snapshotOrigin();
+    }
     const s = nextPct / 100;
     const map = origin.current;
-    if (!map.size) return;
     useDesign.getState().mapNodes(
       nodes.map((n) => n.id),
       (n) => {
@@ -44,20 +51,41 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
   const label = nodes.length > 1 ? `Scale · ${nodes.length}` : `Scale ${Math.round(pct)}%`;
   return (
     <Field label={label}>
-      <input
-        type="range"
-        className="range-phosphor h-1 w-full"
-        min={10}
-        max={400}
-        step={1}
-        value={pct}
-        aria-label={nodes.length > 1 ? "selection scale" : "scale"}
-        onPointerDown={begin}
-        onChange={(e) => apply(Number(e.target.value))}
-        onPointerUp={end}
-        onPointerCancel={end}
-        onLostPointerCapture={end}
-      />
+      <div className="flex items-center gap-0.5">
+        <input
+          type="range"
+          className="range-phosphor h-1 min-w-0 flex-1"
+          min={10}
+          max={400}
+          step={1}
+          value={pct}
+          aria-label={nodes.length > 1 ? "selection scale" : "scale"}
+          onPointerDown={begin}
+          onChange={(e) => apply(Number(e.target.value))}
+          onPointerUp={end}
+          onPointerCancel={end}
+          onLostPointerCapture={end}
+        />
+        <NumField
+          className="field w-9 text-[7px] font-mono"
+          value={pct}
+          min={10}
+          max={400}
+          aria-label="scale percent"
+          onCommit={(n) => {
+            apply(n);
+            // Treat typed commit as a finished gesture so history records it
+            useDesign.getState().setSizeScrubId(null);
+            useDesign.getState().commit();
+            setPct(100);
+            origin.current = new Map();
+          }}
+          onFocus={() => {
+            if (!origin.current.size) snapshotOrigin();
+            useDesign.getState().setSizeScrubId(first.id);
+          }}
+        />
+      </div>
     </Field>
   );
 }

@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T01:04Z — ScaleScrub compact percent field parity: the Scale range (single and mixed) now pairs with a dense w-9 text-[7px] NumField (gap-0.5). Typing a percent snapshots origin if needed, applies centered scale, and commits history. Matches Rotate/Radius density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Export preview or type rhythm depth
+- On-canvas live percent chip during scale scrub
+
+## Done
 - 2026-12-06T00:15Z — Geometry secondary densified: single-node Rotate and Radius ranges now pair with compact w-9 text-[7px] NumFields (gap-0.5); MixedGeometry Rotate/Radius NumFields tightened from w-10 text-[8px] to the same density. Matches Stroke/Appearance primary parity. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
