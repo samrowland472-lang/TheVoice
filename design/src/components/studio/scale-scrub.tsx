@@ -20,6 +20,7 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
     snapshotOrigin();
     setPct(100);
     useDesign.getState().setSizeScrubId(first.id);
+    useDesign.getState().setSizeScrubPercent(100);
   }
   function apply(nextPct: number) {
     if (!origin.current.size) {
@@ -40,9 +41,11 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
       },
     );
     setPct(nextPct);
+    useDesign.getState().setSizeScrubPercent(nextPct);
   }
   function end() {
     useDesign.getState().setSizeScrubId(null);
+    useDesign.getState().setSizeScrubPercent(null);
     useDesign.getState().commit();
     setPct(100);
     origin.current = new Map();
@@ -76,6 +79,7 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
             apply(n);
             // Treat typed commit as a finished gesture so history records it
             useDesign.getState().setSizeScrubId(null);
+            useDesign.getState().setSizeScrubPercent(null);
             useDesign.getState().commit();
             setPct(100);
             origin.current = new Map();
@@ -83,6 +87,7 @@ export function ScaleScrub({ nodes }: { nodes: DesignNode[] }) {
           onFocus={() => {
             if (!origin.current.size) snapshotOrigin();
             useDesign.getState().setSizeScrubId(first.id);
+            useDesign.getState().setSizeScrubPercent(pct);
           }}
         />
       </div>

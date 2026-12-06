@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T02:05Z — On-canvas live percent chip during scale scrub: while the Scale range or percent field is active (single or mixed selection), a denser phosphor value chip shows the live percent centered above the selection bounding box. Complements the existing dimension plate. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Export preview or type rhythm depth
+- Optional: live percent also on keyboard-driven scale if any path exists
+
+## Done
 - 2026-12-06T01:04Z — ScaleScrub compact percent field parity: the Scale range (single and mixed) now pairs with a dense w-9 text-[7px] NumField (gap-0.5). Typing a percent snapshots origin if needed, applies centered scale, and commits history. Matches Rotate/Radius density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
