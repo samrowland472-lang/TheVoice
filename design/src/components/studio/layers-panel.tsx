@@ -528,7 +528,7 @@ export function LayersPanel() {
                     {n.linkId && <Link2 className="mr-1 inline size-3 text-phosphor" />}
                     {filtering ? highlightMatch(n.name || n.kind, rawNeedle, caseSensitive) : (n.name || n.kind)}
                     {filtering && matchSource(n, rawNeedle, caseSensitive) === "text" && isText(n) && (
-                      <span className="ml-1.5 inline-block max-w-[8rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint" title={n.text}>
+                      <span className="ml-1.5 inline-block max-w-[8rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint" title={n.text}>
                         text: {highlightMatch(n.text.slice(0, 24), rawNeedle, caseSensitive)}
                       </span>
                     )}
@@ -537,7 +537,7 @@ export function LayersPanel() {
                       const idx = coords.toLowerCase().indexOf(needle);
                       const snippet = idx >= 0 ? coords.slice(Math.max(0, idx - 4), idx + needle.length + 6) : "pts";
                       return (
-                        <span className="ml-1.5 inline-block max-w-[7rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint" title={`Path points: ${coords}`}>
+                        <span className="ml-1.5 inline-block max-w-[7rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint" title={`Path points: ${coords}`}>
                           {highlightMatch(snippet, rawNeedle, caseSensitive)}
                         </span>
                       );
@@ -792,13 +792,13 @@ export function LayersPanel() {
                       </select>
                     )}
                     {isKey && (
-                      <span className="ml-1.5 inline-block rounded-[4px] bg-phosphor/20 px-1 py-px font-mono text-[9px] tracking-[0.14em] text-phosphor uppercase">
+                      <span className="ml-1.5 inline-block rounded-[4px] bg-phosphor/20 px-1 py-px font-mono text-[7px] tracking-[0.14em] text-phosphor uppercase">
                         Key
                       </span>
                     )}
                     {previewChip && previewMovers.includes(n.id) && (
                       <span
-                        className="ml-1.5 inline-block rounded-[4px] bg-phosphor/15 px-1 py-px font-mono text-[9px] tracking-[0.04em] text-phosphor"
+                        className="ml-1.5 inline-block rounded-[4px] bg-phosphor/15 px-1 py-px font-mono text-[7px] tracking-[0.04em] text-phosphor"
                         data-layer-align-preview={previewChip}
                         data-layer-align-preview-mover=""
                         title="Edge chip while align preview is armed"
@@ -808,7 +808,7 @@ export function LayersPanel() {
                     )}
                     {alignSolid && !alignFade && alignEcho?.moverIds.includes(n.id) && (
                       <span
-                        className="ml-1.5 inline-block rounded-[4px] bg-phosphor/15 px-1 py-px font-mono text-[9px] tracking-[0.04em] text-phosphor"
+                        className="ml-1.5 inline-block rounded-[4px] bg-phosphor/15 px-1 py-px font-mono text-[7px] tracking-[0.04em] text-phosphor"
                         data-layer-align-solid={alignSolid}
                         data-layer-align-mover=""
                         title="Same truncated chip and move count as the inspector solid beat"
@@ -818,7 +818,7 @@ export function LayersPanel() {
                     )}
                     {alignFade && alignEcho?.moverIds.includes(n.id) && (
                       <span
-                        className="ml-1.5 inline-block max-w-[16rem] truncate rounded-[4px] bg-phosphor/15 px-1 py-px align-bottom font-mono text-[9px] tracking-[0.04em] text-phosphor"
+                        className="ml-1.5 inline-block max-w-[16rem] truncate rounded-[4px] bg-phosphor/15 px-1 py-px align-bottom font-mono text-[7px] tracking-[0.04em] text-phosphor"
                         data-layer-align-fade={alignFade}
                         data-layer-align-solid={alignSolid ?? ""}
                         data-layer-align-pill={alignPill ?? ""}
@@ -831,7 +831,7 @@ export function LayersPanel() {
                     {into && (
                       <span
                         className={cn(
-                          "ml-1.5 font-mono text-[9px] tracking-[0.14em] uppercase",
+                          "ml-1.5 font-mono text-[7px] tracking-[0.14em] uppercase",
                           blocked ? "text-ink-faint" : "text-phosphor",
                         )}
                       >
