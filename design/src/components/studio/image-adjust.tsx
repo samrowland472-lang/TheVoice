@@ -51,7 +51,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
         const numMax = f.key === "blur" ? f.max : f.max * 100;
         return (
           <Field key={f.key} label={`${f.label} ${shown}${f.key === "blur" ? "" : "%"}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className="range-phosphor h-1 min-w-0 flex-1"
@@ -76,7 +76,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
                 }}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={shown}
                 min={numMin}
                 max={numMax}
@@ -105,7 +105,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
         const shown = Math.round(value * 100);
         return (
           <Field key={key} label={`Crop ${key} ${shown}`}>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <input
                 type="range"
                 className="range-phosphor h-1 min-w-0 flex-1"
@@ -130,7 +130,7 @@ export function ImageAdjust({ node }: { node: DesignNode }) {
                 }}
               />
               <NumField
-                className="field w-10 text-[8px] font-mono"
+                className="field w-9 text-[7px] font-mono"
                 value={shown}
                 min={1}
                 max={100}
