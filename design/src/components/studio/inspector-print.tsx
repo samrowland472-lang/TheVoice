@@ -181,6 +181,7 @@ export function InspectorPrint() {
               {EDGE_CHIPS.map(([edge, label]) => (
                 <Field key={edge} label={label}>
                   <NumField
+                    className="field w-9 text-[7px] font-mono text-right"
                     value={edges[edge]}
                     min={0}
                     aria-label={`bleed ${edge}`}
@@ -250,7 +251,7 @@ export function InspectorPrint() {
                 useDesign.getState().setGuideGapPreview?.(n != null && n >= 1 ? n : null);
               }}
               min={1}
-              className="h-5 w-12 rounded-[6px] border border-border bg-transparent px-1 font-mono text-[8px] text-ink"
+              className="field w-9 text-[7px] font-mono text-right"
               aria-label="guide equal gap"
             />
             <button

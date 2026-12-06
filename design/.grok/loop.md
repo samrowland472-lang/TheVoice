@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T09:02Z — Bleed edge and guide gap NumFields densified: edge T/R/B/L and equal-gap fields now use compact w-9 text-[7px] font-mono text-right. Matches secondary density parity of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Guide position NumFields denser parity if needed
+
+## Done
 - 2026-12-06T07:04Z — Mixed Ink gradient densified: linear Angle/Len ranges + NumFields, Offset X/Y, radial Centre/Focal/Inner, and stop offsets now use compact w-9 text-[7px] fields with gap-0.5. Single-node gradient stop offset NumField also densified to the same (from w-11 text-[11px]). Matches secondary density parity of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
