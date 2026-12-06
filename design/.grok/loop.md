@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-06T14:06Z — Layers panel inline type/opacity display chips denser parity: size, tracking, leading, weight, family, and opacity chips (when not editing) tightened from text-[9px] to text-[7px] font-mono. Family select editor also densified to text-[7px]. Matches the compact editors and secondary density of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Polish remaining mixed or single-node sparse primary rows
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining layer row badges or filter match chips denser if needed
+
+## Done
 - 2026-12-06T13:06Z — Layers panel secondary density parity: type size/tracking/leading/weight and opacity NumFields densified to compact w-9 text-[7px] font-mono text-right. Inline opacity percent editor and button densified to matching h-5 w-9 text-[7px]. Type family select and secondary labels tightened. Matches secondary density of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

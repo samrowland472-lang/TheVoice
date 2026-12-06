@@ -546,7 +546,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title="Edit opacity · Alt+0–9 tenths · Alt+Arrow 1% · Alt+Shift+0 full"
@@ -568,7 +568,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title="Click to edit type size"
@@ -615,7 +615,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title="Click to edit tracking"
@@ -662,7 +662,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title="Click to edit leading"
@@ -709,7 +709,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title="Click to edit weight"
@@ -756,7 +756,7 @@ export function LayersPanel() {
                       <button
                         type="button"
                         className={cn(
-                        "ml-1.5 inline-block max-w-[5.5rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[9px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
+                        "ml-1.5 inline-block max-w-[5.5rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint hover:bg-phosphor/15 hover:text-phosphor",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
                       )}
                         title={`Click to change font family · ${n.fontFamily}`}
@@ -772,7 +772,7 @@ export function LayersPanel() {
                     )}
                     {isText(n) && editingFamilyId === n.id && (
                       <select
-                        className="ml-1.5 inline-block h-5 max-w-[7rem] rounded-[4px] border border-phosphor bg-surface px-0.5 font-mono text-[9px] text-ink"
+                        className="ml-1.5 inline-block h-5 max-w-[7rem] rounded-[4px] border border-phosphor bg-surface px-0.5 font-mono text-[7px] text-ink"
                         value={n.fontFamily}
                         autoFocus
                         aria-label={`${n.name || n.kind} font family`}
