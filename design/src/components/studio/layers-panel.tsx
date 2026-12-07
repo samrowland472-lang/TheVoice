@@ -291,7 +291,7 @@ export function LayersPanel() {
             }}
             placeholder="Filter layers" title="Cmd/Ctrl+F to focus · ↑↓ jump matches"
             aria-label="Filter layers"
-            className="field h-6 w-full pl-6 pr-12 text-[9px]"
+            className="field h-5 w-full pl-6 pr-12 text-[8px]"
           />
           <button
             type="button"
@@ -413,7 +413,7 @@ export function LayersPanel() {
               )}
               <div
                 className={cn(
-                  "group flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[10px]",
+                  "group flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[8px]",
                   active ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt",
                   dragging && "opacity-40",
                   into && !blocked && "ring-1 ring-phosphor shadow-[0_0_10px_1px_color-mix(in_srgb,var(--color-phosphor)_60%,transparent)]",
@@ -490,7 +490,7 @@ export function LayersPanel() {
                 ) : null}
                 {editingId === n.id ? (
                   <input
-                    className="field mx-1 h-6 min-w-0 flex-1 px-1.5 font-sans text-[10px]"
+                    className="field mx-1 h-5 min-w-0 flex-1 px-1.5 font-sans text-[8px]"
                     value={draftName}
                     autoFocus
                     aria-label="Layer name"
@@ -960,7 +960,7 @@ export function LayersPanel() {
           );
         })}
         {layers.length === 0 && (
-          <li className="px-2 py-6 text-center text-xs text-ink-faint">
+          <li className="px-2 py-6 text-center text-[8px] text-ink-faint">
             {filtering
               ? `No layers match “${needle}”`
               : "Empty artboard — pick a tool and draw"}
@@ -970,7 +970,7 @@ export function LayersPanel() {
       <HistoryList />
       {dragIds && dragPos && (
         <div
-          className="pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-[8px] border border-phosphor/70 bg-surface/95 px-2 py-1 font-mono text-[10px] tracking-wide text-phosphor shadow-[0_0_12px_1px_color-mix(in_srgb,var(--color-phosphor)_55%,transparent)]"
+          className="pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-[8px] border border-phosphor/70 bg-surface/95 px-2 py-1 font-mono text-[8px] tracking-wide text-phosphor shadow-[0_0_12px_1px_color-mix(in_srgb,var(--color-phosphor)_55%,transparent)]"
           style={{ left: dragPos.x + 14, top: dragPos.y - 22 }}
         >
           <GripVertical className="size-3" />
