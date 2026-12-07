@@ -132,6 +132,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
   viewIntent: null,
   paletteOpen: false,
   printMarks: false,
+  aspectLocked: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-aspect-lock") === "1",
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -945,6 +946,11 @@ export const useDesign = create<any>((set: any, get: any) => ({
   },
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
   togglePrintMarks: () => set({ printMarks: !get().printMarks }),
+  toggleAspectLocked: () => {
+    const next = !get().aspectLocked;
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-aspect-lock", next ? "1" : "0");
+    set({ aspectLocked: next });
+  },
   setBleed: (px) => {
     const { doc } = get();
     if (!doc) return;

@@ -29,6 +29,7 @@ import { useDesign } from "@/lib/design/store";
 import type { DesignNode, PathNode, TextNode } from "@/lib/design/types";
 import { isGroup, isPath, isText } from "@/lib/design/types";
 import { cn } from "@/lib/utils";
+import { Lock, Unlock } from "lucide-react";
 import { FillEditor, ShadowEditor, Field, Section, StrokeEditor } from "./inspector-parts";
 import { ImageAdjust } from "./image-adjust";
 import { PathFields } from "./inspector-path";
@@ -70,6 +71,7 @@ export function Inspector() {
   const doc = useDesign((s) => s.doc);
   const selection = useDesign((s) => s.selection);
   const updateNodes = useDesign((s) => s.updateNodes);
+  const aspectLocked = useDesign((s) => s.aspectLocked);
   const setOpacityScrubId = useDesign((s) => s.setOpacityScrubId);
   const rail = useSyncExternalStore(subscribeInspectorRail, getInspectorRail, getInspectorRail);
   const { live, echo, target } = useAlign();
@@ -304,6 +306,22 @@ export function Inspector() {
                   <Field label="W"><NumField className="field w-full text-[8px] font-mono" value={node.w} onCommit={(v) => { updateNodes([node.id], { w: Math.max(1, v) }); useDesign.getState().setSizeScrubId(null); }} onFocus={() => useDesign.getState().setSizeScrubId(node.id)} aria-label="w" /></Field>
                   <Field label="H"><NumField className="field w-full text-[8px] font-mono" value={node.h} onCommit={(v) => { updateNodes([node.id], { h: Math.max(1, v) }); useDesign.getState().setSizeScrubId(null); }} onFocus={() => useDesign.getState().setSizeScrubId(node.id)} aria-label="h" /></Field>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => useDesign.getState().toggleAspectLocked()}
+                  className={cn(
+                    "mt-0.5 flex h-5 w-full items-center justify-center gap-1 rounded-[6px] border px-1 font-mono text-[8px] tracking-wide",
+                    aspectLocked
+                      ? "border-phosphor bg-phosphor/10 text-phosphor"
+                      : "border-border text-ink-dim hover:border-phosphor hover:text-ink",
+                  )}
+                  aria-pressed={aspectLocked}
+                  aria-label="Lock aspect ratio"
+                  title="Lock aspect · Shift also locks during resize"
+                >
+                  {aspectLocked ? <Lock className="size-3" /> : <Unlock className="size-3" />}
+                  {aspectLocked ? "Aspect locked" : "Lock aspect"}
+                </button>
                 <Field label={`Rotate ${Math.round(node.rotation)}°`}>
                   <div className="flex items-center gap-0.5">
                     <input

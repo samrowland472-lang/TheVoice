@@ -2539,13 +2539,45 @@ export default function CanvasStage() {
       return;
     }
     if (d.type === "resize") {
+      const lock = e.shiftKey || useDesign.getState().aspectLocked;
       const local = localDelta(d.orig, docPt.x - d.startX, docPt.y - d.startY);
-      const patch = applyHandle(d.orig, d.handle, local.dx, local.dy);
+      let patch = applyHandle(d.orig, d.handle, local.dx, local.dy);
+      if (lock && d.orig.w > 0 && d.orig.h > 0) {
+        const aspect = d.orig.w / d.orig.h;
+        let nw = Math.max(8, patch.w ?? d.orig.w);
+        let nh = Math.max(8, patch.h ?? d.orig.h);
+        // Prefer the dimension with larger relative change for corner; force ratio
+        if (d.handle === "e" || d.handle === "w") {
+          nh = nw / aspect;
+        } else if (d.handle === "n" || d.handle === "s") {
+          nw = nh * aspect;
+        } else {
+          // corners: use width as driver, adjust height, then correct position for opposite edge
+          nh = nw / aspect;
+        }
+        // Recompute position so opposite side stays fixed where possible
+        const ox = d.orig.x;
+        const oy = d.orig.y;
+        const ow = d.orig.w;
+        const oh = d.orig.h;
+        let nx = ox;
+        let ny = oy;
+        if (d.handle.includes("w")) nx = ox + ow - nw;
+        if (d.handle.includes("n")) ny = oy + oh - nh;
+        if (d.handle === "e" || d.handle === "w") {
+          // center vertically for side handles under lock
+          ny = oy + (oh - nh) / 2;
+        }
+        if (d.handle === "n" || d.handle === "s") {
+          nx = ox + (ow - nw) / 2;
+        }
+        patch = { x: nx, y: ny, w: nw, h: nh };
+      }
       updateNodes([d.id], patch, false);
       const nw = Math.max(4, patch.w ?? d.orig.w);
       const nh = Math.max(4, patch.h ?? d.orig.h);
       setLiveSize({ w: nw, h: nh, handle: d.handle });
-      setStudioStatus(`Size ${Math.round(nw)}×${Math.round(nh)}`);
+      setStudioStatus(lock ? `Size ${Math.round(nw)}×${Math.round(nh)} · aspect locked` : `Size ${Math.round(nw)}×${Math.round(nh)}`);
       return;
     }
     if (d.type === "crop") {
