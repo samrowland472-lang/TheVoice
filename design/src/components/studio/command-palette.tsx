@@ -189,7 +189,7 @@ export function CommandPalette({
           {mode === "commands" ? (
             <>
               {groups.map((g) => (
-                <div key={g} className="px-2 pb-2">
+                <div key={g} className="px-1.5 pb-1">
                   <div className="px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{g}</div>
                   {filtered
                     .filter((c) => c.group === g)
@@ -214,13 +214,13 @@ export function CommandPalette({
                 </div>
               ))}
               {filtered.length === 0 && (
-                <p className="px-3 py-4 text-center text-[9px] text-ink-faint">Nothing matches.</p>
+                <p className="px-2 py-2 text-center text-[9px] text-ink-faint">Nothing matches.</p>
               )}
             </>
           ) : (
             <>
               {filteredShortcuts.map((g) => (
-                <div key={g.group} className="px-2 pb-2">
+                <div key={g.group} className="px-1.5 pb-1">
                   <div className="px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">{g.group}</div>
                   {g.items.map((item) => (
                     <div
@@ -234,7 +234,7 @@ export function CommandPalette({
                 </div>
               ))}
               {filteredShortcuts.length === 0 && (
-                <p className="px-3 py-4 text-center text-[9px] text-ink-faint">No matching shortcuts.</p>
+                <p className="px-2 py-2 text-center text-[9px] text-ink-faint">No matching shortcuts.</p>
               )}
             </>
           )}
@@ -243,7 +243,7 @@ export function CommandPalette({
           <span>
             {mode === "commands" ? "↑↓ Move · Enter run" : "Filter above"}
           </span>
-          <div className="flex gap-3">
+          <div className="flex gap-1">
             {mode === "commands" ? (
               <button
                 type="button"
