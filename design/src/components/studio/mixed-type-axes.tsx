@@ -100,7 +100,7 @@ export function MixedAxisSliders({
         const allAuto = nodes.filter((n) => faceAxis(n.fontFamily, tag)).every((n) => nodeAxisValue(n, tag) == null);
         const autoSuffix = tag === "opsz" && allAuto ? " \u00b7 auto" : allAuto && tag !== "wdth" ? " \u00b7 auto" : "";
         return (
-          <label key={tag} className="mt-2 block text-[11px] text-ink-dim">
+          <label key={tag} className="mt-2 block text-[8px] text-ink-dim">
             <span className="mb-1 block">
               {mixed ? `${ui.label} \u00b7 mixed` : `${ui.label} ${formatNum(value)}${autoSuffix}`}
             </span>

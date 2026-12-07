@@ -1730,7 +1730,7 @@ function HistoryList() {
             </li>
           ))}
         {past.length === 0 && future.length === 0 && (
-          <li className="px-2 py-3 text-center text-[11px] text-ink-faint">Undo stack is empty</li>
+          <li className="px-2 py-3 text-center text-[8px] text-ink-faint">Undo stack is empty</li>
         )}
       </ul>
       {(past.length > 0 || future.length > 0) && (

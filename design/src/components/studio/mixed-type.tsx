@@ -201,7 +201,7 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
       {mixedCopy && (
         <ul className="mt-1 space-y-0.5" aria-label="per-layer copy counts">
           {nodes.map((n) => (
-            <li key={n.id} className="flex justify-between gap-2 font-mono text-[10px] text-ink-faint">
+            <li key={n.id} className="flex justify-between gap-2 font-mono text-[8px] text-ink-faint">
               <span className="truncate">{n.name || "text"}</span>
               <span>{[...n.text].length}c · {n.text.trim() ? n.text.trim().split(/\s+/).length : 0}w</span>
             </li>
@@ -212,35 +212,35 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
         <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => patch({ fontFamily: display, fontWeight: 600, fontSize: Math.max(...nodes.map((n) => n.fontSize), 40) })}>Display</button>
         <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => patch({ fontFamily: body, fontWeight: 400, fontSize: Math.min(...nodes.map((n) => n.fontSize), 28) })}>Body</button>
       </div>
-      <label className="mb-2 block text-[11px] text-ink-dim">
+      <label className="mb-2 block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedFamily ? "Family · mixed" : "Family"}</span>
         <select className="field" aria-label={mixedFamily ? "type family mixed" : "type family"} value={mixedFamily ? "" : keyNode.fontFamily} onChange={(e) => { const family = e.target.value; if (!family) return; patch({ fontFamily: family }); }}>
           {mixedFamily && (<option value="" disabled>Mixed</option>)}
           {CANVAS_FONTS.map((f) => (<option key={f.id} value={f.family}>{f.family}</option>))}
         </select>
       </label>
-      <label className="block text-[11px] text-ink-dim">
+      <label className="block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedSize ? "Size · mixed · scale from key" : `Size ${formatNum(keyNode.fontSize)}`}</span>
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-size" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.fontSize - 6) / (400 - 6)))) } as CSSProperties} min={6} max={400} step={1} aria-label={mixedSize ? "type size mixed" : "type size"} value={keyNode.fontSize} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ fontSize: next }); writeSize(next, false, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("size")} onFocus={() => useDesign.getState().setTypeHoverKey("size")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, keyNode.fontSize, 6, 400, 1); if (next != null) { useDesign.getState().setTypeGhost({ fontSize: next }); writeSize(next, false, false); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={keyNode.fontSize} mixed={mixedSize} min={6} max={400} aria-label="type size" onCommit={(n) => writeSize(n, true, true)} />
         </div>
       </label>
-      <label className="mt-2 block text-[11px] text-ink-dim">
+      <label className="mt-2 block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedWeight ? "Weight · mixed" : `Weight ${formatNum(keyNode.fontWeight)}`}</span>
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-weight" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.fontWeight - 100) / (900 - 100)))) } as CSSProperties} min={100} max={900} step={100} aria-label={mixedWeight ? "type weight mixed" : "type weight"} value={keyNode.fontWeight} onChange={(e) => { const next = Math.min(900, Math.max(100, Math.round(Number(e.target.value) / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: next }); patch({ fontWeight: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onKeyDown={(e) => { const next = nextFromRangeKey(e, keyNode.fontWeight, 100, 900, 100); if (next != null) { const w = Math.min(900, Math.max(100, Math.round(next / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: w }); patch({ fontWeight: w }, false); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={keyNode.fontWeight} mixed={mixedWeight} min={100} max={900} aria-label="type weight" onCommit={(n) => patch({ fontWeight: Math.min(900, Math.max(100, Math.round(n / 100) * 100)) })} />
         </div>
       </label>
-      <label className="mt-2 block text-[11px] text-ink-dim">
+      <label className="mt-2 block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedTracking ? "Tracking · mixed" : `Tracking ${formatNum(keyNode.letterSpacing)}`}</span>
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-tracking" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.letterSpacing - (-8)) / (40 - (-8))))) } as CSSProperties} min={-8} max={40} step={0.25} aria-label={mixedTracking ? "type tracking mixed" : "type tracking"} value={keyNode.letterSpacing} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ letterSpacing: next }); patch({ letterSpacing: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("tracking")} onFocus={() => useDesign.getState().setTypeHoverKey("tracking")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, keyNode.letterSpacing, -8, 40, 0.25); if (next != null) { useDesign.getState().setTypeGhost({ letterSpacing: next }); patch({ letterSpacing: next }, false); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={keyNode.letterSpacing} mixed={mixedTracking} min={-8} max={40} aria-label="type tracking" onCommit={(n) => patch({ letterSpacing: n })} />
         </div>
       </label>
-      <label className="mt-2 block text-[11px] text-ink-dim">
+      <label className="mt-2 block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedLeading ? "Leading · mixed" : `Leading ${formatNum(keyNode.lineHeight)}`}</span>
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-leading" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.lineHeight - 0.7) / (2 - 0.7)))) } as CSSProperties} min={0.7} max={2} step={0.02} aria-label={mixedLeading ? "type leading mixed" : "type leading"} value={keyNode.lineHeight} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ lineHeight: next }); patch({ lineHeight: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("leading")} onFocus={() => useDesign.getState().setTypeHoverKey("leading")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, keyNode.lineHeight, 0.7, 2, 0.02); if (next != null) { useDesign.getState().setTypeGhost({ lineHeight: next }); patch({ lineHeight: next }, false); } }} />
@@ -250,7 +250,7 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
       <TypeRhythmPreview node={keyNode} />
             <MixedAxisSliders nodes={nodes} patch={patchAxes} />
       <div className="mt-2">
-        <div className="mb-1 text-[11px] text-ink-dim">{mixedAlign ? "Align · mixed" : "Align"}</div>
+        <div className="mb-1 text-[8px] text-ink-dim">{mixedAlign ? "Align · mixed" : "Align"}</div>
         <div className="flex gap-1" role="group" aria-label={mixedAlign ? "type align mixed" : "type align"}>
           {ALIGNS.map((a) => (
             <button key={a} type="button" className={`h-5 flex-1 rounded-[6px] border text-[7px] capitalize ${!mixedAlign && keyNode.align === a ? "border-phosphor text-phosphor" : "border-border text-ink-dim"}`} onClick={() => patch({ align: a })}>{a}</button>

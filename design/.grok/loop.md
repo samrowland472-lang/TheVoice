@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T01:02Z — Mixed and single-node type primary row labels denser parity: mixed-type family/size/tracking/leading/weight/align labels, mixed-type-axes labels, per-layer copy counts, single-node CopyMeter and uppercase toggle tightened from text-[11px]/text-[10px]/text-xs to text-[8px]. Matches Field component density and secondary controls. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-06T15:03Z — Layers panel remaining row badges denser parity: filter match text/points chips, align preview/solid/fade chips, and into indicators tightened from text-[9px] to text-[7px] font-mono. Matches the compact type/opacity display chips and secondary density of other ranges. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

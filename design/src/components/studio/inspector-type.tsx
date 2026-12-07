@@ -71,7 +71,7 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
           ))}
         </div>
       </Field>
-      <label className="flex items-center gap-2 text-xs text-ink-dim">
+      <label className="flex items-center gap-2 text-[8px] text-ink-dim">
         <input type="checkbox" checked={node.uppercase} onChange={(e) => updateNodes([node.id], { uppercase: e.target.checked } as Partial<DesignNode>, true)} />
         Uppercase
       </label>
@@ -87,7 +87,7 @@ export function CopyMeter({ text }: { text: string }) {
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const lines = text.length ? text.split("\n").length : 0;
   return (
-    <div className="mt-1 flex justify-between text-[10px] text-ink-dim" aria-live="polite">
+    <div className="mt-1 flex justify-between text-[8px] text-ink-dim" aria-live="polite">
       <span>
         {chars} {chars === 1 ? "character" : "characters"}
       </span>
@@ -293,7 +293,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <div className="text-[10px] text-ink-dim">Rhythm</div>
+        <div className="text-[8px] text-ink-dim">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
