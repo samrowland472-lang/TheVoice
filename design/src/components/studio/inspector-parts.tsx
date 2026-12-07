@@ -239,7 +239,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             <button
               type="button"
               className={cn(
-                "flex-1 rounded-[6px] border px-2 py-1 text-[10px] transition-colors",
+                "flex-1 rounded-[6px] border px-1.5 py-0.5 text-[8px] transition-colors",
                 fill.type !== "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink",
               )}
               onClick={() => updateNodes([node.id], { fill: { ...fill, type: "linear" } }, true)}
@@ -249,7 +249,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             <button
               type="button"
               className={cn(
-                "flex-1 rounded-[6px] border px-2 py-1 text-[10px] transition-colors",
+                "flex-1 rounded-[6px] border px-1.5 py-0.5 text-[8px] transition-colors",
                 fill.type === "radial" ? "border-phosphor bg-phosphor/10 text-phosphor" : "border-border text-ink-dim hover:text-ink",
               )}
               onClick={() => updateNodes([node.id], { fill: { ...fill, type: "radial" } }, true)}
@@ -281,7 +281,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                         updateNodes([node.id], { fill: { ...fill, cx: v } }, true);
                       }}
                     />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </Field>
                 <Field label="Centre Y">
@@ -305,7 +305,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                         updateNodes([node.id], { fill: { ...fill, cy: v } }, true);
                       }}
                     />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </Field>
               </div>
@@ -331,7 +331,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                         updateNodes([node.id], { fill: { ...fill, fx: v } }, true);
                       }}
                     />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </Field>
                 <Field label="Focal Y">
@@ -355,7 +355,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                         updateNodes([node.id], { fill: { ...fill, fy: v } }, true);
                       }}
                     />
-                    <span className={cn("text-[10px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                    <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </Field>
               </div>
@@ -395,7 +395,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       updateNodes([node.id], { fill: { ...fill, r0: v } }, true);
                     }}
                   />
-                  <span className={cn("shrink-0 text-[10px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
+                  <span className={cn("shrink-0 text-[8px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                 </div>
               </Field>
             </div>
@@ -441,7 +441,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                     updateNodes([node.id], { fill: { ...fill, angle: ang } }, true);
                   }}
                 />
-                <span className="shrink-0 text-[10px] text-ink-dim" aria-hidden="true">°</span>
+                <span className="shrink-0 text-[8px] text-ink-dim" aria-hidden="true">°</span>
               </div>
             </Field>
             <Field label="Length">
@@ -499,7 +499,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       updateNodes([node.id], { fill: { ...fill, lox: v } }, true);
                     }}
                   />
-                  <span className="text-[10px] text-ink-dim">%</span>
+                  <span className="text-[8px] text-ink-dim">%</span>
                 </div>
               </Field>
               <Field label="Offset Y">
@@ -520,13 +520,13 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       updateNodes([node.id], { fill: { ...fill, loy: v } }, true);
                     }}
                   />
-                  <span className="text-[10px] text-ink-dim">%</span>
+                  <span className="text-[8px] text-ink-dim">%</span>
                 </div>
               </Field>
             </div>
             </>
           )}
-          <div className="mt-1 text-[10px] text-ink-dim">
+          <div className="mt-1 text-[8px] text-ink-dim">
             {fill.type === "radial" ? "Stops along radial ray" : "Gradient stops"}
           </div>
           <div
@@ -579,7 +579,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             })}
             {(dragStop ?? gradientHoverStop) != null && fill.stops[dragStop ?? gradientHoverStop!] && (
               <div
-                className="pointer-events-none absolute -top-6 z-10 -translate-x-1/2 scale-110 rounded border border-phosphor bg-ground/95 px-1.5 py-0.5 text-[10px] font-mono text-phosphor shadow-[0_0_0_1px_#000,0_0_8px_#3fc6ff,0_0_16px_rgba(63,198,255,0.4)] transition-all"
+                className="pointer-events-none absolute -top-6 z-10 -translate-x-1/2 scale-110 rounded border border-phosphor bg-ground/95 px-1.5 py-0.5 text-[8px] font-mono text-phosphor shadow-[0_0_0_1px_#000,0_0_8px_#3fc6ff,0_0_16px_rgba(63,198,255,0.4)] transition-all"
                 style={{ left: `${fill.stops[dragStop ?? gradientHoverStop!].offset * 100}%` }}
               >
                 {Math.round(fill.stops[dragStop ?? gradientHoverStop!].offset * 100)}%
@@ -693,11 +693,11 @@ export function FillEditor({ node }: { node: DesignNode }) {
                       updateNodes([node.id], { fill: { ...fill, stops } }, true);
                     }}
                   />
-                  <span className={cn("text-[10px]", active ? "text-phosphor font-medium" : "text-ink-dim")}>%</span>
+                  <span className={cn("text-[8px]", active ? "text-phosphor font-medium" : "text-ink-dim")}>%</span>
                 </div>
                 <button
                   type="button"
-                  className="text-[10px] text-ink-dim hover:text-phosphor disabled:opacity-30 shrink-0"
+                  className="text-[8px] text-ink-dim hover:text-phosphor disabled:opacity-30 shrink-0"
                   disabled={fill.stops.length <= 2}
                   onClick={() => {
                     if (fill.stops.length <= 2) return;
@@ -746,7 +746,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
             })}
           <button
             type="button"
-            className="text-[10px] text-phosphor self-start"
+            className="text-[8px] text-phosphor self-start"
             onClick={() => {
               const sorted = [...fill.stops].sort((a, b) => a.offset - b.offset);
               let at = 0.5;
@@ -1294,7 +1294,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
                 key={preset.label}
                 type="button"
                 className={cn(
-                  "rounded border px-1.5 py-0.5 text-[10px] transition-colors",
+                  "rounded border px-1 py-0.5 text-[8px] transition-colors",
                   active
                     ? "border-phosphor bg-phosphor/15 text-phosphor"
                     : "border-border text-ink-dim hover:bg-surface hover:text-ink",

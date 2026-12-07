@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T02:03Z — Inspector gradient/shadow unit labels denser parity: % and ° indicators adjacent to NumFields (centre, focal, r0, angle, length, offset, shadow) tightened from text-[10px] to text-[8px]. Secondary chips and hover plates also densified where still at 10px. Matches layers panel and Field density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-07T01:02Z — Mixed and single-node type primary row labels denser parity: mixed-type family/size/tracking/leading/weight/align labels, mixed-type-axes labels, per-layer copy counts, single-node CopyMeter and uppercase toggle tightened from text-[11px]/text-[10px]/text-xs to text-[8px]. Matches Field component density and secondary controls. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
