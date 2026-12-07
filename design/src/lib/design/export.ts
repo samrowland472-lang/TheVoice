@@ -373,6 +373,15 @@ export function downloadSvg(doc: DesignDocument) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
+/** Copy the full artboard SVG string to the system clipboard. */
+export async function copySvgToClipboard(doc: DesignDocument): Promise<void> {
+  const svg = exportSvg(doc);
+  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+    throw new Error("Clipboard not available");
+  }
+  await navigator.clipboard.writeText(svg);
+}
+
 function esc(s: string) {
   return s
     .replace(/&/g, "&" + "amp;")

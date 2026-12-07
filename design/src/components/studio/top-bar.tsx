@@ -4,7 +4,7 @@ import { ArrowLeft, Crop, Download, Grid3x3, Maximize2, Minus, Plus, Redo2, Rule
 import { toast } from "sonner";
 import { campaignPages } from "@/lib/design/campaign";
 import { campaignDocsFromIndex, campaignReadoutFromSizes, downloadCampaignPdf, downloadCampaignSvg } from "@/lib/design/export-campaign";
-import { downloadDataUrl, downloadPrintPdf, downloadSvg, exportJpeg, exportPng, exportPrintPng, slug } from "@/lib/design/export";
+import { downloadDataUrl, downloadPrintPdf, downloadSvg, exportJpeg, exportPng, exportPrintPng, slug, copySvgToClipboard } from "@/lib/design/export";
 import { drawDocument } from "@/lib/design/render";
 import {
   cropIsolateDocument,
@@ -316,6 +316,23 @@ export function TopBar() {
             </Button>
             <Button size="sm" className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportFile("svg")}>
               SVG
+            </Button>
+            <Button
+              size="sm"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
+              onClick={async () => {
+                if (!doc) return;
+                save();
+                try {
+                  await copySvgToClipboard(doc);
+                  toast.success("Copied SVG to clipboard");
+                  setExportOpen(false);
+                } catch {
+                  toast.error("Could not copy SVG — try download instead");
+                }
+              }}
+            >
+              Copy SVG
             </Button>
             <Button
               size="sm"
