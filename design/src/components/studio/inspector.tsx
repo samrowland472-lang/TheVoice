@@ -316,8 +316,8 @@ export function Inspector() {
                       : "border-border text-ink-dim hover:border-phosphor hover:text-ink",
                   )}
                   aria-pressed={aspectLocked}
-                  aria-label="Lock aspect ratio"
-                  title="Lock aspect · Shift also locks during resize"
+                  aria-label="Lock aspect ratio (Shift+L)"
+                  title="Lock aspect (Shift+L) · Shift also locks during resize"
                 >
                   {aspectLocked ? <Lock className="size-3" /> : <Unlock className="size-3" />}
                   {aspectLocked ? "Aspect locked" : "Lock aspect"}

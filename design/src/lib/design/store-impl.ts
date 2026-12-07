@@ -950,6 +950,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const next = !get().aspectLocked;
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-aspect-lock", next ? "1" : "0");
     set({ aspectLocked: next });
+    setStudioStatus(next ? "Aspect locked" : "Aspect unlocked");
   },
   setBleed: (px) => {
     const { doc } = get();

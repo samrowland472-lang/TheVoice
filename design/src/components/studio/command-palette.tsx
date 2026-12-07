@@ -76,6 +76,7 @@ const SHORTCUT_GROUPS: { group: string; items: ShortcutItem[] }[] = [
       { keys: "[", label: "Send backward" },
       { keys: "]", label: "Bring forward" },
       { keys: "Shift+S", label: "Smooth path" },
+      { keys: "Shift+L", label: "Toggle aspect lock" },
     ],
   },
   {

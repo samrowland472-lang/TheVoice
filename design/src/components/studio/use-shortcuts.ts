@@ -239,6 +239,12 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "l" && !meta) {
+        e.preventDefault();
+        s.toggleAspectLocked();
+        return;
+      }
+
       if (e.shiftKey && e.code === "KeyP" && !meta) {
         e.preventDefault();
         s.togglePresent();
