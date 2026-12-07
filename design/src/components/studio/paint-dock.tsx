@@ -20,7 +20,7 @@ export function PaintDock() {
   const scatterLabel = liveScatter < 0.05 ? "Off" : liveScatter.toFixed(1);
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-t border-border bg-surface px-2.5 py-1.5">
+    <div className="flex flex-wrap items-center gap-1 border-t border-border bg-surface px-2 py-1">
       <BrushPreview brush={{ ...brush, color: liveColor }} />
       <div className="flex gap-0.5 overflow-x-auto">
         {BRUSHES.filter((b) => (tool === "eraser" ? b.id === "eraser" : b.id !== "eraser")).map((b) => (
@@ -29,7 +29,7 @@ export function PaintDock() {
             type="button"
             onClick={() => setBrush({ id: b.id })}
             className={cn(
-              "h-6 rounded-[6px] px-2 text-[9px]",
+              "h-5 rounded-[6px] px-2 text-[8px]",
               brush.id === b.id ? "bg-phosphor text-phosphor-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
             )}
           >
@@ -37,7 +37,7 @@ export function PaintDock() {
           </button>
         ))}
       </div>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Size {brush.size}
         <input
           type="range"
@@ -48,7 +48,7 @@ export function PaintDock() {
           onChange={(e) => setBrush({ size: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Flow {Math.round(brush.opacity * 100)}
         <input
           type="range"
@@ -60,7 +60,7 @@ export function PaintDock() {
           onChange={(e) => setBrush({ opacity: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Hard {hardnessPct}
         <input
           type="range"
@@ -73,7 +73,7 @@ export function PaintDock() {
           onChange={(e) => setBrush({ hardness: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Space {spacingPct}
         <input
           type="range"
@@ -86,7 +86,7 @@ export function PaintDock() {
           onChange={(e) => setBrush({ spacing: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Scatter {scatterLabel}
         <input
           type="range"
@@ -99,7 +99,7 @@ export function PaintDock() {
           onChange={(e) => setBrush({ scatter: Number(e.target.value) })}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Color
         <input
           type="color"
@@ -109,10 +109,10 @@ export function PaintDock() {
           onChange={(e) => { rememberColor(e.target.value); setBrush({ color: e.target.value }); }}
         />
       </label>
-      <label className="flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <label className="flex items-center gap-1.5 text-[8px] text-ink-dim">
         Mirror
         <select
-          className="h-6 rounded-[6px] border border-border bg-surface-alt px-1.5 text-[9px] text-ink"
+          className="h-5 rounded-[6px] border border-border bg-surface-alt px-1.5 text-[8px] text-ink"
           value={brush.symmetry}
           onChange={(e) => setBrush({ symmetry: e.target.value as typeof brush.symmetry })}
         >
