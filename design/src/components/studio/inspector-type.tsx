@@ -71,7 +71,7 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
           ))}
         </div>
       </Field>
-      <label className="flex items-center gap-2 text-[8px] text-ink-dim">
+      <label className="flex items-center gap-1 text-[8px] text-ink-dim">
         <input type="checkbox" checked={node.uppercase} onChange={(e) => updateNodes([node.id], { uppercase: e.target.checked } as Partial<DesignNode>, true)} />
         Uppercase
       </label>
@@ -292,7 +292,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
 
   return (
     <div className="mt-2">
-      <div className="mb-1 flex items-center justify-between gap-2">
+      <div className="mb-1 flex items-center justify-between gap-1">
         <div className="text-[8px] text-ink-dim">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
@@ -502,7 +502,7 @@ export function ContrastMeter({ node }: { node: TextNode }) {
   const level = ratio == null ? "fail" : wcagLevel(ratio, large);
   const suggested = bestInk(ground, brand.colors.map((c) => c.hex));
   return (
-    <div className="flex items-center justify-between gap-2 text-[8px] text-ink-dim">
+    <div className="flex items-center justify-between gap-1 text-[8px] text-ink-dim">
       <span>Contrast {ratio == null ? "\u2014" : ratio.toFixed(1)} \u00b7 {level.toUpperCase()}</span>
       {level === "fail" && (
         <button type="button" className="text-phosphor" onClick={() => useDesign.getState().updateNodes([node.id], { fill: suggested } as Partial<DesignNode>, true)}>Fix ink</button>
@@ -518,7 +518,7 @@ export function LinkedRow({ nodeId, linkId }: { nodeId: string; linkId?: string 
   const doc = useDesign((s) => s.doc);
   const siblings = (doc?.nodes ?? []).filter((n) => linkId && n.linkId === linkId);
   return (
-    <div className="flex items-center justify-between gap-2 text-[8px] text-ink-dim">
+    <div className="flex items-center justify-between gap-1 text-[8px] text-ink-dim">
       <span>{linkId ? `Linked \u00b7 ${siblings.length}` : "Standalone"}</span>
       <div className="flex gap-1">
         {linkId && siblings.length > 1 && (

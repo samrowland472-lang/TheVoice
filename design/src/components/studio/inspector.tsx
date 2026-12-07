@@ -229,7 +229,7 @@ export function Inspector() {
               </div>
               {distribute && (
                 <div className="flex flex-col gap-0.5 text-[8px] text-ink-dim">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     <span className="w-8 shrink-0">Gap</span>
                     <NumField
                       value={distribute.gap}

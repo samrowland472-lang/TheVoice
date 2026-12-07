@@ -91,7 +91,7 @@ export function HexColorField({
   }
 
   return (
-    <div className={cn("flex items-center", dense ? "gap-1" : "gap-2")}>
+    <div className={cn("flex items-center", dense ? "gap-1" : "gap-1")}>
       <input
         type="color"
         className={cn(
@@ -234,7 +234,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
         />
       )}
       {gradient && (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           <div className="flex items-center gap-0.5">
             <button
               type="button"

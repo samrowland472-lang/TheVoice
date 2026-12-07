@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T08:05Z — Remaining secondary gap-2 densified to gap-1 parity: gradient Linear/Radial column, type Uppercase label, Rhythm header, ContrastMeter and LinkedRow justify-between, distribute Gap row, mixed type colour picker flex, mixed per-layer copy list items, and HexColorField non-dense. Matches denser primary/secondary density across inspector and type panels. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-07T07:05Z — Paint dock and brush preview denser parity: dock container gap-2→gap-1, padding py-1.5/px-2.5→py-1/px-2; brush name chips, labels, and Mirror select h-6→h-5 / text-[9px]→text-[8px]; colour swatch remains h-5; brush stroke preview canvas h-7→h-6. Matches inspector secondary and layers density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

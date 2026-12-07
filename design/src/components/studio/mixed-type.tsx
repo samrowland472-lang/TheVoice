@@ -201,7 +201,7 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
       {mixedCopy && (
         <ul className="mt-1 space-y-0.5" aria-label="per-layer copy counts">
           {nodes.map((n) => (
-            <li key={n.id} className="flex justify-between gap-2 font-mono text-[8px] text-ink-faint">
+            <li key={n.id} className="flex justify-between gap-1 font-mono text-[8px] text-ink-faint">
               <span className="truncate">{n.name || "text"}</span>
               <span>{[...n.text].length}c · {n.text.trim() ? n.text.trim().split(/\s+/).length : 0}w</span>
             </li>

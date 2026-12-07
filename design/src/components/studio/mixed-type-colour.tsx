@@ -31,7 +31,7 @@ export function MixedTypeColour({
         Writes onto type only — shapes in the same selection keep their own fill.
       </p>
       <Field label={mixed ? "Type colour · mixed" : "Type colour"}>
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <input
             type="color"
             className={cn("h-6 w-8 shrink-0 rounded-[6px] border border-border", mixed && "opacity-60")}
