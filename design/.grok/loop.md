@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T05:05Z — Canvas context menu, command palette, and top-bar sparse primary texts denser parity: canvas menu items h-7→h-6 / text-xs→text-[9px] (hints text-[8px], min-w 160px); command palette input h-8→h-7 / text-xs→text-[10px], list items h-7→h-6 / text-xs→text-[9px] (hints/keys text-[8px], empty and footer text-[8px]/text-[9px]); top-bar name text-xs→text-[10px], Unsaved text-[10px]→text-[8px], format select h-6→h-5 / text-[10px]→text-[8px], Export button h-6→h-5 / text-[10px]→text-[8px]. Matches layers/inspector secondary density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-07T04:05Z — Layers panel primary row and filter denser parity: layer name rows, name editor input, filter field, drag ghost, and empty-state text tightened from text-[10px]/text-[9px]/text-xs to text-[8px] (filter and name editor also h-6→h-5). Matches inspector Field and secondary density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

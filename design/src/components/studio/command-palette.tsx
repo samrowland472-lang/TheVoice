@@ -161,7 +161,7 @@ export function CommandPalette({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={mode === "shortcuts" ? "Filter shortcuts…" : placeholder}
-          className="h-8 w-full border-b border-border bg-transparent px-3 text-xs text-ink outline-none placeholder:text-ink-faint"
+          className="h-7 w-full border-b border-border bg-transparent px-2.5 text-[10px] text-ink outline-none placeholder:text-ink-faint"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault();
@@ -202,19 +202,19 @@ export function CommandPalette({
                           onMouseEnter={() => setI(idx)}
                           onClick={() => run(c)}
                           className={cn(
-                            "flex h-7 w-full items-center justify-between rounded-[6px] px-2 text-left text-xs",
+                            "flex h-6 w-full items-center justify-between rounded-[6px] px-1.5 text-left text-[9px]",
                             idx === i ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt hover:text-ink",
                           )}
                         >
                           <span>{c.label}</span>
-                          {c.hint && <span className="font-mono text-[9px] text-ink-faint">{c.hint}</span>}
+                          {c.hint && <span className="font-mono text-[8px] text-ink-faint">{c.hint}</span>}
                         </button>
                       );
                     })}
                 </div>
               ))}
               {filtered.length === 0 && (
-                <p className="px-3 py-6 text-center text-xs text-ink-faint">Nothing matches.</p>
+                <p className="px-3 py-4 text-center text-[9px] text-ink-faint">Nothing matches.</p>
               )}
             </>
           ) : (
@@ -225,21 +225,21 @@ export function CommandPalette({
                   {g.items.map((item) => (
                     <div
                       key={item.keys + item.label}
-                      className="flex h-7 w-full items-center justify-between rounded-[6px] px-2 text-xs text-ink-dim"
+                      className="flex h-6 w-full items-center justify-between rounded-[6px] px-1.5 text-[9px] text-ink-dim"
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[9px] text-phosphor">{item.keys}</span>
+                      <span className="font-mono text-[8px] text-phosphor">{item.keys}</span>
                     </div>
                   ))}
                 </div>
               ))}
               {filteredShortcuts.length === 0 && (
-                <p className="px-3 py-6 text-center text-xs text-ink-faint">No matching shortcuts.</p>
+                <p className="px-3 py-4 text-center text-[9px] text-ink-faint">No matching shortcuts.</p>
               )}
             </>
           )}
         </div>
-        <div className="flex items-center justify-between border-t border-border px-3 py-1.5 font-mono text-[9px] text-ink-faint uppercase">
+        <div className="flex items-center justify-between border-t border-border px-2.5 py-1 font-mono text-[8px] text-ink-faint uppercase">
           <span>
             {mode === "commands" ? "↑↓ Move · Enter run" : "Filter above"}
           </span>

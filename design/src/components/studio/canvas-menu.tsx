@@ -33,12 +33,12 @@ export function CanvasMenu({
   }, [onClose]);
 
   const left = Math.min(x, window.innerWidth - 220);
-  const top = Math.min(y, window.innerHeight - items.length * 28 - 12);
+  const top = Math.min(y, window.innerHeight - items.length * 24 - 12);
 
   return (
     <ul
       role="menu"
-      className="fixed z-50 min-w-[180px] overflow-hidden rounded-[8px] border border-border bg-surface py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+      className="fixed z-50 min-w-[160px] overflow-hidden rounded-[8px] border border-border bg-surface py-0.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
       style={{ left, top }}
       onMouseDown={(e) => e.stopPropagation()}
     >
@@ -48,7 +48,7 @@ export function CanvasMenu({
             type="button"
             role="menuitem"
             disabled={item.disabled}
-            className={`flex h-7 w-full items-center justify-between px-2 text-left text-xs ${
+            className={`flex h-6 w-full items-center justify-between px-1.5 text-left text-[9px] ${
               item.disabled
                 ? "cursor-not-allowed text-ink-faint"
                 : item.danger
@@ -64,7 +64,7 @@ export function CanvasMenu({
             }}
           >
             <span>{item.label}</span>
-            {item.hint && <span className="font-mono text-[9px] text-ink-faint">{item.hint}</span>}
+            {item.hint && <span className="font-mono text-[8px] text-ink-faint">{item.hint}</span>}
           </button>
         </li>
       ))}

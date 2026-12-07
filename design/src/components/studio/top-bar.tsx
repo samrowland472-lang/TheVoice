@@ -210,11 +210,11 @@ export function TopBar() {
       <input
         value={doc.name}
         onChange={(e) => rename(e.target.value)}
-        className="min-w-0 flex-1 bg-transparent text-xs font-medium text-ink outline-none md:max-w-xs"
+        className="min-w-0 flex-1 bg-transparent text-[10px] font-medium text-ink outline-none md:max-w-xs"
       />
-      {dirty && <span className="hidden font-mono text-[10px] text-ink-faint uppercase md:inline">Unsaved</span>}
+      {dirty && <span className="hidden font-mono text-[8px] text-ink-faint uppercase md:inline">Unsaved</span>}
       <select
-        className="hidden h-6 max-w-[120px] rounded-[6px] border border-border bg-surface-alt px-1.5 text-[10px] text-ink md:block"
+        className="hidden h-5 max-w-[120px] rounded-[6px] border border-border bg-surface-alt px-1 text-[8px] text-ink md:block"
         value={doc.artboard.formatId}
         onChange={(e) => resizeArtboard(e.target.value, true)}
         aria-label="Magic resize"
@@ -275,7 +275,7 @@ export function TopBar() {
         </Button>
       </div>
       <div className="relative">
-        <Button size="sm" className="h-6 rounded-[6px] px-2 text-[10px]" onClick={() => setExportOpen((v) => !v)} aria-expanded={exportOpen} aria-label="Export">
+        <Button size="sm" className="h-5 rounded-[6px] px-1.5 text-[8px]" onClick={() => setExportOpen((v) => !v)} aria-expanded={exportOpen} aria-label="Export">
           <Download className="size-3.5" />
           <span className="hidden sm:inline">Export</span>
         </Button>
