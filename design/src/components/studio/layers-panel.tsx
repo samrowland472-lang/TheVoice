@@ -354,6 +354,32 @@ export function LayersPanel() {
             </button>
           )}
         </div>
+        {doc.nodes.some((n) => isGroup(n)) && (
+          <div className="mt-0.5 flex gap-0.5">
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
+              onClick={() => {
+                const ids = doc.nodes.filter((n) => isGroup(n)).map((n) => n.id);
+                if (ids.length) updateNodes(ids, { collapsed: false }, true);
+              }}
+              title="Expand every group"
+            >
+              Expand all
+            </button>
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink"
+              onClick={() => {
+                const ids = doc.nodes.filter((n) => isGroup(n)).map((n) => n.id);
+                if (ids.length) updateNodes(ids, { collapsed: true }, true);
+              }}
+              title="Collapse every group"
+            >
+              Collapse all
+            </button>
+          </div>
+        )}
         {isolateSnapshot ? (
           <button
             type="button"
