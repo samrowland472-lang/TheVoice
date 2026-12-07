@@ -298,7 +298,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           <button
             type="button"
             className={cn(
-              "h-5 rounded-[4px] px-1.5 text-[9px] tabular-nums",
+              "h-5 rounded-[4px] px-1.5 text-[7px] tabular-nums",
               showWeightTickThickness ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
             )}
             aria-pressed={showWeightTickThickness}
@@ -310,7 +310,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           <button
             type="button"
             className={cn(
-              "h-5 rounded-[4px] px-1.5 text-[9px] tabular-nums",
+              "h-5 rounded-[4px] px-1.5 text-[7px] tabular-nums",
               showGlyphDensityScale ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
             )}
             aria-pressed={showGlyphDensityScale}
@@ -412,7 +412,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           <button
             type="button"
             className={cn(
-              "h-5 rounded-[4px] px-1.5 text-[9px] tabular-nums",
+              "h-5 rounded-[4px] px-1.5 text-[7px] tabular-nums",
               showPerGlyphTicks ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
             )}
             aria-pressed={showPerGlyphTicks}
@@ -424,7 +424,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           <button
             type="button"
             className={cn(
-              "h-5 rounded-[4px] px-1.5 text-[9px] tabular-nums",
+              "h-5 rounded-[4px] px-1.5 text-[7px] tabular-nums",
               reverseTypeLeading ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
             )}
             aria-pressed={reverseTypeLeading}
@@ -438,7 +438,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
               key={b}
               type="button"
               className={cn(
-                "h-5 rounded-[4px] px-1.5 text-[9px] tabular-nums",
+                "h-5 rounded-[4px] px-1.5 text-[7px] tabular-nums",
                 typeBaseline === b ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
               )}
               aria-pressed={typeBaseline === b}

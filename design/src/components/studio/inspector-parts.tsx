@@ -96,7 +96,7 @@ export function HexColorField({
         type="color"
         className={cn(
           "shrink-0 rounded-[8px] border transition-all",
-          dense ? "h-6 w-8" : "h-8 w-12",
+          dense ? "h-5 w-7" : "h-6 w-9",
           emphasized
             ? "border-phosphor shadow-[0_0_0_1px_#3fc6ff,0_0_8px_rgba(63,198,255,0.6)] scale-110"
             : "border-border",
@@ -115,7 +115,7 @@ export function HexColorField({
         type="text"
         className={cn(
           "field min-w-0 flex-1 font-mono uppercase tracking-wide",
-          dense ? "text-[10px] h-6" : "text-[11px]",
+          dense ? "text-[8px] h-5" : "text-[9px] h-6",
           emphasized && "border-phosphor text-phosphor",
         )}
         value={draft}
@@ -1327,7 +1327,7 @@ export function BrandSwatches({ onPick, compact = false }: { onPick: (hex: strin
   if (!kit.colors.length) return null;
   return (
     <div className={compact ? "mt-0.5" : "mt-2"}>
-      {!compact && <span className="mb-1 block text-[10px] tracking-[0.12em] text-ink-faint uppercase">Brand</span>}
+      {!compact && <span className="mb-1 block text-[8px] tracking-[0.12em] text-ink-faint uppercase">Brand</span>}
       <div className={cn("flex flex-wrap", compact ? "gap-0.5" : "gap-1")}>
         {kit.colors.map((c) => (
           <button
@@ -1361,10 +1361,10 @@ export function RecentSwatches({ onPick, compact = false }: { onPick: (hex: stri
     <div className={compact ? "mt-0.5" : "mt-2"}>
       {!compact && (
         <div className="mb-1 flex items-center justify-between">
-          <span className="text-[10px] tracking-[0.12em] text-ink-faint uppercase">Recent</span>
+          <span className="text-[8px] tracking-[0.12em] text-ink-faint uppercase">Recent</span>
           <button
             type="button"
-            className="text-[9px] text-ink-faint hover:text-phosphor"
+            className="text-[8px] text-ink-faint hover:text-phosphor"
             onClick={() => clearRecentColors()}
             aria-label="Clear recent colours"
           >

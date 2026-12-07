@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T03:05Z — Inspector colour fields and rhythm toggles denser parity: HexColorField dense mode now h-5/w-7 + text-[8px] (from h-6/w-8 + text-[10px]); non-dense tightened to h-6/w-9 + text-[9px]. Brand/Recent labels and Clear button to text-[8px]. Type rhythm secondary toggles (Wt/Glyph/Rev/baselines) to text-[7px]. Matches secondary density of other ranges and Field components. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-07T02:03Z — Inspector gradient/shadow unit labels denser parity: % and ° indicators adjacent to NumFields (centre, focal, r0, angle, length, offset, shadow) tightened from text-[10px] to text-[8px]. Secondary chips and hover plates also densified where still at 10px. Matches layers panel and Field density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended
