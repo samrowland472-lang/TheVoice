@@ -138,7 +138,7 @@ export function InspectorPrint() {
         </div>
         {rail ? (
           <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 className={cn(
@@ -177,7 +177,7 @@ export function InspectorPrint() {
               </div>
             </Field>
             {bleedChips}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1">
               {EDGE_CHIPS.map(([edge, label]) => (
                 <Field key={edge} label={label}>
                   <NumField

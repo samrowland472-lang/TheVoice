@@ -1,4 +1,13 @@
 ## Done
+- 2026-12-07T06:04Z — Mixed radial gradient, stroke width, shadow, and print inspector secondary rows denser parity: radial Centre/Focal grid and Inner radius row gap-2→gap-1 (mixed-ink + inspector-parts); stroke Width row and shadow inset/label gaps gap-2→gap-1; print Marks/bleed chips and edge grid gap-2→gap-1. Matches denser primary/single-node density. Typecheck, build, smoke clean (hub content visible, canvas present).
+
+## Next recommended
+- Further sparse secondary controls or dialog density if any remain
+- Optional: live percent also on keyboard-driven scale if any path exists
+- Remaining sparse primary row text or dialog density if needed
+- Polish remaining mixed or single-node sparse primary rows if any left
+
+## Done
 - 2026-12-07T05:05Z — Canvas context menu, command palette, and top-bar sparse primary texts denser parity: canvas menu items h-7→h-6 / text-xs→text-[9px] (hints text-[8px], min-w 160px); command palette input h-8→h-7 / text-xs→text-[10px], list items h-7→h-6 / text-xs→text-[9px] (hints/keys text-[8px], empty and footer text-[8px]/text-[9px]); top-bar name text-xs→text-[10px], Unsaved text-[10px]→text-[8px], format select h-6→h-5 / text-[10px]→text-[8px], Export button h-6→h-5 / text-[10px]→text-[8px]. Matches layers/inspector secondary density. Typecheck, build, smoke clean (hub content visible, canvas present).
 
 ## Next recommended

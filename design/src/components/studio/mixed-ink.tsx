@@ -278,7 +278,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
             )}
             {g.type === "radial" && (
               <div className="flex flex-col gap-1.5">
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1">
                   <div className="flex items-center gap-0.5" onMouseEnter={() => useDesign.getState().setGradientHoverKey("centre")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("centre")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                     <span className={cn("text-[8px] transition-all", gradientHoverKey === "centre" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>CX</span>
                     <NumField value={Math.round((g.cx ?? 0.5) * 100)} min={0} max={100} className={cn("field w-9 font-mono text-[7px] text-right", gradientHoverKey === "centre" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial centre X percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, cx: Math.max(0, Math.min(100, n)) / 100 } }, true); }} />
@@ -300,7 +300,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
                     <span className={cn("text-[8px] transition-all", gradientHoverKey === "focal" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>%</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <span className={cn("w-6 shrink-0 text-[8px] transition-all", gradientHoverKey === "r0" ? "text-phosphor font-medium scale-110" : "text-ink-dim")}>Inner</span>
                   <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={0} max={95} value={Math.round((g.r0 ?? 0) * 100)} onChange={(e) => updateNodes(ids, { fill: { ...g, r0: Number(e.target.value) / 100 } }, false)} onPointerUp={() => useDesign.getState().commit()} />
                   <NumField value={Math.round((g.r0 ?? 0) * 100)} min={0} max={95} className={cn("field w-9 font-mono text-[7px] text-right", gradientHoverKey === "r0" && "border-phosphor text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.5)] scale-105")} aria-label="Radial inner radius percent" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, false); }} onCommit={(n) => { updateNodes(ids, { fill: { ...g, r0: Math.max(0, Math.min(95, n)) / 100 } }, true); }} />
@@ -428,7 +428,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
       </Field>
       <Field label={mixedStroke ? "Stroke · mixed" : "Stroke"}>
         <MixedHexField value={first.stroke === "transparent" ? "#3fc6ff" : first.stroke} mixed={mixedStrokeColor} ariaLabel="selection stroke" onCommit={(hex) => { rememberColor(hex); updateNodes(ids, { stroke: hex, strokeWidth: Math.max(first.strokeWidth, 1) }, true); }} onPointerDown={() => useDesign.getState().setStrokeColorDragging(true)} onPointerUp={() => useDesign.getState().setStrokeColorDragging(false)} />
-        <div className="mt-1.5 flex items-center gap-2">
+        <div className="mt-1.5 flex items-center gap-1">
           <span className="text-[8px] text-ink-dim">{mixedStrokeWidth ? "Width · mixed" : "Width"}</span>
           <NumField className="field w-9 text-[7px] font-mono text-right" value={first.strokeWidth} mixed={mixedStrokeWidth} min={0} max={64} aria-label="selection stroke width" onDraft={(n) => { if (n == null || !Number.isFinite(n)) return; updateNodes(ids, { strokeWidth: Math.max(0, n) }, false); }} onCommit={(n) => { updateNodes(ids, { strokeWidth: Math.max(0, n) }, true); }} />
         </div>
@@ -442,16 +442,16 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
         <MixedBlendLegend nodes={nodes} />
         {mixedBlend && <MixedBlendChips nodes={nodes} />}
       </Field>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap gap-1">
         <Field label={mixedVis ? "Visible · mixed" : "Visible"}>
-          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
+          <label className="flex items-center gap-1 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedVis && "ghost")} checked={first.visible} aria-label={mixedVis ? "selection visible mixed ghost" : "selection visible"} onChange={(e) => updateNodes(ids, { visible: e.target.checked }, true)} />
             Show
           </label>
           {mixedVis && <MixedVisibilityChips nodes={nodes} />}
         </Field>
         <Field label={mixedLock ? "Lock · mixed" : "Lock"}>
-          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
+          <label className="flex items-center gap-1 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedLock && "ghost")} checked={first.locked} aria-label={mixedLock ? "selection locked mixed ghost" : "selection locked"} onChange={(e) => updateNodes(ids, { locked: e.target.checked }, true)} />
             Lock
           </label>
@@ -490,7 +490,7 @@ export function MixedInk({ nodes, ink }: { nodes: DesignNode[]; ink: string }) {
           </Field>
         </div>
         <Field label={mixedInset ? "Inset · mixed" : shadowInset(ghost) ? "Inset" : "Drop"}>
-          <label className="flex items-center gap-2 text-[8px] text-ink-dim">
+          <label className="flex items-center gap-1 text-[8px] text-ink-dim">
             <input type="checkbox" className={cn(mixedInset && "ghost")} checked={shadowInset(ghost)} aria-label={mixedInset ? "selection shadow inset mixed ghost" : "selection shadow inset"} onMouseEnter={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onFocus={() => useDesign.getState().setStrokeGhost({ shadowInset: shadowInset(ghost) })} onMouseLeave={() => useDesign.getState().setStrokeGhost(null)} onBlur={() => useDesign.getState().setStrokeGhost(null)} onChange={(e) => { const inset = e.target.checked; mapShadows((sh) => stampShadowInset(sh, inset), true); }} />
             Inset
           </label>

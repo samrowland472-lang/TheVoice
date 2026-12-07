@@ -360,7 +360,7 @@ export function FillEditor({ node }: { node: DesignNode }) {
                 </Field>
               </div>
               <Field label="Inner radius">
-                <div className="flex items-center gap-2" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
+                <div className="flex items-center gap-1" onMouseEnter={() => useDesign.getState().setGradientHoverKey("r0")} onMouseLeave={() => useDesign.getState().setGradientHoverKey(null)} onFocus={() => useDesign.getState().setGradientHoverKey("r0")} onBlur={() => useDesign.getState().setGradientHoverKey(null)}>
                   <input
                     type="range"
                     className="range-phosphor h-1 min-w-0 flex-1"
