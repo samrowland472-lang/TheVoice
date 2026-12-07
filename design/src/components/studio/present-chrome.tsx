@@ -442,12 +442,12 @@ export function PresentView() {
   });
   return (
     <div ref={rootRef} className="relative flex min-h-0 flex-1 flex-col bg-ground">
-      <div className={cn("flex h-9 shrink-0 items-center gap-1.5 border-b border-border px-2 transition-opacity duration-500", hideChrome ? "pointer-events-none opacity-0" : "opacity-100")} aria-hidden={hideChrome}>
-        <Button size="sm" className="h-6 rounded-[6px] px-2 text-[9px]" onClick={() => { void exitPresentFullscreen(); setPresent(false); }}>Exit</Button>
-        <span className="truncate text-xs text-ink">{doc.name}</span>
-        {pages.length > 1 && <span className="font-mono text-[9px] text-ink-faint">{i + 1} / {pages.length}</span>}
+      <div className={cn("flex h-7 shrink-0 items-center gap-1 border-b border-border px-1.5 transition-opacity duration-500", hideChrome ? "pointer-events-none opacity-0" : "opacity-100")} aria-hidden={hideChrome}>
+        <Button size="sm" className="h-5 rounded-[6px] px-1.5 text-[8px]" onClick={() => { void exitPresentFullscreen(); setPresent(false); }}>Exit</Button>
+        <span className="truncate text-[10px] text-ink">{doc.name}</span>
+        {pages.length > 1 && <span className="font-mono text-[8px] text-ink-faint">{i + 1} / {pages.length}</span>}
         {live.campaignId && pages.length > 1 && (
-          <span className="font-mono text-[9px] tracking-wide text-phosphor" data-campaign-readout aria-label="Campaign readout">
+          <span className="font-mono text-[8px] tracking-wide text-phosphor" data-campaign-readout aria-label="Campaign readout">
             {campaignReadoutFromSizes(
               pages.map((page) => {
                 const meta = (index as { id: string; width?: number; height?: number }[]).find((p) => p.id === page.id);
@@ -461,14 +461,14 @@ export function PresentView() {
         )}
         {pages.length > 1 && (
           <div className="ml-1 flex items-center gap-0.5">
-            <Button size="sm" variant="ghost" className="h-6 rounded-[6px] px-1.5 text-[9px]" disabled={i <= 0} onClick={() => go(-1)}>Prev</Button>
+            <Button size="sm" variant="ghost" className="h-5 rounded-[6px] px-1 text-[8px]" disabled={i <= 0} onClick={() => go(-1)}>Prev</Button>
             <PresentChipRail pages={pages} liveId={live.id} onGo={goTo} onMenuOpenChange={setMenuOpen} />
-            <Button size="sm" variant="ghost" className="h-6 rounded-[6px] px-1.5 text-[9px]" disabled={i >= pages.length - 1} onClick={() => go(1)}>Next</Button>
+            <Button size="sm" variant="ghost" className="h-5 rounded-[6px] px-1 text-[8px]" disabled={i >= pages.length - 1} onClick={() => go(1)}>Next</Button>
           </div>
         )}
-        <button type="button" className={cn("ml-auto font-mono text-[9px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", full ? "text-phosphor" : "text-ink-faint hover:text-ink")} onClick={() => { void togglePresentFullscreen(rootRef.current).then(() => setFull(presentRootIsFullscreen(rootRef.current))); }} aria-pressed={full} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} title="Fullscreen present (F) — campaign rail stays">Full {full ? "on" : "off"} · F</button>
-        <button type="button" className={cn("font-mono text-[9px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", notesOpen ? "text-phosphor" : "text-ink-faint hover:text-ink-dim")} onClick={toggleNotes} aria-pressed={notesOpen} aria-label={notesOpen ? "Hide speaker notes" : "Show speaker notes"} title="Toggle speaker notes (N)">Notes {notesOpen ? "on" : "off"} · N</button>
-        <span className={cn("font-mono text-[10px] uppercase", hot ? "text-phosphor" : "text-ink-faint")}>{hot ? hot.label : "Click or \u2192"}</span>
+        <button type="button" className={cn("ml-auto font-mono text-[8px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", full ? "text-phosphor" : "text-ink-faint hover:text-ink")} onClick={() => { void togglePresentFullscreen(rootRef.current).then(() => setFull(presentRootIsFullscreen(rootRef.current))); }} aria-pressed={full} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} title="Fullscreen present (F) — campaign rail stays">Full {full ? "on" : "off"} · F</button>
+        <button type="button" className={cn("font-mono text-[8px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", notesOpen ? "text-phosphor" : "text-ink-faint hover:text-ink-dim")} onClick={toggleNotes} aria-pressed={notesOpen} aria-label={notesOpen ? "Hide speaker notes" : "Show speaker notes"} title="Toggle speaker notes (N)">Notes {notesOpen ? "on" : "off"} · N</button>
+        <span className={cn("font-mono text-[9px] uppercase", hot ? "text-phosphor" : "text-ink-faint")}>{hot ? hot.label : "Click or \u2192"}</span>
       </div>
       <div className="relative min-h-0 flex-1">
         <CanvasStage />
