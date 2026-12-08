@@ -369,6 +369,14 @@ export function Inspector() {
                     >
                       <span className="font-mono text-[7px] leading-none">{rotationSnapStep}°</span>
                     </button>
+                    <NumField
+                      className="field w-8 text-[7px] font-mono"
+                      value={rotationSnapStep}
+                      min={1}
+                      max={180}
+                      aria-label="rotation snap step"
+                      onCommit={(v) => useDesign.getState().setRotationSnapStep(v)}
+                    />
                     <button
                       type="button"
                       className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-border text-ink-dim hover:border-phosphor hover:text-phosphor"
