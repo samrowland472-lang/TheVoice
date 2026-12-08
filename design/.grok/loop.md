@@ -6,9 +6,10 @@
 - Added Copy SVG action in the Export menu. Copies the full artboard SVG string (same markup as the SVG download) to the system clipboard. Toast confirms success. Falls back with an error toast if clipboard is unavailable.
 - Added Shift+L keyboard shortcut to toggle the aspect-lock preference. Listed in the command-palette shortcuts, noted on the inspector button, and announces in the status strip.
 - Added Shift+B keyboard shortcut to cycle type baseline (hanging → alphabetic → middle). Listed in command-palette shortcuts under Type, noted on the inspector baseline buttons, and announces in the status strip. Clicking a baseline button also announces.
+- Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-08 02:15 UTC — Shift+B cycles type baseline.
+2026-12-08 03:05 UTC — Per-glyph optical metrics + Shift+O toggle.
 
 ## Next recommended
-Polish type optical alignment further (per-glyph metrics). Or deepen selection SVG copy. Or add more transform keyboard shortcuts.
+Deepen selection SVG copy with per-node or selection-only export. Or add more transform keyboard shortcuts (e.g. Shift+R for rotation snap). Or polish type rhythm preview with optical size ticks.

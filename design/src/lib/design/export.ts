@@ -196,7 +196,17 @@ export function downloadPrintPdf(doc: DesignDocument) {
 
 function estimateGlyphWidth(text: string, fontSize: number, opticalScale = 1) {
   if (!text) return 0;
-  return text.length * fontSize * 0.52 * opticalScale;
+  // Per-glyph approximate widths (em units) for better optical wrap fidelity.
+  // Narrow, medium, and wide classes reduce drift vs canvas measureText on mixed strings.
+  let em = 0;
+  for (const ch of text) {
+    if (ch === " ") em += 0.28;
+    else if ("iljftIr1".includes(ch)) em += 0.32;
+    else if ("mwWMOQ".includes(ch)) em += 0.78;
+    else if ("abcdeghknopqsuvxyzABCDEGHKNPSTUVXYZ".includes(ch)) em += 0.52;
+    else em += 0.5;
+  }
+  return em * fontSize * opticalScale;
 }
 
 /**

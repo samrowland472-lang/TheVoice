@@ -83,6 +83,7 @@ const SHORTCUT_GROUPS: { group: string; items: ShortcutItem[] }[] = [
     group: "Type",
     items: [
       { keys: "Shift+B", label: "Cycle type baseline" },
+      { keys: "Shift+O", label: "Toggle type optical auto/locked" },
     ],
   },
   {

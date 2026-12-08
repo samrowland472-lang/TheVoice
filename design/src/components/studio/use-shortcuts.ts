@@ -257,6 +257,37 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "o" && !meta) {
+        e.preventDefault();
+        const texts = s.doc?.nodes.filter((n) => s.selection.includes(n.id) && n.kind === "text") ?? [];
+        if (texts.length === 0) {
+          setStudioStatus("No type selected for optical toggle");
+          return;
+        }
+        const anyManual = texts.some((n) => n.kind === "text" && n.opticalSize != null);
+        if (anyManual) {
+          s.mapNodes(
+            texts.map((n) => n.id),
+            (n) => {
+              if (n.kind !== "text") return n;
+              const next = { ...n };
+              delete next.opticalSize;
+              return next;
+            },
+            true,
+          );
+          setStudioStatus("Type optical: auto from size");
+        } else {
+          s.mapNodes(
+            texts.map((n) => n.id),
+            (n) => (n.kind === "text" ? { ...n, opticalSize: n.fontSize } : n),
+            true,
+          );
+          setStudioStatus("Type optical: locked to size");
+        }
+        return;
+      }
+
       if (e.shiftKey && e.code === "KeyP" && !meta) {
         e.preventDefault();
         s.togglePresent();
