@@ -325,6 +325,34 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "d" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for dash cycle");
+          return;
+        }
+        const OUTLINE = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
+        const nodes = doc.nodes.filter((n) => selection.includes(n.id) && !n.locked && OUTLINE.has(n.kind));
+        if (nodes.length === 0) {
+          setStudioStatus("No outline layers to cycle dash");
+          return;
+        }
+        const CYCLE = [0, 2, 4, 6, 8, 12, 16, 24];
+        const first = nodes[nodes.length - 1]!;
+        const cur = Math.round(first.strokeDash ?? 0);
+        const idx = CYCLE.findIndex((d) => d > cur);
+        const next = idx === -1 ? CYCLE[0]! : CYCLE[idx]!;
+        s.updateNodes(
+          nodes.map((n) => n.id),
+          { strokeDash: next },
+          true,
+        );
+        setStudioStatus(`Dash · ${next} · ${nodes.length} layer${nodes.length === 1 ? "" : "s"}`);
+        return;
+      }
+
       if (e.shiftKey && e.key.toLowerCase() === "c" && !meta) {
         e.preventDefault();
         const doc = s.doc;

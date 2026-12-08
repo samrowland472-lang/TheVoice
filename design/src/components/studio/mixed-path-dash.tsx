@@ -24,6 +24,7 @@ const WIDTH_PRESETS = [
 const WIDTH_NUMERIC = [0.5, 1.5, 3, 6] as const;
 const OFFSET_NUMERIC = [0, 2, 4, 8, -4] as const;
 const DASH_NUMERIC = [0, 4, 8, 16] as const;
+const DASH_CYCLE = [0, 2, 4, 6, 8, 12, 16, 24] as const;
 const CAPS: CanvasLineCap[] = ["butt", "round", "square"];
 const JOINS: CanvasLineJoin[] = ["miter", "round", "bevel"];
 const OUTLINE_KINDS = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
@@ -46,6 +47,32 @@ function miterKey(n: DesignNode) {
 
 function chipClass() {
   return "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate";
+}
+
+function nextDash(current: number): number {
+  const rounded = Math.round(current);
+  const idx = DASH_CYCLE.findIndex((d) => d > rounded);
+  return idx === -1 ? DASH_CYCLE[0]! : DASH_CYCLE[idx]!;
+}
+
+function DashPreview({ dash, offset, width }: { dash: number; offset: number; width: number }) {
+  const d = Math.max(0, dash);
+  const array = d > 0 ? `${d} ${d}` : "none";
+  return (
+    <svg width="72" height="10" viewBox="0 0 72 10" className="shrink-0" aria-hidden>
+      <line
+        x1="2"
+        y1="5"
+        x2="70"
+        y2="5"
+        stroke="currentColor"
+        strokeWidth={Math.max(1, Math.min(3, width / 2))}
+        strokeDasharray={array}
+        strokeDashoffset={offset}
+        strokeLinecap="butt"
+      />
+    </svg>
+  );
 }
 
 function ghostStroke(
@@ -374,6 +401,31 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           />
         </div>
       </Field>
+      <div className="mt-1 flex items-center gap-1.5 text-phosphor">
+        <DashPreview dash={mixed ? 0 : value} offset={mixed ? 0 : offset} width={mixed ? 2 : width} />
+        <button
+          type="button"
+          className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10"
+          title="Cycle dash pattern (Shift+D)"
+          aria-label="Cycle stroke dash (Shift+D)"
+          onClick={() => {
+            const next = nextDash(mixed ? 0 : value);
+            updateNodes(ids, { strokeDash: next }, true);
+            ghostStroke(null);
+            setStudioStatus(`Dash · ${next}`);
+          }}
+          onMouseEnter={() => ghostStroke({ strokeDash: nextDash(mixed ? 0 : value) })}
+          onMouseLeave={() => ghostStroke(null)}
+          onFocus={() => ghostStroke({ strokeDash: nextDash(mixed ? 0 : value) })}
+          onBlur={() => ghostStroke(null)}
+        >
+          <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+            <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Cycle
+        </button>
+      </div>
       <div className="mt-0.5 flex flex-wrap gap-0.5">
         {[
           { label: "Solid", dash: 0, offset: 0 },
