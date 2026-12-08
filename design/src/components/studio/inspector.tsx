@@ -26,6 +26,7 @@ import {
 } from "@/lib/design/distribute-preview";
 import { getInspectorRail, setInspectorRail, subscribeInspectorRail } from "@/lib/design/inspector-rail";
 import { useDesign } from "@/lib/design/store";
+import { setStudioStatus } from "@/lib/design/studio-status";
 import type { DesignNode, PathNode, TextNode } from "@/lib/design/types";
 import { isGroup, isPath, isText } from "@/lib/design/types";
 import { cn } from "@/lib/utils";
@@ -330,6 +331,7 @@ export function Inspector() {
                       min={-180}
                       max={180}
                       value={node.rotation}
+                      title="Snap to nearest 15° (Shift+R)"
                       onChange={(e) => updateNodes([node.id], { rotation: Number(e.target.value) })}
                       onPointerDown={() => useDesign.getState().setRotationScrubId(node.id)}
                       onPointerUp={() => {
@@ -347,6 +349,25 @@ export function Inspector() {
                       aria-label="rotate"
                       onCommit={(v) => updateNodes([node.id], { rotation: v }, true)}
                     />
+                    <button
+                      type="button"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-border text-ink-dim hover:border-phosphor hover:text-phosphor"
+                      title="Snap to nearest 15° (Shift+R)"
+                      aria-label="Snap rotation to 15 degrees (Shift+R)"
+                      onClick={() => {
+                        const step = 15;
+                        const snapped = Math.round(node.rotation / step) * step;
+                        const clamped = Math.max(-180, Math.min(180, snapped));
+                        if (clamped !== node.rotation) {
+                          updateNodes([node.id], { rotation: clamped }, true);
+                          setStudioStatus(`Snapped rotation to ${step}°`);
+                        } else {
+                          setStudioStatus(`Rotation already on ${step}°`);
+                        }
+                      }}
+                    >
+                      <span className="font-mono text-[7px] leading-none">15°</span>
+                    </button>
                   </div>
                 </Field>
                 <ScaleScrub nodes={[node]} />

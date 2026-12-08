@@ -291,6 +291,40 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "r" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for rotation snap");
+          return;
+        }
+        const nodes = doc.nodes.filter((n) => selection.includes(n.id) && !n.locked);
+        if (nodes.length === 0) {
+          setStudioStatus("Selection locked — cannot snap rotation");
+          return;
+        }
+        const step = 15;
+        let changed = 0;
+        s.mapNodes(
+          nodes.map((n) => n.id),
+          (n) => {
+            const snapped = Math.round(n.rotation / step) * step;
+            const clamped = Math.max(-180, Math.min(180, snapped));
+            if (clamped !== n.rotation) changed++;
+            return { ...n, rotation: clamped };
+          },
+          true,
+        );
+        const count = nodes.length;
+        setStudioStatus(
+          changed > 0
+            ? `Snapped rotation to ${step}° · ${changed} of ${count} layer${count === 1 ? "" : "s"}`
+            : `Rotation already on ${step}° · ${count} layer${count === 1 ? "" : "s"}`,
+        );
+        return;
+      }
+
       if (e.shiftKey && e.key.toLowerCase() === "c" && !meta) {
         e.preventDefault();
         const doc = s.doc;
