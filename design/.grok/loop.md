@@ -1,6 +1,8 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Expanded inspector path dash offset controls with a Cycle button. Cycles selected outlines through 0 / 2 / 4 / 6 / 8 / 12 / 16 / 24 / -4 / -8. Shift+E does the same from anywhere. Status strip announces the new offset value and layer count. Listed in the command-palette shortcuts under Path. Button title notes the shortcut. Numeric field commit also announces. Phosphor-on-ground styling matching existing dash cycle controls.
+
 - Added a numeric rotation snap step field in the inspector Transform section. Accepts any integer 1–180°. Persists in localStorage. Cycle button still jumps through 5 / 15 / 45 / 90 presets. Status strip announces the new step. Phosphor-on-ground styling matching existing numeric fields.
 - Polished optical tick density with per-line glyph awareness. When optical size is locked, canvas rhythm ghosts and the inspector rhythm strip draw additional intermediate optical ticks whose spacing scales from the measured average advance of each line (denser on longer or narrower-glyph lines). Existing left/right inset ticks and center bridge remain. Phosphor-on-ground styling matching existing optical marks.
 - Expanded inspector path dash controls with a live phosphor SVG pattern preview and a Cycle button. Cycles selected outlines through 0 / 2 / 4 / 6 / 8 / 12 / 16 / 24. Shift+D does the same from anywhere. Status strip announces the new dash value and layer count. Listed in the command-palette shortcuts under Path. Button title notes the shortcut. Phosphor-on-ground styling matching existing stroke controls.
@@ -19,7 +21,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-08 15:08 UTC — Numeric rotation snap step field.
+2026-12-08 22:10 UTC — Dash offset cycle.
 
 ## Next recommended
-Expand dash offset cycle. Or polish per-line optical tick alignment to actual text bounds. Or add a numeric field for dash offset.
+Polish per-line optical tick alignment to actual text bounds. Or add a numeric field for dash offset step. Or expand path join/cap cycle.

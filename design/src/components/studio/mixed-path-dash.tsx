@@ -25,6 +25,7 @@ const WIDTH_NUMERIC = [0.5, 1.5, 3, 6] as const;
 const OFFSET_NUMERIC = [0, 2, 4, 8, -4] as const;
 const DASH_NUMERIC = [0, 4, 8, 16] as const;
 const DASH_CYCLE = [0, 2, 4, 6, 8, 12, 16, 24] as const;
+const OFFSET_CYCLE = [0, 2, 4, 6, 8, 12, 16, 24, -4, -8] as const;
 const CAPS: CanvasLineCap[] = ["butt", "round", "square"];
 const JOINS: CanvasLineJoin[] = ["miter", "round", "bevel"];
 const OUTLINE_KINDS = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
@@ -53,6 +54,12 @@ function nextDash(current: number): number {
   const rounded = Math.round(current);
   const idx = DASH_CYCLE.findIndex((d) => d > rounded);
   return idx === -1 ? DASH_CYCLE[0]! : DASH_CYCLE[idx]!;
+}
+
+function nextOffset(current: number): number {
+  const rounded = Math.round(current);
+  const idx = OFFSET_CYCLE.findIndex((d) => d > rounded);
+  return idx === -1 ? OFFSET_CYCLE[0]! : OFFSET_CYCLE[idx]!;
 }
 
 function DashPreview({ dash, offset, width }: { dash: number; offset: number; width: number }) {
@@ -549,8 +556,33 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             min={-96}
             max={96}
             aria-label="path dash offset"
-            onCommit={(n) => updateNodes(ids, { strokeDashOffset: n }, true)}
+            onCommit={(n) => {
+              updateNodes(ids, { strokeDashOffset: n }, true);
+              setStudioStatus(`Offset · ${n}`);
+            }}
           />
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle dash offset (Shift+E)"
+            aria-label="Cycle stroke dash offset (Shift+E)"
+            onClick={() => {
+              const next = nextOffset(mixedOffset ? 0 : offset);
+              updateNodes(ids, { strokeDashOffset: next }, true);
+              ghostStroke(null);
+              setStudioStatus(`Offset · ${next} · ${ids.length} layer${ids.length === 1 ? "" : "s"}`);
+            }}
+            onMouseEnter={() => ghostStroke({ strokeDashOffset: nextOffset(mixedOffset ? 0 : offset) })}
+            onMouseLeave={() => ghostStroke(null)}
+            onFocus={() => ghostStroke({ strokeDashOffset: nextOffset(mixedOffset ? 0 : offset) })}
+            onBlur={() => ghostStroke(null)}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
         </div>
       </Field>
       {mixedOffset && (
