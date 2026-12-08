@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Added Shift+V keyboard shortcut to copy the full artboard SVG to the clipboard. Matches the Export menu Copy SVG action: success/error toasts, status-strip announcement of the layer count. Listed in the command-palette shortcuts under Edit. Button title notes the shortcut. Phosphor-on-ground styling matching existing export controls.
 - Added Shift+R keyboard shortcut to snap selected layers’ rotation to the nearest 15°. Skips locked layers. Announces in the status strip. Listed in the command-palette shortcuts under Path. Inspector rotate range title and a 15° snap button note the shortcut. Phosphor-on-ground styling matching existing controls.
 - Polished type rhythm preview with optical size ticks. When optical size is locked (not auto), the rhythm strip draws inset ticks whose height scales with the opsz / font-size ratio, plus a subtle center bridge. Rhythm label title notes the behavior. Phosphor-on-ground styling matching existing ticks.
 - Added Shift+C keyboard shortcut to copy the selection (including group descendants) as SVG to the clipboard. Matches the Export menu action: success/error toasts, status-strip announcement of the layer count. Listed in the command-palette shortcuts under Edit. Button title notes the shortcut. Phosphor-on-ground styling matching existing export controls.
@@ -13,7 +14,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-08 09:04 UTC — Shift+R snap rotation to 15°.
+2026-12-08 10:03 UTC — Shift+V copy full artboard SVG.
 
 ## Next recommended
-Add a shortcut for full Copy SVG (e.g. Shift+V or Cmd+Shift+C variant). Or polish canvas type rhythm ghosts with optical size ticks. Or add rotation snap step preference.
+Polish canvas type rhythm ghosts with optical size ticks. Or add rotation snap step preference. Or expand inspector path dash controls.

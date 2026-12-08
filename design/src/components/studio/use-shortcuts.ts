@@ -356,6 +356,30 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "v" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        if (!doc) {
+          setStudioStatus("No document for SVG copy");
+          toast.error("No document open");
+          return;
+        }
+        s.save();
+        void (async () => {
+          try {
+            await copySvgToClipboard(doc);
+            toast.success("Copied SVG to clipboard");
+            setStudioStatus(
+              `Copied full SVG · ${doc.nodes.length} layer${doc.nodes.length === 1 ? "" : "s"}`,
+            );
+          } catch {
+            toast.error("Could not copy SVG — try download instead");
+            setStudioStatus("Clipboard unavailable for SVG");
+          }
+        })();
+        return;
+      }
+
       if (e.shiftKey && e.code === "KeyP" && !meta) {
         e.preventDefault();
         s.togglePresent();
