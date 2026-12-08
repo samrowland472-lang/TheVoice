@@ -12,6 +12,7 @@ import {
   screenToDoc,
 } from "@/lib/design/render";
 import { drawStrokeGhosts } from "@/lib/design/stroke-ghost";
+import { drawTypeRhythmGhosts } from "@/lib/design/type-ghost";
 import { fillChipLabel, strokeChipLabel } from "@/lib/design/ink";
 import { applyHandle, hitHandle, hitTop, type Handle } from "@/lib/design/hit";
 import { applyCropHandle, drawCropHandles, hitCropHandle, sourceBoxFor, type CropHandle } from "@/lib/design/crop-handles";
@@ -199,6 +200,10 @@ export default function CanvasStage() {
   const sidesScrubId = useDesign((s) => s.sidesScrubId);
   const headScaleScrubId = useDesign((s) => s.headScaleScrubId);
   const strokeGhost = useDesign((s) => s.strokeGhost);
+  const typeGhost = useDesign((s) => s.typeGhost);
+  const reverseTypeLeading = useDesign((s) => s.reverseTypeLeading);
+  const typeBaseline = useDesign((s) => s.typeBaseline);
+  const showPerGlyphTicks = useDesign((s) => s.showPerGlyphTicks);
   const tool = useDesign((s) => s.tool);
   const viewport = useDesign((s) => s.viewport);
   const color = useDesign((s) => s.color);
@@ -460,6 +465,26 @@ export default function CanvasStage() {
       drawStrokeGhosts(ctx, outlines, strokeGhost, viewport.zoom);
       ctx.restore();
       drawStrokeCapJoinChips(ctx, doc.nodes, strokeGhost, selection, viewport, dpr);
+    }
+    if (typeGhost) {
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.translate(viewport.x, viewport.y);
+      ctx.scale(viewport.zoom, viewport.zoom);
+      const typeNodes = doc.nodes.filter((n) => selection.includes(n.id) && isText(n));
+      drawTypeRhythmGhosts(
+        ctx,
+        typeNodes,
+        typeGhost,
+        viewport.zoom,
+        showPerGlyphTicks,
+        true,
+        true,
+        1,
+        reverseTypeLeading,
+        typeBaseline,
+      );
+      ctx.restore();
     }
     const distPlan = getDistributePreview();
     if (distPlan) {
@@ -885,7 +910,7 @@ export default function CanvasStage() {
       ctx.fillText(text, lx, ly);
       ctx.restore();
     }
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -979,6 +1004,26 @@ export default function CanvasStage() {
       drawStrokeGhosts(ctx, outlines, strokeGhost, viewport.zoom);
       ctx.restore();
       drawStrokeCapJoinChips(ctx, doc.nodes, strokeGhost, selection, viewport, dpr);
+    }
+    if (typeGhost) {
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.translate(viewport.x, viewport.y);
+      ctx.scale(viewport.zoom, viewport.zoom);
+      const typeNodes = doc.nodes.filter((n) => selection.includes(n.id) && isText(n));
+      drawTypeRhythmGhosts(
+        ctx,
+        typeNodes,
+        typeGhost,
+        viewport.zoom,
+        showPerGlyphTicks,
+        true,
+        true,
+        1,
+        reverseTypeLeading,
+        typeBaseline,
+      );
+      ctx.restore();
     }
     const distPlan = getDistributePreview();
     if (distPlan) {
@@ -1357,7 +1402,7 @@ export default function CanvasStage() {
     });
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   function onDoubleClick(e: React.MouseEvent) {
     if (!doc) return;

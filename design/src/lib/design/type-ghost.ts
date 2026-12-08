@@ -34,6 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock.
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -230,6 +231,41 @@ export function drawTypeRhythmGhosts(
           }
         }
       }
+    }
+
+    // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
+    // Inset from the box edges so they read as optical metrics rather than box bounds. Subtle center bridge.
+    if (n.opticalSize != null && Number.isFinite(n.opticalSize) && n.fontSize > 0) {
+      const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
+      const opTickH = Math.max(5.2 * opszRatio / zoom, 3.4);
+      const opUp = reverseLeading ? opTickH * 0.32 : opTickH;
+      const opDown = reverseLeading ? opTickH : opTickH * 0.32;
+      const inset = Math.max(12 / zoom, 6);
+      ctx.save();
+      ctx.strokeStyle = "rgba(63,198,255,0.62)";
+      ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+      for (let i = 0; i < lines.length; i++) {
+        const y = lineY(i);
+        const midX = n.x + n.w / 2;
+        // left inset tick
+        ctx.beginPath();
+        ctx.moveTo(n.x + inset, y - opUp);
+        ctx.lineTo(n.x + inset, y + opDown);
+        ctx.stroke();
+        // right inset tick
+        ctx.beginPath();
+        ctx.moveTo(n.x + n.w - inset, y - opUp);
+        ctx.lineTo(n.x + n.w - inset, y + opDown);
+        ctx.stroke();
+        // subtle center optical bridge
+        ctx.lineWidth = Math.max(0.6 / zoom, 0.45);
+        ctx.beginPath();
+        ctx.moveTo(midX - 4 / zoom, y - opTickH * 0.35);
+        ctx.lineTo(midX + 4 / zoom, y - opTickH * 0.35);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+      }
+      ctx.restore();
     }
 
     ctx.restore();
