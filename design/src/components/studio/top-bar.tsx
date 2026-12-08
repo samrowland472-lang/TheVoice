@@ -17,6 +17,7 @@ import { bakePaintNode } from "@/lib/design/paint-bake";
 import type { DesignDocument, ProjectMeta } from "@/lib/design/types";
 import { markStayOnHub } from "@/lib/design/persist";
 import { useDesign } from "@/lib/design/store";
+import { setStudioStatus } from "@/lib/design/studio-status";
 import { Button } from "@/components/ui/button";
 import { NumField } from "./num-field";
 
@@ -349,6 +350,33 @@ export function TopBar() {
               onClick={() => exportFile("sel-svg")}
             >
               Selection SVG
+            </Button>
+            <Button
+              size="sm"
+              className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
+              disabled={selection.length === 0}
+              title="Copy the selected layers (including group contents) as SVG"
+              onClick={async () => {
+                if (!doc) return;
+                save();
+                const slice = selectionDocument(doc, selection);
+                if (!slice) {
+                  toast.error("Select a layer first");
+                  return;
+                }
+                try {
+                  await copySvgToClipboard(slice);
+                  toast.success("Copied selection SVG to clipboard");
+                  setStudioStatus(
+                    `Copied selection SVG · ${slice.nodes.length} layer${slice.nodes.length === 1 ? "" : "s"}`,
+                  );
+                  setExportOpen(false);
+                } catch {
+                  toast.error("Could not copy selection SVG — try download instead");
+                }
+              }}
+            >
+              Copy Selection SVG
             </Button>
             <Button
               size="sm"
