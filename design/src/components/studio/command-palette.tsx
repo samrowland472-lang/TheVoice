@@ -80,6 +80,12 @@ const SHORTCUT_GROUPS: { group: string; items: ShortcutItem[] }[] = [
     ],
   },
   {
+    group: "Type",
+    items: [
+      { keys: "Shift+B", label: "Cycle type baseline" },
+    ],
+  },
+  {
     group: "Nudge",
     items: [
       { keys: "Arrows", label: "Nudge 1px" },

@@ -5,6 +5,7 @@ import { paletteFromSrc, paletteName } from "@/lib/design/palette";
 import { bestInk, contrastRatio, solidHex, wcagLevel } from "@/lib/design/contrast";
 import { useDesign } from "@/lib/design/store";
 import { applyTypeGhost } from "@/lib/design/type-ghost";
+import { setStudioStatus } from "@/lib/design/studio-status";
 import type { Align, DesignNode, ImageNode, TextNode } from "@/lib/design/types";
 import { Field } from "./inspector-parts";
 import { NumField } from "./num-field";
@@ -442,8 +443,11 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
                 typeBaseline === b ? "bg-phosphor/15 text-phosphor" : "border border-border text-ink-dim",
               )}
               aria-pressed={typeBaseline === b}
-              title={`Baseline alignment: ${b}. Changes how type sits relative to the line y (hanging ≈ top, alphabetic, middle). Rhythm ticks follow the chosen baseline.`}
-              onClick={() => setTypeBaseline(b)}
+              title={`Baseline alignment: ${b}. Changes how type sits relative to the line y (hanging ≈ top, alphabetic, middle). Rhythm ticks follow the chosen baseline. Shift+B cycles.`}
+              onClick={() => {
+                setTypeBaseline(b);
+                setStudioStatus(`Type baseline: ${b === "hanging" ? "hanging" : b === "alphabetic" ? "alphabetic" : "middle"}`);
+              }}
             >
               {b === "hanging" ? "Hng" : b === "alphabetic" ? "Alp" : "Mid"}
             </button>

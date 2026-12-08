@@ -245,6 +245,18 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "b" && !meta) {
+        e.preventDefault();
+        const order = ["hanging", "alphabetic", "middle"] as const;
+        const cur = s.typeBaseline ?? "hanging";
+        const idx = order.indexOf(cur);
+        const next = order[(idx + 1) % order.length]!;
+        s.setTypeBaseline(next);
+        const label = next === "hanging" ? "hanging" : next === "alphabetic" ? "alphabetic" : "middle";
+        setStudioStatus(`Type baseline: ${label}`);
+        return;
+      }
+
       if (e.shiftKey && e.code === "KeyP" && !meta) {
         e.preventDefault();
         s.togglePresent();
