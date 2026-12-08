@@ -13,6 +13,9 @@ import { clearDistributePreview, commitDistributePreview, getDistributePreview }
 import { clearAlignCommitEcho, clearAlignPreview, commitAlignPreview, getAlignCommitEcho, getAlignPreview } from "@/lib/design/align-preview";
 import { useDesign } from "@/lib/design/store";
 import { setStudioStatus } from "@/lib/design/studio-status";
+import { copySvgToClipboard } from "@/lib/design/export";
+import { selectionDocument } from "@/lib/design/selection-document";
+import { toast } from "sonner";
 import { cropHandleForArrow, nudgeCropHandle } from "@/lib/design/crop-handles";
 import { isBitmap } from "@/lib/design/types";
 import type { Tool } from "@/lib/design/types";
@@ -285,6 +288,37 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
           );
           setStudioStatus("Type optical: locked to size");
         }
+        return;
+      }
+
+      if (e.shiftKey && e.key.toLowerCase() === "c" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for SVG copy");
+          toast.error("Select a layer first");
+          return;
+        }
+        s.save();
+        const slice = selectionDocument(doc, selection);
+        if (!slice) {
+          setStudioStatus("Could not prepare selection SVG");
+          toast.error("Could not prepare selection SVG");
+          return;
+        }
+        void (async () => {
+          try {
+            await copySvgToClipboard(slice);
+            toast.success("Copied selection SVG to clipboard");
+            setStudioStatus(
+              `Copied selection SVG · ${slice.nodes.length} layer${slice.nodes.length === 1 ? "" : "s"}`,
+            );
+          } catch {
+            toast.error("Could not copy selection SVG — try download instead");
+            setStudioStatus("Clipboard unavailable for selection SVG");
+          }
+        })();
         return;
       }
 

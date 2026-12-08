@@ -355,7 +355,7 @@ export function TopBar() {
               size="sm"
               className="mb-0.5 h-6 w-full rounded-[6px] px-2 text-[9px]"
               disabled={selection.length === 0}
-              title="Copy the selected layers (including group contents) as SVG"
+              title="Copy the selected layers (including group contents) as SVG · Shift+C"
               onClick={async () => {
                 if (!doc) return;
                 save();

@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Added Shift+C keyboard shortcut to copy the selection (including group descendants) as SVG to the clipboard. Matches the Export menu action: success/error toasts, status-strip announcement of the layer count. Listed in the command-palette shortcuts under Edit. Button title notes the shortcut. Phosphor-on-ground styling matching existing export controls.
 - Selection SVG now includes descendants of selected groups so group contents export correctly. Added Copy Selection SVG in the Export menu: copies the selection-only SVG (same markup as Selection SVG download) to the clipboard, with success/error toasts and a status-strip announcement of the layer count. Phosphor-on-ground styling matching existing export controls.
 - Added Expand all / Collapse all buttons to the Layers panel header. Visible only when the document contains groups. Commits the change so undo works. Phosphor-on-ground styling matching existing layer controls.
 - Added a persistent Lock aspect toggle in the Transform section of the inspector (single selection). Shift still forces aspect lock during live resize. Preference persists in localStorage. Status strip notes when locked. Opposite edge stays fixed; side handles centre the free axis.
@@ -10,7 +11,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-08 04:05 UTC — Selection SVG descendants + Copy Selection SVG.
+2026-12-08 07:05 UTC — Shift+C Copy Selection SVG shortcut.
 
 ## Next recommended
-Add a keyboard shortcut for Copy Selection SVG (e.g. Shift+C or Cmd+Shift+S). Or polish type rhythm preview with optical size ticks. Or add more transform keyboard shortcuts (e.g. Shift+R for rotation snap).
+Polish type rhythm preview with optical size ticks. Or add more transform keyboard shortcuts (e.g. Shift+R for rotation snap). Or add a shortcut for full Copy SVG.

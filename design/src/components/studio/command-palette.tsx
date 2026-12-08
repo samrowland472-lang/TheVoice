@@ -52,6 +52,7 @@ const SHORTCUT_GROUPS: { group: string; items: ShortcutItem[] }[] = [
       { keys: "Cmd+Shift+V", label: "Paste opacity" },
       { keys: "Cmd+Alt+C", label: "Copy style" },
       { keys: "Cmd+Alt+V", label: "Paste style" },
+      { keys: "Shift+C", label: "Copy selection SVG" },
       { keys: "Delete", label: "Delete selection" },
     ],
   },
