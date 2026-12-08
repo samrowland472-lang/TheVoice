@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Polished optical tick density with per-line glyph awareness. When optical size is locked, canvas rhythm ghosts and the inspector rhythm strip draw additional intermediate optical ticks whose spacing scales from the measured average advance of each line (denser on longer or narrower-glyph lines). Existing left/right inset ticks and center bridge remain. Phosphor-on-ground styling matching existing optical marks.
 - Expanded inspector path dash controls with a live phosphor SVG pattern preview and a Cycle button. Cycles selected outlines through 0 / 2 / 4 / 6 / 8 / 12 / 16 / 24. Shift+D does the same from anywhere. Status strip announces the new dash value and layer count. Listed in the command-palette shortcuts under Path. Button title notes the shortcut. Phosphor-on-ground styling matching existing stroke controls.
 - Added a persistent rotation snap step preference (5° / 15° / 45° / 90°). Cycles from the inspector Transform section (phosphor cycle button next to the snap control). Shift+R and the snap button use the current step; holding Shift during live rotate also snaps to it. Preference persists in localStorage. Status strip announces the new step. Command palette notes “Snap rotation to step”.
 - Polished canvas type rhythm ghosts with optical size ticks. When type properties are scrubbed and a text layer has optical size locked, the canvas draws inset phosphor ticks on each baseline whose height scales with the opsz / font-size ratio, plus a subtle center optical bridge. Respects reverse leading and zoom. Wired the previously unused drawTypeRhythmGhosts into both canvas draw loops so the guides appear while scrubbing. Phosphor-on-ground styling matching the inspector rhythm strip.
@@ -17,7 +18,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-08 13:10 UTC — Path dash cycle + live pattern preview.
+2026-12-08 14:07 UTC — Optical tick density with per-line glyph awareness.
 
 ## Next recommended
-Polish optical tick density with per-line glyph awareness. Or add a numeric snap step field. Or expand dash offset cycle.
+Add a numeric snap step field. Or expand dash offset cycle. Or polish per-line optical tick alignment to actual text bounds.

@@ -34,7 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
- * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock.
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance.
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -235,6 +235,7 @@ export function drawTypeRhythmGhosts(
 
     // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
     // Inset from the box edges so they read as optical metrics rather than box bounds. Subtle center bridge.
+    // Per-line glyph awareness: intermediate ticks denser on lines with more / narrower glyphs, spaced by a fraction of the measured average advance.
     if (n.opticalSize != null && Number.isFinite(n.opticalSize) && n.fontSize > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
       const opTickH = Math.max(5.2 * opszRatio / zoom, 3.4);
@@ -247,6 +248,7 @@ export function drawTypeRhythmGhosts(
       for (let i = 0; i < lines.length; i++) {
         const y = lineY(i);
         const midX = n.x + n.w / 2;
+        const line = lines[i] || "";
         // left inset tick
         ctx.beginPath();
         ctx.moveTo(n.x + inset, y - opUp);
@@ -264,6 +266,35 @@ export function drawTypeRhythmGhosts(
         ctx.lineTo(midX + 4 / zoom, y - opTickH * 0.35);
         ctx.stroke();
         ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+
+        // Per-line glyph-aware intermediate optical ticks
+        if (line.length >= 3) {
+          const tracking = n.letterSpacing || 0;
+          const sample = line.slice(0, 24);
+          const glyphW = measure(sample);
+          const avgAdvance = Math.max(
+            3 / zoom,
+            (glyphW / Math.max(1, sample.length) + tracking) * 0.85,
+          );
+          const density = Math.max(1, Math.min(6, Math.round(line.length / 6)));
+          const step = Math.max(avgAdvance * (1.1 - density * 0.08), 8 / zoom);
+          if (step > 6 / zoom && step < n.w * 0.4) {
+            ctx.strokeStyle = "rgba(63,198,255,0.42)";
+            ctx.lineWidth = Math.max(0.55 / zoom, 0.4);
+            const shortH = opTickH * 0.55;
+            const sUp = reverseLeading ? shortH * 0.28 : shortH;
+            const sDown = reverseLeading ? shortH : shortH * 0.28;
+            for (let x = n.x + inset + step * 0.6; x < n.x + n.w - inset - step * 0.4; x += step) {
+              if (Math.abs(x - midX) < step * 0.4) continue;
+              ctx.beginPath();
+              ctx.moveTo(x, y - sUp);
+              ctx.lineTo(x, y + sDown);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = "rgba(63,198,255,0.62)";
+            ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+          }
+        }
       }
       ctx.restore();
     }

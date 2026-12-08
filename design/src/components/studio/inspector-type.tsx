@@ -278,6 +278,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     }
 
     // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
+    // Intermediate ticks gain light per-sample glyph awareness for the strip preview.
     if (node.opticalSize != null && Number.isFinite(node.opticalSize) && size > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, node.opticalSize / size));
       const opTickH = 5.2 * opszRatio;
@@ -301,6 +302,23 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       ctx.moveTo(midX - 4, y - opTickH * 0.35);
       ctx.lineTo(midX + 4, y - opTickH * 0.35);
       ctx.stroke();
+      // Light intermediate ticks scaled from sample length (glyph awareness for the strip)
+      const sampleLen = Math.max(4, ((node.text || "Type").replace(/\s+/g, " ").trim().length || 8));
+      const step = Math.max(14, 42 / Math.max(1, sampleLen / 6));
+      if (step < (right - left) * 0.35) {
+        ctx.strokeStyle = "rgba(63,198,255,0.38)";
+        ctx.lineWidth = 0.5;
+        const shortH = opTickH * 0.5;
+        const sUp = reverseTypeLeading ? shortH * 0.28 : shortH;
+        const sDown = reverseTypeLeading ? shortH : shortH * 0.28;
+        for (let x = left + inset + step * 0.7; x < right - inset - step * 0.3; x += step) {
+          if (Math.abs(x - midX) < step * 0.45) continue;
+          ctx.beginPath();
+          ctx.moveTo(x, y - sUp);
+          ctx.lineTo(x, y + sDown);
+          ctx.stroke();
+        }
+      }
       ctx.restore();
     }
 
@@ -321,7 +339,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size).">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Intermediate ticks denser for longer samples.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
