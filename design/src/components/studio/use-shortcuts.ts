@@ -304,7 +304,7 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
           setStudioStatus("Selection locked — cannot snap rotation");
           return;
         }
-        const step = 15;
+        const step = s.rotationSnapStep || 15;
         let changed = 0;
         s.mapNodes(
           nodes.map((n) => n.id),

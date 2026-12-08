@@ -133,6 +133,12 @@ export const useDesign = create<any>((set: any, get: any) => ({
   paletteOpen: false,
   printMarks: false,
   aspectLocked: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-aspect-lock") === "1",
+  rotationSnapStep: (() => {
+    if (typeof localStorage === "undefined") return 15;
+    const raw = localStorage.getItem("voice-design-rotation-snap-step");
+    const n = raw == null ? 15 : Number(raw);
+    return n === 5 || n === 15 || n === 45 || n === 90 ? n : 15;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -951,6 +957,15 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-aspect-lock", next ? "1" : "0");
     set({ aspectLocked: next });
     setStudioStatus(next ? "Aspect locked" : "Aspect unlocked");
+  },
+  cycleRotationSnapStep: () => {
+    const steps = [5, 15, 45, 90];
+    const cur = get().rotationSnapStep;
+    const idx = steps.indexOf(cur);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-rotation-snap-step", String(next));
+    set({ rotationSnapStep: next });
+    setStudioStatus(`Rotation snap step ${next}°`);
   },
   setBleed: (px) => {
     const { doc } = get();

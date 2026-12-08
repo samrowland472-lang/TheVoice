@@ -151,7 +151,8 @@ function snapGap(gap: number, shift: boolean): number {
 
 function snap15(deg: number, force: boolean) {
   if (!force) return deg;
-  return Math.round(deg / 15) * 15;
+  const step = useDesign.getState().rotationSnapStep || 15;
+  return Math.round(deg / step) * step;
 }
 
 function localDelta(n: DesignNode, dx: number, dy: number) {

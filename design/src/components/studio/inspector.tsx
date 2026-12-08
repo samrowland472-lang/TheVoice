@@ -30,7 +30,7 @@ import { setStudioStatus } from "@/lib/design/studio-status";
 import type { DesignNode, PathNode, TextNode } from "@/lib/design/types";
 import { isGroup, isPath, isText } from "@/lib/design/types";
 import { cn } from "@/lib/utils";
-import { Lock, Unlock } from "lucide-react";
+import { Lock, RotateCw, Unlock } from "lucide-react";
 import { FillEditor, ShadowEditor, Field, Section, StrokeEditor } from "./inspector-parts";
 import { ImageAdjust } from "./image-adjust";
 import { PathFields } from "./inspector-path";
@@ -73,6 +73,7 @@ export function Inspector() {
   const selection = useDesign((s) => s.selection);
   const updateNodes = useDesign((s) => s.updateNodes);
   const aspectLocked = useDesign((s) => s.aspectLocked);
+  const rotationSnapStep = useDesign((s) => s.rotationSnapStep);
   const setOpacityScrubId = useDesign((s) => s.setOpacityScrubId);
   const rail = useSyncExternalStore(subscribeInspectorRail, getInspectorRail, getInspectorRail);
   const { live, echo, target } = useAlign();
@@ -331,7 +332,7 @@ export function Inspector() {
                       min={-180}
                       max={180}
                       value={node.rotation}
-                      title="Snap to nearest 15° (Shift+R)"
+                      title={`Hold Shift to snap to ${rotationSnapStep}° · Shift+R snaps selection`}
                       onChange={(e) => updateNodes([node.id], { rotation: Number(e.target.value) })}
                       onPointerDown={() => useDesign.getState().setRotationScrubId(node.id)}
                       onPointerUp={() => {
@@ -351,11 +352,11 @@ export function Inspector() {
                     />
                     <button
                       type="button"
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-border text-ink-dim hover:border-phosphor hover:text-phosphor"
-                      title="Snap to nearest 15° (Shift+R)"
-                      aria-label="Snap rotation to 15 degrees (Shift+R)"
+                      className="flex h-5 w-6 shrink-0 items-center justify-center rounded-[4px] border border-border text-ink-dim hover:border-phosphor hover:text-phosphor"
+                      title={`Snap to nearest ${rotationSnapStep}° (Shift+R)`}
+                      aria-label={`Snap rotation to ${rotationSnapStep} degrees (Shift+R)`}
                       onClick={() => {
-                        const step = 15;
+                        const step = rotationSnapStep || 15;
                         const snapped = Math.round(node.rotation / step) * step;
                         const clamped = Math.max(-180, Math.min(180, snapped));
                         if (clamped !== node.rotation) {
@@ -366,7 +367,16 @@ export function Inspector() {
                         }
                       }}
                     >
-                      <span className="font-mono text-[7px] leading-none">15°</span>
+                      <span className="font-mono text-[7px] leading-none">{rotationSnapStep}°</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-border text-ink-dim hover:border-phosphor hover:text-phosphor"
+                      title="Cycle rotation snap step (5° / 15° / 45° / 90°)"
+                      aria-label="Cycle rotation snap step"
+                      onClick={() => useDesign.getState().cycleRotationSnapStep()}
+                    >
+                      <RotateCw className="size-2.5" />
                     </button>
                   </div>
                 </Field>
