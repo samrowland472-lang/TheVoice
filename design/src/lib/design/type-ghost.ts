@@ -95,19 +95,22 @@ export function drawTypeRhythmGhosts(
       ctx.stroke();
     }
 
-    // Baseline ticks — left and right markers when size or leading is being ghosted
+    // Baseline ticks — left and right markers when size or leading is being ghosted.
+    // Asymmetric so the longer arm points in the leading direction (more above when normal, more below when reverse).
     if (ghost.fontSize != null || ghost.lineHeight != null) {
       const tickLen = Math.max(7 / zoom, 5);
+      const up = reverseLeading ? tickLen * 0.35 : tickLen;
+      const down = reverseLeading ? tickLen : tickLen * 0.35;
       ctx.lineWidth = Math.max(1.4 / zoom, 1);
       for (let i = 0; i < lines.length; i++) {
         const y = lineY(i);
         ctx.beginPath();
         // left tick
-        ctx.moveTo(n.x, y - tickLen / 2);
-        ctx.lineTo(n.x, y + tickLen / 2);
+        ctx.moveTo(n.x, y - up);
+        ctx.lineTo(n.x, y + down);
         // right tick
-        ctx.moveTo(n.x + n.w, y - tickLen / 2);
-        ctx.lineTo(n.x + n.w, y + tickLen / 2);
+        ctx.moveTo(n.x + n.w, y - up);
+        ctx.lineTo(n.x + n.w, y + down);
         ctx.stroke();
       }
     }
@@ -115,6 +118,8 @@ export function drawTypeRhythmGhosts(
     // Size ghosts: mid-line center tick + intermediate density marks along the baseline
     if (ghost.fontSize != null) {
       const midTick = Math.max(5 / zoom, 3.5);
+      const midUp = reverseLeading ? midTick * 0.35 : midTick;
+      const midDown = reverseLeading ? midTick : midTick * 0.35;
       const densityStep = Math.max(n.fontSize * 0.55 / densityFactor, 8 / zoom);
       ctx.lineWidth = Math.max(1.1 / zoom, 0.8);
       for (let i = 0; i < lines.length; i++) {
@@ -122,18 +127,21 @@ export function drawTypeRhythmGhosts(
         // center mid-line tick
         const midX = n.x + n.w / 2;
         ctx.beginPath();
-        ctx.moveTo(midX, y - midTick / 2);
-        ctx.lineTo(midX, y + midTick / 2);
+        ctx.moveTo(midX, y - midUp);
+        ctx.lineTo(midX, y + midDown);
         ctx.stroke();
         // intermediate density marks (skip if too close to edges or center)
         if (densityStep > 4 / zoom && densityStep < n.w * 0.45) {
           ctx.strokeStyle = phosphorSoft;
           ctx.lineWidth = Math.max(0.7 / zoom, 0.5);
+          const shortH = midTick * 0.55;
+          const sUp = reverseLeading ? shortH * 0.28 : shortH;
+          const sDown = reverseLeading ? shortH : shortH * 0.28;
           for (let x = n.x + densityStep; x < n.x + n.w - densityStep * 0.4; x += densityStep) {
             if (Math.abs(x - midX) < densityStep * 0.35) continue;
             ctx.beginPath();
-            ctx.moveTo(x, y - midTick * 0.35);
-            ctx.lineTo(x, y + midTick * 0.35);
+            ctx.moveTo(x, y - sUp);
+            ctx.lineTo(x, y + sDown);
             ctx.stroke();
           }
           ctx.strokeStyle = phosphor;
@@ -145,23 +153,28 @@ export function drawTypeRhythmGhosts(
     // Leading ghosts: mid-line center tick + density marks spaced by the ghosted line height
     if (ghost.lineHeight != null) {
       const midTick = Math.max(5 / zoom, 3.5);
+      const midUp = reverseLeading ? midTick * 0.35 : midTick;
+      const midDown = reverseLeading ? midTick : midTick * 0.35;
       const densityStep = Math.max(lineHeight * 0.65 / densityFactor, 10 / zoom);
       ctx.lineWidth = Math.max(1.1 / zoom, 0.8);
       for (let i = 0; i < lines.length; i++) {
         const y = lineY(i);
         const midX = n.x + n.w / 2;
         ctx.beginPath();
-        ctx.moveTo(midX, y - midTick / 2);
-        ctx.lineTo(midX, y + midTick / 2);
+        ctx.moveTo(midX, y - midUp);
+        ctx.lineTo(midX, y + midDown);
         ctx.stroke();
         if (densityStep > 5 / zoom && densityStep < n.w * 0.45) {
           ctx.strokeStyle = phosphorSoft;
           ctx.lineWidth = Math.max(0.7 / zoom, 0.5);
+          const shortH = midTick * 0.55;
+          const sUp = reverseLeading ? shortH * 0.28 : shortH;
+          const sDown = reverseLeading ? shortH : shortH * 0.28;
           for (let x = n.x + densityStep; x < n.x + n.w - densityStep * 0.4; x += densityStep) {
             if (Math.abs(x - midX) < densityStep * 0.35) continue;
             ctx.beginPath();
-            ctx.moveTo(x, y - midTick * 0.35);
-            ctx.lineTo(x, y + midTick * 0.35);
+            ctx.moveTo(x, y - sUp);
+            ctx.lineTo(x, y + sDown);
             ctx.stroke();
           }
           ctx.strokeStyle = phosphor;
@@ -186,6 +199,8 @@ export function drawTypeRhythmGhosts(
       }
       ctx.lineWidth = baseTickW * wFactor;
       const midTick = baseMid * Math.pow(wFactor, 0.55);
+      const tUp = reverseLeading ? midTick * 0.28 : midTick;
+      const tDown = reverseLeading ? midTick : midTick * 0.28;
       const SHORT = 8;
       const PER_GLYPH_MAX = 32;
       for (let i = 0; i < lines.length; i++) {
@@ -207,8 +222,8 @@ export function drawTypeRhythmGhosts(
             const tickX = startX + cum + chW * 0.5;
             if (tickX > n.x && tickX < n.x + n.w) {
               ctx.beginPath();
-              ctx.moveTo(tickX, y - midTick);
-              ctx.lineTo(tickX, y + midTick * 0.4);
+              ctx.moveTo(tickX, y - tUp);
+              ctx.lineTo(tickX, y + tDown);
               ctx.stroke();
             }
             cum += chW + (g < line.length - 1 ? tracking : 0);
@@ -225,8 +240,8 @@ export function drawTypeRhythmGhosts(
           const startX = n.x + Math.min(advance * 0.35, 8 / zoom);
           for (let x = startX; x < n.x + n.w - advance * 0.2; x += advance) {
             ctx.beginPath();
-            ctx.moveTo(x, y - midTick);
-            ctx.lineTo(x, y + midTick * 0.4);
+            ctx.moveTo(x, y - tUp);
+            ctx.lineTo(x, y + tDown);
             ctx.stroke();
           }
         }

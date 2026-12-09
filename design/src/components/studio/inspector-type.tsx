@@ -197,13 +197,15 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     ctx.lineTo(right, y + down);
     ctx.stroke();
 
-    // Mid-line center tick
+    // Mid-line center tick — asymmetric to match reverse leading direction
     const midX = (left + right) / 2;
     const midTick = 9;
+    const midUp = reverseTypeLeading ? midTick * 0.35 : midTick;
+    const midDown = reverseTypeLeading ? midTick : midTick * 0.35;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(midX, y - midTick / 2);
-    ctx.lineTo(midX, y + midTick / 2);
+    ctx.moveTo(midX, y - midUp);
+    ctx.lineTo(midX, y + midDown);
     ctx.stroke();
 
     // Density marks — prefer leading ghost spacing, else size
@@ -219,11 +221,14 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     if (densityStep > 5 && densityStep < (right - left) * 0.42) {
       ctx.strokeStyle = phosphorSoft;
       ctx.lineWidth = 0.75;
+      const shortH = 2.8;
+      const sUp = reverseTypeLeading ? shortH * 0.28 : shortH;
+      const sDown = reverseTypeLeading ? shortH : shortH * 0.28;
       for (let x = left + densityStep; x < right - densityStep * 0.35; x += densityStep) {
         if (Math.abs(x - midX) < densityStep * 0.32) continue;
         ctx.beginPath();
-        ctx.moveTo(x, y - 2.8);
-        ctx.lineTo(x, y + 2.8);
+        ctx.moveTo(x, y - sUp);
+        ctx.lineTo(x, y + sDown);
         ctx.stroke();
       }
     }
