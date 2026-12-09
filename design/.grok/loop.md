@@ -1,6 +1,8 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Polished inspector rhythm strip optical ticks to match canvas. When optical size is locked, left/right ticks and the center bridge now align to the measured sample text bounds (respecting tracking and average advance). Intermediate ticks use per-sample glyph-aware density from the measured average advance so spacing matches the canvas rhythm ghosts. Rhythm label title notes the measured alignment. Phosphor-on-ground styling matching existing optical marks.
+
 - Added a numeric dash offset step field in the inspector Stroke section (next to the Cycle button). Accepts any integer 1–24. Persists in localStorage. Cycle button and Shift+E now advance the offset by the current step (wrapping past 24 to the negative step). Status strip announces the new step. Phosphor-on-ground styling matching existing numeric fields. Cycle step button jumps through 1 / 2 / 4 / 6 / 8 / 12 presets.
 
 - Polished per-line optical tick alignment to actual text bounds. When optical size is locked, canvas rhythm ghosts place left/right optical ticks and the center bridge on each line’s measured text edges (respecting align, tracking, and line width) instead of the full box. Intermediate glyph-aware ticks stay between those bounds. Phosphor-on-ground styling matching existing optical marks.
@@ -25,7 +27,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 03:05 UTC — Numeric dash offset step.
+2026-12-09 04:05 UTC — Inspector optical tick alignment.
 
 ## Next recommended
-Polish optical ticks in the inspector rhythm strip to match canvas. Or expand path join/cap cycle. Or add numeric field for dash step.
+Expand path join/cap cycle controls. Or add numeric field for dash step. Or polish type baseline tick response to reverse leading.

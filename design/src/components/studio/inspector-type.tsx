@@ -278,45 +278,67 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     }
 
     // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
-    // Intermediate ticks gain light per-sample glyph awareness for the strip preview.
+    // Aligned to measured sample text bounds (respecting tracking). Intermediate ticks use per-sample average advance so density matches the canvas rhythm ghosts.
     if (node.opticalSize != null && Number.isFinite(node.opticalSize) && size > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, node.opticalSize / size));
       const opTickH = 5.2 * opszRatio;
       const opUp = reverseTypeLeading ? opTickH * 0.32 : opTickH;
       const opDown = reverseTypeLeading ? opTickH : opTickH * 0.32;
+      const sample = ((node.text || "Type").replace(/\s+/g, " ").trim().slice(0, 22)) || "Type";
       ctx.save();
+      const measureSize = Math.min(Math.max(size * 0.42, 12), 22);
+      ctx.font = `${ghosted.fontWeight} ${measureSize}px ${ghosted.fontFamily}`;
+      ctx.letterSpacing = "0px";
+      const tracking = (ghosted.letterSpacing || 0) * 0.6;
+      let lineW = 0;
+      for (let g = 0; g < sample.length; g++) {
+        lineW += ctx.measureText(sample[g]).width;
+        if (g < sample.length - 1) lineW += tracking;
+      }
+      const stripW = right - left;
+      const textW = Math.min(lineW * 0.92, stripW - 16);
+      const leftBound = left + Math.max(8, (stripW - textW) / 2);
+      const rightBound = leftBound + Math.max(textW, 18);
+      const textMid = (leftBound + rightBound) / 2;
+      const opticalInset = 3.5;
+      const leftTick = leftBound + opticalInset;
+      const rightTick = rightBound - opticalInset;
       ctx.strokeStyle = "rgba(63,198,255,0.62)";
       ctx.lineWidth = 0.85;
-      const inset = 12;
-      ctx.beginPath();
-      ctx.moveTo(left + inset, y - opUp);
-      ctx.lineTo(left + inset, y + opDown);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(right - inset, y - opUp);
-      ctx.lineTo(right - inset, y + opDown);
-      ctx.stroke();
-      // Subtle center optical bridge
-      ctx.lineWidth = 0.6;
-      ctx.beginPath();
-      ctx.moveTo(midX - 4, y - opTickH * 0.35);
-      ctx.lineTo(midX + 4, y - opTickH * 0.35);
-      ctx.stroke();
-      // Light intermediate ticks scaled from sample length (glyph awareness for the strip)
-      const sampleLen = Math.max(4, ((node.text || "Type").replace(/\s+/g, " ").trim().length || 8));
-      const step = Math.max(14, 42 / Math.max(1, sampleLen / 6));
-      if (step < (right - left) * 0.35) {
-        ctx.strokeStyle = "rgba(63,198,255,0.38)";
-        ctx.lineWidth = 0.5;
-        const shortH = opTickH * 0.5;
-        const sUp = reverseTypeLeading ? shortH * 0.28 : shortH;
-        const sDown = reverseTypeLeading ? shortH : shortH * 0.28;
-        for (let x = left + inset + step * 0.7; x < right - inset - step * 0.3; x += step) {
-          if (Math.abs(x - midX) < step * 0.45) continue;
-          ctx.beginPath();
-          ctx.moveTo(x, y - sUp);
-          ctx.lineTo(x, y + sDown);
-          ctx.stroke();
+      if (rightTick - leftTick > 10) {
+        ctx.beginPath();
+        ctx.moveTo(leftTick, y - opUp);
+        ctx.lineTo(leftTick, y + opDown);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(rightTick, y - opUp);
+        ctx.lineTo(rightTick, y + opDown);
+        ctx.stroke();
+        // Subtle center optical bridge on measured text midpoint
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(textMid - 3.5, y - opTickH * 0.35);
+        ctx.lineTo(textMid + 3.5, y - opTickH * 0.35);
+        ctx.stroke();
+        // Glyph-aware intermediate ticks from average advance (matches canvas density scaling)
+        if (sample.length >= 3 && textW > 28) {
+          const avgAdvance = Math.max(4.5, (textW / Math.max(1, sample.length)) * 0.88);
+          const density = Math.max(1, Math.min(5, Math.round(sample.length / 5)));
+          const step = Math.max(avgAdvance * (1.15 - density * 0.07), 9);
+          if (step > 7 && step < textW * 0.42) {
+            ctx.strokeStyle = "rgba(63,198,255,0.42)";
+            ctx.lineWidth = 0.5;
+            const shortH = opTickH * 0.55;
+            const sUp = reverseTypeLeading ? shortH * 0.28 : shortH;
+            const sDown = reverseTypeLeading ? shortH : shortH * 0.28;
+            for (let x = leftTick + step * 0.55; x < rightTick - step * 0.3; x += step) {
+              if (Math.abs(x - textMid) < step * 0.4) continue;
+              ctx.beginPath();
+              ctx.moveTo(x, y - sUp);
+              ctx.lineTo(x, y + sDown);
+              ctx.stroke();
+            }
+          }
         }
       }
       ctx.restore();
@@ -339,7 +361,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Intermediate ticks denser for longer samples.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
