@@ -3,6 +3,8 @@
 - Polished type optical tick response to font weight. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height and thickness with font weight (heavier weights raise and thicken the left/right ticks, center bridge, and intermediate marks). Matches existing weight response on density ticks. Rhythm label title notes the weight response. Phosphor-on-ground styling matching existing marks.
 
 ## Done
+- Polished canvas miter scrub chips for step. On-canvas miter chips (top-right value chip and bottom-right live plate) now include the current miterLimitStep in the label, scale the corner glyph arm/stroke with the step, and draw inverse-density step ticks on the plate so larger quantization is immediately readable while scrubbing or hovering. Phosphor-on-ground styling matching existing scrub chips.
+
 - Polished type optical tick density response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with letter-spacing: tighter tracking densifies the ticks, looser tracking spaces them further. Matches existing glyph-aware average-advance density. Rhythm label title notes the tracking response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type baseline tick response for optical size interaction. Canvas rhythm ghosts and the inspector rhythm strip now adjust optical tick asymmetry by type baseline: alphabetic prefers a longer upper arm (flipped by reverse leading), hanging prefers a longer lower arm (flipped by reverse), and middle stays balanced. Intermediate optical ticks follow the same rule. Status strip and rhythm label note the baseline response. Phosphor-on-ground styling matching existing marks.
@@ -39,7 +41,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 12:05 UTC — Type optical tick response to font weight.
+2026-12-09 14:08 UTC — Canvas miter scrub chips for step.
 
 ## Next recommended
-Polish canvas miter scrub chips for step. Or add numeric field for miter step presets expansion. Or polish type optical tick response to font size beyond the existing opsz ratio.
+Polish type optical tick response to font size beyond the existing opsz ratio. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
