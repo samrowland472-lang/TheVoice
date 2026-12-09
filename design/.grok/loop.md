@@ -1,6 +1,8 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Expanded miter limit cycle controls. Inspector Stroke section (single and multi-selection) now has phosphor Cycle button next to the miter limit field, plus a numeric step field (1–10) that persists in localStorage. Cycle advances the limit by the current step (wrapping past 32 to 1) and forces line join to miter. Shift+M does the same from anywhere on unlocked outline layers. Status strip announces the new value and layer count. Listed in the command-palette shortcuts under Path. Button titles note the shortcut. Cycle step button jumps through 1 / 2 / 4 / 6 / 8 presets. Phosphor-on-ground styling matching existing dash cycle controls.
+
 - Polished type baseline tick response to reverse leading. Canvas rhythm ghosts and the inspector rhythm strip now draw asymmetric baseline, mid-line, density, and tracking ticks: the longer arm points in the leading direction (more above the baseline when normal, more below when reverse). Matches the existing optical tick flip. Phosphor-on-ground styling matching existing marks.
 
 - Expanded path join/cap cycle controls. Inspector Stroke section (single and multi-selection) now has phosphor Cycle buttons next to Cap and Join selects. Cycles Cap through butt → round → square and Join through miter → round → bevel. Shift+K cycles line cap and Shift+J cycles line join from anywhere (applies to unlocked outline layers in selection). Status strip announces the new value and layer count. Listed in the command-palette shortcuts under Path. Button titles note the shortcuts. Phosphor-on-ground styling matching existing dash cycle controls.
@@ -31,7 +33,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 06:05 UTC — Type baseline ticks respond to reverse leading.
+2026-12-09 08:10 UTC — Miter limit cycle with step field and Shift+M.
 
 ## Next recommended
-Add numeric field for dash step. Or expand miter limit cycle. Or polish type baseline tick response for optical size interaction.
+Polish type baseline tick response for optical size interaction. Or add numeric field for miter step presets expansion. Or polish canvas miter scrub chips for step.

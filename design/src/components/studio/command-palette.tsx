@@ -84,6 +84,7 @@ const SHORTCUT_GROUPS: { group: string; items: ShortcutItem[] }[] = [
       { keys: "Shift+E", label: "Cycle dash offset" },
       { keys: "Shift+K", label: "Cycle line cap" },
       { keys: "Shift+J", label: "Cycle line join" },
+      { keys: "Shift+M", label: "Cycle miter limit" },
     ],
   },
   {

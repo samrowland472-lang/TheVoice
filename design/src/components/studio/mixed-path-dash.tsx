@@ -247,6 +247,7 @@ export function MixedJoinLegend({ outlines }: { outlines: DesignNode[] }) {
 export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
   const updateNodes = useDesign((s) => s.updateNodes);
   const dashOffsetStep = useDesign((s) => s.dashOffsetStep);
+  const miterLimitStep = useDesign((s) => s.miterLimitStep);
   const outlines = nodes.filter((n) => OUTLINE_KINDS.has(n.kind));
   if (outlines.length < 1) return null;
   const ids = outlines.map((n) => n.id);
@@ -944,6 +945,59 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               aria-label="path miter limit"
               onCommit={(n) => updateNodes(ids, { miterLimit: n }, true)}
             />
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Cycle miter limit by ${miterLimitStep} (Shift+M)`}
+              aria-label={`Cycle miter limit by ${miterLimitStep} (Shift+M)`}
+              onClick={() => {
+                const step = miterLimitStep || 2;
+                const cur = mixedMiter ? 4 : miter;
+                let next = Math.round(cur) + step;
+                if (next > 32) next = 1;
+                updateNodes(ids, { miterLimit: next, lineJoin: "miter" }, true);
+                setStudioStatus(`Miter · ${next}`);
+              }}
+              onMouseEnter={() => {
+                const step = miterLimitStep || 2;
+                const cur = mixedMiter ? 4 : miter;
+                let next = Math.round(cur) + step;
+                if (next > 32) next = 1;
+                ghostStroke({ miterLimit: next, lineJoin: "miter" });
+              }}
+              onMouseLeave={() => ghostStroke(null)}
+              onFocus={() => {
+                const step = miterLimitStep || 2;
+                const cur = mixedMiter ? 4 : miter;
+                let next = Math.round(cur) + step;
+                if (next > 32) next = 1;
+                ghostStroke({ miterLimit: next, lineJoin: "miter" });
+              }}
+              onBlur={() => ghostStroke(null)}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+                <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Cycle
+            </button>
+            <NumField
+              className="field w-8 text-[7px] font-mono text-right"
+              value={miterLimitStep}
+              min={1}
+              max={10}
+              aria-label="miter limit step"
+              onCommit={(v) => useDesign.getState().setMiterLimitStep(v)}
+            />
+            <button
+              type="button"
+              className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title="Cycle miter limit step (1 / 2 / 4 / 6 / 8)"
+              aria-label="Cycle miter limit step"
+              onClick={() => useDesign.getState().cycleMiterLimitStep()}
+            >
+              ⟳
+            </button>
           </div>
         </Field>
       )}

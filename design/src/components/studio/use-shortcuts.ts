@@ -436,6 +436,35 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "m" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for miter cycle");
+          return;
+        }
+        const OUTLINE = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
+        const nodes = doc.nodes.filter((n) => selection.includes(n.id) && !n.locked && OUTLINE.has(n.kind));
+        if (nodes.length === 0) {
+          setStudioStatus("No outline layers to cycle miter");
+          return;
+        }
+        const step = s.miterLimitStep || 2;
+        const first = nodes[nodes.length - 1]!;
+        const cur = Math.round(first.miterLimit ?? 4);
+        let next = cur + step;
+        if (next > 32) next = 1;
+        if (next < 1) next = 1;
+        s.updateNodes(
+          nodes.map((n) => n.id),
+          { miterLimit: next, lineJoin: "miter" },
+          true,
+        );
+        setStudioStatus(`Miter · ${next} · ${nodes.length} layer${nodes.length === 1 ? "" : "s"}`);
+        return;
+      }
+
       if (e.shiftKey && e.key.toLowerCase() === "c" && !meta) {
         e.preventDefault();
         const doc = s.doc;

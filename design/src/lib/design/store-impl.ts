@@ -149,6 +149,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(1, Math.min(24, Math.round(n)));
     return clamped;
   })(),
+  miterLimitStep: (() => {
+    if (typeof localStorage === "undefined") return 2;
+    const raw = localStorage.getItem("voice-design-miter-limit-step");
+    const n = raw == null ? 2 : Number(raw);
+    if (!Number.isFinite(n)) return 2;
+    const clamped = Math.max(1, Math.min(10, Math.round(n)));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -999,6 +1007,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-offset-step", String(next));
     set({ dashOffsetStep: next });
     setStudioStatus(`Dash offset step ${next}`);
+  },
+  cycleMiterLimitStep: () => {
+    const steps = [1, 2, 4, 6, 8];
+    const cur = get().miterLimitStep;
+    const idx = steps.indexOf(cur);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-miter-limit-step", String(next));
+    set({ miterLimitStep: next });
+    setStudioStatus(`Miter limit step ${next}`);
+  },
+  setMiterLimitStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(1, Math.min(10, Math.round(step)));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-miter-limit-step", String(next));
+    set({ miterLimitStep: next });
+    setStudioStatus(`Miter limit step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();
