@@ -287,8 +287,17 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     if (node.opticalSize != null && Number.isFinite(node.opticalSize) && size > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, node.opticalSize / size));
       const opTickH = 5.2 * opszRatio;
-      const opUp = reverseTypeLeading ? opTickH * 0.32 : opTickH;
-      const opDown = reverseTypeLeading ? opTickH : opTickH * 0.32;
+      // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse),
+      // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
+      let opUp: number;
+      let opDown: number;
+      if (typeBaseline === "middle") {
+        opUp = opDown = opTickH * 0.62;
+      } else {
+        const preferLongerUp = typeBaseline === "alphabetic" ? !reverseTypeLeading : reverseTypeLeading;
+        opUp = preferLongerUp ? opTickH : opTickH * 0.32;
+        opDown = preferLongerUp ? opTickH * 0.32 : opTickH;
+      }
       const sample = ((node.text || "Type").replace(/\s+/g, " ").trim().slice(0, 22)) || "Type";
       ctx.save();
       const measureSize = Math.min(Math.max(size * 0.42, 12), 22);
@@ -334,8 +343,15 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
             ctx.lineWidth = 0.5;
             const shortH = opTickH * 0.55;
-            const sUp = reverseTypeLeading ? shortH * 0.28 : shortH;
-            const sDown = reverseTypeLeading ? shortH : shortH * 0.28;
+            let sUp: number;
+            let sDown: number;
+            if (typeBaseline === "middle") {
+              sUp = sDown = shortH * 0.58;
+            } else {
+              const preferLongerUp = typeBaseline === "alphabetic" ? !reverseTypeLeading : reverseTypeLeading;
+              sUp = preferLongerUp ? shortH : shortH * 0.28;
+              sDown = preferLongerUp ? shortH * 0.28 : shortH;
+            }
             for (let x = leftTick + step * 0.55; x < rightTick - step * 0.3; x += step) {
               if (Math.abs(x - textMid) < step * 0.4) continue;
               ctx.beginPath();
@@ -366,7 +382,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"

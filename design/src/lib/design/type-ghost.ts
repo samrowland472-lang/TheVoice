@@ -249,13 +249,23 @@ export function drawTypeRhythmGhosts(
     }
 
     // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
+    // Tick asymmetry responds to type baseline (alphabetic longer upper arm, hanging longer lower, middle balanced) and reverse leading.
     // Aligned to each line's actual text bounds (respecting align, tracking, and measured width) rather than the full box.
     // Subtle center bridge on the text midpoint. Per-line glyph-aware intermediate ticks stay denser on longer/narrower lines.
     if (n.opticalSize != null && Number.isFinite(n.opticalSize) && n.fontSize > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
       const opTickH = Math.max(5.2 * opszRatio / zoom, 3.4);
-      const opUp = reverseLeading ? opTickH * 0.32 : opTickH;
-      const opDown = reverseLeading ? opTickH : opTickH * 0.32;
+      // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
+      // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
+      let opUp: number;
+      let opDown: number;
+      if (typeBaseline === "middle") {
+        opUp = opDown = opTickH * 0.62;
+      } else {
+        const preferLongerUp = typeBaseline === "alphabetic" ? !reverseLeading : reverseLeading;
+        opUp = preferLongerUp ? opTickH : opTickH * 0.32;
+        opDown = preferLongerUp ? opTickH * 0.32 : opTickH;
+      }
       const opticalInset = Math.max(5 / zoom, 3);
       ctx.save();
       ctx.strokeStyle = "rgba(63,198,255,0.62)";
@@ -307,8 +317,15 @@ export function drawTypeRhythmGhosts(
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
             ctx.lineWidth = Math.max(0.55 / zoom, 0.4);
             const shortH = opTickH * 0.55;
-            const sUp = reverseLeading ? shortH * 0.28 : shortH;
-            const sDown = reverseLeading ? shortH : shortH * 0.28;
+            let sUp: number;
+            let sDown: number;
+            if (typeBaseline === "middle") {
+              sUp = sDown = shortH * 0.58;
+            } else {
+              const preferLongerUp = typeBaseline === "alphabetic" ? !reverseLeading : reverseLeading;
+              sUp = preferLongerUp ? shortH : shortH * 0.28;
+              sDown = preferLongerUp ? shortH * 0.28 : shortH;
+            }
             for (let x = leftTick + step * 0.5; x < rightTick - step * 0.35; x += step) {
               if (Math.abs(x - midX) < step * 0.4) continue;
               ctx.beginPath();
