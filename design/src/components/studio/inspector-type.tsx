@@ -282,13 +282,14 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       ctx.restore();
     }
 
-    // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
+    // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size and absolute font size.
     // Aligned to measured sample text bounds (respecting tracking). Intermediate ticks use per-sample average advance so density matches the canvas rhythm ghosts.
     if (node.opticalSize != null && Number.isFinite(node.opticalSize) && size > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, node.opticalSize / size));
       const weightFactor = Math.max(0.68, Math.min(1.72, (ghosted.fontWeight || 400) / 400));
       const weightScale = Math.pow(weightFactor, 0.42);
-      const opTickH = 5.2 * opszRatio * weightScale;
+      const sizeFactor = Math.max(0.76, Math.min(1.48, Math.pow(Math.max(8, size) / 40, 0.32)));
+      const opTickH = 5.2 * opszRatio * weightScale * sizeFactor;
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
       // Height and thickness also scale with font weight.
@@ -387,7 +388,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas and densify or space with tracking. Optical marks thicken and raise with heavier weights.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas and densify or space with tracking. Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"

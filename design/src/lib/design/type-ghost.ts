@@ -34,7 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
- * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, and respond to tracking (tighter densifies, looser spaces). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio and absolute font size (larger type raises the marks), and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, and respond to tracking (tighter densifies, looser spaces). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -248,7 +248,7 @@ export function drawTypeRhythmGhosts(
       }
     }
 
-    // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
+    // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size and absolute font size.
     // Tick asymmetry responds to type baseline (alphabetic longer upper arm, hanging longer lower, middle balanced) and reverse leading.
     // Aligned to each line's actual text bounds (respecting align, tracking, and measured width) rather than the full box.
     // Subtle center bridge on the text midpoint. Per-line glyph-aware intermediate ticks stay denser on longer/narrower lines and respond to tracking.
@@ -256,7 +256,8 @@ export function drawTypeRhythmGhosts(
       const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
       const weightFactor = Math.max(0.68, Math.min(1.72, (n.fontWeight || 400) / 400));
       const weightScale = Math.pow(weightFactor, 0.42);
-      const opTickH = Math.max(5.2 * opszRatio * weightScale / zoom, 3.4);
+      const sizeFactor = Math.max(0.76, Math.min(1.48, Math.pow(Math.max(8, n.fontSize) / 40, 0.32)));
+      const opTickH = Math.max(5.2 * opszRatio * weightScale * sizeFactor / zoom, 3.4);
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
       // Height and thickness also scale with font weight.
