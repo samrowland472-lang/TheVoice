@@ -1,9 +1,9 @@
 # The Voice Design — Improvement Loop
 
-- Polished type optical tick response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height with font size beyond the opsz ratio (larger type raises the marks via a gentle sizeFactor). Matches existing weight and ratio responses. Rhythm label title notes the size response. Phosphor-on-ground styling matching existing marks.
+- Polished type optical intermediate tick density response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with absolute font size (larger type spaces the marks further via a gentle sizeDensityFactor). Matches existing tracking, glyph-aware, and height responses. Rhythm label title notes the size density response. Phosphor-on-ground styling matching existing marks.
 
 ## Done
-- Polished type optical tick response to font weight. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height and thickness with font weight (heavier weights raise and thicken the left/right ticks, center bridge, and intermediate marks). Matches existing weight response on density ticks. Rhythm label title notes the weight response. Phosphor-on-ground styling matching existing marks.
+- Polished type optical tick response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height with font size beyond the opsz ratio (larger type raises the marks via a gentle sizeFactor). Matches existing weight and ratio responses. Rhythm label title notes the size response. Phosphor-on-ground styling matching existing marks.
 
 ## Done
 - Polished canvas miter scrub chips for step. On-canvas miter chips (top-right value chip and bottom-right live plate) now include the current miterLimitStep in the label, scale the corner glyph arm/stroke with the step, and draw inverse-density step ticks on the plate so larger quantization is immediately readable while scrubbing or hovering. Phosphor-on-ground styling matching existing scrub chips.
@@ -44,7 +44,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 15:10 UTC — Type optical tick response to absolute font size.
+2026-12-09 16:05 UTC — Type optical intermediate tick density response to absolute font size.
 
 ## Next recommended
-Polish type optical intermediate tick density response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick thickness response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
