@@ -1,6 +1,8 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Polished type optical tick density response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with letter-spacing: tighter tracking densifies the ticks, looser tracking spaces them further. Matches existing glyph-aware average-advance density. Rhythm label title notes the tracking response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type baseline tick response for optical size interaction. Canvas rhythm ghosts and the inspector rhythm strip now adjust optical tick asymmetry by type baseline: alphabetic prefers a longer upper arm (flipped by reverse leading), hanging prefers a longer lower arm (flipped by reverse), and middle stays balanced. Intermediate optical ticks follow the same rule. Status strip and rhythm label note the baseline response. Phosphor-on-ground styling matching existing marks.
 
 - Expanded miter limit cycle controls. Inspector Stroke section (single and multi-selection) now has phosphor Cycle button next to the miter limit field, plus a numeric step field (1–10) that persists in localStorage. Cycle advances the limit by the current step (wrapping past 32 to 1) and forces line join to miter. Shift+M does the same from anywhere on unlocked outline layers. Status strip announces the new value and layer count. Listed in the command-palette shortcuts under Path. Button titles note the shortcut. Cycle step button jumps through 1 / 2 / 4 / 6 / 8 presets. Phosphor-on-ground styling matching existing dash cycle controls.
@@ -35,7 +37,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 09:05 UTC — Type baseline tick response for optical size.
+2026-12-09 10:05 UTC — Type optical tick density response to tracking.
 
 ## Next recommended
-Add numeric field for miter step presets expansion. Or polish canvas miter scrub chips for step. Or polish type optical tick density response to tracking.
+Polish canvas miter scrub chips for step. Or add numeric field for miter step presets expansion. Or polish type optical tick response to font weight.

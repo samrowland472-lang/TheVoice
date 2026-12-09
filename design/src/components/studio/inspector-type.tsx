@@ -334,11 +334,13 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         ctx.moveTo(textMid - 3.5, y - opTickH * 0.35);
         ctx.lineTo(textMid + 3.5, y - opTickH * 0.35);
         ctx.stroke();
-        // Glyph-aware intermediate ticks from average advance (matches canvas density scaling)
+        // Glyph-aware intermediate ticks from average advance (matches canvas density scaling).
+        // Density also responds to tracking so the strip matches the canvas optical rhythm.
         if (sample.length >= 3 && textW > 28) {
           const avgAdvance = Math.max(4.5, (textW / Math.max(1, sample.length)) * 0.88);
           const density = Math.max(1, Math.min(5, Math.round(sample.length / 5)));
-          const step = Math.max(avgAdvance * (1.15 - density * 0.07), 9);
+          const trackingFactor = 1 + Math.max(-0.38, Math.min(0.72, (ghosted.letterSpacing || 0) / 26));
+          const step = Math.max(avgAdvance * (1.15 - density * 0.07) * trackingFactor, 9);
           if (step > 7 && step < textW * 0.42) {
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
             ctx.lineWidth = 0.5;
@@ -382,7 +384,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas and densify or space with tracking.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
