@@ -1,3 +1,6 @@
+- Polished type optical intermediate tick thickness response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick line width with absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Matches existing weight, density, and height responses. Rhythm label title notes the size thickness response. Phosphor-on-ground styling matching existing marks.
+
+
 # The Voice Design — Improvement Loop
 
 - Polished type optical intermediate tick density response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with absolute font size (larger type spaces the marks further via a gentle sizeDensityFactor). Matches existing tracking, glyph-aware, and height responses. Rhythm label title notes the size density response. Phosphor-on-ground styling matching existing marks.
@@ -44,7 +47,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 16:05 UTC — Type optical intermediate tick density response to absolute font size.
+2026-12-09 23:10 UTC — Type optical intermediate tick thickness response to absolute font size.
 
 ## Next recommended
-Polish type optical intermediate tick thickness response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick opacity or color response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
