@@ -1,6 +1,8 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Expanded path join/cap cycle controls. Inspector Stroke section (single and multi-selection) now has phosphor Cycle buttons next to Cap and Join selects. Cycles Cap through butt → round → square and Join through miter → round → bevel. Shift+K cycles line cap and Shift+J cycles line join from anywhere (applies to unlocked outline layers in selection). Status strip announces the new value and layer count. Listed in the command-palette shortcuts under Path. Button titles note the shortcuts. Phosphor-on-ground styling matching existing dash cycle controls.
+
 - Polished inspector rhythm strip optical ticks to match canvas. When optical size is locked, left/right ticks and the center bridge now align to the measured sample text bounds (respecting tracking and average advance). Intermediate ticks use per-sample glyph-aware density from the measured average advance so spacing matches the canvas rhythm ghosts. Rhythm label title notes the measured alignment. Phosphor-on-ground styling matching existing optical marks.
 
 - Added a numeric dash offset step field in the inspector Stroke section (next to the Cycle button). Accepts any integer 1–24. Persists in localStorage. Cycle button and Shift+E now advance the offset by the current step (wrapping past 24 to the negative step). Status strip announces the new step. Phosphor-on-ground styling matching existing numeric fields. Cycle step button jumps through 1 / 2 / 4 / 6 / 8 / 12 presets.
@@ -27,7 +29,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 04:05 UTC — Inspector optical tick alignment.
+2026-12-09 05:05 UTC — Path join/cap cycle controls.
 
 ## Next recommended
-Expand path join/cap cycle controls. Or add numeric field for dash step. Or polish type baseline tick response to reverse leading.
+Polish type baseline tick response to reverse leading. Or add numeric field for dash step. Or expand miter limit cycle.

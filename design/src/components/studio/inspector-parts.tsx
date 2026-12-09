@@ -1131,24 +1131,48 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label="Cap">
-        <select
-          className="field text-[7px] h-5"
-          value={cap}
-          aria-label="stroke line cap"
-          onChange={(e) => {
-            const v = e.target.value as CanvasLineCap;
-            updateNodes([node.id], { lineCap: v }, true);
-            useDesign.getState().setStrokeGhost({ lineCap: v });
-          }}
-          onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
-          onBlur={() => useDesign.getState().setStrokeGhost(null)}
-        >
-          {CAPS.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-0.5">
+          <select
+            className="field text-[7px] h-5 min-w-0 flex-1"
+            value={cap}
+            aria-label="stroke line cap"
+            onChange={(e) => {
+              const v = e.target.value as CanvasLineCap;
+              updateNodes([node.id], { lineCap: v }, true);
+              useDesign.getState().setStrokeGhost({ lineCap: v });
+            }}
+            onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+            onBlur={() => useDesign.getState().setStrokeGhost(null)}
+          >
+            {CAPS.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle line cap (Shift+K)"
+            aria-label="Cycle stroke line cap (Shift+K)"
+            onClick={() => {
+              const next = CAPS[(CAPS.indexOf(cap) + 1) % CAPS.length]!;
+              updateNodes([node.id], { lineCap: next }, true);
+              useDesign.getState().setStrokeGhost(null);
+              setStudioStatus(`Cap · ${next}`);
+            }}
+            onMouseEnter={() => useDesign.getState().setStrokeGhost({ lineCap: CAPS[(CAPS.indexOf(cap) + 1) % CAPS.length]! })}
+            onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+            onFocus={() => useDesign.getState().setStrokeGhost({ lineCap: CAPS[(CAPS.indexOf(cap) + 1) % CAPS.length]! })}
+            onBlur={() => useDesign.getState().setStrokeGhost(null)}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+        </div>
       </Field>
       <div className="mt-1 flex flex-wrap gap-1" aria-label="line cap presets">
         {([
@@ -1188,24 +1212,48 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
       </div>
 
       <Field label="Join">
-        <select
-          className="field text-[7px] h-5"
-          value={join}
-          aria-label="stroke line join"
-          onChange={(e) => {
-            const v = e.target.value as CanvasLineJoin;
-            updateNodes([node.id], { lineJoin: v }, true);
-            useDesign.getState().setStrokeGhost({ lineJoin: v });
-          }}
-          onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
-          onBlur={() => useDesign.getState().setStrokeGhost(null)}
-        >
-          {JOINS.map((j) => (
-            <option key={j} value={j}>
-              {j}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-0.5">
+          <select
+            className="field text-[7px] h-5 min-w-0 flex-1"
+            value={join}
+            aria-label="stroke line join"
+            onChange={(e) => {
+              const v = e.target.value as CanvasLineJoin;
+              updateNodes([node.id], { lineJoin: v }, true);
+              useDesign.getState().setStrokeGhost({ lineJoin: v });
+            }}
+            onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+            onBlur={() => useDesign.getState().setStrokeGhost(null)}
+          >
+            {JOINS.map((j) => (
+              <option key={j} value={j}>
+                {j}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle line join (Shift+J)"
+            aria-label="Cycle stroke line join (Shift+J)"
+            onClick={() => {
+              const next = JOINS[(JOINS.indexOf(join) + 1) % JOINS.length]!;
+              updateNodes([node.id], { lineJoin: next }, true);
+              useDesign.getState().setStrokeGhost(null);
+              setStudioStatus(`Join · ${next}`);
+            }}
+            onMouseEnter={() => useDesign.getState().setStrokeGhost({ lineJoin: JOINS[(JOINS.indexOf(join) + 1) % JOINS.length]! })}
+            onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+            onFocus={() => useDesign.getState().setStrokeGhost({ lineJoin: JOINS[(JOINS.indexOf(join) + 1) % JOINS.length]! })}
+            onBlur={() => useDesign.getState().setStrokeGhost(null)}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+        </div>
       </Field>
       <div className="mt-1 flex flex-wrap gap-1" aria-label="line join presets">
         {([

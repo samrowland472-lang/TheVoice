@@ -325,6 +325,60 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
         return;
       }
 
+      if (e.shiftKey && e.key.toLowerCase() === "k" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for cap cycle");
+          return;
+        }
+        const OUTLINE = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
+        const nodes = doc.nodes.filter((n) => selection.includes(n.id) && !n.locked && OUTLINE.has(n.kind));
+        if (nodes.length === 0) {
+          setStudioStatus("No outline layers to cycle cap");
+          return;
+        }
+        const CAPS: CanvasLineCap[] = ["butt", "round", "square"];
+        const first = nodes[nodes.length - 1]!;
+        const cur = (first.lineCap ?? "round") as CanvasLineCap;
+        const next = CAPS[(CAPS.indexOf(cur) + 1) % CAPS.length]!;
+        s.updateNodes(
+          nodes.map((n) => n.id),
+          { lineCap: next },
+          true,
+        );
+        setStudioStatus(`Cap · ${next} · ${nodes.length} layer${nodes.length === 1 ? "" : "s"}`);
+        return;
+      }
+
+      if (e.shiftKey && e.key.toLowerCase() === "j" && !meta) {
+        e.preventDefault();
+        const doc = s.doc;
+        const selection = s.selection;
+        if (!doc || selection.length === 0) {
+          setStudioStatus("No selection for join cycle");
+          return;
+        }
+        const OUTLINE = new Set(["path", "rect", "ellipse", "line", "polygon", "star", "arrow"]);
+        const nodes = doc.nodes.filter((n) => selection.includes(n.id) && !n.locked && OUTLINE.has(n.kind));
+        if (nodes.length === 0) {
+          setStudioStatus("No outline layers to cycle join");
+          return;
+        }
+        const JOINS: CanvasLineJoin[] = ["miter", "round", "bevel"];
+        const first = nodes[nodes.length - 1]!;
+        const cur = (first.lineJoin ?? "round") as CanvasLineJoin;
+        const next = JOINS[(JOINS.indexOf(cur) + 1) % JOINS.length]!;
+        s.updateNodes(
+          nodes.map((n) => n.id),
+          { lineJoin: next },
+          true,
+        );
+        setStudioStatus(`Join · ${next} · ${nodes.length} layer${nodes.length === 1 ? "" : "s"}`);
+        return;
+      }
+
       if (e.shiftKey && e.key.toLowerCase() === "d" && !meta) {
         e.preventDefault();
         const doc = s.doc;
