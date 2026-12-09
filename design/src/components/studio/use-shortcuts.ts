@@ -367,11 +367,12 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
           setStudioStatus("No outline layers to cycle offset");
           return;
         }
-        const CYCLE = [0, 2, 4, 6, 8, 12, 16, 24, -4, -8];
+        const step = s.dashOffsetStep || 2;
         const first = nodes[nodes.length - 1]!;
         const cur = Math.round(first.strokeDashOffset ?? 0);
-        const idx = CYCLE.findIndex((d) => d > cur);
-        const next = idx === -1 ? CYCLE[0]! : CYCLE[idx]!;
+        let next = cur + step;
+        if (next > 24) next = -step;
+        if (next < -24) next = 0;
         s.updateNodes(
           nodes.map((n) => n.id),
           { strokeDashOffset: next },

@@ -141,6 +141,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(1, Math.min(180, Math.round(n)));
     return clamped;
   })(),
+  dashOffsetStep: (() => {
+    if (typeof localStorage === "undefined") return 2;
+    const raw = localStorage.getItem("voice-design-dash-offset-step");
+    const n = raw == null ? 2 : Number(raw);
+    if (!Number.isFinite(n)) return 2;
+    const clamped = Math.max(1, Math.min(24, Math.round(n)));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -975,6 +983,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-rotation-snap-step", String(next));
     set({ rotationSnapStep: next });
     setStudioStatus(`Rotation snap step ${next}°`);
+  },
+  cycleDashOffsetStep: () => {
+    const steps = [1, 2, 4, 6, 8, 12];
+    const cur = get().dashOffsetStep;
+    const idx = steps.indexOf(cur);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-offset-step", String(next));
+    set({ dashOffsetStep: next });
+    setStudioStatus(`Dash offset step ${next}`);
+  },
+  setDashOffsetStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(1, Math.min(24, Math.round(step)));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-offset-step", String(next));
+    set({ dashOffsetStep: next });
+    setStudioStatus(`Dash offset step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();
