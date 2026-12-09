@@ -234,32 +234,43 @@ export function drawTypeRhythmGhosts(
     }
 
     // Optical size ticks — drawn when optical size is locked (not auto). Height scales with opsz / font size.
-    // Inset from the box edges so they read as optical metrics rather than box bounds. Subtle center bridge.
-    // Per-line glyph awareness: intermediate ticks denser on lines with more / narrower glyphs, spaced by a fraction of the measured average advance.
+    // Aligned to each line's actual text bounds (respecting align, tracking, and measured width) rather than the full box.
+    // Subtle center bridge on the text midpoint. Per-line glyph-aware intermediate ticks stay denser on longer/narrower lines.
     if (n.opticalSize != null && Number.isFinite(n.opticalSize) && n.fontSize > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
       const opTickH = Math.max(5.2 * opszRatio / zoom, 3.4);
       const opUp = reverseLeading ? opTickH * 0.32 : opTickH;
       const opDown = reverseLeading ? opTickH : opTickH * 0.32;
-      const inset = Math.max(12 / zoom, 6);
+      const opticalInset = Math.max(5 / zoom, 3);
       ctx.save();
       ctx.strokeStyle = "rgba(63,198,255,0.62)";
       ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
       for (let i = 0; i < lines.length; i++) {
         const y = lineY(i);
-        const midX = n.x + n.w / 2;
         const line = lines[i] || "";
-        // left inset tick
+        const tracking = n.letterSpacing || 0;
+        const lineW = line ? measureTracked(line, measure, tracking) : 0;
+        let leftBound = n.x;
+        if (lineW > 0) {
+          if (n.align === "center") leftBound = n.x + Math.max(0, (n.w - lineW) / 2);
+          else if (n.align === "right") leftBound = n.x + Math.max(0, n.w - lineW);
+        }
+        const rightBound = leftBound + Math.max(lineW, 1);
+        const midX = (leftBound + rightBound) / 2;
+        const leftTick = leftBound + opticalInset;
+        const rightTick = rightBound - opticalInset;
+        if (rightTick - leftTick < 8 / zoom) continue;
+        // left optical tick on actual text edge
         ctx.beginPath();
-        ctx.moveTo(n.x + inset, y - opUp);
-        ctx.lineTo(n.x + inset, y + opDown);
+        ctx.moveTo(leftTick, y - opUp);
+        ctx.lineTo(leftTick, y + opDown);
         ctx.stroke();
-        // right inset tick
+        // right optical tick
         ctx.beginPath();
-        ctx.moveTo(n.x + n.w - inset, y - opUp);
-        ctx.lineTo(n.x + n.w - inset, y + opDown);
+        ctx.moveTo(rightTick, y - opUp);
+        ctx.lineTo(rightTick, y + opDown);
         ctx.stroke();
-        // subtle center optical bridge
+        // subtle center optical bridge on text midpoint
         ctx.lineWidth = Math.max(0.6 / zoom, 0.45);
         ctx.beginPath();
         ctx.moveTo(midX - 4 / zoom, y - opTickH * 0.35);
@@ -267,9 +278,8 @@ export function drawTypeRhythmGhosts(
         ctx.stroke();
         ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
 
-        // Per-line glyph-aware intermediate optical ticks
-        if (line.length >= 3) {
-          const tracking = n.letterSpacing || 0;
+        // Per-line glyph-aware intermediate optical ticks between actual text bounds
+        if (line.length >= 3 && lineW > 20 / zoom) {
           const sample = line.slice(0, 24);
           const glyphW = measure(sample);
           const avgAdvance = Math.max(
@@ -278,13 +288,13 @@ export function drawTypeRhythmGhosts(
           );
           const density = Math.max(1, Math.min(6, Math.round(line.length / 6)));
           const step = Math.max(avgAdvance * (1.1 - density * 0.08), 8 / zoom);
-          if (step > 6 / zoom && step < n.w * 0.4) {
+          if (step > 6 / zoom && step < lineW * 0.45) {
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
             ctx.lineWidth = Math.max(0.55 / zoom, 0.4);
             const shortH = opTickH * 0.55;
             const sUp = reverseLeading ? shortH * 0.28 : shortH;
             const sDown = reverseLeading ? shortH : shortH * 0.28;
-            for (let x = n.x + inset + step * 0.6; x < n.x + n.w - inset - step * 0.4; x += step) {
+            for (let x = leftTick + step * 0.5; x < rightTick - step * 0.35; x += step) {
               if (Math.abs(x - midX) < step * 0.4) continue;
               ctx.beginPath();
               ctx.moveTo(x, y - sUp);
