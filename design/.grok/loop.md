@@ -1,5 +1,7 @@
 # The Voice Design — Improvement Loop
 
+- Polished type optical tick response to font weight. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height and thickness with font weight (heavier weights raise and thicken the left/right ticks, center bridge, and intermediate marks). Matches existing weight response on density ticks. Rhythm label title notes the weight response. Phosphor-on-ground styling matching existing marks.
+
 ## Done
 - Polished type optical tick density response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with letter-spacing: tighter tracking densifies the ticks, looser tracking spaces them further. Matches existing glyph-aware average-advance density. Rhythm label title notes the tracking response. Phosphor-on-ground styling matching existing marks.
 
@@ -37,7 +39,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-09 10:05 UTC — Type optical tick density response to tracking.
+2026-12-09 12:05 UTC — Type optical tick response to font weight.
 
 ## Next recommended
-Polish canvas miter scrub chips for step. Or add numeric field for miter step presets expansion. Or polish type optical tick response to font weight.
+Polish canvas miter scrub chips for step. Or add numeric field for miter step presets expansion. Or polish type optical tick response to font size beyond the existing opsz ratio.

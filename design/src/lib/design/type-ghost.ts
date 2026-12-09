@@ -34,7 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
- * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, and respond to tracking (tighter densifies, looser spaces).
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio, and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, and respond to tracking (tighter densifies, looser spaces). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -254,9 +254,12 @@ export function drawTypeRhythmGhosts(
     // Subtle center bridge on the text midpoint. Per-line glyph-aware intermediate ticks stay denser on longer/narrower lines and respond to tracking.
     if (n.opticalSize != null && Number.isFinite(n.opticalSize) && n.fontSize > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, n.opticalSize / n.fontSize));
-      const opTickH = Math.max(5.2 * opszRatio / zoom, 3.4);
+      const weightFactor = Math.max(0.68, Math.min(1.72, (n.fontWeight || 400) / 400));
+      const weightScale = Math.pow(weightFactor, 0.42);
+      const opTickH = Math.max(5.2 * opszRatio * weightScale / zoom, 3.4);
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
+      // Height and thickness also scale with font weight.
       let opUp: number;
       let opDown: number;
       if (typeBaseline === "middle") {
@@ -269,7 +272,7 @@ export function drawTypeRhythmGhosts(
       const opticalInset = Math.max(5 / zoom, 3);
       ctx.save();
       ctx.strokeStyle = "rgba(63,198,255,0.62)";
-      ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+      ctx.lineWidth = Math.max(0.85 / zoom * weightFactor * 0.85, 0.6);
       for (let i = 0; i < lines.length; i++) {
         const y = lineY(i);
         const line = lines[i] || "";
@@ -296,12 +299,12 @@ export function drawTypeRhythmGhosts(
         ctx.lineTo(rightTick, y + opDown);
         ctx.stroke();
         // subtle center optical bridge on text midpoint
-        ctx.lineWidth = Math.max(0.6 / zoom, 0.45);
+        ctx.lineWidth = Math.max(0.6 / zoom * weightFactor * 0.8, 0.45);
         ctx.beginPath();
         ctx.moveTo(midX - 4 / zoom, y - opTickH * 0.35);
         ctx.lineTo(midX + 4 / zoom, y - opTickH * 0.35);
         ctx.stroke();
-        ctx.lineWidth = Math.max(0.85 / zoom, 0.6);
+        ctx.lineWidth = Math.max(0.85 / zoom * weightFactor * 0.85, 0.6);
 
         // Per-line glyph-aware intermediate optical ticks between actual text bounds.
         // Density also responds to tracking: tighter tracking densifies the ticks,
@@ -319,7 +322,7 @@ export function drawTypeRhythmGhosts(
           const step = Math.max(avgAdvance * (1.1 - density * 0.08) * trackingFactor, 8 / zoom);
           if (step > 6 / zoom && step < lineW * 0.45) {
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
-            ctx.lineWidth = Math.max(0.55 / zoom, 0.4);
+            ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75, 0.4);
             const shortH = opTickH * 0.55;
             let sUp: number;
             let sDown: number;

@@ -286,9 +286,12 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
     // Aligned to measured sample text bounds (respecting tracking). Intermediate ticks use per-sample average advance so density matches the canvas rhythm ghosts.
     if (node.opticalSize != null && Number.isFinite(node.opticalSize) && size > 0) {
       const opszRatio = Math.max(0.45, Math.min(2.2, node.opticalSize / size));
-      const opTickH = 5.2 * opszRatio;
+      const weightFactor = Math.max(0.68, Math.min(1.72, (ghosted.fontWeight || 400) / 400));
+      const weightScale = Math.pow(weightFactor, 0.42);
+      const opTickH = 5.2 * opszRatio * weightScale;
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
+      // Height and thickness also scale with font weight.
       let opUp: number;
       let opDown: number;
       if (typeBaseline === "middle") {
@@ -318,7 +321,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       const leftTick = leftBound + opticalInset;
       const rightTick = rightBound - opticalInset;
       ctx.strokeStyle = "rgba(63,198,255,0.62)";
-      ctx.lineWidth = 0.85;
+      ctx.lineWidth = 0.85 * weightFactor * 0.85;
       if (rightTick - leftTick > 10) {
         ctx.beginPath();
         ctx.moveTo(leftTick, y - opUp);
@@ -329,7 +332,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         ctx.lineTo(rightTick, y + opDown);
         ctx.stroke();
         // Subtle center optical bridge on measured text midpoint
-        ctx.lineWidth = 0.6;
+        ctx.lineWidth = 0.6 * weightFactor * 0.8;
         ctx.beginPath();
         ctx.moveTo(textMid - 3.5, y - opTickH * 0.35);
         ctx.lineTo(textMid + 3.5, y - opTickH * 0.35);
@@ -343,7 +346,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           const step = Math.max(avgAdvance * (1.15 - density * 0.07) * trackingFactor, 9);
           if (step > 7 && step < textW * 0.42) {
             ctx.strokeStyle = "rgba(63,198,255,0.42)";
-            ctx.lineWidth = 0.5;
+            ctx.lineWidth = 0.5 * weightFactor * 0.75;
             const shortH = opTickH * 0.55;
             let sUp: number;
             let sDown: number;
@@ -384,7 +387,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas and densify or space with tracking.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas and densify or space with tracking. Optical marks thicken and raise with heavier weights.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
