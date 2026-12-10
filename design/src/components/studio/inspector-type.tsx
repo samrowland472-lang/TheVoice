@@ -303,6 +303,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       const trackingHeightFactor = 1 + trackNorm * 0.28; // looser tracking lifts intermediate optical tick height; tighter compresses it
       const trackingOpacityFactor = Math.max(0.78, Math.min(1.28, 1 - trackNorm * 0.32)); // tighter tracking raises intermediate optical tick opacity; looser lowers it
       const trackingThicknessFactor = Math.max(0.78, Math.min(1.42, 1 - trackNorm * 0.26)); // tighter tracking thickens intermediate optical ticks; looser thins them
+      const trackingColorFactor = Math.max(0.82, Math.min(1.32, 1 - trackNorm * 0.24)); // tighter tracking warms intermediate optical ticks; looser cools them
       const opTickH = 5.2 * opszRatio * weightScale * sizeFactor;
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
@@ -366,6 +367,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         // Height also responds to tracking: looser tracking lifts the intermediate marks (gentle trackingHeightFactor); tighter compresses them.
         // Opacity also responds to tracking: tighter tracking raises the intermediate marks (gentle trackingOpacityFactor); looser lowers them.
         // Thickness also responds to tracking: tighter tracking thickens the intermediate marks (gentle trackingThicknessFactor); looser thins them.
+        // Color also responds to tracking: tighter tracking warms the intermediate marks (gentle trackingColorFactor); looser cools them.
         // Bloom is multi-layer: a soft outer phosphor halo (larger blur, lower opacity, slight warm shift) under the core tick when size is large enough.
         if (sample.length >= 3 && textW > 28) {
           const avgAdvance = Math.max(4.5, (textW / Math.max(1, sample.length)) * 0.88);
@@ -374,7 +376,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           const step = Math.max(avgAdvance * (1.15 - density * 0.07) * trackingFactor * sizeDensityFactor, 9);
           if (step > 7 && step < textW * 0.42) {
             const interOpacity = Math.max(0.28, Math.min(0.62, 0.42 * sizeOpacityFactor * trackingOpacityFactor));
-            const shift = (sizeColorFactor - 1) * 0.42;
+            const shift = (sizeColorFactor - 1) * 0.42 + (trackingColorFactor - 1) * 0.36;
             const lightBias = (sizeLightnessFactor - 1) * 0.38;
             const satScale = sizeSaturationFactor;
             const contrastScale = sizeContrastFactor;
@@ -462,7 +464,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks) and with tracking (tighter tracking thickens the marks; looser thins them). Intermediate tick opacity also scales with absolute font size (larger type raises the marks) and with tracking (tighter tracking raises the marks; looser lowers them). Intermediate tick color also scales with absolute font size (larger type warms the phosphor). Intermediate tick lightness also scales with absolute font size (larger type lifts the marks). Intermediate tick saturation also scales with absolute font size (larger type saturates the phosphor). Intermediate tick contrast also scales with absolute font size (larger type raises the mark contrast). Intermediate tick sharpness also scales with absolute font size (larger type hardens the edge definition). Intermediate tick glow also scales with absolute font size (larger type blooms the marks with a multi-layer soft outer phosphor halo). Intermediate tick height also responds to tracking (looser tracking lifts the marks; tighter compresses them). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks) and with tracking (tighter tracking thickens the marks; looser thins them). Intermediate tick opacity also scales with absolute font size (larger type raises the marks) and with tracking (tighter tracking raises the marks; looser lowers them). Intermediate tick color also scales with absolute font size (larger type warms the phosphor) and with tracking (tighter tracking warms the marks; looser cools them). Intermediate tick lightness also scales with absolute font size (larger type lifts the marks). Intermediate tick saturation also scales with absolute font size (larger type saturates the phosphor). Intermediate tick contrast also scales with absolute font size (larger type raises the mark contrast). Intermediate tick sharpness also scales with absolute font size (larger type hardens the edge definition). Intermediate tick glow also scales with absolute font size (larger type blooms the marks with a multi-layer soft outer phosphor halo). Intermediate tick height also responds to tracking (looser tracking lifts the marks; tighter compresses them). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"

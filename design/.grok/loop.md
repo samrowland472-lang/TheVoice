@@ -1,3 +1,5 @@
+- Polished type optical intermediate tick color response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now shift intermediate optical tick phosphor color with letter spacing (tighter tracking warms the marks via a gentle trackingColorFactor; looser cools them). Matches existing size, weight, baseline, density, height, opacity, and thickness responses. Rhythm label title notes the tracking color response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type optical intermediate tick thickness response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick line width with letter spacing (tighter tracking thickens the marks via a gentle trackingThicknessFactor; looser thins them). Matches existing size, weight, baseline, density, height, and opacity responses. Rhythm label title notes the tracking thickness response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type optical intermediate tick opacity response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick opacity with letter spacing (tighter tracking raises the marks via a gentle trackingOpacityFactor; looser lowers them). Matches existing size, weight, baseline, density, and height responses. Rhythm label title notes the tracking opacity response. Phosphor-on-ground styling matching existing marks.
@@ -68,7 +70,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-10 13:10 UTC — Type optical intermediate tick thickness response to tracking.
+2026-12-10 15:05 UTC — Type optical intermediate tick color response to tracking.
 
 ## Next recommended
-Polish type optical intermediate tick color response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick lightness response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
