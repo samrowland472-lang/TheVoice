@@ -73,8 +73,10 @@
 - Added Shift+B keyboard shortcut to cycle type baseline (hanging → alphabetic → middle). Listed in command-palette shortcuts under Type, noted on the inspector baseline buttons, and announces in the status strip. Clicking a baseline button also announces.
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
+- Polished type optical intermediate tick contrast response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now raise intermediate optical tick phosphor contrast with letter spacing (tighter tracking raises the mark contrast via a gentle trackingContrastFactor; looser lowers it). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, and saturation responses. Rhythm label title notes the tracking contrast response. Phosphor-on-ground styling matching existing marks.
+
 ## Iteration
-2026-12-10 21:05 UTC — Type optical intermediate tick saturation response to tracking.
+2026-12-10 23:04 UTC — Type optical intermediate tick contrast response to tracking.
 
 ## Next recommended
-Polish type optical intermediate tick contrast response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick sharpness response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
