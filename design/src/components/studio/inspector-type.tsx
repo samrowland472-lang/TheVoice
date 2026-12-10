@@ -358,6 +358,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         // Contrast also responds to absolute font size: larger type raises the intermediate mark contrast (gentle sizeContrastFactor).
         // Sharpness also responds to absolute font size: larger type hardens the edge definition (gentle sizeSharpnessFactor).
         // Glow also responds to absolute font size: larger type blooms the intermediate marks (gentle sizeGlowFactor).
+        // Bloom is multi-layer: a soft outer phosphor halo (larger blur, lower opacity, slight warm shift) under the core tick when size is large enough.
         if (sample.length >= 3 && textW > 28) {
           const avgAdvance = Math.max(4.5, (textW / Math.max(1, sample.length)) * 0.88);
           const density = Math.max(1, Math.min(5, Math.round(sample.length / 5)));
@@ -386,12 +387,6 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
             ctx.lineWidth = 0.5 * weightFactor * 0.75 * sizeThicknessFactor;
             ctx.lineCap = sizeSharpnessFactor > 1.04 ? "butt" : "round";
             const glowBlur = Math.max(0, (sizeGlowFactor - 1) * 5.5);
-            if (glowBlur > 0.35) {
-              ctx.shadowBlur = glowBlur;
-              ctx.shadowColor = `rgba(${r},${g},${b},${(finalOpacity * 0.48).toFixed(2)})`;
-            } else {
-              ctx.shadowBlur = 0;
-            }
             const shortH = opTickH * 0.55;
             let sUp: number;
             let sDown: number;
@@ -402,13 +397,39 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
               sUp = preferLongerUp ? shortH : shortH * 0.28;
               sDown = preferLongerUp ? shortH * 0.28 : shortH;
             }
-            for (let x = leftTick + step * 0.55; x < rightTick - step * 0.3; x += step) {
-              if (Math.abs(x - textMid) < step * 0.4) continue;
-              ctx.beginPath();
-              ctx.moveTo(x, y - sUp);
-              ctx.lineTo(x, y + sDown);
-              ctx.stroke();
+            const drawTicks = () => {
+              for (let x = leftTick + step * 0.55; x < rightTick - step * 0.3; x += step) {
+                if (Math.abs(x - textMid) < step * 0.4) continue;
+                ctx.beginPath();
+                ctx.moveTo(x, y - sUp);
+                ctx.lineTo(x, y + sDown);
+                ctx.stroke();
+              }
+            };
+            // Multi-layer bloom: soft outer halo when glow is significant
+            if (glowBlur > 0.4) {
+              const outerBlur = glowBlur * 1.8;
+              const outerOpacity = Math.min(0.42, finalOpacity * 0.55);
+              const warmShift = Math.max(0, (sizeGlowFactor - 1) * 0.18);
+              const or = Math.min(255, Math.round(r + warmShift * 40));
+              const og = Math.min(255, Math.round(g + warmShift * 18));
+              const ob = Math.max(180, Math.round(b - warmShift * 12));
+              ctx.strokeStyle = `rgba(${or},${og},${ob},${outerOpacity.toFixed(2)})`;
+              ctx.shadowBlur = outerBlur;
+              ctx.shadowColor = `rgba(${or},${og},${ob},${(outerOpacity * 0.65).toFixed(2)})`;
+              ctx.lineWidth = 0.5 * weightFactor * 0.75 * sizeThicknessFactor * 1.15;
+              drawTicks();
             }
+            // Core tick with existing glow
+            ctx.strokeStyle = `rgba(${r},${g},${b},${finalOpacity.toFixed(2)})`;
+            ctx.lineWidth = 0.5 * weightFactor * 0.75 * sizeThicknessFactor;
+            if (glowBlur > 0.35) {
+              ctx.shadowBlur = glowBlur;
+              ctx.shadowColor = `rgba(${r},${g},${b},${(finalOpacity * 0.48).toFixed(2)})`;
+            } else {
+              ctx.shadowBlur = 0;
+            }
+            drawTicks();
             ctx.shadowBlur = 0;
           }
         }
@@ -433,7 +454,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks). Intermediate tick opacity also scales with absolute font size (larger type raises the marks). Intermediate tick color also scales with absolute font size (larger type warms the phosphor). Intermediate tick lightness also scales with absolute font size (larger type lifts the marks). Intermediate tick saturation also scales with absolute font size (larger type saturates the phosphor). Intermediate tick contrast also scales with absolute font size (larger type raises the mark contrast). Intermediate tick sharpness also scales with absolute font size (larger type hardens the edge definition). Intermediate tick glow also scales with absolute font size (larger type blooms the marks). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks). Intermediate tick opacity also scales with absolute font size (larger type raises the marks). Intermediate tick color also scales with absolute font size (larger type warms the phosphor). Intermediate tick lightness also scales with absolute font size (larger type lifts the marks). Intermediate tick saturation also scales with absolute font size (larger type saturates the phosphor). Intermediate tick contrast also scales with absolute font size (larger type raises the mark contrast). Intermediate tick sharpness also scales with absolute font size (larger type hardens the edge definition). Intermediate tick glow also scales with absolute font size (larger type blooms the marks with a multi-layer soft outer phosphor halo). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"
