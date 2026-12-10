@@ -11,6 +11,8 @@
 
 - Polished type optical intermediate tick density response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with absolute font size (larger type spaces the marks further via a gentle sizeDensityFactor). Matches existing tracking, glyph-aware, and height responses. Rhythm label title notes the size density response. Phosphor-on-ground styling matching existing marks.
 
+- Polished type optical intermediate tick glow response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now bloom intermediate optical ticks with absolute font size (larger type raises a soft phosphor shadow via a gentle sizeGlowFactor). Matches existing sharpness, contrast, saturation, lightness, color, opacity, thickness, density, and height responses. Rhythm label title notes the size glow response. Phosphor-on-ground styling matching existing marks.
+
 ## Done
 - Polished type optical intermediate tick sharpness response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now harden intermediate optical tick edge definition with absolute font size (larger type prefers butt caps and slightly boosts core opacity via a gentle sizeSharpnessFactor). Matches existing contrast, saturation, lightness, color, opacity, thickness, density, and height responses. Rhythm label title notes the size sharpness response. Phosphor-on-ground styling matching existing marks.
 
@@ -59,7 +61,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-10 06:15 UTC — Type optical intermediate tick sharpness response to absolute font size.
+2026-12-10 08:05 UTC — Type optical intermediate tick glow response to absolute font size.
 
 ## Next recommended
-Expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or polish type optical intermediate tick glow response to absolute font size.
+Expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or polish type optical intermediate tick bloom response further (e.g. multi-layer or color shift).
