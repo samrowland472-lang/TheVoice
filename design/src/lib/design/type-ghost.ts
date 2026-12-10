@@ -34,7 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
- * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio and absolute font size (larger type raises the marks), and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, respond to tracking (tighter densifies, looser spaces), and scale density with absolute font size (larger type spaces intermediate marks further via a gentle sizeDensityFactor). Intermediate tick thickness also responds to absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Intermediate tick opacity also responds to absolute font size (larger type raises the marks via a gentle sizeOpacityFactor). Intermediate tick color also responds to absolute font size (larger type warms the phosphor via a gentle sizeColorFactor). Intermediate tick lightness also responds to absolute font size (larger type lifts the marks via a gentle sizeLightnessFactor). Intermediate tick saturation also responds to absolute font size (larger type saturates the phosphor via a gentle sizeSaturationFactor). Intermediate tick contrast also responds to absolute font size (larger type raises the mark contrast via a gentle sizeContrastFactor). Intermediate tick sharpness also responds to absolute font size (larger type hardens the edge definition via a gentle sizeSharpnessFactor). Intermediate tick glow also responds to absolute font size (larger type blooms the marks via a gentle sizeGlowFactor with multi-layer soft outer phosphor halo). Intermediate tick height also responds to tracking (looser tracking lifts the marks via a gentle trackingHeightFactor; tighter compresses them). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio and absolute font size (larger type raises the marks), and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, respond to tracking (tighter densifies, looser spaces), and scale density with absolute font size (larger type spaces intermediate marks further via a gentle sizeDensityFactor). Intermediate tick thickness also responds to absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Intermediate tick opacity also responds to absolute font size (larger type raises the marks via a gentle sizeOpacityFactor). Intermediate tick opacity also responds to tracking (tighter tracking raises the marks via a gentle trackingOpacityFactor; looser lowers them). Intermediate tick thickness also responds to tracking (tighter tracking thickens the marks via a gentle trackingThicknessFactor; looser thins them). Intermediate tick color also responds to absolute font size (larger type warms the phosphor via a gentle sizeColorFactor). Intermediate tick lightness also responds to absolute font size (larger type lifts the marks via a gentle sizeLightnessFactor). Intermediate tick saturation also responds to absolute font size (larger type saturates the phosphor via a gentle sizeSaturationFactor). Intermediate tick contrast also responds to absolute font size (larger type raises the mark contrast via a gentle sizeContrastFactor). Intermediate tick sharpness also responds to absolute font size (larger type hardens the edge definition via a gentle sizeSharpnessFactor). Intermediate tick glow also responds to absolute font size (larger type blooms the marks via a gentle sizeGlowFactor with multi-layer soft outer phosphor halo). Intermediate tick height also responds to tracking (looser tracking lifts the marks via a gentle trackingHeightFactor; tighter compresses them). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -270,6 +270,7 @@ export function drawTypeRhythmGhosts(
       const trackNorm = Math.max(-0.35, Math.min(0.55, tracking / Math.max(3.5, n.fontSize * 0.12)));
       const trackingHeightFactor = 1 + trackNorm * 0.28; // looser tracking lifts intermediate optical tick height; tighter compresses it
       const trackingOpacityFactor = Math.max(0.78, Math.min(1.28, 1 - trackNorm * 0.32)); // tighter tracking raises intermediate optical tick opacity; looser lowers it
+      const trackingThicknessFactor = Math.max(0.78, Math.min(1.42, 1 - trackNorm * 0.26)); // tighter tracking thickens intermediate optical ticks; looser thins them
       const opTickH = Math.max(5.2 * opszRatio * weightScale * sizeFactor / zoom, 3.4);
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
@@ -334,6 +335,7 @@ export function drawTypeRhythmGhosts(
         // Glow also responds to absolute font size: larger type blooms the intermediate marks (gentle sizeGlowFactor).
         // Height also responds to tracking: looser tracking lifts the intermediate marks (gentle trackingHeightFactor); tighter compresses them.
         // Opacity also responds to tracking: tighter tracking raises the intermediate marks (gentle trackingOpacityFactor); looser lowers them.
+        // Thickness also responds to tracking: tighter tracking thickens the intermediate marks (gentle trackingThicknessFactor); looser thins them.
         // Bloom is multi-layer: a soft outer phosphor halo (larger blur, lower opacity, slight warm shift) under the core tick when size is large enough.
         if (line.length >= 3 && lineW > 20 / zoom) {
           const sample = line.slice(0, 24);
@@ -366,7 +368,7 @@ export function drawTypeRhythmGhosts(
             const sharpBoost = Math.max(0, (sizeSharpnessFactor - 1) * 0.22);
             const finalOpacity = Math.min(0.68, interOpacity * (1 + sharpBoost * 0.6));
             ctx.strokeStyle = `rgba(${r},${g},${b},${finalOpacity.toFixed(2)})`;
-            ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor, 0.4);
+            ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor * trackingThicknessFactor, 0.4);
             ctx.lineCap = sizeSharpnessFactor > 1.04 ? "butt" : "round";
             const glowBlur = Math.max(0, (sizeGlowFactor - 1) * 5.5 / zoom);
             const shortH = opTickH * 0.55 * trackingHeightFactor;
@@ -399,12 +401,12 @@ export function drawTypeRhythmGhosts(
               ctx.strokeStyle = `rgba(${or},${og},${ob},${outerOpacity.toFixed(2)})`;
               ctx.shadowBlur = outerBlur;
               ctx.shadowColor = `rgba(${or},${og},${ob},${(outerOpacity * 0.65).toFixed(2)})`;
-              ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor * 1.15, 0.45);
+              ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor * trackingThicknessFactor * 1.15, 0.45);
               drawTicks();
             }
             // Core tick with existing glow
             ctx.strokeStyle = `rgba(${r},${g},${b},${finalOpacity.toFixed(2)})`;
-            ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor, 0.4);
+            ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor * trackingThicknessFactor, 0.4);
             if (glowBlur > 0.35) {
               ctx.shadowBlur = glowBlur;
               ctx.shadowColor = `rgba(${r},${g},${b},${(finalOpacity * 0.48).toFixed(2)})`;
