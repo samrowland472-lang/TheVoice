@@ -269,6 +269,7 @@ export function drawTypeRhythmGhosts(
       const tracking = n.letterSpacing || 0;
       const trackNorm = Math.max(-0.35, Math.min(0.55, tracking / Math.max(3.5, n.fontSize * 0.12)));
       const trackingHeightFactor = 1 + trackNorm * 0.28; // looser tracking lifts intermediate optical tick height; tighter compresses it
+      const trackingOpacityFactor = Math.max(0.78, Math.min(1.28, 1 - trackNorm * 0.32)); // tighter tracking raises intermediate optical tick opacity; looser lowers it
       const opTickH = Math.max(5.2 * opszRatio * weightScale * sizeFactor / zoom, 3.4);
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
@@ -332,6 +333,7 @@ export function drawTypeRhythmGhosts(
         // Sharpness also responds to absolute font size: larger type hardens the edge definition (gentle sizeSharpnessFactor).
         // Glow also responds to absolute font size: larger type blooms the intermediate marks (gentle sizeGlowFactor).
         // Height also responds to tracking: looser tracking lifts the intermediate marks (gentle trackingHeightFactor); tighter compresses them.
+        // Opacity also responds to tracking: tighter tracking raises the intermediate marks (gentle trackingOpacityFactor); looser lowers them.
         // Bloom is multi-layer: a soft outer phosphor halo (larger blur, lower opacity, slight warm shift) under the core tick when size is large enough.
         if (line.length >= 3 && lineW > 20 / zoom) {
           const sample = line.slice(0, 24);
@@ -345,7 +347,7 @@ export function drawTypeRhythmGhosts(
           const trackingFactor = 1 + Math.max(-0.38, Math.min(0.72, tracking / 26));
           const step = Math.max(avgAdvance * (1.1 - density * 0.08) * trackingFactor * sizeDensityFactor, 8 / zoom);
           if (step > 6 / zoom && step < lineW * 0.45) {
-            const interOpacity = Math.max(0.28, Math.min(0.58, 0.42 * sizeOpacityFactor));
+            const interOpacity = Math.max(0.28, Math.min(0.62, 0.42 * sizeOpacityFactor * trackingOpacityFactor));
             const shift = (sizeColorFactor - 1) * 0.42;
             const lightBias = (sizeLightnessFactor - 1) * 0.38;
             const satScale = sizeSaturationFactor;

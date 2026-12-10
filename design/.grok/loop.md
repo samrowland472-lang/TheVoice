@@ -1,3 +1,5 @@
+- Polished type optical intermediate tick opacity response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick opacity with letter spacing (tighter tracking raises the marks via a gentle trackingOpacityFactor; looser lowers them). Matches existing size, weight, baseline, density, and height responses. Rhythm label title notes the tracking opacity response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type optical intermediate tick lightness response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now lift intermediate optical tick phosphor lightness with absolute font size (larger type raises the marks via a gentle sizeLightnessFactor). Matches existing color, opacity, thickness, density, and height responses. Rhythm label title notes the size lightness response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type optical intermediate tick color response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now shift intermediate optical tick phosphor color with absolute font size (larger type warms the marks via a gentle sizeColorFactor). Matches existing opacity, thickness, density, and height responses. Rhythm label title notes the size color response. Phosphor-on-ground styling matching existing marks.
@@ -64,7 +66,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-10 10:05 UTC — Type optical intermediate tick height response to tracking.
+2026-12-10 11:05 UTC — Type optical intermediate tick opacity response to tracking.
 
 ## Next recommended
-Expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or polish type optical intermediate tick further (e.g. density or opacity response to tracking).
+Expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or polish type optical intermediate tick further (e.g. thickness or color response to tracking).
