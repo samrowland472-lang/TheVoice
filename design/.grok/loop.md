@@ -1,3 +1,5 @@
+- Polished type optical intermediate tick color response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now shift intermediate optical tick phosphor color with absolute font size (larger type warms the marks via a gentle sizeColorFactor). Matches existing opacity, thickness, density, and height responses. Rhythm label title notes the size color response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type optical intermediate tick opacity response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick opacity with absolute font size (larger type raises the marks via a gentle sizeOpacityFactor). Matches existing thickness, density, and height responses. Rhythm label title notes the size opacity response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type optical intermediate tick thickness response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick line width with absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Matches existing weight, density, and height responses. Rhythm label title notes the size thickness response. Phosphor-on-ground styling matching existing marks.
@@ -49,7 +51,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-10 01:11 UTC — Type optical intermediate tick opacity response to absolute font size.
+2026-12-10 02:05 UTC — Type optical intermediate tick color response to absolute font size.
 
 ## Next recommended
-Polish type optical intermediate tick color response to absolute font size (or hue shift). Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick saturation or lightness response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.

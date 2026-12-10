@@ -292,6 +292,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       const sizeDensityFactor = Math.max(0.82, Math.min(1.35, Math.pow(Math.max(8, size) / 40, 0.22)));
       const sizeThicknessFactor = Math.max(0.78, Math.min(1.42, Math.pow(Math.max(8, size) / 40, 0.28)));
       const sizeOpacityFactor = Math.max(0.78, Math.min(1.28, Math.pow(Math.max(8, size) / 40, 0.18)));
+      const sizeColorFactor = Math.max(0.82, Math.min(1.32, Math.pow(Math.max(8, size) / 40, 0.15)));
       const opTickH = 5.2 * opszRatio * weightScale * sizeFactor;
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
@@ -346,6 +347,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         // Density also responds to absolute font size: larger type spaces the intermediate marks further (gentle sizeDensityFactor).
         // Thickness also responds to absolute font size: larger type thickens the intermediate marks (gentle sizeThicknessFactor).
         // Opacity also responds to absolute font size: larger type raises the intermediate marks (gentle sizeOpacityFactor).
+        // Color also responds to absolute font size: larger type warms the phosphor (gentle sizeColorFactor).
         if (sample.length >= 3 && textW > 28) {
           const avgAdvance = Math.max(4.5, (textW / Math.max(1, sample.length)) * 0.88);
           const density = Math.max(1, Math.min(5, Math.round(sample.length / 5)));
@@ -353,7 +355,11 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
           const step = Math.max(avgAdvance * (1.15 - density * 0.07) * trackingFactor * sizeDensityFactor, 9);
           if (step > 7 && step < textW * 0.42) {
             const interOpacity = Math.max(0.28, Math.min(0.58, 0.42 * sizeOpacityFactor));
-            ctx.strokeStyle = `rgba(63,198,255,${interOpacity.toFixed(2)})`;
+            const shift = (sizeColorFactor - 1) * 0.42;
+            const r = Math.max(40, Math.min(110, Math.round(63 + shift * 48)));
+            const g = Math.max(160, Math.min(230, Math.round(198 + shift * 28)));
+            const b = Math.max(200, Math.min(255, Math.round(255 - shift * 18)));
+            ctx.strokeStyle = `rgba(${r},${g},${b},${interOpacity.toFixed(2)})`;
             ctx.lineWidth = 0.5 * weightFactor * 0.75 * sizeThicknessFactor;
             const shortH = opTickH * 0.55;
             let sUp: number;
@@ -395,7 +401,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
   return (
     <div className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-1">
-        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks). Intermediate tick opacity also scales with absolute font size (larger type raises the marks). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
+        <div className="text-[8px] text-ink-dim" title="Rhythm strip. Optical size ticks appear when optical size is locked (height scales with opsz / size, absolute font size, and font weight). Tick asymmetry responds to type baseline (alphabetic longer upper, hanging longer lower, middle balanced) and reverse leading. Left/right ticks and center bridge align to measured sample text bounds; intermediate ticks use average advance density matching the canvas, densify or space with tracking, and scale density with absolute font size (larger type spaces intermediate marks further). Intermediate tick thickness also scales with absolute font size (larger type thickens the marks). Intermediate tick opacity also scales with absolute font size (larger type raises the marks). Intermediate tick color also scales with absolute font size (larger type warms the phosphor). Optical marks thicken and raise with heavier weights and larger sizes.">Rhythm</div>
         <div className="flex items-center gap-1">
           <button
             type="button"

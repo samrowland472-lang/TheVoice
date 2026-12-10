@@ -34,7 +34,7 @@ export function applyTypeGhost(n: TextNode, ghost: TypeGhost): TextNode {
  * densityScaleFactor multiplies that spacing (1 = default densification, higher = denser ticks).
  * When reverseLeading is true, the vertical stack of leading lines and baseline ticks is reversed (first line at the bottom).
  * typeBaseline shifts the reference y of each line so ticks match the canvas textBaseline (hanging / alphabetic / middle).
- * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio and absolute font size (larger type raises the marks), and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, respond to tracking (tighter densifies, looser spaces), and scale density with absolute font size (larger type spaces intermediate marks further via a gentle sizeDensityFactor). Intermediate tick thickness also responds to absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Intermediate tick opacity also responds to absolute font size (larger type raises the marks via a gentle sizeOpacityFactor). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
+ * When optical size is locked (not auto), inset optical ticks appear on each baseline; their height scales with the opsz / font-size ratio and absolute font size (larger type raises the marks), and a subtle center bridge marks the optical lock. Intermediate ticks gain per-line glyph awareness: denser spacing on lines with more or narrower glyphs, scaled from the measured average advance, respond to tracking (tighter densifies, looser spaces), and scale density with absolute font size (larger type spaces intermediate marks further via a gentle sizeDensityFactor). Intermediate tick thickness also responds to absolute font size (larger type thickens the marks via a gentle sizeThicknessFactor). Intermediate tick opacity also responds to absolute font size (larger type raises the marks via a gentle sizeOpacityFactor). Intermediate tick color also responds to absolute font size (larger type warms the phosphor via a gentle sizeColorFactor). Optical ticks also scale height and thickness with font weight (heavier weights raise and thicken the marks).
  */
 export function drawTypeRhythmGhosts(
   ctx: CanvasRenderingContext2D,
@@ -260,6 +260,7 @@ export function drawTypeRhythmGhosts(
       const sizeDensityFactor = Math.max(0.82, Math.min(1.35, Math.pow(Math.max(8, n.fontSize) / 40, 0.22)));
       const sizeThicknessFactor = Math.max(0.78, Math.min(1.42, Math.pow(Math.max(8, n.fontSize) / 40, 0.28)));
       const sizeOpacityFactor = Math.max(0.78, Math.min(1.28, Math.pow(Math.max(8, n.fontSize) / 40, 0.18)));
+      const sizeColorFactor = Math.max(0.82, Math.min(1.32, Math.pow(Math.max(8, n.fontSize) / 40, 0.15)));
       const opTickH = Math.max(5.2 * opszRatio * weightScale * sizeFactor / zoom, 3.4);
       // Baseline response for optical ticks: alphabetic prefers longer upper arm (flipped by reverse leading),
       // hanging prefers longer lower arm (flipped by reverse), middle stays balanced.
@@ -316,6 +317,7 @@ export function drawTypeRhythmGhosts(
         // Density also responds to absolute font size: larger type spaces the intermediate marks further (gentle sizeDensityFactor).
         // Thickness also responds to absolute font size: larger type thickens the intermediate marks (gentle sizeThicknessFactor).
         // Opacity also responds to absolute font size: larger type raises the intermediate marks (gentle sizeOpacityFactor).
+        // Color also responds to absolute font size: larger type warms the phosphor (gentle sizeColorFactor).
         if (line.length >= 3 && lineW > 20 / zoom) {
           const sample = line.slice(0, 24);
           const glyphW = measure(sample);
@@ -329,7 +331,11 @@ export function drawTypeRhythmGhosts(
           const step = Math.max(avgAdvance * (1.1 - density * 0.08) * trackingFactor * sizeDensityFactor, 8 / zoom);
           if (step > 6 / zoom && step < lineW * 0.45) {
             const interOpacity = Math.max(0.28, Math.min(0.58, 0.42 * sizeOpacityFactor));
-            ctx.strokeStyle = `rgba(63,198,255,${interOpacity.toFixed(2)})`;
+            const shift = (sizeColorFactor - 1) * 0.42;
+            const r = Math.max(40, Math.min(110, Math.round(63 + shift * 48)));
+            const g = Math.max(160, Math.min(230, Math.round(198 + shift * 28)));
+            const b = Math.max(200, Math.min(255, Math.round(255 - shift * 18)));
+            ctx.strokeStyle = `rgba(${r},${g},${b},${interOpacity.toFixed(2)})`;
             ctx.lineWidth = Math.max(0.55 / zoom * weightFactor * 0.75 * sizeThicknessFactor, 0.4);
             const shortH = opTickH * 0.55;
             let sUp: number;
