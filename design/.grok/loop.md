@@ -12,6 +12,8 @@
 - Polished type optical intermediate tick density response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale intermediate optical tick spacing with absolute font size (larger type spaces the marks further via a gentle sizeDensityFactor). Matches existing tracking, glyph-aware, and height responses. Rhythm label title notes the size density response. Phosphor-on-ground styling matching existing marks.
 
 ## Done
+- Polished type optical intermediate tick contrast response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now raise intermediate optical tick phosphor contrast with absolute font size (larger type amplifies channel separation via a gentle sizeContrastFactor). Matches existing saturation, lightness, color, opacity, thickness, density, and height responses. Rhythm label title notes the size contrast response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type optical intermediate tick saturation response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now saturate intermediate optical tick phosphor with absolute font size (larger type raises chroma via a gentle sizeSaturationFactor applied after color and lightness biases). Matches existing density, thickness, opacity, color, and lightness responses. Rhythm label title notes the size saturation response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type optical tick response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now scale optical tick height with font size beyond the opsz ratio (larger type raises the marks via a gentle sizeFactor). Matches existing weight and ratio responses. Rhythm label title notes the size response. Phosphor-on-ground styling matching existing marks.
@@ -55,7 +57,7 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 ## Iteration
-2026-12-10 04:03 UTC — Type optical intermediate tick saturation response to absolute font size.
+2026-12-10 05:01 UTC — Type optical intermediate tick contrast response to absolute font size.
 
 ## Next recommended
-Polish type optical intermediate tick contrast response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick sharpness response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
