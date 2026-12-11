@@ -262,7 +262,7 @@ export function drawTypeRhythmGhosts(
       const sizeOpacityFactor = Math.max(0.70, Math.min(1.58, Math.pow(Math.max(8, n.fontSize) / 40, 0.34))); // deeper: larger type raises intermediate optical tick opacity more noticeably
       const sizeColorFactor = Math.max(0.70, Math.min(1.50, Math.pow(Math.max(8, n.fontSize) / 40, 0.28))); // deeper: larger type warms intermediate optical ticks more noticeably
       const sizeLightnessFactor = Math.max(0.70, Math.min(1.50, Math.pow(Math.max(8, n.fontSize) / 40, 0.28))); // deeper: larger type lifts intermediate optical tick lightness more noticeably
-      const sizeSaturationFactor = Math.max(0.88, Math.min(1.18, Math.pow(Math.max(8, n.fontSize) / 40, 0.10)));
+      const sizeSaturationFactor = Math.max(0.70, Math.min(1.50, Math.pow(Math.max(8, n.fontSize) / 40, 0.28))); // deeper: larger type saturates intermediate optical ticks more noticeably
       const sizeContrastFactor = Math.max(0.90, Math.min(1.16, Math.pow(Math.max(8, n.fontSize) / 40, 0.08)));
       const sizeSharpnessFactor = Math.max(0.86, Math.min(1.24, Math.pow(Math.max(8, n.fontSize) / 40, 0.11)));
       const sizeGlowFactor = Math.max(0.84, Math.min(1.26, Math.pow(Math.max(8, n.fontSize) / 40, 0.09)));
@@ -338,7 +338,7 @@ export function drawTypeRhythmGhosts(
         // Opacity also responds more deeply to absolute font size: larger type raises the intermediate marks more noticeably (stronger sizeOpacityFactor).
         // Color also responds more deeply to absolute font size: larger type warms the phosphor more noticeably (stronger sizeColorFactor).
         // Lightness also responds more deeply to absolute font size: larger type lifts the intermediate marks more noticeably (stronger sizeLightnessFactor).
-        // Saturation also responds to absolute font size: larger type saturates the intermediate marks (gentle sizeSaturationFactor).
+        // Saturation also responds more deeply to absolute font size: larger type saturates the intermediate marks more noticeably (stronger sizeSaturationFactor).
         // Contrast also responds to absolute font size: larger type raises the intermediate mark contrast (gentle sizeContrastFactor).
         // Contrast also responds to tracking: tighter tracking raises the intermediate mark contrast (gentle trackingContrastFactor); looser lowers it.
         // Sharpness also responds to absolute font size (larger type hardens the edge definition via a gentle sizeSharpnessFactor) and to tracking (tighter tracking hardens the edges via a gentle trackingSharpnessFactor; looser softens them).
