@@ -95,3 +95,12 @@ Polish type optical intermediate tick density response to absolute font size mor
 
 ## Next recommended
 Polish type optical intermediate tick height response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+## Done
+- Polished type optical intermediate tick height response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now raise intermediate optical tick height more with larger type (via a gentle sizeHeightFactor; smaller type compresses them). Matches existing tracking, density, thickness, opacity, color, lightness, saturation, contrast, sharpness, glow, and blur responses. Rhythm label title notes the size height response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-11 08:10 UTC — Type optical intermediate tick height response to absolute font size.
+
+## Next recommended
+Polish type optical intermediate tick height response to absolute font size more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
