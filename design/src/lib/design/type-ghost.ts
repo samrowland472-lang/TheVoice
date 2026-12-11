@@ -257,7 +257,7 @@ export function drawTypeRhythmGhosts(
       const weightFactor = Math.max(0.68, Math.min(1.72, (n.fontWeight || 400) / 400));
       const weightScale = Math.pow(weightFactor, 0.42);
       const sizeFactor = Math.max(0.76, Math.min(1.48, Math.pow(Math.max(8, n.fontSize) / 40, 0.32)));
-      const sizeDensityFactor = Math.max(0.82, Math.min(1.35, Math.pow(Math.max(8, n.fontSize) / 40, 0.22)));
+      const sizeDensityFactor = Math.max(0.75, Math.min(1.48, Math.pow(Math.max(8, n.fontSize) / 40, 0.28))); // deeper: larger type spaces intermediate optical ticks more noticeably further
       const sizeThicknessFactor = Math.max(0.78, Math.min(1.42, Math.pow(Math.max(8, n.fontSize) / 40, 0.28)));
       const sizeOpacityFactor = Math.max(0.78, Math.min(1.28, Math.pow(Math.max(8, n.fontSize) / 40, 0.18)));
       const sizeColorFactor = Math.max(0.82, Math.min(1.32, Math.pow(Math.max(8, n.fontSize) / 40, 0.15)));
@@ -332,7 +332,7 @@ export function drawTypeRhythmGhosts(
         // Per-line glyph-aware intermediate optical ticks between actual text bounds.
         // Density also responds to tracking: tighter tracking densifies the ticks,
         // looser tracking spaces them further so the optical rhythm follows the type.
-        // Density also responds to absolute font size: larger type spaces the intermediate marks further (gentle sizeDensityFactor).
+        // Density also responds more deeply to absolute font size: larger type spaces the intermediate marks more noticeably further (stronger sizeDensityFactor).
         // Thickness also responds to absolute font size: larger type thickens the intermediate marks (gentle sizeThicknessFactor).
         // Opacity also responds to absolute font size: larger type raises the intermediate marks (gentle sizeOpacityFactor).
         // Color also responds to absolute font size: larger type warms the phosphor (gentle sizeColorFactor).
