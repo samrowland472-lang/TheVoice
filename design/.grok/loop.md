@@ -140,3 +140,12 @@ Polish type optical intermediate tick color response to absolute font size more 
 
 ## Next recommended
 Polish type optical intermediate tick lightness response to absolute font size more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+## Done
+- Polished type optical intermediate tick lightness response to absolute font size more deeply. Canvas rhythm ghosts and the inspector rhythm strip now lift intermediate optical tick phosphor lightness more noticeably with larger type (stronger sizeLightnessFactor with raised exponent and wider range; smaller type lowers them more). Matches existing tracking, density, thickness, height, opacity, color, saturation, contrast, sharpness, glow, and blur responses. Rhythm label title notes the deeper lightness response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-11 14:07 UTC — Type optical intermediate tick lightness response to absolute font size more deeply.
+
+## Next recommended
+Polish type optical intermediate tick saturation response to absolute font size more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
