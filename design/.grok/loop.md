@@ -76,9 +76,10 @@
 - Polished type optical alignment with per-glyph metrics in SVG wrap estimates (narrow/wide character classes) so line breaks stay closer to canvas when optical size is off auto. Added Shift+O to toggle selected type between optical-auto and locked-to-size. Listed in command-palette shortcuts under Type, noted on the Auto from size button, and announces in the status strip.
 
 - Polished type optical intermediate tick contrast response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now raise intermediate optical tick phosphor contrast with letter spacing (tighter tracking raises the mark contrast via a gentle trackingContrastFactor; looser lowers it). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, and saturation responses. Rhythm label title notes the tracking contrast response. Phosphor-on-ground styling matching existing marks.
+- Polished type optical intermediate tick glow response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now bloom intermediate optical ticks more with tighter letter spacing (via a gentle trackingGlowFactor combined with sizeGlowFactor for multi-layer phosphor halo; looser tracking reduces the glow). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, saturation, contrast, and sharpness responses. Rhythm label title notes the tracking glow response. Phosphor-on-ground styling matching existing marks.
 
 ## Iteration
-2026-12-11 02:15 UTC — Type optical intermediate tick sharpness response to tracking.
+2026-12-11 03:05 UTC — Type optical intermediate tick glow response to tracking.
 
 ## Next recommended
-Polish type optical intermediate tick glow response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick blur response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
