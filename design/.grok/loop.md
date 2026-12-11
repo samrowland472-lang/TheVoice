@@ -1,3 +1,5 @@
+- Polished type optical intermediate tick blur response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now soften intermediate optical ticks more with tighter letter spacing (via a gentle trackingBlurFactor multiplied into the glow shadow blur; looser tracking reduces the blur). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, saturation, contrast, sharpness, and glow responses. Rhythm label title notes the tracking blur response. Phosphor-on-ground styling matching existing marks.
+
 - Polished type optical intermediate tick lightness response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now lift intermediate optical tick phosphor lightness with letter spacing (tighter tracking raises the marks via a gentle trackingLightnessFactor; looser lowers them). Matches existing size, weight, baseline, density, height, opacity, thickness, and color responses. Rhythm label title notes the tracking lightness response. Phosphor-on-ground styling matching existing marks.
 
 - Polished type optical intermediate tick color response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now shift intermediate optical tick phosphor color with letter spacing (tighter tracking warms the marks via a gentle trackingColorFactor; looser cools them). Matches existing size, weight, baseline, density, height, opacity, and thickness responses. Rhythm label title notes the tracking color response. Phosphor-on-ground styling matching existing marks.
@@ -79,7 +81,7 @@
 - Polished type optical intermediate tick glow response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now bloom intermediate optical ticks more with tighter letter spacing (via a gentle trackingGlowFactor combined with sizeGlowFactor for multi-layer phosphor halo; looser tracking reduces the glow). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, saturation, contrast, and sharpness responses. Rhythm label title notes the tracking glow response. Phosphor-on-ground styling matching existing marks.
 
 ## Iteration
-2026-12-11 03:05 UTC — Type optical intermediate tick glow response to tracking.
+2026-12-11 04:15 UTC — Type optical intermediate tick blur response to tracking.
 
 ## Next recommended
-Polish type optical intermediate tick blur response to tracking. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+Polish type optical intermediate tick blur response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
