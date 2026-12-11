@@ -85,3 +85,10 @@
 
 ## Next recommended
 Polish type optical intermediate tick blur response to absolute font size. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+## Iteration
+2026-12-11 05:15 UTC — Type optical intermediate tick blur response to absolute font size.
+
+Polished type optical intermediate tick blur response to absolute font size. Canvas rhythm ghosts and the inspector rhythm strip now soften intermediate optical ticks more with larger type (via a gentle sizeBlurFactor combined with existing trackingBlurFactor on the phosphor shadowBlur; smaller type reduces blur). Matches existing size, weight, baseline, density, height, opacity, thickness, color, lightness, saturation, contrast, sharpness, and glow responses. Rhythm label title and type-ghost comment note the size blur response. Phosphor-on-ground styling matching existing marks.
+
+## Next recommended
+Polish type optical intermediate tick blur response to font weight. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
