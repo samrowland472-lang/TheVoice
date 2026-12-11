@@ -267,7 +267,7 @@ export function drawTypeRhythmGhosts(
       const sizeSharpnessFactor = Math.max(0.86, Math.min(1.24, Math.pow(Math.max(8, n.fontSize) / 40, 0.11)));
       const sizeGlowFactor = Math.max(0.84, Math.min(1.26, Math.pow(Math.max(8, n.fontSize) / 40, 0.09)));
       const sizeBlurFactor = Math.max(0.80, Math.min(1.30, Math.pow(Math.max(8, n.fontSize) / 40, 0.11))); // larger type softens intermediate optical ticks more (increased blur)
-      const sizeHeightFactor = Math.max(0.78, Math.min(1.42, Math.pow(Math.max(8, n.fontSize) / 40, 0.26))); // larger type raises intermediate optical tick height more
+      const sizeHeightFactor = Math.max(0.70, Math.min(1.58, Math.pow(Math.max(8, n.fontSize) / 40, 0.34))); // deeper: larger type raises intermediate optical tick height more noticeably
       const tracking = n.letterSpacing || 0;
       const trackNorm = Math.max(-0.35, Math.min(0.55, tracking / Math.max(3.5, n.fontSize * 0.12)));
       const trackingHeightFactor = 1 + trackNorm * 0.28; // looser tracking lifts intermediate optical tick height; tighter compresses it
@@ -344,7 +344,7 @@ export function drawTypeRhythmGhosts(
         // Sharpness also responds to absolute font size (larger type hardens the edge definition via a gentle sizeSharpnessFactor) and to tracking (tighter tracking hardens the edges via a gentle trackingSharpnessFactor; looser softens them).
         // Glow also responds to absolute font size: larger type blooms the intermediate marks (gentle sizeGlowFactor) and to tracking (tighter tracking blooms more via trackingGlowFactor; looser reduces it).
         // Blur also responds to absolute font size: larger type softens the intermediate marks more (gentle sizeBlurFactor) and to tracking (tighter tracking softens more via trackingBlurFactor; looser reduces blur).
-        // Height also responds to absolute font size (larger type raises the marks via sizeHeightFactor) and tracking (looser lifts, tighter compresses).
+        // Height also responds more deeply to absolute font size: larger type raises the intermediate marks more noticeably (stronger sizeHeightFactor).
         // Opacity also responds to tracking: tighter tracking raises the intermediate marks (gentle trackingOpacityFactor); looser lowers them.
         // Thickness also responds to tracking: tighter tracking thickens the intermediate marks (gentle trackingThicknessFactor); looser thins them.
         // Color also responds to tracking: tighter tracking warms the intermediate marks (gentle trackingColorFactor); looser cools them.
