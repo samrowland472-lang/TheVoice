@@ -240,3 +240,12 @@ Polish type optical intermediate tick lightness response to tracking more deeply
 
 ## Next recommended
 Polish type optical intermediate tick saturation response to tracking more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+## Done
+- Polished type optical intermediate tick saturation response to tracking more deeply. Canvas rhythm ghosts and the inspector rhythm strip now saturate intermediate optical ticks more noticeably with tighter letter spacing (stronger trackingSaturationFactor with wider range 0.68–1.48 and higher coefficient 0.40; looser tracking desaturates them more). Matches existing size, density, thickness, height, opacity, color, lightness, contrast, sharpness, glow, and blur responses. Rhythm label title and type-ghost JSDoc note the deeper tracking saturation response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-12 12:05 UTC — Type optical intermediate tick saturation response to tracking more deeply.
+
+## Next recommended
+Polish type optical intermediate tick contrast response to tracking more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
