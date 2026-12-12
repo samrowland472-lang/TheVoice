@@ -294,3 +294,13 @@ Polish type optical intermediate tick size response to tracking more deeply. Or 
 
 ## Next recommended
 Polish type optical intermediate tick density response to tracking more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+
+## Done
+- Polished type optical intermediate tick density response to tracking more deeply. Canvas rhythm ghosts and the inspector rhythm strip now space intermediate optical ticks more noticeably with looser letter spacing (stronger trackingDensityFactor with wider range 0.55–1.85 and higher coefficient 0.68; tighter tracking densifies them more). Matches existing size, thickness, opacity, color, lightness, saturation, contrast, sharpness, glow, blur, and height responses. Rhythm label title and type-ghost JSDoc note the deeper tracking density response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-12 22:04 UTC — Type optical intermediate tick density response to tracking more deeply.
+
+## Next recommended
+Polish type optical intermediate tick density response to absolute font size more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
