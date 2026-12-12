@@ -185,3 +185,12 @@ Polish type optical intermediate tick blur response to absolute font size more d
 
 ## Done
 - Polished type optical intermediate tick glow response to absolute font size more deeply. Canvas rhythm ghosts and the inspector rhythm strip now bloom intermediate optical ticks more noticeably with larger type (stronger sizeGlowFactor with raised exponent and wider range; smaller type reduces bloom more). Matches existing tracking, density, thickness, height, opacity, color, lightness, saturation, contrast, sharpness, and blur responses. Rhythm label title and type-ghost JSDoc note the deeper glow response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-12 02:05 UTC — Type optical intermediate tick blur response to absolute font size more deeply.
+
+## Next recommended
+Polish type optical intermediate tick height response to tracking more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+## Done
+- Polished type optical intermediate tick blur response to absolute font size more deeply. Canvas rhythm ghosts and the inspector rhythm strip now soften intermediate optical ticks more noticeably with larger type (stronger sizeBlurFactor with raised exponent and wider range; smaller type reduces blur more). Matches existing tracking, density, thickness, height, opacity, color, lightness, saturation, contrast, sharpness, and glow responses. Rhythm label title and type-ghost JSDoc note the deeper blur response. Phosphor-on-ground styling matching existing marks.
