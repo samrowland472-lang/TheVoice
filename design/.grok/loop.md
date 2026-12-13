@@ -340,3 +340,12 @@ Polish type optical intermediate tick opacity response to absolute font size mor
 
 ## Next recommended
 Polish type optical intermediate tick opacity response to tracking more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.
+
+## Done
+- Polished type optical intermediate tick opacity response to tracking more deeply. Canvas rhythm ghosts and the inspector rhythm strip now raise intermediate optical tick opacity more noticeably with tighter letter spacing (stronger trackingOpacityFactor with wider range 0.55–1.85 and higher coefficient 0.68; looser tracking lowers them more). Matches existing thickness, density, size, color, lightness, saturation, contrast, sharpness, glow, blur, and height responses. Rhythm label title and type-ghost JSDoc note the deeper tracking opacity response. Phosphor-on-ground styling matching existing marks.
+
+## Iteration
+2026-12-13 10:05 UTC — Type optical intermediate tick opacity response to tracking more deeply.
+
+## Next recommended
+Polish type optical intermediate tick color response to absolute font size more deeply. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls.

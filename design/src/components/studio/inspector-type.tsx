@@ -303,7 +303,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
       const trackingRaw = ghosted.letterSpacing || 0;
       const trackNorm = Math.max(-0.35, Math.min(0.55, trackingRaw / Math.max(3.5, size * 0.12)));
       const trackingHeightFactor = Math.max(0.55, Math.min(1.85, 1 + trackNorm * 0.68)); // deeper: looser tracking lifts intermediate optical tick size/height more noticeably (stronger range 0.55–1.85, coeff 0.68); tighter compresses them more
-      const trackingOpacityFactor = Math.max(0.65, Math.min(1.52, 1 - trackNorm * 0.48)); // deeper: tighter tracking raises intermediate optical tick opacity more noticeably; looser lowers them more
+      const trackingOpacityFactor = Math.max(0.55, Math.min(1.85, 1 - trackNorm * 0.68)); // deeper: tighter tracking raises intermediate optical tick opacity more noticeably further (stronger range 0.55–1.85, coeff 0.68); looser lowers them more
       const trackingThicknessFactor = Math.max(0.55, Math.min(1.85, 1 - trackNorm * 0.68)); // deeper: tighter tracking thickens intermediate optical ticks more noticeably further (stronger range 0.55–1.85, coeff 0.68); looser thins them more
       const trackingColorFactor = Math.max(0.68, Math.min(1.48, 1 - trackNorm * 0.42)); // deeper: tighter tracking warms intermediate optical ticks more noticeably; looser cools them more
       const trackingLightnessFactor = Math.max(0.70, Math.min(1.45, 1 - trackNorm * 0.38)); // deeper: tighter tracking lifts intermediate optical tick lightness more noticeably; looser lowers them more
@@ -376,7 +376,7 @@ export function TypeRhythmPreview({ node }: { node: TextNode }) {
         // Glow also responds more deeply to absolute font size: larger type blooms the intermediate marks more noticeably (stronger sizeGlowFactor) and to tracking (tighter tracking blooms more noticeably via stronger trackingGlowFactor with wider range 0.68–1.48 and higher coefficient; looser reduces it more).
         // Blur also responds more deeply to absolute font size: larger type softens the intermediate marks more noticeably (stronger sizeBlurFactor) and to tracking (tighter tracking softens more noticeably via stronger trackingBlurFactor with wider range 0.68–1.48 and higher coefficient; looser reduces blur more).
         // Height also responds more deeply to absolute font size: larger type raises the intermediate marks more noticeably (stronger sizeHeightFactor).
-        // Opacity also responds more deeply to tracking: tighter tracking raises the intermediate marks more noticeably (stronger trackingOpacityFactor with wider range; looser lowers them more).
+        // Opacity also responds more deeply to tracking: tighter tracking raises the intermediate marks more noticeably further (stronger trackingOpacityFactor with wider range 0.55–1.85 and higher coefficient 0.68; looser lowers them more).
         // Thickness also responds more deeply to tracking: tighter tracking thickens the intermediate marks more noticeably further (stronger trackingThicknessFactor with wider range 0.55–1.85 and higher coefficient 0.68; looser thins them more).
         // Color also responds more deeply to tracking: tighter tracking warms the intermediate marks more noticeably (stronger trackingColorFactor with wider range; looser cools them more).
         // Lightness also responds more deeply to tracking: tighter tracking lifts the intermediate marks more noticeably (stronger trackingLightnessFactor with wider range 0.70–1.45 and higher coefficient; looser lowers them more).
