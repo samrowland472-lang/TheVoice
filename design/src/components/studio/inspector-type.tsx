@@ -15,6 +15,7 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
   const updateNodes = useDesign((s) => s.updateNodes);
   const brand = useDesign((s) => s.brand);
   const typeSizeStep = useDesign((s) => s.typeSizeStep);
+  const typeTrackStep = useDesign((s) => s.typeTrackStep);
   const display = brand.displayFont || "Chakra Petch";
   const body = brand.bodyFont || "Outfit";
   return (
@@ -90,8 +91,43 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
       </Field>
       <Field label={`Tracking ${node.letterSpacing}`}>
         <div className="flex items-center gap-0.5">
-          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-tracking" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.letterSpacing - (-8)) / (40 - (-8))))) } as CSSProperties} min={-8} max={40} step={0.25} aria-label="type tracking" value={node.letterSpacing} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("tracking")} onFocus={() => useDesign.getState().setTypeHoverKey("tracking")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.letterSpacing, -8, 40, 0.25); if (next != null) { useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); } }} />
+          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-tracking" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.letterSpacing - (-8)) / (40 - (-8))))) } as CSSProperties} min={-8} max={40} step={0.25} aria-label="type tracking" value={node.letterSpacing} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("tracking")} onFocus={() => useDesign.getState().setTypeHoverKey("tracking")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const step = typeTrackStep || 0.25; const next = nextFromRangeKey(e, node.letterSpacing, -8, 40, step); if (next != null) { useDesign.getState().setTypeGhost({ letterSpacing: next }); updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={node.letterSpacing} min={-8} max={40} aria-label="type tracking" onCommit={(n) => updateNodes([node.id], { letterSpacing: n } as Partial<DesignNode>, true)} />
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle type tracking by ${typeTrackStep}`}
+            aria-label={`Cycle type tracking by ${typeTrackStep}`}
+            onClick={() => {
+              const step = typeTrackStep || 0.25;
+              const next = Math.max(-8, Math.min(40, Math.round((node.letterSpacing + step) * 100) / 100));
+              updateNodes([node.id], { letterSpacing: next } as Partial<DesignNode>, true);
+              useDesign.getState().setTypeGhost(null);
+            }}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+          <NumField
+            className="field w-8 text-[7px] font-mono text-right"
+            value={typeTrackStep}
+            min={0.25}
+            max={8}
+            aria-label="type tracking step"
+            onCommit={(v) => useDesign.getState().setTypeTrackStep(v)}
+          />
+          <button
+            type="button"
+            className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle type tracking step (0.25 / 0.5 / 1 / 1.5 / 2 / 3 / 4 / 6)"
+            aria-label="Cycle type tracking step"
+            onClick={() => useDesign.getState().cycleTypeTrackStep()}
+          >
+            ⟳
+          </button>
         </div>
       </Field>
       <Field label={`Leading ${node.lineHeight.toFixed(2)}`}>
