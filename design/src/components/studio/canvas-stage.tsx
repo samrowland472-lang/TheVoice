@@ -195,6 +195,7 @@ export default function CanvasStage() {
   const strokeDashOffsetScrubId = useDesign((s) => s.strokeDashOffsetScrubId);
   const miterLimitScrubId = useDesign((s) => s.miterLimitScrubId);
   const miterLimitStep = useDesign((s) => s.miterLimitStep);
+  const dashOffsetStep = useDesign((s) => s.dashOffsetStep);
   const gradientAngleScrubId = useDesign((s) => s.gradientAngleScrubId);
   const radialR0ScrubId = useDesign((s) => s.radialR0ScrubId);
   const radialCentreScrubId = useDesign((s) => s.radialCentreScrubId);
@@ -421,7 +422,7 @@ export default function CanvasStage() {
     drawShadowSpreadScrubChips(ctx, doc.nodes, shadowSpreadScrubId, selection, viewport, dpr);
     drawStrokeWidthScrubChips(ctx, doc.nodes, strokeWidthScrubId, selection, viewport, dpr);
     drawStrokeDashScrubChips(ctx, doc.nodes, strokeDashScrubId, selection, viewport, dpr);
-    drawStrokeDashOffsetScrubChips(ctx, doc.nodes, strokeDashOffsetScrubId, selection, viewport, dpr);
+    drawStrokeDashOffsetScrubChips(ctx, doc.nodes, strokeDashOffsetScrubId, selection, viewport, dpr, dashOffsetStep);
     drawMiterLimitScrubChips(ctx, doc.nodes, miterLimitScrubId, selection, viewport, dpr, miterLimitStep);
     drawGradientAngleScrubChips(ctx, doc.nodes, gradientAngleScrubId, selection, viewport, dpr, gradientHoverKey);
     drawRadialR0ScrubChips(ctx, doc.nodes, radialR0ScrubId, selection, viewport, dpr, gradientHoverKey === "r0" ? "r0" : null);
@@ -434,7 +435,7 @@ export default function CanvasStage() {
       if (pathDashHoverKey === "miter") drawMiterLimitScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr, miterLimitStep);
       else if (pathDashHoverKey === "sides") drawSidesScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
       else if (pathDashHoverKey === "headScale") drawHeadScaleScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
-      else if (pathDashHoverKey === "offset") drawStrokeDashOffsetScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
+      else if (pathDashHoverKey === "offset") drawStrokeDashOffsetScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr, dashOffsetStep);
     }
     if (gradientHoverKey === "angle" || gradientHoverKey === "length" || gradientHoverKey === "offset" || gradientHoverKey === "angle-only" || gradientHoverKey === "length-only") {
       const hoverId = selection[0] ?? null;
@@ -912,7 +913,7 @@ export default function CanvasStage() {
       ctx.fillText(text, lx, ly);
       ctx.restore();
     }
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -960,7 +961,7 @@ export default function CanvasStage() {
     drawShadowSpreadScrubChips(ctx, doc.nodes, shadowSpreadScrubId, selection, viewport, dpr);
     drawStrokeWidthScrubChips(ctx, doc.nodes, strokeWidthScrubId, selection, viewport, dpr);
     drawStrokeDashScrubChips(ctx, doc.nodes, strokeDashScrubId, selection, viewport, dpr);
-    drawStrokeDashOffsetScrubChips(ctx, doc.nodes, strokeDashOffsetScrubId, selection, viewport, dpr);
+    drawStrokeDashOffsetScrubChips(ctx, doc.nodes, strokeDashOffsetScrubId, selection, viewport, dpr, dashOffsetStep);
     drawMiterLimitScrubChips(ctx, doc.nodes, miterLimitScrubId, selection, viewport, dpr, miterLimitStep);
     drawGradientAngleScrubChips(ctx, doc.nodes, gradientAngleScrubId, selection, viewport, dpr, gradientHoverKey);
     drawRadialR0ScrubChips(ctx, doc.nodes, radialR0ScrubId, selection, viewport, dpr, gradientHoverKey === "r0" ? "r0" : null);
@@ -973,7 +974,7 @@ export default function CanvasStage() {
       if (pathDashHoverKey === "miter") drawMiterLimitScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr, miterLimitStep);
       else if (pathDashHoverKey === "sides") drawSidesScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
       else if (pathDashHoverKey === "headScale") drawHeadScaleScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
-      else if (pathDashHoverKey === "offset") drawStrokeDashOffsetScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr);
+      else if (pathDashHoverKey === "offset") drawStrokeDashOffsetScrubChips(ctx, doc.nodes, hoverId, selection, viewport, dpr, dashOffsetStep);
     }
     if (gradientHoverKey === "angle" || gradientHoverKey === "length" || gradientHoverKey === "offset" || gradientHoverKey === "angle-only" || gradientHoverKey === "length-only") {
       const hoverId = selection[0] ?? null;
@@ -1404,7 +1405,7 @@ export default function CanvasStage() {
     });
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   function onDoubleClick(e: React.MouseEvent) {
     if (!doc) return;
@@ -5956,6 +5957,7 @@ function drawStrokeDashOffsetScrubChips(
   selection: string[],
   vp: Viewport,
   dpr: number,
+  step: number = 2,
 ) {
   if (!scrubId) return;
   const multi = selection.length > 1 && selection.includes(scrubId);
@@ -5982,9 +5984,10 @@ function drawStrokeDashOffsetScrubChips(
     ctx.lineWidth = 1.5 / zoom;
     ctx.strokeRect(x, y, w, h);
 
-    // Small chip near top-right
+    // Small chip near top-right — include step so scrub/cycle quantization is visible
     const off = Math.round((n as { strokeDashOffset?: number }).strokeDashOffset ?? 0);
-    const label = `Offset ${off}`;
+    const stepN = Math.max(1, Math.round(step || 2));
+    const label = `Offset ${off} · step ${stepN}`;
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
@@ -6075,6 +6078,19 @@ function drawStrokeDashOffsetScrubChips(
     ctx.moveTo(gx + phase, gy - 2.5 / zoom);
     ctx.lineTo(gx + phase, gy + 2.5 / zoom);
     ctx.stroke();
+
+    // Subtle step ticks on the plate's right edge (density inverse to step)
+    const tickCount = Math.max(2, Math.min(6, Math.round(12 / stepN)));
+    ctx.strokeStyle = "rgba(168, 240, 255, 0.55)";
+    ctx.lineWidth = 0.8 / zoom;
+    const tickX = px + plateW - 2.5 / zoom;
+    for (let i = 0; i < tickCount; i++) {
+      const ty = py + 2 / zoom + (i + 0.5) * ((plateH - 4 / zoom) / tickCount);
+      ctx.beginPath();
+      ctx.moveTo(tickX, ty);
+      ctx.lineTo(tickX + 1.2 / zoom, ty);
+      ctx.stroke();
+    }
 
     // Offset text
     ctx.fillStyle = "#e8f7ff";
