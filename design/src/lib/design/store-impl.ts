@@ -165,6 +165,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(0.5, Math.min(8, Math.round(n * 10) / 10));
     return clamped;
   })(),
+  dashStep: (() => {
+    if (typeof localStorage === "undefined") return 2;
+    const raw = localStorage.getItem("voice-design-dash-step");
+    const n = raw == null ? 2 : Number(raw);
+    if (!Number.isFinite(n)) return 2;
+    const clamped = Math.max(0.5, Math.min(8, Math.round(n * 10) / 10));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -1047,6 +1055,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-stroke-width-step", String(next));
     set({ strokeWidthStep: next });
     setStudioStatus(`Stroke width step ${next}`);
+  },
+  cycleDashStep: () => {
+    const steps = [0.5, 1, 1.5, 2, 3, 4, 6, 8];
+    const cur = get().dashStep;
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.05);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-step", String(next));
+    set({ dashStep: next });
+    setStudioStatus(`Dash step ${next}`);
+  },
+  setDashStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(0.5, Math.min(8, Math.round(step * 10) / 10));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-step", String(next));
+    set({ dashStep: next });
+    setStudioStatus(`Dash step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();
