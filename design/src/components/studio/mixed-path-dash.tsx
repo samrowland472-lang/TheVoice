@@ -55,11 +55,19 @@ function nextDash(current: number): number {
   return idx === -1 ? DASH_CYCLE[0]! : DASH_CYCLE[idx]!;
 }
 
+
 function nextOffset(current: number, step: number): number {
   const s = Math.max(0.5, step || 2);
   let next = current + s;
   if (next > 24) next = -s;
   if (next < -24) next = 0;
+  return Math.round(next * 10) / 10;
+}
+
+function nextWidth(current: number, step: number): number {
+  const s = Math.max(0.5, step || 1);
+  let next = current + s;
+  if (next > 48) next = 0;
   return Math.round(next * 10) / 10;
 }
 
@@ -247,6 +255,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
   const updateNodes = useDesign((s) => s.updateNodes);
   const dashOffsetStep = useDesign((s) => s.dashOffsetStep);
   const miterLimitStep = useDesign((s) => s.miterLimitStep);
+  const strokeWidthStep = useDesign((s) => s.strokeWidthStep);
   const outlines = nodes.filter((n) => OUTLINE_KINDS.has(n.kind));
   if (outlines.length < 1) return null;
   const ids = outlines.map((n) => n.id);
@@ -288,14 +297,14 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         polygons, stars, and arrows. Scrub any of those for a live phosphor overlay. Zero dash is a solid stroke. A chip stamps that outline’s
         values onto the rest of the pick.
       </p>
-      <Field label={mixedWidth ? "Width · mixed" : `Width ${Math.round(width)}`}>
+      <Field label={mixedWidth ? "Width · mixed" : `Width ${Number.isInteger(width) ? width : Math.round(width * 10) / 10}`}>
         <div className="flex items-center gap-0.5">
           <input
             type="range"
             className={cn("range-phosphor h-1 min-w-0 flex-1", mixedWidth && "opacity-70")}
             min={0}
             max={48}
-            step={1}
+            step={0.5}
             aria-label={mixedWidth ? "path stroke width mixed" : "path stroke width"}
             value={mixedWidth ? 0 : width}
             onChange={(e) => {
@@ -321,6 +330,45 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
             aria-label="path stroke width"
             onCommit={(n) => updateNodes(ids, { strokeWidth: n }, true)}
           />
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle stroke width by ${strokeWidthStep}`}
+            aria-label={`Cycle stroke width by ${strokeWidthStep}`}
+            onClick={() => {
+              const next = nextWidth(mixedWidth ? 0 : width, strokeWidthStep);
+              updateNodes(ids, { strokeWidth: next }, true);
+              ghostStroke(null);
+              setStudioStatus(`Width · ${next} · ${ids.length} layer${ids.length === 1 ? "" : "s"}`);
+            }}
+            onMouseEnter={() => ghostStroke({ strokeWidth: nextWidth(mixedWidth ? 0 : width, strokeWidthStep) })}
+            onMouseLeave={() => ghostStroke(null)}
+            onFocus={() => ghostStroke({ strokeWidth: nextWidth(mixedWidth ? 0 : width, strokeWidthStep) })}
+            onBlur={() => ghostStroke(null)}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+          <NumField
+            className="field w-8 text-[7px] font-mono text-right"
+            value={strokeWidthStep}
+            min={0.5}
+            max={8}
+            aria-label="stroke width step"
+            onCommit={(v) => useDesign.getState().setStrokeWidthStep(v)}
+          />
+          <button
+            type="button"
+            className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle stroke width step (0.5 / 1 / 1.5 / 2 / 3 / 4 / 6 / 8)"
+            aria-label="Cycle stroke width step"
+            onClick={() => useDesign.getState().cycleStrokeWidthStep()}
+          >
+            ⟳
+          </button>
         </div>
       </Field>
       <div className="mt-0.5 flex flex-wrap gap-0.5" aria-label="stroke width presets">
