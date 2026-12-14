@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 export function TextFields({ node, hideType = false }: { node: TextNode; hideType?: boolean }) {
   const updateNodes = useDesign((s) => s.updateNodes);
   const brand = useDesign((s) => s.brand);
+  const typeSizeStep = useDesign((s) => s.typeSizeStep);
   const display = brand.displayFont || "Chakra Petch";
   const body = brand.bodyFont || "Outfit";
   return (
@@ -42,8 +43,43 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
       </Field>
       <Field label={`Size ${Math.round(node.fontSize)}`}>
         <div className="flex items-center gap-0.5">
-          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-size" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.fontSize - 6) / (400 - 6)))) } as CSSProperties} min={6} max={400} step={1} aria-label="type size" value={node.fontSize} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("size")} onFocus={() => useDesign.getState().setTypeHoverKey("size")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const next = nextFromRangeKey(e, node.fontSize, 6, 400, 1); if (next != null) { useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); } }} />
+          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-size" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (node.fontSize - 6) / (400 - 6)))) } as CSSProperties} min={6} max={400} step={0.5} aria-label="type size" value={node.fontSize} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("size")} onFocus={() => useDesign.getState().setTypeHoverKey("size")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const step = typeSizeStep || 1; const next = nextFromRangeKey(e, node.fontSize, 6, 400, step); if (next != null) { useDesign.getState().setTypeGhost({ fontSize: next }); updateNodes([node.id], { fontSize: next } as Partial<DesignNode>); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={node.fontSize} min={6} max={400} aria-label="type size" onCommit={(n) => updateNodes([node.id], { fontSize: n } as Partial<DesignNode>, true)} />
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle type size by ${typeSizeStep}`}
+            aria-label={`Cycle type size by ${typeSizeStep}`}
+            onClick={() => {
+              const step = typeSizeStep || 1;
+              const next = Math.max(6, Math.min(400, Math.round((node.fontSize + step) * 10) / 10));
+              updateNodes([node.id], { fontSize: next } as Partial<DesignNode>, true);
+              useDesign.getState().setTypeGhost(null);
+            }}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+          <NumField
+            className="field w-8 text-[7px] font-mono text-right"
+            value={typeSizeStep}
+            min={0.5}
+            max={16}
+            aria-label="type size step"
+            onCommit={(v) => useDesign.getState().setTypeSizeStep(v)}
+          />
+          <button
+            type="button"
+            className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle type size step (0.5 / 1 / 1.5 / 2 / 3 / 4 / 6 / 8)"
+            aria-label="Cycle type size step"
+            onClick={() => useDesign.getState().cycleTypeSizeStep()}
+          >
+            ⟳
+          </button>
         </div>
       </Field>
       <Field label={`Weight ${node.fontWeight}`}>
