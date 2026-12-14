@@ -1,8 +1,8 @@
 ## Done
-- Deepened type optical intermediate tick color response to tracking. Canvas rhythm ghosts and the inspector rhythm strip now warm or cool intermediate optical ticks more noticeably with tighter or looser tracking (stronger trackingColorFactor with wider range 0.55–1.85 and higher coefficient 0.68; matches the depth of other tracking factors such as saturation, contrast, and sharpness). Complements the already-deep size and tracking responses for height, density, thickness, opacity, lightness, glow, blur, and the recently deepened size saturation/contrast/sharpness. Rhythm label title and type-ghost JSDoc note the deeper tracking color response. Phosphor-on-ground styling matching existing marks.
+- Deepened type optical intermediate tick size responses. Canvas rhythm ghosts and the inspector rhythm strip now respond more strongly to absolute font size for density, thickness, opacity, color, lightness, saturation, contrast, sharpness, glow, blur, and height (size*Factor exponent raised from 0.48 to 0.55, same wider range 0.55–1.85). Larger type spaces, thickens, raises, warms, saturates, contrasts, sharpens, blooms, and softens intermediate optical ticks more noticeably. Complements the already-deep tracking responses (coeff 0.68) and prior size deepenings. Rhythm label title and type-ghost JSDoc note the deeper size response. Phosphor-on-ground styling matching existing marks.
 
 ## Iteration
-2026-12-14 08:06 UTC — Type optical intermediate tick color response to tracking deepened.
+2026-12-14 11:05 UTC — Type optical intermediate tick size responses deepened (exponent 0.55).
 
 ## Next recommended
-Polish type optical intermediate tick remaining tracking responses if any are still shallow, or deepen size responses further if needed. Or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or add more per-glyph optical awareness.
+Polish type optical intermediate tick remaining size or tracking responses if any are still shallow, or expand miter step presets with more numeric fields. Or add on-canvas step indicator for other stroke cycle controls. Or add more per-glyph optical awareness.
