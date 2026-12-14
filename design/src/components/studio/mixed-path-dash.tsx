@@ -56,12 +56,11 @@ function nextDash(current: number): number {
 }
 
 function nextOffset(current: number, step: number): number {
-  const rounded = Math.round(current);
-  const s = Math.max(1, Math.round(step) || 2);
-  let next = rounded + s;
+  const s = Math.max(0.5, step || 2);
+  let next = current + s;
   if (next > 24) next = -s;
   if (next < -24) next = 0;
-  return next;
+  return Math.round(next * 10) / 10;
 }
 
 function nextCap(current: CanvasLineCap): CanvasLineCap {
@@ -600,7 +599,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           <NumField
             className="field w-8 text-[7px] font-mono text-right"
             value={dashOffsetStep}
-            min={1}
+            min={0.5}
             max={24}
             aria-label="dash offset step"
             onCommit={(v) => useDesign.getState().setDashOffsetStep(v)}
@@ -608,7 +607,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
           <button
             type="button"
             className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
-            title="Cycle dash offset step (1 / 2 / 4 / 6 / 8 / 12)"
+            title="Cycle dash offset step (0.5 / 1 / 1.5 / 2 / 4 / 6 / 8 / 12)"
             aria-label="Cycle dash offset step"
             onClick={() => useDesign.getState().cycleDashOffsetStep()}
           >

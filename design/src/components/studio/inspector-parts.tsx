@@ -1333,23 +1333,26 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
               aria-label={`Cycle miter limit by ${miterLimitStep} (Shift+M)`}
               onClick={() => {
                 const step = useDesign.getState().miterLimitStep || 2;
-                let next = Math.round(miter) + step;
+                let next = miter + step;
                 if (next > 32) next = 1;
+                next = Math.round(next * 10) / 10;
                 updateNodes([node.id], { miterLimit: next, lineJoin: "miter" }, true);
                 useDesign.getState().setStrokeGhost(null);
                 setStudioStatus(`Miter · ${next}`);
               }}
               onMouseEnter={() => {
                 const step = useDesign.getState().miterLimitStep || 2;
-                let next = Math.round(miter) + step;
+                let next = miter + step;
                 if (next > 32) next = 1;
+                next = Math.round(next * 10) / 10;
                 useDesign.getState().setStrokeGhost({ miterLimit: next, lineJoin: "miter" });
               }}
               onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
               onFocus={() => {
                 const step = useDesign.getState().miterLimitStep || 2;
-                let next = Math.round(miter) + step;
+                let next = miter + step;
                 if (next > 32) next = 1;
+                next = Math.round(next * 10) / 10;
                 useDesign.getState().setStrokeGhost({ miterLimit: next, lineJoin: "miter" });
               }}
               onBlur={() => useDesign.getState().setStrokeGhost(null)}
@@ -1363,7 +1366,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             <NumField
               className="field w-8 text-[7px] font-mono"
               value={miterLimitStep}
-              min={1}
+              min={0.5}
               max={10}
               aria-label="miter limit step"
               onCommit={(v) => useDesign.getState().setMiterLimitStep(v)}
@@ -1371,7 +1374,7 @@ export function StrokeEditor({ node }: { node: DesignNode }) {
             <button
               type="button"
               className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
-              title="Cycle miter limit step (1 / 2 / 4 / 6 / 8)"
+              title="Cycle miter limit step (0.5 / 1 / 1.5 / 2 / 4 / 6 / 8)"
               aria-label="Cycle miter limit step"
               onClick={() => useDesign.getState().cycleMiterLimitStep()}
             >

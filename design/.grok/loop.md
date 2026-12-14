@@ -1,8 +1,8 @@
 ## Done
-- Added on-canvas step indicator for dash-offset stroke cycle control. Canvas scrub chips and live plates now show the current dash offset step (e.g. “Offset 12 · step 2”) matching the miter-limit indicator, plus density-inverse step ticks on the plate’s right edge so quantization is visible while hovering or scrubbing. Complements the existing miter step chips. Phosphor-on-ground styling matching existing marks.
+- Expanded dash-offset and miter-limit step controls to support fractional increments (0.5, 1.5, etc.). Cycle presets now include halves; numeric fields accept tenths; on-canvas scrub chips and plates show precise step values (e.g. “Offset 12 · step 0.5”) with density-aware ticks. Cycle logic preserves fractions. Phosphor-on-ground styling matching existing marks.
 
 ## Iteration
-2026-12-14 12:15 UTC — On-canvas step indicator for dash-offset cycle control.
+2026-12-14 13:10 UTC — Fractional step presets for dash-offset and miter-limit cycle controls.
 
 ## Next recommended
-Polish type optical intermediate tick remaining size or tracking responses if any are still shallow, or expand miter / dash-offset step presets with more numeric fields (including fractions). Or add on-canvas step indicator for remaining stroke cycle controls if any. Or add more per-glyph optical awareness.
+Polish type optical intermediate tick remaining size or tracking responses if any are still shallow, or add on-canvas step indicator for remaining stroke cycle controls if any. Or add more per-glyph optical awareness. Or expand fractional step support to other scrub controls.

@@ -146,7 +146,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const raw = localStorage.getItem("voice-design-dash-offset-step");
     const n = raw == null ? 2 : Number(raw);
     if (!Number.isFinite(n)) return 2;
-    const clamped = Math.max(1, Math.min(24, Math.round(n)));
+    const clamped = Math.max(0.5, Math.min(24, Math.round(n * 10) / 10));
     return clamped;
   })(),
   miterLimitStep: (() => {
@@ -154,7 +154,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const raw = localStorage.getItem("voice-design-miter-limit-step");
     const n = raw == null ? 2 : Number(raw);
     if (!Number.isFinite(n)) return 2;
-    const clamped = Math.max(1, Math.min(10, Math.round(n)));
+    const clamped = Math.max(0.5, Math.min(10, Math.round(n * 10) / 10));
     return clamped;
   })(),
   pathEditHit: null,
@@ -993,9 +993,9 @@ export const useDesign = create<any>((set: any, get: any) => ({
     setStudioStatus(`Rotation snap step ${next}°`);
   },
   cycleDashOffsetStep: () => {
-    const steps = [1, 2, 4, 6, 8, 12];
+    const steps = [0.5, 1, 1.5, 2, 4, 6, 8, 12];
     const cur = get().dashOffsetStep;
-    const idx = steps.indexOf(cur);
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.05);
     const next = steps[(idx + 1) % steps.length];
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-offset-step", String(next));
     set({ dashOffsetStep: next });
@@ -1003,15 +1003,15 @@ export const useDesign = create<any>((set: any, get: any) => ({
   },
   setDashOffsetStep: (step: number) => {
     if (!Number.isFinite(step)) return;
-    const next = Math.max(1, Math.min(24, Math.round(step)));
+    const next = Math.max(0.5, Math.min(24, Math.round(step * 10) / 10));
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-dash-offset-step", String(next));
     set({ dashOffsetStep: next });
     setStudioStatus(`Dash offset step ${next}`);
   },
   cycleMiterLimitStep: () => {
-    const steps = [1, 2, 4, 6, 8];
+    const steps = [0.5, 1, 1.5, 2, 4, 6, 8];
     const cur = get().miterLimitStep;
-    const idx = steps.indexOf(cur);
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.05);
     const next = steps[(idx + 1) % steps.length];
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-miter-limit-step", String(next));
     set({ miterLimitStep: next });
@@ -1019,7 +1019,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
   },
   setMiterLimitStep: (step: number) => {
     if (!Number.isFinite(step)) return;
-    const next = Math.max(1, Math.min(10, Math.round(step)));
+    const next = Math.max(0.5, Math.min(10, Math.round(step * 10) / 10));
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-miter-limit-step", String(next));
     set({ miterLimitStep: next });
     setStudioStatus(`Miter limit step ${next}`);

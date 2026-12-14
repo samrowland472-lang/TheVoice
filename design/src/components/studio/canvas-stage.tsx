@@ -5985,9 +5985,10 @@ function drawStrokeDashOffsetScrubChips(
     ctx.strokeRect(x, y, w, h);
 
     // Small chip near top-right — include step so scrub/cycle quantization is visible
-    const off = Math.round((n as { strokeDashOffset?: number }).strokeDashOffset ?? 0);
-    const stepN = Math.max(1, Math.round(step || 2));
-    const label = `Offset ${off} · step ${stepN}`;
+    const off = Math.round(((n as { strokeDashOffset?: number }).strokeDashOffset ?? 0) * 10) / 10;
+    const stepN = Math.max(0.5, step || 2);
+    const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 10) / 10);
+    const label = `Offset ${off} · step ${stepLabel}`;
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
@@ -6138,9 +6139,10 @@ function drawMiterLimitScrubChips(
     ctx.strokeRect(x, y, w, h);
 
     // Small chip near top-right — include step so scrub/cycle quantization is visible
-    const mit = Math.round((n as { miterLimit?: number }).miterLimit ?? 4);
-    const stepN = Math.max(1, Math.round(step || 2));
-    const label = `Miter ${mit} · step ${stepN}`;
+    const mit = Math.round(((n as { miterLimit?: number }).miterLimit ?? 4) * 10) / 10;
+    const stepN = Math.max(0.5, step || 2);
+    const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 10) / 10);
+    const label = `Miter ${mit} · step ${stepLabel}`;
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
