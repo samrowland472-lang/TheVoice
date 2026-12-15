@@ -213,6 +213,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(0.5, Math.min(20, Math.round(n * 10) / 10));
     return clamped;
   })(),
+  typeWdthStep: (() => {
+    if (typeof localStorage === "undefined") return 1;
+    const raw = localStorage.getItem("voice-design-type-wdth-step");
+    const n = raw == null ? 1 : Number(raw);
+    if (!Number.isFinite(n)) return 1;
+    const clamped = Math.max(0.5, Math.min(25, Math.round(n * 10) / 10));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -1191,6 +1199,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-opsz-step", String(next));
     set({ typeOpszStep: next });
     setStudioStatus(`Type optical step ${next}`);
+  },
+  cycleTypeWdthStep: () => {
+    const steps = [0.5, 1, 2, 5, 10];
+    const cur = get().typeWdthStep;
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.1);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-wdth-step", String(next));
+    set({ typeWdthStep: next });
+    setStudioStatus(`Type width step ${next}`);
+  },
+  setTypeWdthStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(0.5, Math.min(25, Math.round(step * 10) / 10));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-wdth-step", String(next));
+    set({ typeWdthStep: next });
+    setStudioStatus(`Type width step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();

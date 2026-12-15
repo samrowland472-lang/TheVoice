@@ -797,11 +797,13 @@ const OPSZ_FALLBACK = FALLBACK_OPSZ;
 export function TypeAxes({ node }: { node: TextNode }) {
   const updateNodes = useDesign((s) => s.updateNodes);
   const typeOpszStep = useDesign((s) => s.typeOpszStep);
+  const typeWdthStep = useDesign((s) => s.typeWdthStep);
   const opsz = faceAxis(node.fontFamily, "opsz") ?? OPSZ_FALLBACK;
   const wdth = faceAxis(node.fontFamily, "wdth");
   const opszValue = clampAxis(opsz, node.opticalSize, node.fontSize);
   const wdthValue = wdth ? clampAxis(wdth, node.fontWidth) : 0;
   const opszStep = typeOpszStep || 1;
+  const wdthStep = typeWdthStep || 1;
   return (
     <>
       {
@@ -873,10 +875,69 @@ export function TypeAxes({ node }: { node: TextNode }) {
         </Field>
       }
       {wdth && (
-        <Field label={`Width ${Math.round(wdthValue)}`}>
+        <Field label={`Width ${Math.round(wdthValue * 10) / 10}`}>
           <div className="flex items-center gap-0.5">
-            <input type="range" className="range-phosphor h-1 min-w-0 flex-1" min={wdth.min} max={wdth.max} step={1} aria-label="type width" value={wdthValue} onChange={(e) => updateNodes([node.id], { fontWidth: Number(e.target.value) } as Partial<DesignNode>)} onPointerDown={() => useDesign.getState().setAxisScrubTag("wdth")} onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }} onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)} onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)} />
+            <input
+              type="range"
+              className="range-phosphor h-1 min-w-0 flex-1"
+              min={wdth.min}
+              max={wdth.max}
+              step={wdthStep}
+              aria-label="type width"
+              value={wdthValue}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                updateNodes([node.id], { fontWidth: next } as Partial<DesignNode>);
+              }}
+              onPointerDown={() => useDesign.getState().setAxisScrubTag("wdth")}
+              onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }}
+              onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)}
+              onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)}
+              onMouseEnter={() => useDesign.getState().setAxisHoverTag("wdth")}
+              onFocus={() => useDesign.getState().setAxisHoverTag("wdth")}
+              onMouseLeave={() => { if (useDesign.getState().axisScrubTag !== "wdth") useDesign.getState().setAxisHoverTag(null); }}
+              onBlur={() => { if (useDesign.getState().axisScrubTag !== "wdth") useDesign.getState().setAxisHoverTag(null); }}
+              onKeyDown={(e) => {
+                const next = nextFromRangeKey(e, wdthValue, wdth.min, wdth.max, wdthStep);
+                if (next != null) {
+                  updateNodes([node.id], { fontWidth: next } as Partial<DesignNode>);
+                }
+              }}
+            />
             <NumField className="field w-9 text-[7px] font-mono" value={wdthValue} min={wdth.min} max={wdth.max} aria-label="type width" onCommit={(n) => updateNodes([node.id], { fontWidth: n } as Partial<DesignNode>, true)} />
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Cycle type width by ${wdthStep}`}
+              aria-label={`Cycle type width by ${wdthStep}`}
+              onClick={() => {
+                const next = Math.max(wdth.min, Math.min(wdth.max, Math.round((wdthValue + wdthStep) * 10) / 10));
+                updateNodes([node.id], { fontWidth: next } as Partial<DesignNode>, true);
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+                <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Cycle
+            </button>
+            <NumField
+              className="field w-8 text-[7px] font-mono text-right"
+              value={wdthStep}
+              min={0.5}
+              max={25}
+              aria-label="type width step"
+              onCommit={(v) => useDesign.getState().setTypeWdthStep(v)}
+            />
+            <button
+              type="button"
+              className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title="Cycle type width step (0.5 / 1 / 2 / 5 / 10)"
+              aria-label="Cycle type width step"
+              onClick={() => useDesign.getState().cycleTypeWdthStep()}
+            >
+              ⟳
+            </button>
           </div>
         </Field>
       )}
