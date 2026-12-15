@@ -245,6 +245,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(0.01, Math.min(1, Math.round(n * 100) / 100));
     return clamped;
   })(),
+  typeSoftStep: (() => {
+    if (typeof localStorage === "undefined") return 1;
+    const raw = localStorage.getItem("voice-design-type-soft-step");
+    const n = raw == null ? 1 : Number(raw);
+    if (!Number.isFinite(n)) return 1;
+    const clamped = Math.max(0.5, Math.min(25, Math.round(n * 10) / 10));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -1287,6 +1295,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-ital-step", String(next));
     set({ typeItalStep: next });
     setStudioStatus(`Type italic step ${next}`);
+  },
+  cycleTypeSoftStep: () => {
+    const steps = [0.5, 1, 2, 5, 10];
+    const cur = get().typeSoftStep;
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.25);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-soft-step", String(next));
+    set({ typeSoftStep: next });
+    setStudioStatus(`Type softness step ${next}`);
+  },
+  setTypeSoftStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(0.5, Math.min(25, Math.round(step * 10) / 10));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-soft-step", String(next));
+    set({ typeSoftStep: next });
+    setStudioStatus(`Type softness step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();

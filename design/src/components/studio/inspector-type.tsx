@@ -801,21 +801,25 @@ export function TypeAxes({ node }: { node: TextNode }) {
   const typeSlntStep = useDesign((s) => s.typeSlntStep);
   const typeGradStep = useDesign((s) => s.typeGradStep);
   const typeItalStep = useDesign((s) => s.typeItalStep);
+  const typeSoftStep = useDesign((s) => s.typeSoftStep);
   const opsz = faceAxis(node.fontFamily, "opsz") ?? OPSZ_FALLBACK;
   const wdth = faceAxis(node.fontFamily, "wdth");
   const slnt = faceAxis(node.fontFamily, "slnt");
   const ital = faceAxis(node.fontFamily, "ital");
   const grad = faceAxis(node.fontFamily, "GRAD");
+  const soft = faceAxis(node.fontFamily, "SOFT");
   const opszValue = clampAxis(opsz, node.opticalSize, node.fontSize);
   const wdthValue = wdth ? clampAxis(wdth, node.fontWidth) : 0;
   const slntValue = slnt ? clampAxis(slnt, node.fontSlant) : 0;
   const italValue = ital ? clampAxis(ital, node.fontItalic) : 0;
   const gradValue = grad ? clampAxis(grad, node.fontGrade) : 0;
+  const softValue = soft ? clampAxis(soft, node.fontSoft) : 0;
   const opszStep = typeOpszStep || 1;
   const wdthStep = typeWdthStep || 1;
   const slntStep = typeSlntStep || 0.1;
   const italStep = typeItalStep || 0.01;
   const gradStep = typeGradStep || 1;
+  const softStep = typeSoftStep || 1;
   return (
     <>
       {
@@ -1155,6 +1159,74 @@ export function TypeAxes({ node }: { node: TextNode }) {
             </button>
           </div>
           <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" title="Reset grade to default (auto)." onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.fontGrade; return next; }) }, dirty: true }); }}>Default</button>
+        </Field>
+      )}
+      {soft && (
+        <Field label={`Softness ${Math.round(softValue * 10) / 10}${node.fontSoft == null ? " · auto" : ""}`}>
+          <div className="flex items-center gap-0.5">
+            <input
+              type="range"
+              className="range-phosphor h-1 min-w-0 flex-1"
+              min={soft.min}
+              max={soft.max}
+              step={softStep}
+              aria-label="type softness"
+              value={softValue}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                updateNodes([node.id], { fontSoft: next } as Partial<DesignNode>);
+              }}
+              onPointerDown={() => useDesign.getState().setAxisScrubTag("SOFT")}
+              onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }}
+              onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)}
+              onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)}
+              onMouseEnter={() => useDesign.getState().setAxisHoverTag("SOFT")}
+              onFocus={() => useDesign.getState().setAxisHoverTag("SOFT")}
+              onMouseLeave={() => { if (useDesign.getState().axisScrubTag !== "SOFT") useDesign.getState().setAxisHoverTag(null); }}
+              onBlur={() => { if (useDesign.getState().axisScrubTag !== "SOFT") useDesign.getState().setAxisHoverTag(null); }}
+              onKeyDown={(e) => {
+                const next = nextFromRangeKey(e, softValue, soft.min, soft.max, softStep);
+                if (next != null) {
+                  updateNodes([node.id], { fontSoft: next } as Partial<DesignNode>);
+                }
+              }}
+            />
+            <NumField className="field w-9 text-[7px] font-mono" value={softValue} min={soft.min} max={soft.max} aria-label="type softness" onCommit={(n) => updateNodes([node.id], { fontSoft: n } as Partial<DesignNode>, true)} />
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Cycle type softness by ${softStep}`}
+              aria-label={`Cycle type softness by ${softStep}`}
+              onClick={() => {
+                const next = Math.max(soft.min, Math.min(soft.max, Math.round((softValue + softStep) * 10) / 10));
+                updateNodes([node.id], { fontSoft: next } as Partial<DesignNode>, true);
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+                <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Cycle
+            </button>
+            <NumField
+              className="field w-8 text-[7px] font-mono text-right"
+              value={softStep}
+              min={0.5}
+              max={25}
+              aria-label="type softness step"
+              onCommit={(v) => useDesign.getState().setTypeSoftStep(v)}
+            />
+            <button
+              type="button"
+              className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title="Cycle type softness step (0.5 / 1 / 2 / 5 / 10)"
+              aria-label="Cycle type softness step"
+              onClick={() => useDesign.getState().cycleTypeSoftStep()}
+            >
+              ⟳
+            </button>
+          </div>
+          <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" title="Reset softness to sharp (auto)." onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.fontSoft; return next; }) }, dirty: true }); }}>Sharp</button>
         </Field>
       )}
     </>
