@@ -189,6 +189,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(0.25, Math.min(8, Math.round(n * 100) / 100));
     return clamped;
   })(),
+  typeLeadStep: (() => {
+    if (typeof localStorage === "undefined") return 0.02;
+    const raw = localStorage.getItem("voice-design-type-lead-step");
+    const n = raw == null ? 0.02 : Number(raw);
+    if (!Number.isFinite(n)) return 0.02;
+    const clamped = Math.max(0.01, Math.min(0.5, Math.round(n * 100) / 100));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -1119,6 +1127,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-track-step", String(next));
     set({ typeTrackStep: next });
     setStudioStatus(`Type tracking step ${next}`);
+  },
+  cycleTypeLeadStep: () => {
+    const steps = [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5];
+    const cur = get().typeLeadStep;
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.005);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-lead-step", String(next));
+    set({ typeLeadStep: next });
+    setStudioStatus(`Type leading step ${next}`);
+  },
+  setTypeLeadStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(0.01, Math.min(0.5, Math.round(step * 100) / 100));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-lead-step", String(next));
+    set({ typeLeadStep: next });
+    setStudioStatus(`Type leading step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();
