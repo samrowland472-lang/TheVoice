@@ -13,6 +13,7 @@ import {
 } from "@/lib/design/render";
 import { drawStrokeGhosts } from "@/lib/design/stroke-ghost";
 import { drawTypeRhythmGhosts } from "@/lib/design/type-ghost";
+import { layoutTextLines } from "@/lib/design/text-layout";
 import { fillChipLabel, strokeChipLabel } from "@/lib/design/ink";
 import { applyHandle, hitHandle, hitTop, type Handle } from "@/lib/design/hit";
 import { applyCropHandle, drawCropHandles, hitCropHandle, sourceBoxFor, type CropHandle } from "@/lib/design/crop-handles";
@@ -423,6 +424,7 @@ export default function CanvasStage() {
     drawOpacityScrubEdge(ctx, doc.nodes, opacityScrubId, selection, viewport, dpr);
     drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
     drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
+    drawWonkCanvasGhosts(ctx, doc.nodes, axisScrubTag, axisHoverTag, selection, viewport, dpr, typeWonkStep, showPerGlyphTicks);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
     drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
@@ -962,6 +964,7 @@ export default function CanvasStage() {
     drawOpacityScrubEdge(ctx, doc.nodes, opacityScrubId, selection, viewport, dpr);
     drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
     drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
+    drawWonkCanvasGhosts(ctx, doc.nodes, axisScrubTag, axisHoverTag, selection, viewport, dpr, typeWonkStep, showPerGlyphTicks);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
     drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
@@ -4565,6 +4568,100 @@ function drawOpacityScrubEdge(
   ctx.restore();
 }
 
+
+
+function drawWonkCanvasGhosts(
+  ctx: CanvasRenderingContext2D,
+  nodes: DesignNode[],
+  scrubTag: FontAxisTag | null,
+  hoverTag: FontAxisTag | null,
+  selection: string[],
+  vp: Viewport,
+  dpr: number,
+  typeWonkStep: number = 0.01,
+  showPerGlyphTicks: boolean = false,
+) {
+  const active = scrubTag === "WONK" || hoverTag === "WONK";
+  if (!active) return;
+  const targets = nodes.filter((n): n is TextNode => isText(n) && selection.includes(n.id) && n.visible && Boolean(faceAxis(n.fontFamily, "WONK")));
+  if (!targets.length) return;
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.translate(vp.x, vp.y);
+  ctx.scale(vp.zoom, vp.zoom);
+  const zoom = vp.zoom;
+  const phosphor = "rgba(63, 198, 255, 0.72)";
+  const phosphorSoft = "rgba(63, 198, 255, 0.38)";
+  for (const n of targets) {
+    const axis = faceAxis(n.fontFamily, "WONK")!;
+    const raw = nodeAxisValue(n, "WONK");
+    const wonk = clampAxis(axis, raw);
+    const amp = Math.max(0.8, Math.min(6, wonk * 5.5 + 0.6)) / zoom;
+    const stepN = Math.max(0.01, typeWonkStep || 0.01);
+    const wigglesPerGlyph = Math.max(1, Math.min(4, Math.round(0.25 / stepN)));
+    const measure = (s: string) => {
+      ctx.save();
+      ctx.font = `${n.fontWeight ?? 400} ${n.fontSize}px ${n.fontFamily}`;
+      ctx.letterSpacing = "0px";
+      const w = ctx.measureText(s).width;
+      ctx.restore();
+      return w;
+    };
+    const { lines, lineHeight, startY } = layoutTextLines(n, measure);
+    if (!lines.length) continue;
+    const em = n.fontSize;
+    const baselineShift = em * 0.8; // alphabetic-ish for ghost under baseline
+    ctx.strokeStyle = phosphor;
+    ctx.lineWidth = Math.max(1.1 / zoom, 0.7);
+    for (let li = 0; li < lines.length; li++) {
+      const line = lines[li] || "";
+      if (!line.trim()) continue;
+      const y = n.y + startY + li * lineHeight + baselineShift;
+      // Approximate per-glyph advances
+      const advances: number[] = [];
+      let acc = 0;
+      for (let g = 0; g < line.length; g++) {
+        const ch = line[g];
+        const w = measure(ch);
+        advances.push(w);
+        acc += w;
+      }
+      // Distribute across the measured width, starting from left of box (simple left align for ghosts)
+      let x = n.x;
+      const total = Math.max(1, acc);
+      const scale = Math.min(1, n.w / total);
+      for (let g = 0; g < advances.length; g++) {
+        const gw = advances[g] * scale;
+        const gx0 = x;
+        const gx1 = x + gw;
+        // Per-glyph zigzag under the glyph
+        ctx.beginPath();
+        ctx.moveTo(gx0 + 0.5 / zoom, y + 1.2 / zoom);
+        const segs = wigglesPerGlyph;
+        for (let s = 1; s <= segs; s++) {
+          const t = s / segs;
+          const xx = gx0 + t * gw;
+          const dir = s % 2 === 1 ? 1 : -1;
+          ctx.lineTo(xx, y + 1.2 / zoom + dir * amp);
+        }
+        ctx.stroke();
+        if (showPerGlyphTicks && gw > 6 / zoom) {
+          // small center mark
+          ctx.strokeStyle = phosphorSoft;
+          ctx.beginPath();
+          const mid = (gx0 + gx1) / 2;
+          ctx.moveTo(mid, y + amp + 2 / zoom);
+          ctx.lineTo(mid, y + amp + 4.5 / zoom);
+          ctx.stroke();
+          ctx.strokeStyle = phosphor;
+        }
+        x = gx1;
+        if (x > n.x + n.w + 2) break;
+      }
+    }
+  }
+  ctx.restore();
+}
 
 function drawAxisScrubChips(
   ctx: CanvasRenderingContext2D,
