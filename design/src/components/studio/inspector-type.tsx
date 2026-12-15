@@ -802,24 +802,28 @@ export function TypeAxes({ node }: { node: TextNode }) {
   const typeGradStep = useDesign((s) => s.typeGradStep);
   const typeItalStep = useDesign((s) => s.typeItalStep);
   const typeSoftStep = useDesign((s) => s.typeSoftStep);
+  const typeWonkStep = useDesign((s) => s.typeWonkStep);
   const opsz = faceAxis(node.fontFamily, "opsz") ?? OPSZ_FALLBACK;
   const wdth = faceAxis(node.fontFamily, "wdth");
   const slnt = faceAxis(node.fontFamily, "slnt");
   const ital = faceAxis(node.fontFamily, "ital");
   const grad = faceAxis(node.fontFamily, "GRAD");
   const soft = faceAxis(node.fontFamily, "SOFT");
+  const wonk = faceAxis(node.fontFamily, "WONK");
   const opszValue = clampAxis(opsz, node.opticalSize, node.fontSize);
   const wdthValue = wdth ? clampAxis(wdth, node.fontWidth) : 0;
   const slntValue = slnt ? clampAxis(slnt, node.fontSlant) : 0;
   const italValue = ital ? clampAxis(ital, node.fontItalic) : 0;
   const gradValue = grad ? clampAxis(grad, node.fontGrade) : 0;
   const softValue = soft ? clampAxis(soft, node.fontSoft) : 0;
+  const wonkValue = wonk ? clampAxis(wonk, node.fontWonk) : 0;
   const opszStep = typeOpszStep || 1;
   const wdthStep = typeWdthStep || 1;
   const slntStep = typeSlntStep || 0.1;
   const italStep = typeItalStep || 0.01;
   const gradStep = typeGradStep || 1;
   const softStep = typeSoftStep || 1;
+  const wonkStep = typeWonkStep || 0.01;
   return (
     <>
       {
@@ -1227,6 +1231,74 @@ export function TypeAxes({ node }: { node: TextNode }) {
             </button>
           </div>
           <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" title="Reset softness to sharp (auto)." onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.fontSoft; return next; }) }, dirty: true }); }}>Sharp</button>
+        </Field>
+      )}
+      {wonk && (
+        <Field label={`Wonk ${Math.round(wonkValue * 100) / 100}${node.fontWonk == null ? " · auto" : ""}`}>
+          <div className="flex items-center gap-0.5">
+            <input
+              type="range"
+              className="range-phosphor h-1 min-w-0 flex-1"
+              min={wonk.min}
+              max={wonk.max}
+              step={wonkStep}
+              aria-label="type wonk"
+              value={wonkValue}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                updateNodes([node.id], { fontWonk: next } as Partial<DesignNode>);
+              }}
+              onPointerDown={() => useDesign.getState().setAxisScrubTag("WONK")}
+              onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }}
+              onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)}
+              onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)}
+              onMouseEnter={() => useDesign.getState().setAxisHoverTag("WONK")}
+              onFocus={() => useDesign.getState().setAxisHoverTag("WONK")}
+              onMouseLeave={() => { if (useDesign.getState().axisScrubTag !== "WONK") useDesign.getState().setAxisHoverTag(null); }}
+              onBlur={() => { if (useDesign.getState().axisScrubTag !== "WONK") useDesign.getState().setAxisHoverTag(null); }}
+              onKeyDown={(e) => {
+                const next = nextFromRangeKey(e, wonkValue, wonk.min, wonk.max, wonkStep);
+                if (next != null) {
+                  updateNodes([node.id], { fontWonk: next } as Partial<DesignNode>);
+                }
+              }}
+            />
+            <NumField className="field w-9 text-[7px] font-mono" value={wonkValue} min={wonk.min} max={wonk.max} aria-label="type wonk" onCommit={(n) => updateNodes([node.id], { fontWonk: n } as Partial<DesignNode>, true)} />
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Cycle type wonk by ${wonkStep}`}
+              aria-label={`Cycle type wonk by ${wonkStep}`}
+              onClick={() => {
+                const next = Math.max(wonk.min, Math.min(wonk.max, Math.round((wonkValue + wonkStep) * 100) / 100));
+                updateNodes([node.id], { fontWonk: next } as Partial<DesignNode>, true);
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+                <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Cycle
+            </button>
+            <NumField
+              className="field w-8 text-[7px] font-mono text-right"
+              value={wonkStep}
+              min={0.01}
+              max={1}
+              aria-label="type wonk step"
+              onCommit={(v) => useDesign.getState().setTypeWonkStep(v)}
+            />
+            <button
+              type="button"
+              className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title="Cycle type wonk step (0.01 / 0.05 / 0.1 / 0.25 / 0.5)"
+              aria-label="Cycle type wonk step"
+              onClick={() => useDesign.getState().cycleTypeWonkStep()}
+            >
+              ⟳
+            </button>
+          </div>
+          <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" title="Reset wonk to unwonk (auto)." onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.fontWonk; return next; }) }, dirty: true }); }}>Unwonk</button>
         </Field>
       )}
     </>

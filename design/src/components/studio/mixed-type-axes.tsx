@@ -84,6 +84,7 @@ export function MixedAxisSliders({
   const typeGradStep = useDesign((s) => s.typeGradStep);
   const typeItalStep = useDesign((s) => s.typeItalStep);
   const typeSoftStep = useDesign((s) => s.typeSoftStep);
+  const typeWonkStep = useDesign((s) => s.typeWonkStep);
   const families = nodes.map((n) => n.fontFamily);
   const keyNode = nodes[nodes.length - 1]!;
   const tags: FontAxisTag[] = AXIS_TAGS;
@@ -116,7 +117,7 @@ export function MixedAxisSliders({
                 className="range-phosphor h-1 min-w-0 flex-1"
                 min={axis.min}
                 max={axis.max}
-                step={tag === "opsz" ? (typeOpszStep || 1) : tag === "wdth" ? (typeWdthStep || 1) : tag === "slnt" ? (typeSlntStep || 0.1) : tag === "ital" ? (typeItalStep || 0.01) : tag === "GRAD" ? (typeGradStep || 1) : tag === "SOFT" ? (typeSoftStep || 1) : ui.step}
+                step={tag === "opsz" ? (typeOpszStep || 1) : tag === "wdth" ? (typeWdthStep || 1) : tag === "slnt" ? (typeSlntStep || 0.1) : tag === "ital" ? (typeItalStep || 0.01) : tag === "GRAD" ? (typeGradStep || 1) : tag === "SOFT" ? (typeSoftStep || 1) : tag === "WONK" ? (typeWonkStep || 0.01) : ui.step}
                 aria-label={mixed ? `${ui.aria} mixed` : ui.aria}
                 value={value}
                 onChange={(e) => patch(patchFor(tag, Number(e.target.value)), false)}
