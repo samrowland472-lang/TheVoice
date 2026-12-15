@@ -798,12 +798,16 @@ export function TypeAxes({ node }: { node: TextNode }) {
   const updateNodes = useDesign((s) => s.updateNodes);
   const typeOpszStep = useDesign((s) => s.typeOpszStep);
   const typeWdthStep = useDesign((s) => s.typeWdthStep);
+  const typeSlntStep = useDesign((s) => s.typeSlntStep);
   const opsz = faceAxis(node.fontFamily, "opsz") ?? OPSZ_FALLBACK;
   const wdth = faceAxis(node.fontFamily, "wdth");
+  const slnt = faceAxis(node.fontFamily, "slnt");
   const opszValue = clampAxis(opsz, node.opticalSize, node.fontSize);
   const wdthValue = wdth ? clampAxis(wdth, node.fontWidth) : 0;
+  const slntValue = slnt ? clampAxis(slnt, node.fontSlant) : 0;
   const opszStep = typeOpszStep || 1;
   const wdthStep = typeWdthStep || 1;
+  const slntStep = typeSlntStep || 0.1;
   return (
     <>
       {
@@ -939,6 +943,74 @@ export function TypeAxes({ node }: { node: TextNode }) {
               ⟳
             </button>
           </div>
+        </Field>
+      )}
+      {slnt && (
+        <Field label={`Slant ${Math.round(slntValue * 100) / 100}${node.fontSlant == null ? " · auto" : ""}`}>
+          <div className="flex items-center gap-0.5">
+            <input
+              type="range"
+              className="range-phosphor h-1 min-w-0 flex-1"
+              min={slnt.min}
+              max={slnt.max}
+              step={slntStep}
+              aria-label="type slant"
+              value={slntValue}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                updateNodes([node.id], { fontSlant: next } as Partial<DesignNode>);
+              }}
+              onPointerDown={() => useDesign.getState().setAxisScrubTag("slnt")}
+              onPointerUp={() => { useDesign.getState().setAxisScrubTag(null); useDesign.getState().commit(); }}
+              onPointerCancel={() => useDesign.getState().setAxisScrubTag(null)}
+              onLostPointerCapture={() => useDesign.getState().setAxisScrubTag(null)}
+              onMouseEnter={() => useDesign.getState().setAxisHoverTag("slnt")}
+              onFocus={() => useDesign.getState().setAxisHoverTag("slnt")}
+              onMouseLeave={() => { if (useDesign.getState().axisScrubTag !== "slnt") useDesign.getState().setAxisHoverTag(null); }}
+              onBlur={() => { if (useDesign.getState().axisScrubTag !== "slnt") useDesign.getState().setAxisHoverTag(null); }}
+              onKeyDown={(e) => {
+                const next = nextFromRangeKey(e, slntValue, slnt.min, slnt.max, slntStep);
+                if (next != null) {
+                  updateNodes([node.id], { fontSlant: next } as Partial<DesignNode>);
+                }
+              }}
+            />
+            <NumField className="field w-9 text-[7px] font-mono" value={slntValue} min={slnt.min} max={slnt.max} aria-label="type slant" onCommit={(n) => updateNodes([node.id], { fontSlant: n } as Partial<DesignNode>, true)} />
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Cycle type slant by ${slntStep}`}
+              aria-label={`Cycle type slant by ${slntStep}`}
+              onClick={() => {
+                const next = Math.max(slnt.min, Math.min(slnt.max, Math.round((slntValue + slntStep) * 100) / 100));
+                updateNodes([node.id], { fontSlant: next } as Partial<DesignNode>, true);
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+                <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Cycle
+            </button>
+            <NumField
+              className="field w-8 text-[7px] font-mono text-right"
+              value={slntStep}
+              min={0.05}
+              max={5}
+              aria-label="type slant step"
+              onCommit={(v) => useDesign.getState().setTypeSlntStep(v)}
+            />
+            <button
+              type="button"
+              className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title="Cycle type slant step (0.1 / 0.25 / 0.5 / 1 / 2)"
+              aria-label="Cycle type slant step"
+              onClick={() => useDesign.getState().cycleTypeSlntStep()}
+            >
+              ⟳
+            </button>
+          </div>
+          <button type="button" className="mt-1 h-5 rounded-[6px] border border-border px-1.5 text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" title="Reset slant to upright (auto)." onClick={() => { useDesign.getState().commit(); const doc = useDesign.getState().doc; if (!doc) return; useDesign.setState({ doc: { ...doc, nodes: doc.nodes.map((n) => { if (n.id !== node.id || n.kind !== "text") return n; const next = { ...n }; delete next.fontSlant; return next; }) }, dirty: true }); }}>Upright</button>
         </Field>
       )}
     </>
