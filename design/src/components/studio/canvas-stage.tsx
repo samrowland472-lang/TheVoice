@@ -4890,6 +4890,29 @@ function drawAxisScrubChips(
       ctx.lineTo(gx + 7 / zoom, gy - 4 / zoom);
       ctx.moveTo(gx + 5 / zoom, gy + 4 / zoom);
       ctx.lineTo(gx + 9 / zoom, gy + 4 / zoom);
+      // Density-aware intermediate ticks along the italic slash.
+      // Count responds to typeItalStep (finer steps = more ticks); offset scales lightly with italic value.
+      const stepN = Math.max(0.01, typeItalStep || 0.01);
+      const ticks = Math.max(2, Math.min(5, Math.round(0.08 / stepN)));
+      const offset = Math.max(1.0, Math.min(2.8, Math.abs(clamped) * 1.6 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const frac = t / (ticks - 1 || 1);
+        const tx = gx + 4 / zoom + frac * (4 / zoom);
+        const ty = gy - 4 / zoom + frac * (8 / zoom);
+        ctx.moveTo(tx - offset * 0.5, ty);
+        ctx.lineTo(tx + offset * 0.5, ty);
+      }
+      if (showPerGlyphTicks) {
+        for (let t = 0; t < ticks; t++) {
+          const frac = t / (ticks - 1 || 1);
+          const tx = gx + 4 / zoom + frac * (4 / zoom);
+          const ty = gy - 4 / zoom + frac * (8 / zoom);
+          ctx.moveTo(tx, ty - 1.4 / zoom);
+          ctx.lineTo(tx, ty + 1.4 / zoom);
+        }
+      }
     } else if (scrubTag === "GRAD") {
       // grade steps
       ctx.moveTo(gx + 2 / zoom, gy + 2 / zoom);
@@ -4898,9 +4921,61 @@ function drawAxisScrubChips(
       ctx.lineTo(gx + 8 / zoom, gy - 1 / zoom);
       ctx.lineTo(gx + 8 / zoom, gy - 4 / zoom);
       ctx.lineTo(gx + 11 / zoom, gy - 4 / zoom);
+      // Density-aware intermediate ticks on the grade steps.
+      // Count responds to typeGradStep; height scales lightly with grade value.
+      const stepN = Math.max(1, typeGradStep || 1);
+      const ticks = Math.max(2, Math.min(5, Math.round(4 / stepN)));
+      const tickH = Math.max(1.0, Math.min(2.6, Math.abs(clamped) * 0.012 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const tx = gx + 2.5 / zoom + (t / (ticks - 1 || 1)) * (8 / zoom);
+        ctx.moveTo(tx, gy - tickH);
+        ctx.lineTo(tx, gy + tickH * 0.6);
+      }
+      if (showPerGlyphTicks) {
+        for (let t = 0; t < ticks; t++) {
+          const tx = gx + 2.5 / zoom + (t / (ticks - 1 || 1)) * (8 / zoom);
+          ctx.moveTo(tx, gy - tickH - 1.2 / zoom);
+          ctx.lineTo(tx, gy - tickH);
+          ctx.moveTo(tx, gy + tickH * 0.6);
+          ctx.lineTo(tx, gy + tickH * 0.6 + 1.2 / zoom);
+        }
+      }
     } else if (scrubTag === "SOFT") {
       // soft arc
       ctx.arc(gx + 6 / zoom, gy, 4 / zoom, 0.2 * Math.PI, 0.8 * Math.PI);
+      // Density-aware intermediate radial ticks around the soft arc.
+      // Count responds to typeSoftStep; length scales lightly with softness value.
+      const stepN = Math.max(0.5, typeSoftStep || 1);
+      const ticks = Math.max(2, Math.min(6, Math.round(3 / stepN)));
+      const tickLen = Math.max(1.2, Math.min(3.0, Math.abs(clamped) * 0.08 + 1.4)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const ang = 0.2 * Math.PI + (t / (ticks - 1 || 1)) * (0.6 * Math.PI);
+        const cx = gx + 6 / zoom;
+        const cy = gy;
+        const r = 4 / zoom;
+        const ix = cx + Math.cos(ang) * r;
+        const iy = cy + Math.sin(ang) * r;
+        const ox = cx + Math.cos(ang) * (r + tickLen);
+        const oy = cy + Math.sin(ang) * (r + tickLen);
+        ctx.moveTo(ix, iy);
+        ctx.lineTo(ox, oy);
+      }
+      if (showPerGlyphTicks) {
+        for (let t = 0; t < ticks; t++) {
+          const ang = 0.2 * Math.PI + (t / (ticks - 1 || 1)) * (0.6 * Math.PI);
+          const cx = gx + 6 / zoom;
+          const cy = gy;
+          const r = 4 / zoom + tickLen;
+          const mx = cx + Math.cos(ang) * (r + 1.2 / zoom);
+          const my = cy + Math.sin(ang) * (r + 1.2 / zoom);
+          ctx.moveTo(mx - 0.6 / zoom, my);
+          ctx.lineTo(mx + 0.6 / zoom, my);
+        }
+      }
     } else {
       // WONK density-aware zigzag + intermediate ticks
       // Amplitude scales with current value; density (wiggles) responds to step size.
