@@ -201,6 +201,7 @@ export default function CanvasStage() {
   const typeSizeStep = useDesign((s) => s.typeSizeStep);
   const typeTrackStep = useDesign((s) => s.typeTrackStep);
   const typeLeadStep = useDesign((s) => s.typeLeadStep);
+  const typeWeightStep = useDesign((s) => s.typeWeightStep);
   const gradientAngleScrubId = useDesign((s) => s.gradientAngleScrubId);
   const radialR0ScrubId = useDesign((s) => s.radialR0ScrubId);
   const radialCentreScrubId = useDesign((s) => s.radialCentreScrubId);
@@ -416,7 +417,7 @@ export default function CanvasStage() {
     drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr);
     drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
-    drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep);
+    drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
     drawRadiusScrubChips(ctx, doc.nodes, radiusScrubId, selection, viewport, dpr);
     drawShadowBlurScrubChips(ctx, doc.nodes, shadowBlurScrubId, selection, viewport, dpr);
@@ -918,7 +919,7 @@ export default function CanvasStage() {
       ctx.fillText(text, lx, ly);
       ctx.restore();
     }
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, strokeWidthStep, dashStep, typeSizeStep, typeTrackStep, typeLeadStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, knifeHover, knifeResidual, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, distCursorLabel, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, strokeWidthStep, dashStep, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -955,7 +956,7 @@ export default function CanvasStage() {
     drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr);
     drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
-    drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep);
+    drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
     drawRadiusScrubChips(ctx, doc.nodes, radiusScrubId, selection, viewport, dpr);
     drawShadowBlurScrubChips(ctx, doc.nodes, shadowBlurScrubId, selection, viewport, dpr);
@@ -1410,7 +1411,7 @@ export default function CanvasStage() {
     });
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, strokeWidthStep, dashStep, typeSizeStep, typeTrackStep, typeLeadStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
+  }, [doc, selection, viewport, pathEditHit, pathPointSelection, marquee, knifeStroke, scaleFlip, pathPointAlignPreview, pathPointNumericPreview, pathPointHandleNumericPreview, showTangentLengths, rotateAngle, liveSize, livePos, lengthHover, rotateHover, scaleHover, distHover, flipHover, alignHover, distributePreview, flushPulse, flushPulseLag, flushPulseRotate, flushPulseSlow, flushPulseTrail, opacityScrubId, axisScrubTag, axisHoverTag, filterHoverKey, typeHoverKey, cropHoverKey, radiusScrubId, shadowBlurScrubId, rotationScrubId, sizeScrubId, sizeScrubPercent, shadowOxScrubId, shadowOyScrubId, shadowSpreadScrubId, strokeWidthScrubId, strokeDashScrubId, strokeDashOffsetScrubId, miterLimitScrubId, miterLimitStep, dashOffsetStep, strokeWidthStep, dashStep, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep, gradientAngleScrubId, radialR0ScrubId, radialCentreScrubId, radialFocalScrubId, sidesScrubId, headScaleScrubId, pathDashHoverKey, gradientHoverKey, gradientHoverStop, gradientColorDraggingStop, solidColorDragging, strokeColorDragging, shadowColorDragging, strokeGhost, typeGhost, reverseTypeLeading, typeBaseline, showPerGlyphTicks]);
 
   function onDoubleClick(e: React.MouseEvent) {
     if (!doc) return;
@@ -4909,6 +4910,7 @@ function drawTypeHoverChips(
   typeSizeStep: number = 1,
   typeTrackStep: number = 0.25,
   typeLeadStep: number = 0.02,
+  typeWeightStep: number = 100,
 ) {
   if (!hoverKey) return;
   const targets = nodes.filter(
@@ -4932,7 +4934,9 @@ function drawTypeHoverChips(
       const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 100) / 100);
       label = `Lead ${t.lineHeight.toFixed(2)} · step ${stepLabel}`;
     } else if (hoverKey === "weight") {
-      label = `Weight ${t.fontWeight}`;
+      const stepN = Math.max(25, typeWeightStep || 100);
+      const stepLabel = String(Math.round(stepN));
+      label = `Weight ${t.fontWeight} · step ${stepLabel}`;
     } else {
       const stepN = Math.max(0.25, typeTrackStep || 0.25);
       const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 100) / 100);
@@ -4972,7 +4976,9 @@ function drawTypeHoverChips(
       const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 100) / 100);
       plateLabel = `${t.lineHeight.toFixed(2)} · ${stepLabel}`;
     } else if (hoverKey === "weight") {
-      plateLabel = `${t.fontWeight}`;
+      const stepN = Math.max(25, typeWeightStep || 100);
+      const stepLabel = String(Math.round(stepN));
+      plateLabel = `${t.fontWeight} · ${stepLabel}`;
     } else {
       const stepN = Math.max(0.25, typeTrackStep || 0.25);
       const stepLabel = Number.isInteger(stepN) ? String(stepN) : String(Math.round(stepN * 100) / 100);

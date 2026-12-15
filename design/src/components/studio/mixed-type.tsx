@@ -229,8 +229,43 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
       <label className="mt-2 block text-[8px] text-ink-dim">
         <span className="mb-1 block">{mixedWeight ? "Weight · mixed" : `Weight ${formatNum(keyNode.fontWeight)}`}</span>
         <div className="flex items-center gap-0.5">
-          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-weight" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.fontWeight - 100) / (900 - 100)))) } as CSSProperties} min={100} max={900} step={100} aria-label={mixedWeight ? "type weight mixed" : "type weight"} value={keyNode.fontWeight} onChange={(e) => { const next = Math.min(900, Math.max(100, Math.round(Number(e.target.value) / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: next }); patch({ fontWeight: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onKeyDown={(e) => { const next = nextFromRangeKey(e, keyNode.fontWeight, 100, 900, 100); if (next != null) { const w = Math.min(900, Math.max(100, Math.round(next / 100) * 100)); useDesign.getState().setTypeGhost({ fontWeight: w }); patch({ fontWeight: w }, false); } }} />
-          <NumField className="field w-9 text-[7px] font-mono" value={keyNode.fontWeight} mixed={mixedWeight} min={100} max={900} aria-label="type weight" onCommit={(n) => patch({ fontWeight: Math.min(900, Math.max(100, Math.round(n / 100) * 100)) })} />
+          <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-weight" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.fontWeight - 100) / (900 - 100)))) } as CSSProperties} min={100} max={900} step={useDesign.getState().typeWeightStep || 100} aria-label={mixedWeight ? "type weight mixed" : "type weight"} value={keyNode.fontWeight} onChange={(e) => { const next = Math.min(900, Math.max(100, Math.round(Number(e.target.value)))); useDesign.getState().setTypeGhost({ fontWeight: next }); patch({ fontWeight: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("weight")} onFocus={() => useDesign.getState().setTypeHoverKey("weight")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const step = useDesign.getState().typeWeightStep || 100; const next = nextFromRangeKey(e, keyNode.fontWeight, 100, 900, step); if (next != null) { const w = Math.min(900, Math.max(100, Math.round(next))); useDesign.getState().setTypeGhost({ fontWeight: w }); patch({ fontWeight: w }, false); } }} />
+          <NumField className="field w-9 text-[7px] font-mono" value={keyNode.fontWeight} mixed={mixedWeight} min={100} max={900} aria-label="type weight" onCommit={(n) => patch({ fontWeight: Math.min(900, Math.max(100, Math.round(n))) })} />
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1.5 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle type weight by ${useDesign.getState().typeWeightStep}`}
+            aria-label={`Cycle type weight by ${useDesign.getState().typeWeightStep}`}
+            onClick={() => {
+              const step = useDesign.getState().typeWeightStep || 100;
+              const next = Math.max(100, Math.min(900, Math.round(keyNode.fontWeight + step)));
+              patch({ fontWeight: next });
+              useDesign.getState().setTypeGhost(null);
+            }}
+          >
+            <svg width="10" height="10" viewBox="0 0 10 10" className="stroke-current fill-none" aria-hidden>
+              <path d="M2 5a3 3 0 0 1 5.2-2M8 5a3 3 0 0 1-5.2 2" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M7.2 1.5V3.2H5.5M2.8 8.5V6.8H4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Cycle
+          </button>
+          <NumField
+            className="field w-8 text-[7px] font-mono text-right"
+            value={useDesign.getState().typeWeightStep}
+            min={25}
+            max={200}
+            aria-label="type weight step"
+            onCommit={(v) => useDesign.getState().setTypeWeightStep(v)}
+          />
+          <button
+            type="button"
+            className="flex h-5 items-center justify-center rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title="Cycle type weight step (25 / 50 / 100 / 150 / 200)"
+            aria-label="Cycle type weight step"
+            onClick={() => useDesign.getState().cycleTypeWeightStep()}
+          >
+            ⟳
+          </button>
         </div>
       </label>
       <label className="mt-2 block text-[8px] text-ink-dim">
