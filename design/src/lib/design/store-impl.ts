@@ -229,6 +229,14 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const clamped = Math.max(0.05, Math.min(5, Math.round(n * 100) / 100));
     return clamped;
   })(),
+  typeGradStep: (() => {
+    if (typeof localStorage === "undefined") return 1;
+    const raw = localStorage.getItem("voice-design-type-grad-step");
+    const n = raw == null ? 1 : Number(raw);
+    if (!Number.isFinite(n)) return 1;
+    const clamped = Math.max(0.5, Math.min(100, Math.round(n * 10) / 10));
+    return clamped;
+  })(),
   pathEditHit: null,
   pathPointSelection: [] as { index: number; hole?: number }[],
   showTangentLengths: typeof localStorage !== "undefined" && localStorage.getItem("voice-design-tangent-lengths") !== "0",
@@ -1239,6 +1247,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-slnt-step", String(next));
     set({ typeSlntStep: next });
     setStudioStatus(`Type slant step ${next}`);
+  },
+  cycleTypeGradStep: () => {
+    const steps = [1, 5, 10, 25, 50];
+    const cur = get().typeGradStep;
+    const idx = steps.findIndex((s) => Math.abs(s - cur) < 0.5);
+    const next = steps[(idx + 1) % steps.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-grad-step", String(next));
+    set({ typeGradStep: next });
+    setStudioStatus(`Type grade step ${next}`);
+  },
+  setTypeGradStep: (step: number) => {
+    if (!Number.isFinite(step)) return;
+    const next = Math.max(0.5, Math.min(100, Math.round(step * 10) / 10));
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-type-grad-step", String(next));
+    set({ typeGradStep: next });
+    setStudioStatus(`Type grade step ${next}`);
   },
   setBleed: (px) => {
     const { doc } = get();
