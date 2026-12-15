@@ -4805,6 +4805,27 @@ function drawAxisScrubChips(
       ctx.lineTo(gx + 10 / zoom, gy + 4 / zoom);
       ctx.moveTo(gx + 3.5 / zoom, gy + 1 / zoom);
       ctx.lineTo(gx + 8.5 / zoom, gy + 1 / zoom);
+      // Density-aware intermediate ticks under the optical mark.
+      // Count responds to typeOpszStep (finer steps = more ticks); height scales lightly with opsz value.
+      const stepN = Math.max(0.5, typeOpszStep || 1);
+      const ticks = Math.max(2, Math.min(6, Math.round(3 / stepN)));
+      const tickH = Math.max(1.2, Math.min(3.5, Math.abs(clamped) * 0.04 + 1.4)) / zoom;
+      const span = 8 / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const tx = gx + 2 / zoom + (t / (ticks - 1 || 1)) * span;
+        ctx.moveTo(tx, gy + 5 / zoom);
+        ctx.lineTo(tx, gy + 5 / zoom + tickH);
+      }
+      if (showPerGlyphTicks) {
+        // Extra per-glyph style marks
+        for (let t = 0; t < ticks; t++) {
+          const tx = gx + 2 / zoom + (t / (ticks - 1 || 1)) * span;
+          ctx.moveTo(tx, gy + 5 / zoom + tickH + 1 / zoom);
+          ctx.lineTo(tx, gy + 5 / zoom + tickH + 2.2 / zoom);
+        }
+      }
     } else if (scrubTag === "wdth") {
       // horizontal stretch bars
       ctx.moveTo(gx + 1 / zoom, gy);
@@ -4813,10 +4834,54 @@ function drawAxisScrubChips(
       ctx.lineTo(gx + 10 / zoom, gy - 3 / zoom);
       ctx.moveTo(gx + 2 / zoom, gy + 3 / zoom);
       ctx.lineTo(gx + 10 / zoom, gy + 3 / zoom);
+      // Density-aware intermediate ticks on the stretch.
+      // Density responds to typeWdthStep; slight height scale with width value.
+      const stepN = Math.max(0.5, typeWdthStep || 1);
+      const ticks = Math.max(2, Math.min(5, Math.round(2.5 / stepN)));
+      const tickH = Math.max(1, Math.min(2.8, Math.abs(clamped - 100) * 0.015 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const tx = gx + 2 / zoom + (t / (ticks - 1 || 1)) * (8 / zoom);
+        ctx.moveTo(tx, gy - tickH);
+        ctx.lineTo(tx, gy + tickH);
+      }
+      if (showPerGlyphTicks) {
+        for (let t = 0; t < ticks; t++) {
+          const tx = gx + 2 / zoom + (t / (ticks - 1 || 1)) * (8 / zoom);
+          ctx.moveTo(tx, gy - tickH - 1.2 / zoom);
+          ctx.lineTo(tx, gy - tickH);
+          ctx.moveTo(tx, gy + tickH);
+          ctx.lineTo(tx, gy + tickH + 1.2 / zoom);
+        }
+      }
     } else if (scrubTag === "slnt") {
       // slanted line
       ctx.moveTo(gx + 3 / zoom, gy + 4 / zoom);
       ctx.lineTo(gx + 9 / zoom, gy - 4 / zoom);
+      // Density-aware intermediate ticks along the slant.
+      // Count responds to typeSlntStep; offset scales with absolute slant.
+      const stepN = Math.max(0.05, typeSlntStep || 0.1);
+      const ticks = Math.max(2, Math.min(6, Math.round(0.6 / stepN)));
+      const offset = Math.max(1.2, Math.min(3.2, Math.abs(clamped) * 0.08 + 1.4)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let t = 0; t < ticks; t++) {
+        const frac = t / (ticks - 1 || 1);
+        const tx = gx + 3 / zoom + frac * (6 / zoom);
+        const ty = gy + 4 / zoom - frac * (8 / zoom);
+        ctx.moveTo(tx - offset * 0.4, ty);
+        ctx.lineTo(tx + offset * 0.4, ty);
+      }
+      if (showPerGlyphTicks) {
+        for (let t = 0; t < ticks; t++) {
+          const frac = t / (ticks - 1 || 1);
+          const tx = gx + 3 / zoom + frac * (6 / zoom);
+          const ty = gy + 4 / zoom - frac * (8 / zoom);
+          ctx.moveTo(tx, ty - 1.5 / zoom);
+          ctx.lineTo(tx, ty + 1.5 / zoom);
+        }
+      }
     } else if (scrubTag === "ital") {
       // italic I slash
       ctx.moveTo(gx + 4 / zoom, gy - 4 / zoom);
