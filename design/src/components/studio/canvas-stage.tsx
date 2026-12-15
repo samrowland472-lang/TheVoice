@@ -421,8 +421,8 @@ export default function CanvasStage() {
       }
     }
     drawOpacityScrubEdge(ctx, doc.nodes, opacityScrubId, selection, viewport, dpr);
-    drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep);
-    drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep);
+    drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
+    drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
     drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
@@ -960,8 +960,8 @@ export default function CanvasStage() {
         }
       }
     drawOpacityScrubEdge(ctx, doc.nodes, opacityScrubId, selection, viewport, dpr);
-    drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep);
-    drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep);
+    drawAxisScrubChips(ctx, doc.nodes, axisScrubTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
+    drawAxisHoverChips(ctx, doc.nodes, axisHoverTag, selection, viewport, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
     drawFilterHoverChips(ctx, doc.nodes, filterHoverKey, selection, viewport, dpr);
     drawTypeHoverChips(ctx, doc.nodes, typeHoverKey, selection, viewport, dpr, typeSizeStep, typeTrackStep, typeLeadStep, typeWeightStep);
     drawCropHoverChips(ctx, doc.nodes, cropHoverKey, selection, viewport, dpr);
@@ -4580,6 +4580,7 @@ function drawAxisScrubChips(
   typeItalStep: number = 0.01,
   typeSoftStep: number = 1,
   typeWonkStep: number = 0.01,
+  showPerGlyphTicks: boolean = false,
 ) {
   if (!scrubTag) return;
   const labels: Record<string, string> = {
@@ -4739,11 +4740,30 @@ function drawAxisScrubChips(
       // soft arc
       ctx.arc(gx + 6 / zoom, gy, 4 / zoom, 0.2 * Math.PI, 0.8 * Math.PI);
     } else {
-      // WONK zigzag
+      // WONK density-aware zigzag + intermediate ticks
+      // Amplitude scales with current value; density (wiggles) responds to step size.
+      // When per-glyph ticks preference is on, add small per-glyph style marks.
+      const amp = Math.max(1.2, Math.min(5, Math.abs(clamped) * 4 + 1.5)) / zoom;
+      const stepN = Math.max(0.01, typeWonkStep || 0.01);
+      const wiggles = Math.max(2, Math.min(7, Math.round(0.4 / stepN)));
+      const glyphSpan = 10 / zoom;
       ctx.moveTo(gx + 1 / zoom, gy);
-      ctx.lineTo(gx + 4 / zoom, gy - 3 / zoom);
-      ctx.lineTo(gx + 7 / zoom, gy + 3 / zoom);
-      ctx.lineTo(gx + 10 / zoom, gy);
+      for (let i = 1; i <= wiggles; i++) {
+        const x = gx + 1 / zoom + (i / wiggles) * glyphSpan;
+        const dir = i % 2 === 1 ? -1 : 1;
+        ctx.lineTo(x, gy + dir * amp);
+      }
+      if (showPerGlyphTicks) {
+        // Small per-glyph awareness marks under the zigzag
+        ctx.stroke();
+        ctx.beginPath();
+        const tickCount = Math.min(5, wiggles + 1);
+        for (let t = 0; t < tickCount; t++) {
+          const tx = gx + 2 / zoom + (t / (tickCount - 1 || 1)) * (glyphSpan - 2 / zoom);
+          ctx.moveTo(tx, gy + amp + 1.5 / zoom);
+          ctx.lineTo(tx, gy + amp + 3.5 / zoom);
+        }
+      }
     }
     ctx.stroke();
 
@@ -4771,10 +4791,11 @@ function drawAxisHoverChips(
   typeItalStep: number = 0.01,
   typeSoftStep: number = 1,
   typeWonkStep: number = 0.01,
+  showPerGlyphTicks: boolean = false,
 ) {
   if (!hoverTag) return;
   // Reuse the scrub drawer so hover matches live drag feedback
-  drawAxisScrubChips(ctx, nodes, hoverTag, selection, vp, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep);
+  drawAxisScrubChips(ctx, nodes, hoverTag, selection, vp, dpr, typeOpszStep, typeWdthStep, typeSlntStep, typeGradStep, typeItalStep, typeSoftStep, typeWonkStep, showPerGlyphTicks);
 }
 
 function drawFilterHoverChips(
