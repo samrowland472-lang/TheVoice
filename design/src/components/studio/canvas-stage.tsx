@@ -5350,6 +5350,19 @@ function drawTypeHoverChips(
     } else if (hoverKey === "weight") {
       // bold bar
       ctx.rect(gx + 2 / zoom, gy - 4 / zoom, 8 / zoom, 8 / zoom);
+      // Density-aware intermediate ticks on the weight bar.
+      // Count responds to typeWeightStep (finer steps = more ticks); height scales lightly with weight value.
+      const stepN = Math.max(25, typeWeightStep || 100);
+      const ticks = Math.max(2, Math.min(5, Math.round(200 / stepN)));
+      const tickH = Math.max(1.0, Math.min(2.8, Math.abs(t.fontWeight - 400) * 0.004 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let tix = 0; tix < ticks; tix++) {
+        const frac = tix / (ticks - 1 || 1);
+        const tx = gx + 2 / zoom + frac * (8 / zoom);
+        ctx.moveTo(tx, gy + 4 / zoom);
+        ctx.lineTo(tx, gy + 4 / zoom + tickH);
+      }
     } else {
       // tracking: spaced dots
       ctx.arc(gx + 2 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
