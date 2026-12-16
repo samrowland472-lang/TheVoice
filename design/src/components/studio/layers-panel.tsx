@@ -152,10 +152,9 @@ export function LayersPanel() {
   const rawNeedle = query.trim();
   const needle = caseSensitive ? rawNeedle : rawNeedle.toLowerCase();
   const filtering = needle.length > 0;
-  const tree = flattenLayers(doc.nodes);
   const fullTree = flattenLayers(doc.nodes, true);
   const layers = filtering
-    ? tree.filter(
+    ? fullTree.filter(
         ({ node }) =>
           nodeMatchesQuery(node, rawNeedle, caseSensitive) ||
           descendantsOf(doc.nodes, node.id).some((d) => nodeMatchesQuery(d, rawNeedle, caseSensitive)),

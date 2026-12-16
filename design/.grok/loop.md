@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Layers panel search expands matching collapsed groups: filter results now walk the full tree (includeCollapsed) so matching nodes and their ancestor groups appear even when the group is collapsed. Non-matching siblings stay hidden. Auth/DB remain off; localStorage only.
 - Extreme-aspect safe-area density polish: very wide (LinkedIn-style) or very tall (Story/TikTok) artboards now densify intermediate ticks on the long edges, tighten the dash pattern slightly, and scale corner L-ticks down so the short dimension stays readable. Auth/DB remain off; localStorage only.
 - Layers group collapse height animation: group children now slide shut/open with a 200 ms max-height + opacity transition (phosphor-matched timing with the chevron). Collapsed rows stay in the DOM for the transition but are clipped, non-interactive, and skipped by drop hit-testing. Auth/DB remain off; localStorage only.
 - Format-specific title-safe insets: Stories/TikTok heavier top/bottom for UI and captions; Instagram posts/portraits balanced; YouTube thumbs protect bottom text zone; LinkedIn banners use larger relative vertical inset for the short height; print formats scale proportionally; logos tighter; album/podcast covers and presentations refined. Auth/DB remain off; localStorage only.
@@ -19,12 +20,12 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-16 18:05 UTC** — Extreme-aspect safe-area density polish. Very wide or very tall formats densify long-edge intermediate ticks, tighten dashes, and scale corner marks so the short side stays clear. Auth/DB remain off; localStorage only.
+**2026-12-16 19:06 UTC** — Layers panel search expands matching collapsed groups so filter hits inside closed groups stay visible (full-tree walk). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Layers panel search result expansion of matching collapsed groups.
-- Or path point multi-select keyboard extend (Shift+click / arrows).
+- Path point multi-select keyboard extend (Shift+click / arrows).
+- Or layers panel search result expansion of matching collapsed groups — done.
 
 ## Backlog
-- Layers panel search result expansion of matching collapsed groups.
 - Path point multi-select keyboard extend (Shift+click / arrows).
+- Layers panel search result expansion of matching collapsed groups. (shipped)
