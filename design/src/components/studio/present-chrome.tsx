@@ -76,6 +76,9 @@ export function PresentView() {
   const setNotes = useDesign((s) => s.setNotes);
   const [hot, setHot] = useState<{ label: string; x: number; y: number; w: number; h: number; rotation: number } | null>(null);
   const [notesOpen, setNotesOpen] = useState(readNotesPref);
+  const [mapOpen, setMapOpen] = useState(false);
+  const mapOpenRef = useRef(false);
+  mapOpenRef.current = mapOpen;
   const notesRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);
@@ -213,8 +216,18 @@ export function PresentView() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement;
+      if (e.key === "?" || (e.key === "/" && e.shiftKey)) {
+        if (typing) return;
+        e.preventDefault();
+        setMapOpen((open) => !open);
+        return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
+        if (mapOpenRef.current) {
+          setMapOpen(false);
+          return;
+        }
         if (notesOpen) {
           toggleNotes();
           return;
@@ -468,6 +481,7 @@ export function PresentView() {
         )}
         <button type="button" className={cn("ml-auto font-mono text-[8px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", full ? "text-phosphor" : "text-ink-faint hover:text-ink")} onClick={() => { void togglePresentFullscreen(rootRef.current).then(() => setFull(presentRootIsFullscreen(rootRef.current))); }} aria-pressed={full} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} title="Fullscreen present (F) — campaign rail stays">Full {full ? "on" : "off"} · F</button>
         <button type="button" className={cn("font-mono text-[8px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", notesOpen ? "text-phosphor" : "text-ink-faint hover:text-ink-dim")} onClick={toggleNotes} aria-pressed={notesOpen} aria-label={notesOpen ? "Hide speaker notes" : "Show speaker notes"} title="Toggle speaker notes (N)">Notes {notesOpen ? "on" : "off"} · N</button>
+        <button type="button" className={cn("font-mono text-[8px] uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-2 focus-visible:ring-offset-ground", mapOpen ? "text-phosphor" : "text-ink-faint hover:text-ink")} onClick={() => setMapOpen((o) => !o)} aria-pressed={mapOpen} aria-label={mapOpen ? "Hide keyboard map" : "Show keyboard map"} title="Keyboard map (?)">Map · ?</button>
         <span className={cn("font-mono text-[9px] uppercase", hot ? "text-phosphor" : "text-ink-faint")}>{hot ? hot.label : "Click or \u2192"}</span>
       </div>
       <div className="relative min-h-0 flex-1">
@@ -484,6 +498,27 @@ export function PresentView() {
           onChange={(value) => setNotes(value)}
           onJump={(id) => goTo(id)}
         />
+      )}
+      {mapOpen && (
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-ground/80 backdrop-blur-[1px]" onClick={() => setMapOpen(false)}>
+          <div className="w-full max-w-xs border border-border bg-ground p-3 shadow-lg" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Present keyboard map">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="font-mono text-[9px] uppercase tracking-wide text-phosphor">Keyboard map</span>
+              <button type="button" className="font-mono text-[8px] uppercase text-ink-faint hover:text-ink" onClick={() => setMapOpen(false)}>Close</button>
+            </div>
+            <ul className="space-y-1 font-mono text-[8px] text-ink">
+              <li className="flex justify-between gap-4"><span>Next page</span><span className="text-ink-faint">→  Space  PgDn</span></li>
+              <li className="flex justify-between gap-4"><span>Previous page</span><span className="text-ink-faint">←  PgUp</span></li>
+              <li className="flex justify-between gap-4"><span>First / Last</span><span className="text-ink-faint">Home  End</span></li>
+              <li className="flex justify-between gap-4"><span>Notes</span><span className="text-ink-faint">N</span></li>
+              <li className="flex justify-between gap-4"><span>Fullscreen</span><span className="text-ink-faint">F</span></li>
+              <li className="flex justify-between gap-4"><span>This map</span><span className="text-ink-faint">?</span></li>
+              <li className="flex justify-between gap-4"><span>Exit present</span><span className="text-ink-faint">Esc</span></li>
+              <li className="mt-2 flex justify-between gap-4 text-ink-dim"><span>Hold Shift</span><span>Peek scrub</span></li>
+            </ul>
+            <p className="mt-2 font-mono text-[7px] uppercase tracking-wide text-ink-faint">Click outside or Esc to dismiss</p>
+          </div>
+        </div>
       )}
     </div>
   );
