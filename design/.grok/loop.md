@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Format-specific title-safe insets: Stories/TikTok heavier top/bottom for UI and captions; Instagram posts/portraits balanced; YouTube thumbs protect bottom text zone; LinkedIn banners use larger relative vertical inset for the short height; print formats scale proportionally; logos tighter; album/podcast covers and presentations refined. Auth/DB remain off; localStorage only.
 - Path-point multi-select primary emphasis: connectors incident to the primary (most recently selected) point are brighter, thicker, and use a denser dash so the key vertex reads immediately in a multi-selection.
 - Path-point multi-select polish: sequential connectors now thicker/more opaque phosphor dashes; closed rings (outer or holes) draw a fainter dotted wrap-around from last selected point back to first, indicating the closed loop.
 - Layers panel multi-select affordance: left phosphor accent bar on every selected row (thicker + glow on the primary/key item) plus a small numbered badge (1-based index in the selection; primary filled solid). Chevron collapse/expand now has a smooth 200 ms rotate.
@@ -16,12 +17,12 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-16 14:06 UTC** — Path-point multi-select primary-point emphasis on connectors. Segments touching the primary (last selected) vertex are drawn brighter, thicker, and with denser dashes; closed-ring wrap also brightens when the primary is an endpoint. Auth/DB remain off; localStorage only.
+**2026-12-16 15:05 UTC** — Format-specific title-safe inset polish. Stories, posts, thumbs, banners, print, logos, and covers now use tuned margins that match common UI overlays and aspect ratios instead of the previous coarse groups. Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Further safe-area format-specific inset polish.
-- Or layers group collapse height animation.
+- Layers group collapse height animation.
+- Or further canvas density polish on extreme aspect-ratio formats.
 
 ## Backlog
-- Further safe-area format-specific inset polish.
 - Layers group collapse height animation.
+- Further canvas density polish on extreme aspect-ratio formats.
