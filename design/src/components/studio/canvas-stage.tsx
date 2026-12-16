@@ -8097,18 +8097,61 @@ function drawSelection(
           }
           ctx.save();
           // Sequential connectors (open or closed path order)
-          ctx.strokeStyle = "rgba(63,198,255,0.62)";
-          ctx.lineWidth = 1.45 / vp.zoom;
-          ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+          // Primary point is the last in pathPointSelection (most recently toggled)
+          const primary = pathPointSelection[pathPointSelection.length - 1];
+          const primaryKey = primary ? `${primary.hole ?? ""}:${primary.index}` : null;
+
           for (const [key, pts] of byRing.entries()) {
             if (pts.length < 2) continue;
             pts.sort((a, b) => a.idx - b.idx);
+            const isClosed = key === "outer" ? n.closed : true;
+
+            // Draw base connectors
+            ctx.strokeStyle = "rgba(63,198,255,0.62)";
+            ctx.lineWidth = 1.45 / vp.zoom;
+            ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
             ctx.beginPath();
             ctx.moveTo(pts[0]!.x, pts[0]!.y);
             for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i]!.x, pts[i]!.y);
             ctx.stroke();
+
+            // Primary-point emphasis: brighter, thicker, solid-ish segments incident to the primary
+            if (primaryKey) {
+              const primaryIdxInRing = pts.findIndex((p) => `${p.hole ?? ""}:${p.idx}` === primaryKey);
+              if (primaryIdxInRing >= 0) {
+                ctx.save();
+                ctx.strokeStyle = "rgba(63,198,255,0.92)";
+                ctx.lineWidth = 2.1 / vp.zoom;
+                ctx.setLineDash([5 / vp.zoom, 2.2 / vp.zoom]);
+                // Previous segment (if any)
+                if (primaryIdxInRing > 0) {
+                  ctx.beginPath();
+                  ctx.moveTo(pts[primaryIdxInRing - 1]!.x, pts[primaryIdxInRing - 1]!.y);
+                  ctx.lineTo(pts[primaryIdxInRing]!.x, pts[primaryIdxInRing]!.y);
+                  ctx.stroke();
+                }
+                // Next segment (if any)
+                if (primaryIdxInRing < pts.length - 1) {
+                  ctx.beginPath();
+                  ctx.moveTo(pts[primaryIdxInRing]!.x, pts[primaryIdxInRing]!.y);
+                  ctx.lineTo(pts[primaryIdxInRing + 1]!.x, pts[primaryIdxInRing + 1]!.y);
+                  ctx.stroke();
+                }
+                // Closed wrap if primary is endpoint and ring is closed
+                if (isClosed && (primaryIdxInRing === 0 || primaryIdxInRing === pts.length - 1)) {
+                  ctx.strokeStyle = "rgba(63,198,255,0.55)";
+                  ctx.lineWidth = 1.6 / vp.zoom;
+                  ctx.setLineDash([2 / vp.zoom, 3.5 / vp.zoom]);
+                  ctx.beginPath();
+                  ctx.moveTo(pts[pts.length - 1]!.x, pts[pts.length - 1]!.y);
+                  ctx.lineTo(pts[0]!.x, pts[0]!.y);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              }
+            }
+
             // Closed-ring indication: fainter wrap-around from last selected back to first
-            const isClosed = key === "outer" ? n.closed : true;
             if (isClosed && pts.length >= 2) {
               ctx.save();
               ctx.strokeStyle = "rgba(63,198,255,0.28)";
