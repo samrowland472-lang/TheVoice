@@ -29,7 +29,8 @@ function fillLuma(fill: Fill): number {
   return (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
 }
 
-/** Title-safe / action-safe overlay. Dual-stroke so it reads on dark or light grounds. */
+/** Title-safe / action-safe overlay. Dual-stroke so it reads on dark or light grounds.
+ * Density-aware intermediate edge ticks keep visual spacing comfortable across zoom. */
 export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument, zoom: number) {
   const { width, height, background, formatId } = doc.artboard;
   const inset = safeInsets(formatId, width, height);
@@ -38,7 +39,8 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
   const w = Math.max(1, width - inset.l - inset.r);
   const h = Math.max(1, height - inset.t - inset.b);
   const dark = fillLuma(background) < 0.42;
-  const hair = 1 / Math.max(zoom, 0.05);
+  const z = Math.max(zoom, 0.05);
+  const hair = 1 / z;
   const tick = Math.min(28, Math.min(w, h) * 0.08);
 
   ctx.save();
@@ -48,14 +50,18 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
   ctx.fillStyle = dark ? "rgba(0,0,0,0.28)" : "rgba(7,9,8,0.12)";
   ctx.fill("evenodd");
 
+  // Dash density scales with zoom so the pattern stays readable (not too sparse or dense)
+  const dashLen = Math.max(6, Math.min(14, 10 / Math.sqrt(z))) * hair;
+  const gapLen = Math.max(3, dashLen * 0.62);
+
   const strokes: Array<{ color: string; width: number; dash: number[] }> = dark
     ? [
         { color: "rgba(7,9,8,0.92)", width: 3 * hair, dash: [] },
-        { color: "rgba(63,198,255,0.95)", width: 1.15 * hair, dash: [8 * hair, 5 * hair] },
+        { color: "rgba(63,198,255,0.95)", width: 1.15 * hair, dash: [dashLen, gapLen] },
       ]
     : [
         { color: "rgba(255,255,255,0.9)", width: 3 * hair, dash: [] },
-        { color: "rgba(10,13,12,0.88)", width: 1.15 * hair, dash: [8 * hair, 5 * hair] },
+        { color: "rgba(10,13,12,0.88)", width: 1.15 * hair, dash: [dashLen, gapLen] },
       ];
 
   for (const s of strokes) {
@@ -68,6 +74,8 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
   ctx.setLineDash([]);
   ctx.lineWidth = (dark ? 1.4 : 1.2) * hair;
   ctx.strokeStyle = dark ? "rgba(63,198,255,0.88)" : "rgba(10,13,12,0.8)";
+
+  // Corner L-ticks
   const corners: Array<[number, number, number, number]> = [
     [x, y, 1, 1],
     [x + w, y, -1, 1],
@@ -81,6 +89,42 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
     ctx.lineTo(cx + sx * tick, cy);
   }
   ctx.stroke();
+
+  // Density-aware intermediate edge ticks (perpendicular short marks)
+  // Target ~48–72 CSS pixels between ticks so density stays comfortable when zoomed.
+  const targetPx = 58;
+  const stepDoc = Math.max(24, targetPx / z);
+  const tickOut = Math.min(10, Math.max(5, 7 / Math.sqrt(z))) * hair;
+
+  const drawSideTicks = (along: number, fixed: number, horizontal: boolean) => {
+    if (along < stepDoc * 1.6) return;
+    const count = Math.floor(along / stepDoc);
+    const actualStep = along / (count + 1);
+    ctx.beginPath();
+    for (let i = 1; i <= count; i++) {
+      const pos = i * actualStep;
+      if (horizontal) {
+        // top or bottom edge: vertical ticks
+        const px = x + pos;
+        ctx.moveTo(px, fixed);
+        ctx.lineTo(px, fixed + (fixed === y ? -1 : 1) * tickOut);
+      } else {
+        // left or right edge: horizontal ticks
+        const py = y + pos;
+        ctx.moveTo(fixed, py);
+        ctx.lineTo(fixed + (fixed === x ? -1 : 1) * tickOut, py);
+      }
+    }
+    ctx.stroke();
+  };
+
+  // Top and bottom (horizontal edges)
+  drawSideTicks(w, y, true);
+  drawSideTicks(w, y + h, true);
+  // Left and right (vertical edges)
+  drawSideTicks(h, x, false);
+  drawSideTicks(h, x + w, false);
+
   ctx.restore();
 }
 
