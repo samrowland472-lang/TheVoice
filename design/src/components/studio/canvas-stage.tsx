@@ -8047,6 +8047,7 @@ function drawSelection(
         ctx.strokeStyle = "#7ee0ff";
         const r = 4.5 / vp.zoom;
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        const groupPts: {x: number; y: number; idx: number; hole?: number}[] = [];
         for (const sel of pathPointSelection) {
           const ring = sel.hole == null ? n.points : n.holes?.[sel.hole];
           const pt = ring?.[sel.index];
@@ -8061,11 +8062,34 @@ function drawSelection(
           minY = Math.min(minY, ay);
           maxX = Math.max(maxX, ax);
           maxY = Math.max(maxY, ay);
+          groupPts.push({ x: ax, y: ay, idx: sel.index, hole: sel.hole });
           ctx.beginPath();
           ctx.arc(ax, ay, r, 0, Math.PI * 2);
           ctx.fill();
           ctx.lineWidth = 1 / vp.zoom;
           ctx.stroke();
+        }
+        // Visual grouping: thin phosphor connectors in path order (per ring)
+        if (groupPts.length > 1) {
+          const byRing = new Map<string, typeof groupPts>();
+          for (const gp of groupPts) {
+            const key = gp.hole == null ? "outer" : `h${gp.hole}`;
+            if (!byRing.has(key)) byRing.set(key, []);
+            byRing.get(key)!.push(gp);
+          }
+          ctx.save();
+          ctx.strokeStyle = "rgba(63,198,255,0.45)";
+          ctx.lineWidth = 1.1 / vp.zoom;
+          ctx.setLineDash([3 / vp.zoom, 2.5 / vp.zoom]);
+          for (const pts of byRing.values()) {
+            if (pts.length < 2) continue;
+            pts.sort((a, b) => a.idx - b.idx);
+            ctx.beginPath();
+            ctx.moveTo(pts[0]!.x, pts[0]!.y);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i]!.x, pts[i]!.y);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
         if (Number.isFinite(minX) && pathPointSelection.length > 1) {
           const pad = 6 / vp.zoom;
