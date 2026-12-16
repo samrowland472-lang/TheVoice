@@ -30,7 +30,8 @@ function fillLuma(fill: Fill): number {
 }
 
 /** Title-safe / action-safe overlay. Dual-stroke so it reads on dark or light grounds.
- * Density-aware intermediate edge ticks keep visual spacing comfortable across zoom. */
+ * Density-aware intermediate edge ticks keep visual spacing comfortable across zoom.
+ * Extreme aspect ratios (very wide banners or very tall stories) further densify long-edge ticks and scale corner marks so the short dimension stays readable. */
 export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument, zoom: number) {
   const { width, height, background, formatId } = doc.artboard;
   const inset = safeInsets(formatId, width, height);
@@ -41,7 +42,12 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
   const dark = fillLuma(background) < 0.42;
   const z = Math.max(zoom, 0.05);
   const hair = 1 / z;
-  const tick = Math.min(28, Math.min(w, h) * 0.08);
+  const aspect = Math.max(w / Math.max(h, 1), h / Math.max(w, 1));
+  const extreme = aspect > 2.4;
+  // Corner L-ticks scale down when the short side is tight relative to the long side
+  const short = Math.min(w, h);
+  const tickBase = Math.min(28, short * 0.08);
+  const tick = extreme ? Math.max(8, tickBase * Math.min(1, 1.6 / Math.sqrt(aspect))) : tickBase;
 
   ctx.save();
   ctx.beginPath();
@@ -51,7 +57,9 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
   ctx.fill("evenodd");
 
   // Dash density scales with zoom so the pattern stays readable (not too sparse or dense)
-  const dashLen = Math.max(6, Math.min(14, 10 / Math.sqrt(z))) * hair;
+  // Extreme formats get a slightly tighter dash so long edges don't look sparse
+  const dashBase = 10 / Math.sqrt(z);
+  const dashLen = Math.max(6, Math.min(14, extreme ? dashBase * 0.82 : dashBase)) * hair;
   const gapLen = Math.max(3, dashLen * 0.62);
 
   const strokes: Array<{ color: string; width: number; dash: number[] }> = dark
@@ -92,12 +100,15 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
 
   // Density-aware intermediate edge ticks (perpendicular short marks)
   // Target ~48–72 CSS pixels between ticks so density stays comfortable when zoomed.
-  const targetPx = 58;
-  const stepDoc = Math.max(24, targetPx / z);
+  // On extreme aspect ratios the long edges get denser spacing so they don't read as sparse.
+  const baseTargetPx = 58;
+  const longTargetPx = extreme ? Math.max(36, baseTargetPx * (0.72 + 0.18 / Math.min(aspect, 6))) : baseTargetPx;
+  const shortTargetPx = extreme ? Math.max(baseTargetPx, 72) : baseTargetPx;
   const tickOut = Math.min(10, Math.max(5, 7 / Math.sqrt(z))) * hair;
 
-  const drawSideTicks = (along: number, fixed: number, horizontal: boolean) => {
-    if (along < stepDoc * 1.6) return;
+  const drawSideTicks = (along: number, fixed: number, horizontal: boolean, targetPx: number) => {
+    const stepDoc = Math.max(18, targetPx / z);
+    if (along < stepDoc * 1.4) return;
     const count = Math.floor(along / stepDoc);
     const actualStep = along / (count + 1);
     ctx.beginPath();
@@ -118,12 +129,13 @@ export function drawSafeArea(ctx: CanvasRenderingContext2D, doc: DesignDocument,
     ctx.stroke();
   };
 
+  const longIsHorizontal = w >= h;
   // Top and bottom (horizontal edges)
-  drawSideTicks(w, y, true);
-  drawSideTicks(w, y + h, true);
+  drawSideTicks(w, y, true, longIsHorizontal ? longTargetPx : shortTargetPx);
+  drawSideTicks(w, y + h, true, longIsHorizontal ? longTargetPx : shortTargetPx);
   // Left and right (vertical edges)
-  drawSideTicks(h, x, false);
-  drawSideTicks(h, x + w, false);
+  drawSideTicks(h, x, false, longIsHorizontal ? shortTargetPx : longTargetPx);
+  drawSideTicks(h, x + w, false, longIsHorizontal ? shortTargetPx : longTargetPx);
 
   ctx.restore();
 }

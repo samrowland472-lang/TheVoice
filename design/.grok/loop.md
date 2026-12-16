@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Extreme-aspect safe-area density polish: very wide (LinkedIn-style) or very tall (Story/TikTok) artboards now densify intermediate ticks on the long edges, tighten the dash pattern slightly, and scale corner L-ticks down so the short dimension stays readable. Auth/DB remain off; localStorage only.
 - Layers group collapse height animation: group children now slide shut/open with a 200 ms max-height + opacity transition (phosphor-matched timing with the chevron). Collapsed rows stay in the DOM for the transition but are clipped, non-interactive, and skipped by drop hit-testing. Auth/DB remain off; localStorage only.
 - Format-specific title-safe insets: Stories/TikTok heavier top/bottom for UI and captions; Instagram posts/portraits balanced; YouTube thumbs protect bottom text zone; LinkedIn banners use larger relative vertical inset for the short height; print formats scale proportionally; logos tighter; album/podcast covers and presentations refined. Auth/DB remain off; localStorage only.
 - Path-point multi-select primary emphasis: connectors incident to the primary (most recently selected) point are brighter, thicker, and use a denser dash so the key vertex reads immediately in a multi-selection.
@@ -18,13 +19,12 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-16 16:10 UTC** — Layers group collapse height animation. Expanding or collapsing a group now smoothly animates the height of its children instead of popping them in or out. Auth/DB remain off; localStorage only.
+**2026-12-16 18:05 UTC** — Extreme-aspect safe-area density polish. Very wide or very tall formats densify long-edge intermediate ticks, tighten dashes, and scale corner marks so the short side stays clear. Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Further canvas density polish on extreme aspect-ratio formats.
-- Or layers panel search result expansion of matching collapsed groups.
+- Layers panel search result expansion of matching collapsed groups.
+- Or path point multi-select keyboard extend (Shift+click / arrows).
 
 ## Backlog
-- Further canvas density polish on extreme aspect-ratio formats.
 - Layers panel search result expansion of matching collapsed groups.
 - Path point multi-select keyboard extend (Shift+click / arrows).
