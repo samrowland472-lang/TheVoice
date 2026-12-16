@@ -439,7 +439,7 @@ export function LayersPanel() {
               )}
               <div
                 className={cn(
-                  "group flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[8px]",
+                  "group relative flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[8px]",
                   active ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt",
                   dragging && "opacity-40",
                   into && !blocked && "ring-1 ring-phosphor shadow-[0_0_10px_1px_color-mix(in_srgb,var(--color-phosphor)_60%,transparent)]",
@@ -447,6 +447,15 @@ export function LayersPanel() {
                 )}
                 style={{ paddingLeft: depth * 12 }}
               >
+                {active && (
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute left-0 top-0.5 bottom-0.5 w-[2px] rounded-full bg-phosphor",
+                      isKey && selection.length > 1 && "w-[3px] shadow-[0_0_8px_2px_var(--color-phosphor)]",
+                    )}
+                    aria-hidden
+                  />
+                )}
                 <span
                   className={cn(
                     "grid size-5 shrink-0 place-items-center text-ink-faint touch-none select-none",
@@ -511,7 +520,7 @@ export function LayersPanel() {
                     aria-label={n.collapsed ? "Expand group" : "Collapse group"}
                     onClick={() => updateNodes([n.id], { collapsed: !n.collapsed }, true)}
                   >
-                    <ChevronRight className={cn("size-3 transition-transform", !n.collapsed && "rotate-90")} />
+                    <ChevronRight className={cn("size-3 transition-transform duration-200 ease-out", !n.collapsed && "rotate-90")} />
                   </button>
                 ) : null}
                 {editingId === n.id ? (
@@ -553,6 +562,17 @@ export function LayersPanel() {
                   >
                     {n.linkId && <Link2 className="mr-1 inline size-3 text-phosphor" />}
                     {filtering ? highlightMatch(n.name || n.kind, rawNeedle, caseSensitive) : (n.name || n.kind)}
+                    {selection.length > 1 && active && (
+                      <span
+                        className={cn(
+                          "ml-1 inline-flex h-3.5 min-w-3.5 items-center justify-center rounded-[3px] bg-phosphor/20 px-0.5 font-mono text-[6px] tracking-tight text-phosphor",
+                          isKey && "bg-phosphor text-phosphor-ink",
+                        )}
+                        title={isKey ? "Primary selection" : `Selection ${selection.indexOf(n.id) + 1} of ${selection.length}`}
+                      >
+                        {selection.indexOf(n.id) + 1}
+                      </span>
+                    )}
                     {filtering && matchSource(n, rawNeedle, caseSensitive) === "text" && isText(n) && (
                       <span className="ml-1.5 inline-block max-w-[8rem] truncate rounded-[4px] bg-surface-alt px-1 py-px font-mono text-[7px] tracking-wide text-ink-faint" title={n.text}>
                         text: {highlightMatch(n.text.slice(0, 24), rawNeedle, caseSensitive)}
