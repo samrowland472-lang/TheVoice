@@ -31,7 +31,7 @@ import type { DesignNode, PathNode, TextNode } from "@/lib/design/types";
 import { isGroup, isPath, isText } from "@/lib/design/types";
 import { cn } from "@/lib/utils";
 import { Lock, RotateCw, Unlock } from "lucide-react";
-import { FillEditor, ShadowEditor, Field, Section, StrokeEditor } from "./inspector-parts";
+import { FillEditor, ShadowEditor, Field, Section, StrokeEditor, BrandQuickApply } from "./inspector-parts";
 import { ImageAdjust } from "./image-adjust";
 import { PathFields } from "./inspector-path";
 import { TextFields } from "./inspector-type";
@@ -445,6 +445,7 @@ export function Inspector() {
                 </div>
                 <FillEditor node={node} />
                 <StrokeEditor node={node} />
+                <BrandQuickApply />
               </Section>
 
               {isText(node) && texts.length === 1 && (
@@ -576,6 +577,7 @@ export function Inspector() {
                     </select>
                   </Field>
                 </div>
+                <BrandQuickApply />
               </Section>
 
               {texts.length >= 2 && <MixedType nodes={texts} />}

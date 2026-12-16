@@ -1451,6 +1451,67 @@ export function BrandSwatches({ onPick, compact = false }: { onPick: (hex: strin
   );
 }
 
+export function BrandQuickApply() {
+  const selection = useDesign((s) => s.selection);
+  const updateNodes = useDesign((s) => s.updateNodes);
+  const [target, setTarget] = useState<"fill" | "stroke">("fill");
+  const kit = loadBrand();
+  if (!kit.colors.length || selection.length === 0) return null;
+
+  function apply(hex: string) {
+    rememberColor(hex);
+    const patch = target === "fill" ? { fill: hex } : { stroke: hex };
+    updateNodes(selection, patch, true);
+    const name = kit.colors.find((c) => c.hex.toLowerCase() === hex.toLowerCase())?.name ?? hex;
+    setStudioStatus(`Brand ${target} · ${name}`);
+  }
+
+  return (
+    <div className="mt-2">
+      <div className="mb-1 flex items-center justify-between">
+        <span className="text-[8px] tracking-[0.12em] text-ink-faint uppercase">Brand apply</span>
+        <div className="flex gap-0.5">
+          <button
+            type="button"
+            className={cn(
+              "rounded px-1 py-0.5 text-[7px] transition-colors",
+              target === "fill" ? "bg-phosphor/15 text-phosphor" : "text-ink-dim hover:text-ink",
+            )}
+            onClick={() => setTarget("fill")}
+            aria-pressed={target === "fill"}
+          >
+            Fill
+          </button>
+          <button
+            type="button"
+            className={cn(
+              "rounded px-1 py-0.5 text-[7px] transition-colors",
+              target === "stroke" ? "bg-phosphor/15 text-phosphor" : "text-ink-dim hover:text-ink",
+            )}
+            onClick={() => setTarget("stroke")}
+            aria-pressed={target === "stroke"}
+          >
+            Stroke
+          </button>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {kit.colors.map((c) => (
+          <button
+            key={c.hex}
+            type="button"
+            className="size-5 rounded-full border border-border hover:ring-1 hover:ring-phosphor/60"
+            style={{ background: c.hex }}
+            onClick={() => apply(c.hex)}
+            aria-label={`Apply ${c.name} to ${target}`}
+            title={`Apply ${c.name} to ${target}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function RecentSwatches({ onPick, compact = false }: { onPick: (hex: string) => void; compact?: boolean }) {
   const [colors, setColors] = useState<string[]>(() => loadRecentColors());
   useEffect(() => {
