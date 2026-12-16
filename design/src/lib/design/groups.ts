@@ -29,7 +29,7 @@ export function withDescendants(nodes: DesignNode[], ids: string[]): Set<string>
   return set;
 }
 
-export function flattenLayers(nodes: DesignNode[]): { node: DesignNode; depth: number }[] {
+export function flattenLayers(nodes: DesignNode[], includeCollapsed = false): { node: DesignNode; depth: number }[] {
   const byParent = new Map<string | undefined, DesignNode[]>();
   for (const n of nodes) {
     const key = n.parentId;
@@ -43,7 +43,7 @@ export function flattenLayers(nodes: DesignNode[]): { node: DesignNode; depth: n
     if (!kids) return;
     for (const n of [...kids].reverse()) {
       rows.push({ node: n, depth });
-      if (isGroup(n) && n.collapsed) continue;
+      if (!includeCollapsed && isGroup(n) && n.collapsed) continue;
       walk(n.id, depth + 1);
     }
   };

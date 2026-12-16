@@ -153,13 +153,25 @@ export function LayersPanel() {
   const needle = caseSensitive ? rawNeedle : rawNeedle.toLowerCase();
   const filtering = needle.length > 0;
   const tree = flattenLayers(doc.nodes);
+  const fullTree = flattenLayers(doc.nodes, true);
   const layers = filtering
     ? tree.filter(
         ({ node }) =>
           nodeMatchesQuery(node, rawNeedle, caseSensitive) ||
           descendantsOf(doc.nodes, node.id).some((d) => nodeMatchesQuery(d, rawNeedle, caseSensitive)),
       )
-    : tree;
+    : fullTree;
+  const nodeById = new Map<string, DesignNode>(doc.nodes.map((n) => [n.id, n]));
+  const isUnderCollapsed = (node: DesignNode) => {
+    let pid = node.parentId;
+    while (pid) {
+      const p = nodeById.get(pid);
+      if (!p || !isGroup(p)) break;
+      if (p.collapsed) return true;
+      pid = p.parentId;
+    }
+    return false;
+  };
   // Keep jump index in range when the filter result set changes.
   if (filtering && layers.length > 0 && matchIndex >= layers.length) {
     matchIndexRef.current = 0;
@@ -175,6 +187,7 @@ export function LayersPanel() {
       const item = items[i];
       if (!item) continue;
       const r = item.getBoundingClientRect();
+      if (r.height < 2) continue; // skip collapsed rows
       const id = item.dataset.layerId;
       if (!id) continue;
       if (clientY < r.top) return { mode: "before", anchorId: id };
@@ -184,9 +197,17 @@ export function LayersPanel() {
         return y < 0.5 ? { mode: "before", anchorId: id } : { mode: "after", anchorId: id };
       }
     }
-    const last = items[items.length - 1];
-    const id = last?.dataset.layerId;
-    return id ? { mode: "after", anchorId: id } : null;
+    // fall back to last visible row
+    for (let i = items.length - 1; i >= 0; i--) {
+      const item = items[i];
+      if (!item) continue;
+      const r = item.getBoundingClientRect();
+      if (r.height >= 2) {
+        const id = item.dataset.layerId;
+        return id ? { mode: "after", anchorId: id } : null;
+      }
+    }
+    return null;
   };
 
   const autoScroll = (clientY: number) => {
@@ -417,8 +438,18 @@ export function LayersPanel() {
           const blocked =
             !!dropHint && !!dragIds && (into || before || after) && !layerDropLegal(doc.nodes, dragIds, dropHint);
           const barLeft = 8 + depth * 12;
+          const hidden = !filtering && isUnderCollapsed(n);
           return (
-            <li key={n.id} data-layer-id={n.id} data-layer-kind={n.kind} className={cn("relative", isCurrentMatch && "ring-1 ring-phosphor/60 rounded-[4px]")}>
+            <li
+              key={n.id}
+              data-layer-id={n.id}
+              data-layer-kind={n.kind}
+              className={cn(
+                "relative overflow-hidden transition-[max-height,opacity] duration-200 ease-out",
+                hidden ? "max-h-0 opacity-0 pointer-events-none" : "max-h-7 opacity-100",
+                isCurrentMatch && "ring-1 ring-phosphor/60 rounded-[4px]",
+              )}
+            >
               {before && (
                 <span
                   className={cn(
