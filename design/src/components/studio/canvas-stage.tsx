@@ -5339,6 +5339,19 @@ function drawTypeHoverChips(
       ctx.lineTo(gx + 10 / zoom, gy + 4 / zoom);
       ctx.moveTo(gx + 3.5 / zoom, gy + 0.5 / zoom);
       ctx.lineTo(gx + 8.5 / zoom, gy + 0.5 / zoom);
+      // Density-aware intermediate ticks under the size glyph.
+      // Count responds to typeSizeStep (finer steps = more ticks); height scales lightly with size value.
+      const stepN = Math.max(0.5, typeSizeStep || 1);
+      const ticks = Math.max(2, Math.min(5, Math.round(4 / stepN)));
+      const tickH = Math.max(1.0, Math.min(2.8, Math.abs(t.fontSize - 16) * 0.03 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let tix = 0; tix < ticks; tix++) {
+        const frac = tix / (ticks - 1 || 1);
+        const tx = gx + 2 / zoom + frac * (8 / zoom);
+        ctx.moveTo(tx, gy + 4 / zoom);
+        ctx.lineTo(tx, gy + 4 / zoom + tickH);
+      }
     } else if (hoverKey === "leading") {
       // stacked lines
       ctx.moveTo(gx + 1 / zoom, gy - 3 / zoom);
@@ -5347,6 +5360,19 @@ function drawTypeHoverChips(
       ctx.lineTo(gx + 11 / zoom, gy);
       ctx.moveTo(gx + 1 / zoom, gy + 3 / zoom);
       ctx.lineTo(gx + 11 / zoom, gy + 3 / zoom);
+      // Density-aware intermediate ticks on the leading lines.
+      // Count responds to typeLeadStep (finer steps = more ticks); height scales lightly with leading value.
+      const stepN = Math.max(0.01, typeLeadStep || 0.02);
+      const ticks = Math.max(2, Math.min(5, Math.round(0.08 / stepN)));
+      const tickH = Math.max(1.0, Math.min(2.8, Math.abs(t.lineHeight - 1.2) * 1.5 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let tix = 0; tix < ticks; tix++) {
+        const frac = tix / (ticks - 1 || 1);
+        const tx = gx + 1 / zoom + frac * (10 / zoom);
+        ctx.moveTo(tx, gy + 3 / zoom);
+        ctx.lineTo(tx, gy + 3 / zoom + tickH);
+      }
     } else if (hoverKey === "weight") {
       // bold bar
       ctx.rect(gx + 2 / zoom, gy - 4 / zoom, 8 / zoom, 8 / zoom);
@@ -5370,6 +5396,19 @@ function drawTypeHoverChips(
       ctx.arc(gx + 6 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
       ctx.moveTo(gx + 10 / zoom, gy);
       ctx.arc(gx + 10 / zoom, gy, 1.2 / zoom, 0, Math.PI * 2);
+      // Density-aware intermediate ticks under the tracking dots.
+      // Count responds to typeTrackStep (finer steps = more ticks); height scales lightly with tracking value.
+      const stepN = Math.max(0.25, typeTrackStep || 0.25);
+      const ticks = Math.max(2, Math.min(5, Math.round(1.0 / stepN)));
+      const tickH = Math.max(1.0, Math.min(2.8, Math.abs(t.letterSpacing) * 0.8 + 1.2)) / zoom;
+      ctx.stroke();
+      ctx.beginPath();
+      for (let tix = 0; tix < ticks; tix++) {
+        const frac = tix / (ticks - 1 || 1);
+        const tx = gx + 2 / zoom + frac * (8 / zoom);
+        ctx.moveTo(tx, gy + 1.2 / zoom);
+        ctx.lineTo(tx, gy + 1.2 / zoom + tickH);
+      }
     }
     ctx.stroke();
 
