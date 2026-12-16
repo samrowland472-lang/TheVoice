@@ -27,6 +27,7 @@ import { applyLayerDrop, makeGroup, nudgeLayer, reverseSelectedStacking, ungroup
 import { applyIsolate } from "./layers-isolate";
 import type { BrandKit, DesignDocument, DesignNode, PathNode, Shadow, Tool, Viewport } from "./types";
 import type { StrokeGhost } from "./stroke-ghost";
+import { readSafeAreaPref, writeSafeAreaPref } from "./safe-area";
 
 export type StyleClipboard = {
   fill: string | { type: "linear" | "radial"; angle: number; stops: { offset: number; color: string }[] };
@@ -87,7 +88,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
   snap: true,
   nudgeHold: 0,
   rulers: true,
-  safeArea: false,
+  safeArea: typeof localStorage !== "undefined" ? readSafeAreaPref() : false,
   brand: loadBrand(),
   brush: { id: "ink", size: 16, opacity: 1, hardness: 0.95, spacing: 0.12, scatter: 0, color: "#0a0d0c", symmetry: "none" },
   color: "#0a0d0c",
@@ -1074,6 +1075,12 @@ export const useDesign = create<any>((set: any, get: any) => ({
   },
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
   togglePrintMarks: () => set({ printMarks: !get().printMarks }),
+  toggleSafeArea: () => {
+    const next = !get().safeArea;
+    writeSafeAreaPref(next);
+    set({ safeArea: next });
+    setStudioStatus(next ? "Safe area on" : "Safe area off");
+  },
   toggleAspectLocked: () => {
     const next = !get().aspectLocked;
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-aspect-lock", next ? "1" : "0");
