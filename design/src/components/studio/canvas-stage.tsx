@@ -8087,7 +8087,7 @@ function drawSelection(
           ctx.lineWidth = 1 / vp.zoom;
           ctx.stroke();
         }
-        // Visual grouping: thin phosphor connectors in path order (per ring)
+        // Visual grouping: phosphor connectors in path order (per ring) + closed-ring indication
         if (groupPts.length > 1) {
           const byRing = new Map<string, typeof groupPts>();
           for (const gp of groupPts) {
@@ -8096,16 +8096,30 @@ function drawSelection(
             byRing.get(key)!.push(gp);
           }
           ctx.save();
-          ctx.strokeStyle = "rgba(63,198,255,0.45)";
-          ctx.lineWidth = 1.1 / vp.zoom;
-          ctx.setLineDash([3 / vp.zoom, 2.5 / vp.zoom]);
-          for (const pts of byRing.values()) {
+          // Sequential connectors (open or closed path order)
+          ctx.strokeStyle = "rgba(63,198,255,0.62)";
+          ctx.lineWidth = 1.45 / vp.zoom;
+          ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+          for (const [key, pts] of byRing.entries()) {
             if (pts.length < 2) continue;
             pts.sort((a, b) => a.idx - b.idx);
             ctx.beginPath();
             ctx.moveTo(pts[0]!.x, pts[0]!.y);
             for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i]!.x, pts[i]!.y);
             ctx.stroke();
+            // Closed-ring indication: fainter wrap-around from last selected back to first
+            const isClosed = key === "outer" ? n.closed : true;
+            if (isClosed && pts.length >= 2) {
+              ctx.save();
+              ctx.strokeStyle = "rgba(63,198,255,0.28)";
+              ctx.lineWidth = 1.15 / vp.zoom;
+              ctx.setLineDash([1.5 / vp.zoom, 4.5 / vp.zoom]);
+              ctx.beginPath();
+              ctx.moveTo(pts[pts.length - 1]!.x, pts[pts.length - 1]!.y);
+              ctx.lineTo(pts[0]!.x, pts[0]!.y);
+              ctx.stroke();
+              ctx.restore();
+            }
           }
           ctx.restore();
         }
