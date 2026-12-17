@@ -8249,10 +8249,21 @@ function drawSelection(
               }
             }
 
+            // Density polish: dash lengths scale with zoom (already) and selection size
+            // (fewer/closer points → finer dashes; more/spread → coarser so the pattern stays readable).
+            const nSel = pts.length;
+            const density = Math.max(0.55, Math.min(1.75, 8 / Math.sqrt(nSel)));
+            const dashOn = (4 / vp.zoom) * density;
+            const dashOff = (3 / vp.zoom) * density;
+            const primaryOn = (5 / vp.zoom) * density;
+            const primaryOff = (2.2 / vp.zoom) * Math.max(0.7, density);
+            const gapOn = (1.5 / vp.zoom) * density;
+            const gapOff = (4.5 / vp.zoom) * density;
+
             // Draw base connectors along the arc
             ctx.strokeStyle = "rgba(63,198,255,0.62)";
             ctx.lineWidth = 1.45 / vp.zoom;
-            ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+            ctx.setLineDash([dashOn, dashOff]);
             for (const [ia, ib] of segments) {
               ctx.beginPath();
               ctx.moveTo(pts[ia]!.x, pts[ia]!.y);
@@ -8267,7 +8278,7 @@ function drawSelection(
                 ctx.save();
                 ctx.strokeStyle = "rgba(63,198,255,0.92)";
                 ctx.lineWidth = 2.1 / vp.zoom;
-                ctx.setLineDash([5 / vp.zoom, 2.2 / vp.zoom]);
+                ctx.setLineDash([primaryOn, primaryOff]);
                 for (const [ia, ib] of segments) {
                   if (ia === primaryIdxInPts || ib === primaryIdxInPts) {
                     ctx.beginPath();
@@ -8301,7 +8312,7 @@ function drawSelection(
                 ctx.save();
                 ctx.strokeStyle = "rgba(63,198,255,0.28)";
                 ctx.lineWidth = 1.15 / vp.zoom;
-                ctx.setLineDash([1.5 / vp.zoom, 4.5 / vp.zoom]);
+                ctx.setLineDash([gapOn, gapOff]);
                 ctx.beginPath();
                 ctx.moveTo(pts[gapA]!.x, pts[gapA]!.y);
                 ctx.lineTo(pts[gapB]!.x, pts[gapB]!.y);
@@ -8313,7 +8324,7 @@ function drawSelection(
               ctx.save();
               ctx.strokeStyle = "rgba(63,198,255,0.28)";
               ctx.lineWidth = 1.15 / vp.zoom;
-              ctx.setLineDash([1.5 / vp.zoom, 4.5 / vp.zoom]);
+              ctx.setLineDash([gapOn, gapOff]);
               ctx.beginPath();
               ctx.moveTo(pts[pts.length - 1]!.x, pts[pts.length - 1]!.y);
               ctx.lineTo(pts[0]!.x, pts[0]!.y);
