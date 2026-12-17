@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Layers panel multi-select drag polish: multi-item reorder ghost now shows a phosphor count badge plus the first three layer names (truncated) with “+N more”; dragging rows get a subtle ring; status reports the count. Auth/DB remain off; localStorage only.
 - Layers panel Shift+click range select: Shift+click on a layer now selects the contiguous visible range from the primary (most recent) selection to the clicked row (collapsed groups skipped unless filtering). Clicked row becomes the new primary. Plain click or no selection still toggles/selects single. Matches keyboard extend behaviour. Auth/DB remain off; localStorage only.
 - Path-point selection visual connectors now follow the shorter wrap arc on closed rings (largest exterior gap left as faint closed-loop indicator; primary-incident segments brighter). Auth/DB remain off; localStorage only.
 - Layers panel multi-select keyboard extend: ArrowUp/Down (focus in the panel) moves the primary selection; Shift+Arrow extends or shrinks the contiguous range along the visible list (collapsed groups skipped unless filtering). List focuses on row click. Auth/DB remain off; localStorage only.
@@ -25,11 +26,11 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-17 06:05 UTC** — Layers panel Shift+click range select (contiguous visible range from primary, clicked becomes primary). Auth/DB remain off; localStorage only.
+**2026-12-17 07:12 UTC** — Layers panel multi-select drag polish (richer ghost with names + count badge, stronger dragging indication). Auth/DB remain off; localStorage only.
 
 ## Next recommended
 - Further path-point selection visual polish (handles, density, or multi-ring).
-- Or layers panel drag multi-select improvements.
+- Or layers panel drop-hint density / multi-group nesting affordance.
 
 ## Backlog
 - Path-point selection visual connectors that follow the shorter wrap arc. (shipped)
