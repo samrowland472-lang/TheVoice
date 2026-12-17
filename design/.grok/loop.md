@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path handle density / hover affordance: multi-selected path handles now scale diamond size and arm thickness with selection density (slightly smaller for denser point sets so handles stay distinct). Primary handles gain a stronger density-aware outer glow ring; secondary handles get a lighter ring when density is high. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk blend / filter density polish: mixed blend now shows the key (primary/most recent) on the select, with Unify-to-key and Cycle buttons plus per-layer phosphor chips (primary highlighted, density-aware gap). Mixed photo filters use the key photo’s values on sliders, add Unify/Cycle per channel, densify full-stack chips with primary highlight, and Match key stamps the primary. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk opacity density polish: mixed opacity now shows the key (primary/most recent) on the slider, Unify-to-key and Cycle (+0.05) buttons, plus per-layer phosphor chips (primary highlighted). Chip spacing tightens with selection size (density factor). Geometry chips for mixed rotation/radius also tighten gap and padding on larger selections. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk axis/leading/tracking controls: mixed tracking, leading and font axes now show Unify-to-key buttons (with value count in title) plus Cycle buttons that step from the key using the current step size. Description updated. Auth/DB remain off; localStorage only.
@@ -32,11 +33,11 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-17 14:11 UTC** — Inspector multi-select bulk blend / filter density polish (key on control, Unify + Cycle, density-aware phosphor chips for blend and filters). Auth/DB remain off; localStorage only.
+**2026-12-17 15:20 UTC** — Path handle density / hover affordance (density-scaled diamonds + arms, primary outer glow). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Further path handle density / hover affordance.
-- Or inspector multi-select bulk shadow / stroke density polish.
+- Inspector multi-select bulk shadow / stroke density polish.
+- Or further path point hover length preview on multi-select.
 
 ## Backlog
 - Path-point selection visual connectors that follow the shorter wrap arc. (shipped)

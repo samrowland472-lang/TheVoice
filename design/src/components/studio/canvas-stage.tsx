@@ -8147,11 +8147,16 @@ function drawSelection(
           ctx.stroke();
         }
         // Handle polish for multi-selected points: brighter arms + diamonds, primary even stronger
+        // Density-aware: diamonds and arms scale down slightly with denser selections so handles stay readable.
         if (pathPointSelection.length > 1) {
           const primary = pathPointSelection[pathPointSelection.length - 1];
           const primaryKey = primary ? `${primary.hole ?? ""}:${primary.index}` : null;
-          const diamond = 5 / vp.zoom;
-          const armW = 1.25 / vp.zoom;
+          const nSel = pathPointSelection.length;
+          const density = Math.max(0.62, Math.min(1.15, 6.5 / Math.sqrt(nSel)));
+          const baseDiamond = 5 / vp.zoom;
+          const diamond = baseDiamond * density;
+          const baseArmW = 1.25 / vp.zoom;
+          const armW = baseArmW * density;
           for (const sel of pathPointSelection) {
             const ring = sel.hole == null ? n.points : n.holes?.[sel.hole];
             const pt = ring?.[sel.index];
@@ -8172,6 +8177,17 @@ function drawSelection(
               ctx.strokeStyle = isPrimary ? "rgba(63,198,255,0.95)" : "rgba(63,198,255,0.75)";
               ctx.lineWidth = (isPrimary ? armW * 1.8 : armW * 1.4);
               ctx.stroke();
+              // Density-aware outer glow ring (stronger on primary, scales with density)
+              if (isPrimary || density > 0.85) {
+                ctx.save();
+                ctx.globalAlpha = isPrimary ? 0.32 : 0.18;
+                ctx.strokeStyle = "rgba(63,198,255,0.9)";
+                ctx.lineWidth = (isPrimary ? 2.6 : 1.8) / vp.zoom * density;
+                ctx.beginPath();
+                ctx.arc(hx, hy, diamond + (isPrimary ? 2.8 : 1.6) / vp.zoom, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+              }
               // Diamond
               ctx.beginPath();
               ctx.moveTo(hx, hy - diamond);
