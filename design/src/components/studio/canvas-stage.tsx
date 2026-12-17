@@ -8329,10 +8329,11 @@ function drawSelection(
               }
             }
 
-            // Density polish: dash lengths scale with zoom (already) and selection size
-            // (fewer/closer points → finer dashes; more/spread → coarser so the pattern stays readable).
+            // Density polish: dash lengths, stroke weight, and primary glow scale with selection size
+            // (denser point sets get finer dashes + slightly thinner strokes so connectors stay distinct).
             const nSel = pts.length;
             const density = Math.max(0.55, Math.min(1.75, 8 / Math.sqrt(nSel)));
+            const weight = Math.max(0.72, Math.min(1.18, density)); // thin for dense, full for sparse
             const dashOn = (4 / vp.zoom) * density;
             const dashOff = (3 / vp.zoom) * density;
             const primaryOn = (5 / vp.zoom) * density;
@@ -8342,7 +8343,7 @@ function drawSelection(
 
             // Draw base connectors along the arc
             ctx.strokeStyle = "rgba(63,198,255,0.62)";
-            ctx.lineWidth = 1.45 / vp.zoom;
+            ctx.lineWidth = (1.45 / vp.zoom) * weight;
             ctx.setLineDash([dashOn, dashOff]);
             for (const [ia, ib] of segments) {
               ctx.beginPath();
@@ -8351,13 +8352,29 @@ function drawSelection(
               ctx.stroke();
             }
 
-            // Primary-point emphasis: brighter/thicker on segments incident to primary
+            // Primary-point emphasis: brighter/thicker + soft glow on segments incident to primary
             if (primaryKey) {
               const primaryIdxInPts = pts.findIndex((p) => `${p.hole ?? ""}:${p.idx}` === primaryKey);
               if (primaryIdxInPts >= 0) {
+                // Soft outer glow (density-scaled)
+                ctx.save();
+                ctx.strokeStyle = "rgba(63,198,255,0.22)";
+                ctx.lineWidth = (4.2 / vp.zoom) * weight;
+                ctx.setLineDash([primaryOn, primaryOff]);
+                for (const [ia, ib] of segments) {
+                  if (ia === primaryIdxInPts || ib === primaryIdxInPts) {
+                    ctx.beginPath();
+                    ctx.moveTo(pts[ia]!.x, pts[ia]!.y);
+                    ctx.lineTo(pts[ib]!.x, pts[ib]!.y);
+                    ctx.stroke();
+                  }
+                }
+                ctx.restore();
+
+                // Crisp primary stroke
                 ctx.save();
                 ctx.strokeStyle = "rgba(63,198,255,0.92)";
-                ctx.lineWidth = 2.1 / vp.zoom;
+                ctx.lineWidth = (2.1 / vp.zoom) * weight;
                 ctx.setLineDash([primaryOn, primaryOff]);
                 for (const [ia, ib] of segments) {
                   if (ia === primaryIdxInPts || ib === primaryIdxInPts) {
@@ -8391,7 +8408,7 @@ function drawSelection(
               if (maxGap > 1) { // only if there is a real exterior gap
                 ctx.save();
                 ctx.strokeStyle = "rgba(63,198,255,0.28)";
-                ctx.lineWidth = 1.15 / vp.zoom;
+                ctx.lineWidth = (1.15 / vp.zoom) * weight;
                 ctx.setLineDash([gapOn, gapOff]);
                 ctx.beginPath();
                 ctx.moveTo(pts[gapA]!.x, pts[gapA]!.y);
