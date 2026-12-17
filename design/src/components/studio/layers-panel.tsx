@@ -250,6 +250,9 @@ export function LayersPanel() {
     }
     return false;
   };
+  const visibleIds = layers
+    .filter(({ node }) => filtering || !isUnderCollapsed(node))
+    .map(({ node }) => node.id);
   // Keep jump index in range when the filter result set changes.
   if (filtering && layers.length > 0 && matchIndex >= layers.length) {
     matchIndexRef.current = 0;
@@ -338,8 +341,8 @@ export function LayersPanel() {
           {doc.nodes.length}
           {selection.length > 0 ? ` · ${selection.length} selected` : ""}
           {selection.length > 0 ? (
-            <span className="ml-1 text-ink-faint/70" title="Arrow moves · Shift+Arrow extends">
-              · Shift+↑↓
+            <span className="ml-1 text-ink-faint/70" title="Arrow moves · Shift+Arrow extends · Shift+click ranges">
+              · Shift+↑↓ / click
             </span>
           ) : null}
         </div>
@@ -512,7 +515,7 @@ export function LayersPanel() {
         ref={listRef}
         tabIndex={0}
         className="min-h-0 flex-1 overflow-auto px-2 pb-2 scrollbar-thin outline-none focus-visible:outline-none"
-        title="Arrow moves selection · Shift+Arrow extends"
+        title="Arrow moves selection · Shift+Arrow extends · Shift+click ranges"
       >
         {layers.map(({ node: n, depth }, layerIdx) => {
           const active = selection.includes(n.id);
@@ -675,7 +678,22 @@ export function LayersPanel() {
                     type="button"
                     className="min-w-0 flex-1 truncate px-1 text-left"
                     onClick={(e) => {
-                      select([n.id], e.shiftKey);
+                      if (e.shiftKey && selection.length > 0) {
+                        const primary = selection[selection.length - 1];
+                        const from = visibleIds.indexOf(primary);
+                        const to = visibleIds.indexOf(n.id);
+                        if (from >= 0 && to >= 0 && from !== to) {
+                          const start = Math.min(from, to);
+                          const end = Math.max(from, to);
+                          const range = visibleIds.slice(start, end + 1);
+                          const others = range.filter((id) => id !== n.id);
+                          select([...others, n.id]);
+                        } else {
+                          select([n.id], true);
+                        }
+                      } else {
+                        select([n.id], e.shiftKey);
+                      }
                       listRef.current?.focus();
                     }}
                     onDoubleClick={(e) => {
