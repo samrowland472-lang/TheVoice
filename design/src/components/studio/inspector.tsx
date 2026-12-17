@@ -98,8 +98,14 @@ export function Inspector() {
   const mixedKindsGeom = outlines.length > 0 && outlines.length < selectedNodes.length;
   const mixedDash = outlines.length > 1 && new Set(outlines.map((n) => n.strokeDash)).size > 1;
 
-  function setOpacity(v: number) {
-    updateNodes(multi ? ids : [node.id], { opacity: v });
+  const primaryId = selection[selection.length - 1];
+  const primaryNode = selectedNodes.find((n) => n.id === primaryId) ?? selectedNodes[selectedNodes.length - 1];
+  const primaryOpacity = primaryNode?.opacity ?? 1;
+  const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, selectedNodes.length - 2)) * 0.07);
+  const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
+
+  function setOpacity(v: number, commit = false) {
+    updateNodes(multi ? ids : [node.id], { opacity: v }, commit);
   }
   function setBlend(v: string) {
     updateNodes(multi ? ids : [node.id], { blend: v as DesignNode["blend"] });
@@ -525,11 +531,11 @@ export function Inspector() {
                         min={0}
                         max={1}
                         step={0.01}
-                        value={mixedOpacity ? 1 : selectedNodes[0]?.opacity ?? 1}
+                        value={mixedOpacity ? (primaryOpacity ?? 1) : selectedNodes[0]?.opacity ?? 1}
                         aria-label={mixedOpacity ? "opacity mixed" : "opacity"}
                         data-opacity-range="inspector"
                         onChange={(e) => setOpacity(Number(e.target.value))}
-                        onPointerDown={() => setOpacityScrubId(selectedNodes[0]?.id ?? null)}
+                        onPointerDown={() => setOpacityScrubId(primaryId ?? selectedNodes[0]?.id ?? null)}
                         onPointerUp={() => {
                           setOpacityScrubId(null);
                           useDesign.getState().commit();
@@ -547,7 +553,55 @@ export function Inspector() {
                           onCommit={(n) => setOpacity(Math.max(0, Math.min(1, n / 100)))}
                         />
                       )}
+                      {mixedOpacity && (
+                        <>
+                          <button
+                            type="button"
+                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            title={`Unify opacity to key (${Math.round((primaryOpacity ?? 1) * 100)}%)`}
+                            aria-label="Unify opacity to key"
+                            onClick={() => setOpacity(primaryOpacity ?? 1, true)}
+                          >
+                            Unify
+                          </button>
+                          <button
+                            type="button"
+                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            title="Cycle opacity by step from key"
+                            aria-label="Cycle opacity"
+                            onClick={() => {
+                              const step = 0.05;
+                              const next = Math.max(0, Math.min(1, (primaryOpacity ?? 1) + step));
+                              setOpacity(next, true);
+                            }}
+                          >
+                            Cycle
+                          </button>
+                        </>
+                      )}
                     </div>
+                    {mixedOpacity && (
+                      <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                        {selectedNodes.map((n) => {
+                          const pct = Math.round(n.opacity * 100);
+                          return (
+                            <button
+                              key={`op-${n.id}`}
+                              type="button"
+                              className={cn(
+                                "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[90px] truncate",
+                                n.id === primaryId && "border-phosphor bg-phosphor/15 font-semibold",
+                              )}
+                              title={`Unify opacity with ${n.name || n.kind}: ${pct}%`}
+                              aria-label={`Unify opacity with ${n.name || n.kind}: ${pct}%`}
+                              onClick={() => setOpacity(n.opacity, true)}
+                            >
+                              {pct}%
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </Field>
                   <Field label={mixedBlend ? "Blend · mixed" : "Blend"}>
                     <select

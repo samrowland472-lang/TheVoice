@@ -23,6 +23,10 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
     ...nodes.map((n) => Math.min(n.w, n.h) / 2),
   );
 
+  const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, nodes.length - 2)) * 0.07);
+  const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
+  const chipPad = densityFactor < 0.65 ? "px-0.5" : "px-1";
+
   return (
     <section className="border-b border-border py-1.5">
       <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">
@@ -30,7 +34,7 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
       </div>
       <p className="mb-1 text-[8px] text-ink-dim">
         Mixed rotation and radius write onto every selected layer. A chip stamps that
-        layer’s angle or corner.
+        layer’s angle or corner. Denser packs tighten chip spacing.
       </p>
       <ScaleScrub nodes={nodes} />
       <Field label={mixedRotation ? "Rotate · mixed" : `Rotate ${Math.round(first.rotation)}°`}>
@@ -62,14 +66,17 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
         </div>
       </Field>
       {mixedRotation && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {nodes.map((n) => {
             const label = rotationChipLabel(n.rotation);
             return (
               <button
                 key={`rot-${n.id}`}
                 type="button"
-                className="flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate"
+                className={cn(
+                  "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt font-mono text-[7px] text-phosphor max-w-[110px] truncate",
+                  chipPad,
+                )}
                 title={`Unify rotation with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify rotation with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { rotation: n.rotation }, true)}
@@ -125,14 +132,17 @@ export function MixedGeometry({ nodes }: { nodes: DesignNode[] }) {
         </div>
       </Field>
       {mixedRadius && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {nodes.map((n) => {
             const label = radiusChipLabel(n.radius);
             return (
               <button
                 key={`rad-${n.id}`}
                 type="button"
-                className="flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[110px] truncate"
+                className={cn(
+                  "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt font-mono text-[7px] text-phosphor max-w-[110px] truncate",
+                  chipPad,
+                )}
                 title={`Unify radius with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify radius with ${n.name || n.kind}: ${label}`}
                 onMouseEnter={() => ghostRadius(n.radius)}
