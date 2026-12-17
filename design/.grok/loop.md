@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Layers panel multi-select keyboard extend: ArrowUp/Down (focus in the panel) moves the primary selection; Shift+Arrow extends or shrinks the contiguous range along the visible list (collapsed groups skipped unless filtering). List focuses on row click. Auth/DB remain off; localStorage only.
 - Path point multi-select range wrap-around: Shift+click on a closed ring (outer closed path or any hole) now selects the shorter arc between primary and clicked point, wrapping around when that is the shorter distance. Open paths stay linear. Primary (clicked) stays last in the selection. Auth/DB remain off; localStorage only.
 - Path point multi-select keyboard extend: Shift+click now range-selects contiguous points from the primary to the clicked anchor on the same ring (preserves other rings); Arrow keys (with Shift to extend/shrink) nudge the primary along the ring and update the selection. Auth/DB remain off; localStorage only.
 - Layers panel search expands matching collapsed groups: filter results now walk the full tree (includeCollapsed) so matching nodes and their ancestor groups appear even when the group is collapsed. Non-matching siblings stay hidden. Auth/DB remain off; localStorage only.
@@ -22,13 +23,13 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-17 03:03 UTC** — Path point multi-select range wrap-around for closed rings (shorter arc). Auth/DB remain off; localStorage only.
+**2026-12-17 04:06 UTC** — Layers panel multi-select keyboard extend (Shift+Arrow). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Layers panel multi-select keyboard extend (Shift+Arrow).
-- Or path-point selection visual connectors that follow the shorter wrap arc.
+- Path-point selection visual connectors that follow the shorter wrap arc.
+- Or layers panel Shift+click range select (currently toggle).
 
 ## Backlog
-- Layers panel multi-select keyboard extend (Shift+Arrow).
 - Path-point selection visual connectors that follow the shorter wrap arc.
+- Layers panel Shift+click range select (match the keyboard extend).
 - Layers panel search result expansion of matching collapsed groups. (shipped)

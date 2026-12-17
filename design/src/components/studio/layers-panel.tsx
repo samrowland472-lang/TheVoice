@@ -148,6 +148,85 @@ export function LayersPanel() {
     return () => document.removeEventListener("keydown", onKey, true);
   }, []);
 
+  // Shift+Arrow extends the layer selection along the visible list; plain Arrow moves the primary.
+  // Only while focus is inside the layers panel so canvas path-point arrows stay free.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) return;
+      const panel = t.closest("[data-layers-panel]");
+      if (!panel) return;
+
+      const live = useDesign.getState();
+      const liveDoc = live.doc;
+      if (!liveDoc) return;
+
+      const raw = query.trim();
+      const filteringNow = raw.length > 0;
+      const full = flattenLayers(liveDoc.nodes, true);
+      const matched = filteringNow
+        ? full.filter(
+            ({ node }) =>
+              nodeMatchesQuery(node, raw, caseSensitive) ||
+              descendantsOf(liveDoc.nodes, node.id).some((d) => nodeMatchesQuery(d, raw, caseSensitive)),
+          )
+        : full;
+      const byId = new Map<string, DesignNode>(liveDoc.nodes.map((n) => [n.id, n]));
+      const underCollapsed = (node: DesignNode) => {
+        let pid = node.parentId;
+        while (pid) {
+          const parent = byId.get(pid);
+          if (!parent || !isGroup(parent)) break;
+          if (parent.collapsed) return true;
+          pid = parent.parentId;
+        }
+        return false;
+      };
+      const visibleIds = matched
+        .filter(({ node }) => filteringNow || !underCollapsed(node))
+        .map(({ node }) => node.id);
+      if (visibleIds.length === 0) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const sel = live.selection;
+      const dir = e.key === "ArrowDown" ? 1 : -1;
+      const primary = sel[sel.length - 1];
+      let idx = primary ? visibleIds.indexOf(primary) : -1;
+      if (idx < 0) idx = dir > 0 ? -1 : visibleIds.length;
+      const nextIdx = Math.max(0, Math.min(visibleIds.length - 1, idx + dir));
+      if (nextIdx === idx) return;
+      const nextId = visibleIds[nextIdx];
+      if (!nextId) return;
+
+      if (!e.shiftKey) {
+        live.select([nextId]);
+      } else {
+        const cur = new Set(sel);
+        if (cur.has(nextId) && sel.length > 1 && nextId !== primary) {
+          // Shrink: drop the old primary, make the neighbour the new primary.
+          const rest = sel.filter((id) => id !== primary && id !== nextId);
+          live.select([...rest, nextId]);
+        } else if (!cur.has(nextId)) {
+          // Extend: append the neighbour as the new primary.
+          live.select([...sel.filter((id) => id !== nextId), nextId]);
+        }
+      }
+
+      const count = useDesign.getState().selection.length;
+      setStudioStatus(e.shiftKey ? `Layers · ${count} selected` : "Layer selected");
+      requestAnimationFrame(() => {
+        listRef.current?.querySelector(`[data-layer-id="${nextId}"]`)?.scrollIntoView({ block: "nearest" });
+      });
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [query, caseSensitive]);
+
   if (!doc) return null;
   const rawNeedle = query.trim();
   const needle = caseSensitive ? rawNeedle : rawNeedle.toLowerCase();
@@ -258,6 +337,11 @@ export function LayersPanel() {
         <div className="font-mono text-[8px] tracking-wide text-ink-faint">
           {doc.nodes.length}
           {selection.length > 0 ? ` · ${selection.length} selected` : ""}
+          {selection.length > 0 ? (
+            <span className="ml-1 text-ink-faint/70" title="Arrow moves · Shift+Arrow extends">
+              · Shift+↑↓
+            </span>
+          ) : null}
         </div>
       </div>
       <div className="px-2 pb-2">
@@ -424,7 +508,12 @@ export function LayersPanel() {
           </p>
         )}
       </div>
-      <ul ref={listRef} className="min-h-0 flex-1 overflow-auto px-2 pb-2 scrollbar-thin">
+      <ul
+        ref={listRef}
+        tabIndex={0}
+        className="min-h-0 flex-1 overflow-auto px-2 pb-2 scrollbar-thin outline-none focus-visible:outline-none"
+        title="Arrow moves selection · Shift+Arrow extends"
+      >
         {layers.map(({ node: n, depth }, layerIdx) => {
           const active = selection.includes(n.id);
           const isCurrentMatch = filtering && layerIdx === matchIndex;
@@ -448,6 +537,10 @@ export function LayersPanel() {
                 hidden ? "max-h-0 opacity-0 pointer-events-none" : "max-h-7 opacity-100",
                 isCurrentMatch && "ring-1 ring-phosphor/60 rounded-[4px]",
               )}
+              onMouseDown={() => {
+                // Keep the list focused so Arrow / Shift+Arrow can move or extend selection.
+                if (document.activeElement !== listRef.current) listRef.current?.focus();
+              }}
             >
               {before && (
                 <span
@@ -581,7 +674,10 @@ export function LayersPanel() {
                   <button
                     type="button"
                     className="min-w-0 flex-1 truncate px-1 text-left"
-                    onClick={(e) => select([n.id], e.shiftKey)}
+                    onClick={(e) => {
+                      select([n.id], e.shiftKey);
+                      listRef.current?.focus();
+                    }}
                     onDoubleClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
