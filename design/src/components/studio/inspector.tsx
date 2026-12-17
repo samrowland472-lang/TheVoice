@@ -101,14 +101,15 @@ export function Inspector() {
   const primaryId = selection[selection.length - 1];
   const primaryNode = selectedNodes.find((n) => n.id === primaryId) ?? selectedNodes[selectedNodes.length - 1];
   const primaryOpacity = primaryNode?.opacity ?? 1;
+  const primaryBlend = primaryNode?.blend ?? "source-over";
   const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, selectedNodes.length - 2)) * 0.07);
   const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
 
   function setOpacity(v: number, commit = false) {
     updateNodes(multi ? ids : [node.id], { opacity: v }, commit);
   }
-  function setBlend(v: string) {
-    updateNodes(multi ? ids : [node.id], { blend: v as DesignNode["blend"] });
+  function setBlend(v: string, commit = false) {
+    updateNodes(multi ? ids : [node.id], { blend: v as DesignNode["blend"] }, commit);
   }
 
   const commitLine = echo
@@ -603,32 +604,80 @@ export function Inspector() {
                       </div>
                     )}
                   </Field>
-                  <Field label={mixedBlend ? "Blend · mixed" : "Blend"}>
-                    <select
-                      className="field h-5 text-[7px] w-full"
-                      value={mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over"}
-                      aria-label={mixedBlend ? "blend mixed" : "blend"}
-                      onChange={(e) => {
-                        const v = e.target.value as DesignNode["blend"];
-                        setBlend(v);
-                        useDesign.getState().setStrokeGhost({ blend: v });
-                        setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
-                      }}
-                      onMouseEnter={() => {
-                        const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
-                        useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
-                      }}
-                      onFocus={() => {
-                        const cur = mixedBlend ? "source-over" : selectedNodes[0]?.blend ?? "source-over";
-                        useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
-                      }}
-                      onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
-                      onBlur={() => useDesign.getState().setStrokeGhost(null)}
-                    >
-                      {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
-                        <option key={b} value={b}>{b}</option>
-                      ))}
-                    </select>
+                  <Field label={mixedBlend ? `Blend · mixed · ${primaryBlend}` : "Blend"}>
+                    <div className="flex items-center gap-0.5">
+                      <select
+                        className={cn("field h-5 text-[7px] min-w-0 flex-1", mixedBlend && "opacity-80")}
+                        value={mixedBlend ? primaryBlend : selectedNodes[0]?.blend ?? "source-over"}
+                        aria-label={mixedBlend ? "blend mixed" : "blend"}
+                        onChange={(e) => {
+                          const v = e.target.value as DesignNode["blend"];
+                          setBlend(v, true);
+                          useDesign.getState().setStrokeGhost({ blend: v });
+                          setTimeout(() => useDesign.getState().setStrokeGhost(null), 600);
+                        }}
+                        onMouseEnter={() => {
+                          const cur = mixedBlend ? primaryBlend : selectedNodes[0]?.blend ?? "source-over";
+                          useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
+                        }}
+                        onFocus={() => {
+                          const cur = mixedBlend ? primaryBlend : selectedNodes[0]?.blend ?? "source-over";
+                          useDesign.getState().setStrokeGhost({ blend: cur as DesignNode["blend"] });
+                        }}
+                        onMouseLeave={() => useDesign.getState().setStrokeGhost(null)}
+                        onBlur={() => useDesign.getState().setStrokeGhost(null)}
+                      >
+                        {["source-over", "multiply", "screen", "overlay", "darken", "lighten"].map((b) => (
+                          <option key={b} value={b}>{b}</option>
+                        ))}
+                      </select>
+                      {mixedBlend && (
+                        <>
+                          <button
+                            type="button"
+                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            title={`Unify blend to key (${primaryBlend})`}
+                            aria-label="Unify blend to key"
+                            onClick={() => setBlend(primaryBlend, true)}
+                          >
+                            Unify
+                          </button>
+                          <button
+                            type="button"
+                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            title="Cycle blend mode from key"
+                            aria-label="Cycle blend mode from key"
+                            onClick={() => {
+                              const modes = ["source-over", "multiply", "screen", "overlay", "darken", "lighten"] as const;
+                              const i = Math.max(0, modes.indexOf(primaryBlend as typeof modes[number]));
+                              const next = modes[(i + 1) % modes.length];
+                              setBlend(next, true);
+                            }}
+                          >
+                            Cycle
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    {mixedBlend && (
+                      <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                        {selectedNodes.map((n) => (
+                          <button
+                            key={`bl-${n.id}`}
+                            type="button"
+                            className={cn(
+                              "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[90px] truncate",
+                              n.id === primaryId && "border-phosphor bg-phosphor/15 font-semibold",
+                            )}
+                            title={`Unify blend with ${n.name || n.kind}: ${n.blend}`}
+                            aria-label={`Unify blend with ${n.name || n.kind}: ${n.blend}`}
+                            onClick={() => setBlend(n.blend, true)}
+                          >
+                            {n.blend}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </Field>
                 </div>
                 <BrandQuickApply />
