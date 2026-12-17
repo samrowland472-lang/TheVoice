@@ -1590,6 +1590,9 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
   const mixedSpread = multi && new Set(nodes.map((n) => shadowSpread(n.shadow))).size > 1;
   const mixedInset = multi && new Set(nodes.map((n) => shadowInset(n.shadow))).size > 1;
   const anyOn = nodes.some((n) => n.shadow);
+  const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, nodes.length - 2)) * 0.07);
+  const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
+  const primary = node;
 
   function stampAll(map: (shadow: DesignNode["shadow"]) => NonNullable<DesignNode["shadow"]>, commitNow = false) {
     mapNodes(
@@ -1646,6 +1649,29 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
               onPointerDown={() => useDesign.getState().setShadowColorDragging(true)}
               onPointerUp={() => useDesign.getState().setShadowColorDragging(false)}
             />
+            {mixedColor && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const c = n.shadow?.color ?? DEFAULT_SHADOW.color;
+                  return (
+                    <button
+                      key={`shc-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center gap-0.5 rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[90px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify colour with ${n.name || n.kind}: ${c}`}
+                      aria-label={`Unify colour with ${n.name || n.kind}: ${c}`}
+                      onClick={() => stampAll((cur) => stampShadowColor(cur, c), true)}
+                    >
+                      <span className="size-2 rounded-full border border-border" style={{ background: c }} />
+                      {c}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
           <Field label={mixedBlur ? "Blur \u00b7 mixed" : `Blur ${ghost.blur}`}>
             <div className="flex items-center gap-0.5">
@@ -1684,7 +1710,55 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 aria-label="shadow blur"
                 onCommit={(n) => stampAll((cur) => stampShadowBlur(cur, Math.max(0, Math.min(80, n))), true)}
               />
+              {mixedBlur && (
+                <>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title={`Unify blur to key (${primary.shadow?.blur ?? DEFAULT_SHADOW.blur})`}
+                    aria-label="Unify blur to key"
+                    onClick={() => stampAll((cur) => stampShadowBlur(cur, primary.shadow?.blur ?? DEFAULT_SHADOW.blur), true)}
+                  >
+                    Unify
+                  </button>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title="Cycle blur from key"
+                    aria-label="Cycle blur from key"
+                    onClick={() => {
+                      const cur = primary.shadow?.blur ?? DEFAULT_SHADOW.blur;
+                      const next = Math.min(80, cur + 2);
+                      stampAll((c) => stampShadowBlur(c, next), true);
+                    }}
+                  >
+                    Cycle
+                  </button>
+                </>
+              )}
             </div>
+            {mixedBlur && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const b = n.shadow?.blur ?? DEFAULT_SHADOW.blur;
+                  return (
+                    <button
+                      key={`shb-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[70px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify blur with ${n.name || n.kind}: ${b}`}
+                      aria-label={`Unify blur with ${n.name || n.kind}: ${b}`}
+                      onClick={() => stampAll((cur) => stampShadowBlur(cur, b), true)}
+                    >
+                      {b}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
           <Field label={mixedOx ? "X \u00b7 mixed" : `X ${ghost.ox}`}>
             <div className="flex items-center gap-0.5">
@@ -1713,7 +1787,55 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 aria-label="shadow x"
                 onCommit={(n) => stampAll((cur) => stampShadowOx(cur, Math.max(-40, Math.min(40, n))), true)}
               />
+              {mixedOx && (
+                <>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title={`Unify X to key (${primary.shadow?.ox ?? DEFAULT_SHADOW.ox})`}
+                    aria-label="Unify X to key"
+                    onClick={() => stampAll((cur) => stampShadowOx(cur, primary.shadow?.ox ?? DEFAULT_SHADOW.ox), true)}
+                  >
+                    Unify
+                  </button>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title="Cycle X from key"
+                    aria-label="Cycle X from key"
+                    onClick={() => {
+                      const cur = primary.shadow?.ox ?? DEFAULT_SHADOW.ox;
+                      const next = Math.max(-40, Math.min(40, cur + 2));
+                      stampAll((c) => stampShadowOx(c, next), true);
+                    }}
+                  >
+                    Cycle
+                  </button>
+                </>
+              )}
             </div>
+            {mixedOx && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const v = n.shadow?.ox ?? DEFAULT_SHADOW.ox;
+                  return (
+                    <button
+                      key={`shx-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[70px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify X with ${n.name || n.kind}: ${v}`}
+                      aria-label={`Unify X with ${n.name || n.kind}: ${v}`}
+                      onClick={() => stampAll((cur) => stampShadowOx(cur, v), true)}
+                    >
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
           <Field label={mixedOy ? "Y \u00b7 mixed" : `Y ${ghost.oy}`}>
             <div className="flex items-center gap-0.5">
@@ -1742,7 +1864,55 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 aria-label="shadow y"
                 onCommit={(n) => stampAll((cur) => stampShadowOy(cur, Math.max(-40, Math.min(40, n))), true)}
               />
+              {mixedOy && (
+                <>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title={`Unify Y to key (${primary.shadow?.oy ?? DEFAULT_SHADOW.oy})`}
+                    aria-label="Unify Y to key"
+                    onClick={() => stampAll((cur) => stampShadowOy(cur, primary.shadow?.oy ?? DEFAULT_SHADOW.oy), true)}
+                  >
+                    Unify
+                  </button>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title="Cycle Y from key"
+                    aria-label="Cycle Y from key"
+                    onClick={() => {
+                      const cur = primary.shadow?.oy ?? DEFAULT_SHADOW.oy;
+                      const next = Math.max(-40, Math.min(40, cur + 2));
+                      stampAll((c) => stampShadowOy(c, next), true);
+                    }}
+                  >
+                    Cycle
+                  </button>
+                </>
+              )}
             </div>
+            {mixedOy && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const v = n.shadow?.oy ?? DEFAULT_SHADOW.oy;
+                  return (
+                    <button
+                      key={`shy-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[70px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify Y with ${n.name || n.kind}: ${v}`}
+                      aria-label={`Unify Y with ${n.name || n.kind}: ${v}`}
+                      onClick={() => stampAll((cur) => stampShadowOy(cur, v), true)}
+                    >
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
           <Field label={mixedSpread ? "Spread \u00b7 mixed" : `Spread ${spread}`}>
             <div className="flex items-center gap-0.5">
@@ -1771,7 +1941,55 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
                 aria-label="shadow spread"
                 onCommit={(n) => stampAll((cur) => stampShadowSpread(cur, Math.max(0, Math.min(40, n))), true)}
               />
+              {mixedSpread && (
+                <>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title={`Unify spread to key (${shadowSpread(primary.shadow)})`}
+                    aria-label="Unify spread to key"
+                    onClick={() => stampAll((cur) => stampShadowSpread(cur, shadowSpread(primary.shadow)), true)}
+                  >
+                    Unify
+                  </button>
+                  <button
+                    type="button"
+                    className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                    title="Cycle spread from key"
+                    aria-label="Cycle spread from key"
+                    onClick={() => {
+                      const cur = shadowSpread(primary.shadow);
+                      const next = Math.min(40, cur + 1);
+                      stampAll((c) => stampShadowSpread(c, next), true);
+                    }}
+                  >
+                    Cycle
+                  </button>
+                </>
+              )}
             </div>
+            {mixedSpread && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const v = shadowSpread(n.shadow);
+                  return (
+                    <button
+                      key={`shs-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[70px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify spread with ${n.name || n.kind}: ${v}`}
+                      aria-label={`Unify spread with ${n.name || n.kind}: ${v}`}
+                      onClick={() => stampAll((cur) => stampShadowSpread(cur, v), true)}
+                    >
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
           <Field label={mixedInset ? "Inset \u00b7 mixed" : inset ? "Inset" : "Drop"}>
             <label className="flex items-center gap-1 text-[8px] text-ink-dim">
@@ -1783,6 +2001,28 @@ export function ShadowEditor({ nodes }: { nodes: DesignNode[] }) {
               />
               Inset
             </label>
+            {mixedInset && (
+              <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
+                {nodes.map((n) => {
+                  const ins = shadowInset(n.shadow);
+                  return (
+                    <button
+                      key={`shi-${n.id}`}
+                      type="button"
+                      className={cn(
+                        "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[70px] truncate",
+                        n.id === primary.id && "border-phosphor bg-phosphor/15 font-semibold",
+                      )}
+                      title={`Unify inset with ${n.name || n.kind}: ${ins ? "inset" : "drop"}`}
+                      aria-label={`Unify inset with ${n.name || n.kind}: ${ins ? "inset" : "drop"}`}
+                      onClick={() => stampAll((cur) => stampShadowInset(cur, ins), true)}
+                    >
+                      {ins ? "in" : "drop"}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </Field>
         </div>
       )}

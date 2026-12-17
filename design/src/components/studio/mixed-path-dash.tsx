@@ -268,6 +268,8 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
   const mixedMiter = new Set(outlines.map(miterKey)).size > 1;
   const mixedRhythm = mixed || mixedCap || mixedJoin;
   const first = outlines[outlines.length - 1]!;
+  const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, outlines.length - 2)) * 0.07);
+  const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
   const value = first.strokeDash ?? 0;
   const width = first.strokeWidth ?? 1;
   const offset = first.strokeDashOffset ?? 0;
@@ -603,7 +605,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         })}
       </div>
       {mixed && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const d = n.strokeDash ?? 0;
             const label = dashChipLabel(d);
@@ -611,7 +613,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`dash-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify dash with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify dash with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { strokeDash: d }, true)}
@@ -704,7 +706,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       </Field>
       {mixedOffset && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const off = n.strokeDashOffset ?? 0;
             const label = dashOffsetChipLabel(off);
@@ -712,7 +714,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`off-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify dash offset with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify dash offset with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { strokeDashOffset: off }, true)}
@@ -844,7 +846,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       </div>
       {mixedCap && <MixedCapLegend outlines={outlines} />}
       {mixedCap && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const c = n.lineCap ?? "round";
             const label = capChipLabel(c);
@@ -852,7 +854,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`cap-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify cap with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify cap with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { lineCap: c }, true)}
@@ -953,7 +955,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
       </div>
       {mixedJoin && <MixedJoinLegend outlines={outlines} />}
       {mixedJoin && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const j = n.lineJoin ?? "round";
             const label = joinChipLabel(j);
@@ -961,7 +963,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`join-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify join with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify join with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { lineJoin: j }, true)}
@@ -973,7 +975,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       {mixedRhythm && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const d = n.strokeDash ?? 0;
             const c = n.lineCap ?? "round";
@@ -983,7 +985,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`rhythm-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify dash / cap / join with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify dash / cap / join with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { strokeDash: d, lineCap: c, lineJoin: j }, true)}
@@ -1127,7 +1129,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
         </div>
       )}
       {mixedMiter && (
-        <div className="mt-0.5 flex flex-wrap gap-0.5">
+        <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
           {outlines.map((n) => {
             const m = n.miterLimit ?? 4;
             const label = miterChipLabel(m);
@@ -1135,7 +1137,7 @@ export function MixedPathDash({ nodes }: { nodes: DesignNode[] }) {
               <button
                 key={`mit-${n.id}`}
                 type="button"
-                className={chipClass()}
+                className={cn(chipClass(), n.id === first.id && "border-phosphor bg-phosphor/15 font-semibold")}
                 title={`Unify miter with ${n.name || n.kind}: ${label}`}
                 aria-label={`Unify miter with ${n.name || n.kind}: ${label}`}
                 onClick={() => updateNodes(ids, { miterLimit: m }, true)}
