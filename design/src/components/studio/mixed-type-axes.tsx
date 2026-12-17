@@ -139,6 +139,30 @@ export function MixedAxisSliders({
                 aria-label={ui.aria}
                 onCommit={(n) => patch(patchFor(tag, n))}
               />
+              {mixed && (
+                <button
+                  type="button"
+                  className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                  title={`Unify ${ui.label.toLowerCase()} to key (${formatNum(value)})`}
+                  aria-label={`Unify ${ui.aria}`}
+                  onClick={() => patch(patchFor(tag, value))}
+                >
+                  Unify
+                </button>
+              )}
+              <button
+                type="button"
+                className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                title={`Cycle ${ui.label.toLowerCase()} by step`}
+                aria-label={`Cycle ${ui.aria}`}
+                onClick={() => {
+                  const step = tag === "opsz" ? (typeOpszStep || 1) : tag === "wdth" ? (typeWdthStep || 1) : tag === "slnt" ? (typeSlntStep || 0.1) : tag === "ital" ? (typeItalStep || 0.01) : tag === "GRAD" ? (typeGradStep || 1) : tag === "SOFT" ? (typeSoftStep || 1) : (typeWonkStep || 0.01);
+                  const next = Math.max(axis.min, Math.min(axis.max, value + step));
+                  patch(patchFor(tag, next));
+                }}
+              >
+                Cycle
+              </button>
             </div>
             {ui.auto && (
               <button

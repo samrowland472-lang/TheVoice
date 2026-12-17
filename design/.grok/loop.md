@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Inspector multi-select bulk axis/leading/tracking controls: mixed tracking, leading and font axes now show Unify-to-key buttons (with value count in title) plus Cycle buttons that step from the key using the current step size. Description updated. Auth/DB remain off; localStorage only.
 - Path density polish: multi-select phosphor connectors now scale dash length with selection size (finer dashes for denser point sets, coarser for sparse ones) while remaining zoom-invariant in screen space. Primary and closed-gap indicators inherit the same density factor. Auth/DB remain off; localStorage only.
 - Layers panel drop-hint density / multi-group nesting affordance: before/after bars now use depth-aware phosphor dashes (tighter gaps deeper in the tree); into-group targets gain a stronger ring, left nest marker, and NEST badge; drag ghost shows the current drop mode. Auth/DB remain off; localStorage only.
 - Path-point multi-select handle polish: selected points now draw brighter phosphor arms and filled diamonds for in/out handles (primary even stronger/thicker). Auth/DB remain off; localStorage only.
@@ -29,11 +30,11 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-17 10:05 UTC** — Path density polish (connector dash scaling with selection size, zoom-invariant). Auth/DB remain off; localStorage only.
+**2026-12-17 12:07 UTC** — Inspector multi-select bulk axis/leading/tracking controls (Unify + Cycle on mixed tracking, leading, and font axes). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Inspector multi-select bulk axis/leading/tracking controls.
-- Or further path handle density / hover affordance.
+- Further path handle density / hover affordance.
+- Or inspector multi-select bulk geometry / opacity density polish.
 
 ## Backlog
 - Path-point selection visual connectors that follow the shorter wrap arc. (shipped)

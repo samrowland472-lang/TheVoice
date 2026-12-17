@@ -196,7 +196,7 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
   return (
     <section className="border-b border-border py-1.5">
       <div className="mb-1.5 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Type · {nodes.length} layers</div>
-      <p className="mb-1.5 text-[8px] text-ink-dim">Family, weight, tracking, leading and align write onto every selected text layer. A mixed size slider scales from the key so the stack keeps its steps; type a size to flatten.</p>
+      <p className="mb-1.5 text-[8px] text-ink-dim">Family, weight, tracking, leading and align write onto every selected text layer. Mixed size scales from the key; Unify flattens mixed tracking/leading/axes to the key value. Cycle steps from the current key.</p>
       <CopyMeter text={joinedCopy} />
       {mixedCopy && (
         <ul className="mt-1 space-y-0.5" aria-label="per-layer copy counts">
@@ -273,6 +273,30 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-tracking" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.letterSpacing - (-8)) / (40 - (-8))))) } as CSSProperties} min={-8} max={40} step={0.25} aria-label={mixedTracking ? "type tracking mixed" : "type tracking"} value={keyNode.letterSpacing} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ letterSpacing: next }); patch({ letterSpacing: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("tracking")} onFocus={() => useDesign.getState().setTypeHoverKey("tracking")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const step = useDesign.getState().typeTrackStep || 0.25; const next = nextFromRangeKey(e, keyNode.letterSpacing, -8, 40, step); if (next != null) { useDesign.getState().setTypeGhost({ letterSpacing: next }); patch({ letterSpacing: next }, false); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={keyNode.letterSpacing} mixed={mixedTracking} min={-8} max={40} aria-label="type tracking" onCommit={(n) => patch({ letterSpacing: n })} />
+          {mixedTracking && (
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Unify tracking to key (${formatNum(keyNode.letterSpacing)}) · ${trackings.length} values`}
+              aria-label="Unify tracking to key"
+              onClick={() => patch({ letterSpacing: keyNode.letterSpacing })}
+            >
+              Unify
+            </button>
+          )}
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle tracking by ${useDesign.getState().typeTrackStep || 0.25}`}
+            aria-label="Cycle type tracking"
+            onClick={() => {
+              const step = useDesign.getState().typeTrackStep || 0.25;
+              const next = Math.max(-8, Math.min(40, keyNode.letterSpacing + step));
+              patch({ letterSpacing: next });
+            }}
+          >
+            Cycle
+          </button>
         </div>
       </label>
       <label className="mt-2 block text-[8px] text-ink-dim">
@@ -280,6 +304,30 @@ export function MixedType({ nodes }: { nodes: TextNode[] }) {
         <div className="flex items-center gap-0.5">
           <input type="range" className="range-phosphor h-1 min-w-0 flex-1" data-fill-range="type-leading" style={{ "--fill-percent": String(Math.max(0, Math.min(1, (keyNode.lineHeight - 0.7) / (2 - 0.7)))) } as CSSProperties} min={0.7} max={2} step={0.02} aria-label={mixedLeading ? "type leading mixed" : "type leading"} value={keyNode.lineHeight} onChange={(e) => { const next = Number(e.target.value); useDesign.getState().setTypeGhost({ lineHeight: next }); patch({ lineHeight: next }, false); }} onPointerUp={() => { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); }} onKeyUp={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } }} onBlur={() => { if (useDesign.getState().typeGhost) { useDesign.getState().setTypeGhost(null); useDesign.getState().commit(); } useDesign.getState().setTypeHoverKey(null); }} onMouseEnter={() => useDesign.getState().setTypeHoverKey("leading")} onFocus={() => useDesign.getState().setTypeHoverKey("leading")} onMouseLeave={() => { if (!useDesign.getState().typeGhost) useDesign.getState().setTypeHoverKey(null); }} onKeyDown={(e) => { const step = useDesign.getState().typeLeadStep || 0.02; const next = nextFromRangeKey(e, keyNode.lineHeight, 0.7, 2, step); if (next != null) { useDesign.getState().setTypeGhost({ lineHeight: next }); patch({ lineHeight: next }, false); } }} />
           <NumField className="field w-9 text-[7px] font-mono" value={keyNode.lineHeight} mixed={mixedLeading} min={0.7} max={2} aria-label="type leading" onCommit={(n) => patch({ lineHeight: n })} />
+          {mixedLeading && (
+            <button
+              type="button"
+              className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+              title={`Unify leading to key (${formatNum(keyNode.lineHeight)}) · ${leadings.length} values`}
+              aria-label="Unify leading to key"
+              onClick={() => patch({ lineHeight: keyNode.lineHeight })}
+            >
+              Unify
+            </button>
+          )}
+          <button
+            type="button"
+            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+            title={`Cycle leading by ${useDesign.getState().typeLeadStep || 0.02}`}
+            aria-label="Cycle type leading"
+            onClick={() => {
+              const step = useDesign.getState().typeLeadStep || 0.02;
+              const next = Math.max(0.7, Math.min(2, keyNode.lineHeight + step));
+              patch({ lineHeight: next });
+            }}
+          >
+            Cycle
+          </button>
         </div>
       </label>
       <TypeRhythmPreview node={keyNode} />
