@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Layers panel drop-hint density / multi-group nesting affordance: before/after bars now use depth-aware phosphor dashes (tighter gaps deeper in the tree); into-group targets gain a stronger ring, left nest marker, and NEST badge; drag ghost shows the current drop mode. Auth/DB remain off; localStorage only.
 - Path-point multi-select handle polish: selected points now draw brighter phosphor arms and filled diamonds for in/out handles (primary even stronger/thicker). Auth/DB remain off; localStorage only.
 - Layers panel multi-select drag polish: multi-item reorder ghost now shows a phosphor count badge plus the first three layer names (truncated) with “+N more”; dragging rows get a subtle ring; status reports the count. Auth/DB remain off; localStorage only.
 - Layers panel Shift+click range select: Shift+click on a layer now selects the contiguous visible range from the primary (most recent) selection to the clicked row (collapsed groups skipped unless filtering). Clicked row becomes the new primary. Plain click or no selection still toggles/selects single. Matches keyboard extend behaviour. Auth/DB remain off; localStorage only.
@@ -27,11 +28,11 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-17 08:05 UTC** — Path-point multi-select handle polish (brighter arms + diamonds on selected points; primary stronger). Auth/DB remain off; localStorage only.
+**2026-12-17 09:07 UTC** — Layers panel drop-hint density / multi-group nesting affordance (depth-aware dashes, NEST badge, stronger into ring, ghost mode). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Layers panel drop-hint density / multi-group nesting affordance.
-- Or further path density polish (connector dash scaling with zoom/selection size).
+- Path density polish (connector dash scaling with zoom/selection size).
+- Or inspector multi-select bulk axis/leading/tracking controls.
 
 ## Backlog
 - Path-point selection visual connectors that follow the shorter wrap arc. (shipped)

@@ -507,7 +507,7 @@ export function LayersPanel() {
         )}
         {dragIds && !filtering && (
           <p className="mt-1 px-1 font-mono text-[8px] tracking-wide text-ink-faint">
-            Centre nests. Edge keeps that row's parent.
+            Centre nests into group. Edge before/after (dashes denser deeper).
           </p>
         )}
       </div>
@@ -548,19 +548,40 @@ export function LayersPanel() {
               {before && (
                 <span
                   className={cn(
-                    "pointer-events-none absolute -top-px z-10 h-[3px] rounded-full",
-                    blocked ? "bg-ink-faint" : "bg-phosphor shadow-[0_0_8px_2px_var(--color-phosphor)]",
+                    "pointer-events-none absolute -top-px z-10 h-[2px]",
+                    blocked ? "bg-ink-faint" : "",
                   )}
-                  style={{ left: barLeft, right: 8 }}
+                  style={{
+                    left: barLeft,
+                    right: 8,
+                    backgroundImage: blocked
+                      ? undefined
+                      : `repeating-linear-gradient(90deg, var(--color-phosphor) 0 3px, transparent 3px ${Math.max(5, 9 - depth)}px)`,
+                    boxShadow: blocked ? undefined : "0 0 6px 1px var(--color-phosphor)",
+                  }}
                 />
               )}
               {after && (
                 <span
                   className={cn(
-                    "pointer-events-none absolute -bottom-px z-10 h-[3px] rounded-full",
-                    blocked ? "bg-ink-faint" : "bg-phosphor shadow-[0_0_8px_2px_var(--color-phosphor)]",
+                    "pointer-events-none absolute -bottom-px z-10 h-[2px]",
+                    blocked ? "bg-ink-faint" : "",
                   )}
-                  style={{ left: barLeft, right: 8 }}
+                  style={{
+                    left: barLeft,
+                    right: 8,
+                    backgroundImage: blocked
+                      ? undefined
+                      : `repeating-linear-gradient(90deg, var(--color-phosphor) 0 3px, transparent 3px ${Math.max(5, 9 - depth)}px)`,
+                    boxShadow: blocked ? undefined : "0 0 6px 1px var(--color-phosphor)",
+                  }}
+                />
+              )}
+              {into && !blocked && (
+                <span
+                  className="pointer-events-none absolute left-0 top-0.5 bottom-0.5 z-10 w-[3px] rounded-full bg-phosphor shadow-[0_0_8px_2px_var(--color-phosphor)]"
+                  style={{ left: barLeft + 4 }}
+                  aria-hidden
                 />
               )}
               <div
@@ -568,11 +589,16 @@ export function LayersPanel() {
                   "group relative flex h-7 items-center gap-0.5 rounded-[6px] px-0.5 text-[8px]",
                   active ? "bg-phosphor/10 text-ink" : "text-ink-dim hover:bg-surface-alt",
                   dragging && (dragIds && dragIds.length > 1 ? "opacity-30 ring-1 ring-phosphor/40" : "opacity-40"),
-                  into && !blocked && "ring-1 ring-phosphor shadow-[0_0_10px_1px_color-mix(in_srgb,var(--color-phosphor)_60%,transparent)]",
+                  into && !blocked && "ring-2 ring-phosphor shadow-[0_0_12px_2px_color-mix(in_srgb,var(--color-phosphor)_70%,transparent)]",
                   into && blocked && "ring-1 ring-ink-faint",
                 )}
                 style={{ paddingLeft: depth * 12 }}
               >
+                {into && !blocked && (
+                  <span className="pointer-events-none absolute right-1 top-0.5 z-10 rounded-[3px] bg-phosphor/90 px-1 font-mono text-[6px] font-bold tracking-wide text-phosphor-ink">
+                    NEST
+                  </span>
+                )}
                 {active && (
                   <span
                     className={cn(
@@ -1176,6 +1202,15 @@ export function LayersPanel() {
               </span>
             )}
           </div>
+          {dropHint && (
+            <div className="mt-1 border-t border-phosphor/20 pt-0.5 text-[6px] text-phosphor/70">
+              {dropHint.mode === "into"
+                ? "→ nest"
+                : dropHint.mode === "before"
+                  ? "↑ before"
+                  : "↓ after"}
+            </div>
+          )}
           {dragIds.length > 1 && (
             <div className="mt-1 space-y-0.5 border-t border-phosphor/20 pt-1">
               {dragIds.slice(0, 3).map((id) => {
