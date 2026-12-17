@@ -71,6 +71,53 @@ export function setPathPointSelection(points: { index: number; hole?: number }[]
   useDesign.setState({ pathPointSelection: points });
 }
 
+/** Keyboard nudge / extend of path point selection along the primary ring. */
+export function nudgePathPointSelection(delta: number, extend: boolean) {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return;
+  const doc = s.doc;
+  if (!doc) return;
+  const n = doc.nodes.find((x) => x.id === s.selection[0]);
+  if (!n || !isPath(n)) return;
+  const points = s.pathPointSelection ?? [];
+  if (points.length === 0) return;
+  const primary = points[points.length - 1];
+  const ring = primary.hole == null ? n.points : (n.holes?.[primary.hole] ?? []);
+  if (!ring.length) return;
+  const len = ring.length;
+  const closed = primary.hole != null || n.closed;
+  let nextIdx = primary.index + delta;
+  if (closed) {
+    nextIdx = ((nextIdx % len) + len) % len;
+  } else {
+    nextIdx = Math.max(0, Math.min(len - 1, nextIdx));
+    if (nextIdx === primary.index) return;
+  }
+  const nextPoint = { index: nextIdx, hole: primary.hole };
+  const key = (p: { index: number; hole?: number }) => `${p.hole ?? ""}:${p.index}`;
+  if (!extend) {
+    useDesign.setState({
+      pathPointSelection: [nextPoint],
+      pathEditHit: { index: nextIdx, arm: "anchor", hole: primary.hole },
+    });
+  } else {
+    const has = points.some((p) => key(p) === key(nextPoint));
+    let nextSel: { index: number; hole?: number }[];
+    if (!has) {
+      nextSel = [...points, nextPoint];
+    } else {
+      nextSel = points.filter((p) => key(p) !== key(primary));
+      if (nextSel.length === 0) nextSel = [nextPoint];
+    }
+    useDesign.setState({
+      pathPointSelection: nextSel,
+      pathEditHit: { index: nextIdx, arm: "anchor", hole: primary.hole },
+    });
+  }
+  const count = useDesign.getState().pathPointSelection.length;
+  // status set by caller
+}
+
 export function editPathHit(
   id: string,
   hit: PathEditHit,

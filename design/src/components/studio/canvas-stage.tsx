@@ -41,6 +41,7 @@ import {
   scaleSelectedPathPoints,
   setPathEditHit,
   setPathPointSelection,
+  nudgePathPointSelection,
   togglePathPointSelection,
   type AlignEdge,
 } from "@/lib/design/path-actions";
@@ -259,6 +260,27 @@ export default function CanvasStage() {
       colorInputRef.current.click();
     }
   }, [stopColorTarget]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target as HTMLElement | null)?.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (!dir) return;
+      const s = useDesign.getState();
+      if (s.tool !== "select") return;
+      if (s.selection.length !== 1) return;
+      const pts = s.pathPointSelection ?? [];
+      if (pts.length === 0) return;
+      e.preventDefault();
+      nudgePathPointSelection(dir, e.shiftKey);
+      const count = useDesign.getState().pathPointSelection.length;
+      setStudioStatus(`Path points · ${count} selected`);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const [scaleFlip, setScaleFlip] = useState<{ x: boolean; y: boolean } | null>(null);
   const [rotateAngle, setRotateAngle] = useState<number | null>(null);
   const [liveSize, setLiveSize] = useState<{ w: number; h: number; handle: string } | null>(null);
@@ -1909,7 +1931,30 @@ export default function CanvasStage() {
         const hit = hitPathNode(n, docPt.x, docPt.y, viewport.zoom);
         if (hit) {
           if (e.shiftKey && hit.arm === "anchor") {
-            togglePathPointSelection(hit.index, hit.hole);
+            const cur = useDesign.getState().pathPointSelection ?? [];
+            const primary = cur[cur.length - 1];
+            const sameRing = primary && (primary.hole ?? undefined) === (hit.hole ?? undefined);
+            if (!sameRing || cur.length === 0) {
+              togglePathPointSelection(hit.index, hit.hole);
+            } else {
+              // Range extend from primary to clicked index (contiguous, no wrap)
+              const ring = hit.hole == null ? n.points : (n.holes?.[hit.hole] ?? []);
+              const len = ring.length;
+              if (len > 0) {
+                const a = primary.index;
+                const b = hit.index;
+                const low = Math.min(a, b);
+                const high = Math.max(a, b);
+                const range: { index: number; hole?: number }[] = [];
+                for (let i = low; i <= high; i++) range.push({ index: i, hole: hit.hole });
+                // Preserve selection outside this ring, then append the range (primary stays last)
+                const other = cur.filter((p) => (p.hole ?? undefined) !== (hit.hole ?? undefined));
+                setPathPointSelection([...other, ...range]);
+                setPathEditHit({ index: hit.index, arm: "anchor", hole: hit.hole });
+              } else {
+                togglePathPointSelection(hit.index, hit.hole);
+              }
+            }
             setStudioStatus(`Path points · ${useDesign.getState().pathPointSelection.length} selected`);
           } else {
             setPathEditHit(hit);

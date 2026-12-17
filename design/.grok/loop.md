@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point multi-select keyboard extend: Shift+click now range-selects contiguous points from the primary to the clicked anchor on the same ring (preserves other rings); Arrow keys (with Shift to extend/shrink) nudge the primary along the ring and update the selection. Auth/DB remain off; localStorage only.
 - Layers panel search expands matching collapsed groups: filter results now walk the full tree (includeCollapsed) so matching nodes and their ancestor groups appear even when the group is collapsed. Non-matching siblings stay hidden. Auth/DB remain off; localStorage only.
 - Extreme-aspect safe-area density polish: very wide (LinkedIn-style) or very tall (Story/TikTok) artboards now densify intermediate ticks on the long edges, tighten the dash pattern slightly, and scale corner L-ticks down so the short dimension stays readable. Auth/DB remain off; localStorage only.
 - Layers group collapse height animation: group children now slide shut/open with a 200 ms max-height + opacity transition (phosphor-matched timing with the chevron). Collapsed rows stay in the DOM for the transition but are clipped, non-interactive, and skipped by drop hit-testing. Auth/DB remain off; localStorage only.
@@ -20,12 +21,13 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-16 19:06 UTC** — Layers panel search expands matching collapsed groups so filter hits inside closed groups stay visible (full-tree walk). Auth/DB remain off; localStorage only.
+**2026-12-17 00:08 UTC** — Path point multi-select keyboard extend (Shift+click range + Arrow nudge/extend). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Path point multi-select keyboard extend (Shift+click / arrows).
-- Or layers panel search result expansion of matching collapsed groups — done.
+- Path point multi-select range wrap-around for closed rings (shorter arc).
+- Or layers panel multi-select keyboard extend.
 
 ## Backlog
-- Path point multi-select keyboard extend (Shift+click / arrows).
+- Path point multi-select range wrap-around for closed rings.
+- Layers panel multi-select keyboard extend (Shift+Arrow).
 - Layers panel search result expansion of matching collapsed groups. (shipped)
