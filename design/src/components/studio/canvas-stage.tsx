@@ -55,7 +55,7 @@ import {
   hitPathLengthLabel,
   pathWorldToLocal,
 } from "@/lib/design/path-edit";
-import { closePathWithCubic, nearPenClose, mirrorHandle } from "@/lib/design/path-curve";
+import { closePathWithCubic, nearPenClose, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
 import { isPath, type DesignNode, type DesignDocument, type PathPoint, type Tool, type Viewport } from "@/lib/design/types";
 import type { PathEditHit } from "@/lib/design/path-edit";
 import { nodesInMarquee } from "@/lib/design/marquee-nodes";
@@ -8145,6 +8145,48 @@ function drawSelection(
           ctx.fill();
           ctx.lineWidth = 1 / vp.zoom;
           ctx.stroke();
+        }
+        // Handle polish for multi-selected points: brighter arms + diamonds, primary even stronger
+        if (pathPointSelection.length > 1) {
+          const primary = pathPointSelection[pathPointSelection.length - 1];
+          const primaryKey = primary ? `${primary.hole ?? ""}:${primary.index}` : null;
+          const diamond = 5 / vp.zoom;
+          const armW = 1.25 / vp.zoom;
+          for (const sel of pathPointSelection) {
+            const ring = sel.hole == null ? n.points : n.holes?.[sel.hole];
+            const pt = ring?.[sel.index];
+            if (!pt) continue;
+            const ax = n.x + pt.x;
+            const ay = n.y + pt.y;
+            const isPrimary = `${sel.hole ?? ""}:${sel.index}` === primaryKey;
+            const arms: Array<{ h: { x: number; y: number } }> = [];
+            if (hasHandle(pt.in) && pt.in) arms.push({ h: pt.in });
+            if (hasHandle(pt.out) && pt.out) arms.push({ h: pt.out });
+            for (const { h } of arms) {
+              const hx = ax + h.x;
+              const hy = ay + h.y;
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(hx, hy);
+              ctx.strokeStyle = isPrimary ? "rgba(63,198,255,0.95)" : "rgba(63,198,255,0.75)";
+              ctx.lineWidth = (isPrimary ? armW * 1.8 : armW * 1.4);
+              ctx.stroke();
+              // Diamond
+              ctx.beginPath();
+              ctx.moveTo(hx, hy - diamond);
+              ctx.lineTo(hx + diamond, hy);
+              ctx.lineTo(hx, hy + diamond);
+              ctx.lineTo(hx - diamond, hy);
+              ctx.closePath();
+              ctx.fillStyle = isPrimary ? "#7ee0ff" : "rgba(63,198,255,0.9)";
+              ctx.fill();
+              ctx.strokeStyle = isPrimary ? "#7ee0ff" : "#3fc6ff";
+              ctx.lineWidth = (isPrimary ? 1.6 : 1.3) / vp.zoom;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
         }
         // Visual grouping: phosphor connectors in path order (per ring) + closed-ring indication
         if (groupPts.length > 1) {
