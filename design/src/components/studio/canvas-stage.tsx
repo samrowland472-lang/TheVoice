@@ -1937,17 +1937,31 @@ export default function CanvasStage() {
             if (!sameRing || cur.length === 0) {
               togglePathPointSelection(hit.index, hit.hole);
             } else {
-              // Range extend from primary to clicked index (contiguous, no wrap)
+              // Range extend from primary to clicked index.
+              // On closed rings (outer closed path or any hole) prefer the shorter arc, wrapping if needed.
               const ring = hit.hole == null ? n.points : (n.holes?.[hit.hole] ?? []);
               const len = ring.length;
               if (len > 0) {
                 const a = primary.index;
                 const b = hit.index;
-                const low = Math.min(a, b);
-                const high = Math.max(a, b);
+                const closed = hit.hole != null || n.closed;
                 const range: { index: number; hole?: number }[] = [];
-                for (let i = low; i <= high; i++) range.push({ index: i, hole: hit.hole });
-                // Preserve selection outside this ring, then append the range (primary stays last)
+                if (closed && a !== b && len > 2) {
+                  const forward = (b - a + len) % len;
+                  const backward = (a - b + len) % len;
+                  const useForward = forward <= backward;
+                  let i = a;
+                  const steps = useForward ? forward : backward;
+                  for (let step = 0; step <= steps; step++) {
+                    range.push({ index: i, hole: hit.hole });
+                    i = useForward ? (i + 1) % len : (i - 1 + len) % len;
+                  }
+                } else {
+                  const low = Math.min(a, b);
+                  const high = Math.max(a, b);
+                  for (let i = low; i <= high; i++) range.push({ index: i, hole: hit.hole });
+                }
+                // Preserve selection outside this ring, then append the range (clicked becomes last / primary)
                 const other = cur.filter((p) => (p.hole ?? undefined) !== (hit.hole ?? undefined));
                 setPathPointSelection([...other, ...range]);
                 setPathEditHit({ index: hit.index, arm: "anchor", hole: hit.hole });
