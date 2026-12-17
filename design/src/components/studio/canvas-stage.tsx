@@ -8155,63 +8155,119 @@ function drawSelection(
             byRing.get(key)!.push(gp);
           }
           ctx.save();
-          // Sequential connectors (open or closed path order)
-          // Primary point is the last in pathPointSelection (most recently toggled)
+          // Sequential connectors that follow the selected contiguous arc
+          // (shorter wrap arc on closed rings). Primary is last in pathPointSelection.
           const primary = pathPointSelection[pathPointSelection.length - 1];
           const primaryKey = primary ? `${primary.hole ?? ""}:${primary.index}` : null;
 
-          for (const [key, pts] of byRing.entries()) {
-            if (pts.length < 2) continue;
-            pts.sort((a, b) => a.idx - b.idx);
+          for (const [key, rawPts] of byRing.entries()) {
+            if (rawPts.length < 2) continue;
             const isClosed = key === "outer" ? n.closed : true;
+            // Unique by index, sorted
+            const seen = new Set<number>();
+            const pts: typeof rawPts = [];
+            for (const gp of rawPts) {
+              if (seen.has(gp.idx)) continue;
+              seen.add(gp.idx);
+              pts.push(gp);
+            }
+            pts.sort((a, b) => a.idx - b.idx);
+            if (pts.length < 2) continue;
 
-            // Draw base connectors
+            // Determine ordered segments along the selected arc.
+            // For closed rings, find the largest gap (the non-selected exterior)
+            // and connect across all other consecutive pairs (including the wrap if it is selected).
+            const segments: [number, number][] = []; // pairs of indices into pts
+            if (isClosed && pts.length < (key === "outer" ? n.points.length : (n.holes?.[parseInt(key.slice(1), 10)]?.length ?? pts.length + 1))) {
+              // Compute circular gaps
+              let maxGap = -1;
+              let maxGapAt = 0; // gap after this pts index
+              const nPts = pts.length;
+              for (let i = 0; i < nPts; i++) {
+                const cur = pts[i]!.idx;
+                const nxt = pts[(i + 1) % nPts]!.idx;
+                const ringLen = key === "outer" ? n.points.length : (n.holes?.[parseInt(key.slice(1), 10)]?.length ?? 0);
+                const gap = (nxt - cur + ringLen) % ringLen;
+                if (gap > maxGap) {
+                  maxGap = gap;
+                  maxGapAt = i;
+                }
+              }
+              // Connect all except the largest gap
+              for (let i = 0; i < nPts; i++) {
+                if (i === maxGapAt) continue;
+                segments.push([i, (i + 1) % nPts]);
+              }
+            } else {
+              // Open or full-ring: simple sequential
+              for (let i = 0; i < pts.length - 1; i++) segments.push([i, i + 1]);
+              if (isClosed && pts.length > 2) {
+                // Full closed: also the wrap, but we treat it as selected
+                segments.push([pts.length - 1, 0]);
+              }
+            }
+
+            // Draw base connectors along the arc
             ctx.strokeStyle = "rgba(63,198,255,0.62)";
             ctx.lineWidth = 1.45 / vp.zoom;
             ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
-            ctx.beginPath();
-            ctx.moveTo(pts[0]!.x, pts[0]!.y);
-            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i]!.x, pts[i]!.y);
-            ctx.stroke();
+            for (const [ia, ib] of segments) {
+              ctx.beginPath();
+              ctx.moveTo(pts[ia]!.x, pts[ia]!.y);
+              ctx.lineTo(pts[ib]!.x, pts[ib]!.y);
+              ctx.stroke();
+            }
 
-            // Primary-point emphasis: brighter, thicker, solid-ish segments incident to the primary
+            // Primary-point emphasis: brighter/thicker on segments incident to primary
             if (primaryKey) {
-              const primaryIdxInRing = pts.findIndex((p) => `${p.hole ?? ""}:${p.idx}` === primaryKey);
-              if (primaryIdxInRing >= 0) {
+              const primaryIdxInPts = pts.findIndex((p) => `${p.hole ?? ""}:${p.idx}` === primaryKey);
+              if (primaryIdxInPts >= 0) {
                 ctx.save();
                 ctx.strokeStyle = "rgba(63,198,255,0.92)";
                 ctx.lineWidth = 2.1 / vp.zoom;
                 ctx.setLineDash([5 / vp.zoom, 2.2 / vp.zoom]);
-                // Previous segment (if any)
-                if (primaryIdxInRing > 0) {
-                  ctx.beginPath();
-                  ctx.moveTo(pts[primaryIdxInRing - 1]!.x, pts[primaryIdxInRing - 1]!.y);
-                  ctx.lineTo(pts[primaryIdxInRing]!.x, pts[primaryIdxInRing]!.y);
-                  ctx.stroke();
-                }
-                // Next segment (if any)
-                if (primaryIdxInRing < pts.length - 1) {
-                  ctx.beginPath();
-                  ctx.moveTo(pts[primaryIdxInRing]!.x, pts[primaryIdxInRing]!.y);
-                  ctx.lineTo(pts[primaryIdxInRing + 1]!.x, pts[primaryIdxInRing + 1]!.y);
-                  ctx.stroke();
-                }
-                // Closed wrap if primary is endpoint and ring is closed
-                if (isClosed && (primaryIdxInRing === 0 || primaryIdxInRing === pts.length - 1)) {
-                  ctx.strokeStyle = "rgba(63,198,255,0.55)";
-                  ctx.lineWidth = 1.6 / vp.zoom;
-                  ctx.setLineDash([2 / vp.zoom, 3.5 / vp.zoom]);
-                  ctx.beginPath();
-                  ctx.moveTo(pts[pts.length - 1]!.x, pts[pts.length - 1]!.y);
-                  ctx.lineTo(pts[0]!.x, pts[0]!.y);
-                  ctx.stroke();
+                for (const [ia, ib] of segments) {
+                  if (ia === primaryIdxInPts || ib === primaryIdxInPts) {
+                    ctx.beginPath();
+                    ctx.moveTo(pts[ia]!.x, pts[ia]!.y);
+                    ctx.lineTo(pts[ib]!.x, pts[ib]!.y);
+                    ctx.stroke();
+                  }
                 }
                 ctx.restore();
               }
             }
 
-            // Closed-ring indication: fainter wrap-around from last selected back to first
-            if (isClosed && pts.length >= 2) {
+            // Closed-ring indication: fainter connector across the largest (non-selected) gap
+            if (isClosed && pts.length >= 2 && pts.length < (key === "outer" ? n.points.length : (n.holes?.[parseInt(key.slice(1), 10)]?.length ?? pts.length + 1))) {
+              // Recompute the gap end-points
+              let maxGap = -1;
+              let gapA = 0, gapB = 0;
+              const nPts = pts.length;
+              const ringLen = key === "outer" ? n.points.length : (n.holes?.[parseInt(key.slice(1), 10)]?.length ?? 0);
+              for (let i = 0; i < nPts; i++) {
+                const cur = pts[i]!.idx;
+                const nxt = pts[(i + 1) % nPts]!.idx;
+                const gap = (nxt - cur + ringLen) % ringLen;
+                if (gap > maxGap) {
+                  maxGap = gap;
+                  gapA = i;
+                  gapB = (i + 1) % nPts;
+                }
+              }
+              if (maxGap > 1) { // only if there is a real exterior gap
+                ctx.save();
+                ctx.strokeStyle = "rgba(63,198,255,0.28)";
+                ctx.lineWidth = 1.15 / vp.zoom;
+                ctx.setLineDash([1.5 / vp.zoom, 4.5 / vp.zoom]);
+                ctx.beginPath();
+                ctx.moveTo(pts[gapA]!.x, pts[gapA]!.y);
+                ctx.lineTo(pts[gapB]!.x, pts[gapB]!.y);
+                ctx.stroke();
+                ctx.restore();
+              }
+            } else if (isClosed && pts.length >= 2) {
+              // Full ring or open-style: faint wrap as before
               ctx.save();
               ctx.strokeStyle = "rgba(63,198,255,0.28)";
               ctx.lineWidth = 1.15 / vp.zoom;

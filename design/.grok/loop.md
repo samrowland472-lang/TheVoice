@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path-point selection visual connectors now follow the shorter wrap arc on closed rings (largest exterior gap left as faint closed-loop indicator; primary-incident segments brighter). Auth/DB remain off; localStorage only.
 - Layers panel multi-select keyboard extend: ArrowUp/Down (focus in the panel) moves the primary selection; Shift+Arrow extends or shrinks the contiguous range along the visible list (collapsed groups skipped unless filtering). List focuses on row click. Auth/DB remain off; localStorage only.
 - Path point multi-select range wrap-around: Shift+click on a closed ring (outer closed path or any hole) now selects the shorter arc between primary and clicked point, wrapping around when that is the shorter distance. Open paths stay linear. Primary (clicked) stays last in the selection. Auth/DB remain off; localStorage only.
 - Path point multi-select keyboard extend: Shift+click now range-selects contiguous points from the primary to the clicked anchor on the same ring (preserves other rings); Arrow keys (with Shift to extend/shrink) nudge the primary along the ring and update the selection. Auth/DB remain off; localStorage only.
@@ -33,3 +34,14 @@
 - Path-point selection visual connectors that follow the shorter wrap arc.
 - Layers panel Shift+click range select (match the keyboard extend).
 - Layers panel search result expansion of matching collapsed groups. (shipped)
+
+## Iteration
+**2026-12-17 05:05 UTC** — Path-point selection visual connectors now follow the shorter wrap arc on closed rings. Largest exterior gap is left as the faint closed-loop indicator; primary-incident segments stay brighter. Auth/DB remain off; localStorage only.
+
+## Next recommended
+- Layers panel Shift+click range select (match the keyboard extend).
+- Or further path-point selection visual polish (handles, density).
+
+## Backlog
+- Layers panel Shift+click range select (match the keyboard extend).
+- Path-point selection visual connectors that follow the shorter wrap arc. (shipped)
