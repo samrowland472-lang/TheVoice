@@ -8146,6 +8146,67 @@ function drawSelection(
           ctx.lineWidth = 1 / vp.zoom;
           ctx.stroke();
         }
+        // Density-aware point index badges (1-based) for multi-selected path points.
+        // Primary (most recent) gets stronger plate + glow so the key vertex reads immediately.
+        if (pathPointSelection.length > 1) {
+          const primary = pathPointSelection[pathPointSelection.length - 1];
+          const primaryKey = primary ? `${primary.hole ?? ""}:${primary.index}` : null;
+          const nSel = pathPointSelection.length;
+          const density = Math.max(0.65, Math.min(1.2, 7 / Math.sqrt(nSel)));
+          ctx.save();
+          ctx.font = `${Math.max(7, (9 / vp.zoom) * density)}px "IBM Plex Mono", ui-monospace, monospace`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          for (const sel of pathPointSelection) {
+            const ring = sel.hole == null ? n.points : n.holes?.[sel.hole];
+            const pt = ring?.[sel.index];
+            if (!pt) continue;
+            const ax = n.x + pt.x;
+            const ay = n.y + pt.y;
+            const isPrimary = `${sel.hole ?? ""}:${sel.index}` === primaryKey;
+            const label = String(sel.index + 1);
+            const off = (10 / vp.zoom) * density;
+            const bx = ax + off;
+            const by = ay - off;
+            const pad = (3 / vp.zoom) * density;
+            const tw = ctx.measureText(label).width;
+            const bw = tw + pad * 2;
+            const bh = (11 / vp.zoom) * density;
+            const plateX = bx - bw / 2;
+            const plateY = by - bh / 2;
+            // soft outer glow on primary
+            if (isPrimary) {
+              ctx.save();
+              ctx.globalAlpha = 0.22;
+              ctx.strokeStyle = "rgba(63, 198, 255, 0.9)";
+              ctx.lineWidth = (2.4 / vp.zoom) * density;
+              ctx.beginPath();
+              if (typeof ctx.roundRect === "function") {
+                ctx.roundRect(plateX - 1.2 / vp.zoom, plateY - 1.2 / vp.zoom, bw + 2.4 / vp.zoom, bh + 2.4 / vp.zoom, 3 / vp.zoom);
+              } else {
+                ctx.rect(plateX - 1.2 / vp.zoom, plateY - 1.2 / vp.zoom, bw + 2.4 / vp.zoom, bh + 2.4 / vp.zoom);
+              }
+              ctx.stroke();
+              ctx.restore();
+            }
+            // plate
+            ctx.fillStyle = isPrimary ? "rgba(6, 23, 15, 0.95)" : "rgba(6, 23, 15, 0.82)";
+            ctx.strokeStyle = isPrimary ? "#7ee0ff" : "#3fc6ff";
+            ctx.lineWidth = (isPrimary ? 1.4 : 0.9) / vp.zoom;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === "function") {
+              ctx.roundRect(plateX, plateY, bw, bh, 2.5 / vp.zoom);
+            } else {
+              ctx.rect(plateX, plateY, bw, bh);
+            }
+            ctx.fill();
+            ctx.stroke();
+            // text
+            ctx.fillStyle = isPrimary ? "#7ee0ff" : "#3fc6ff";
+            ctx.fillText(label, bx, by);
+          }
+          ctx.restore();
+        }
         // Handle polish for multi-selected points: brighter arms + diamonds, primary even stronger
         // Density-aware: diamonds and arms scale down slightly with denser selections so handles stay readable.
         if (pathPointSelection.length > 1) {
