@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Export preview multi-select index badges: density-aware phosphor plates with 1-based indices appear next to every selected layer in the export canvas preview (offset up-right of each node). Primary (most recent) gets a stronger plate, brighter stroke, and soft outer glow. Badges scale with selection density and stay zoom-invariant in the preview fit. Selection readout now shows the count. Auth/DB remain off; localStorage only.
 - Path-point multi-select index badges: density-aware phosphor plates with 1-based indices appear next to every selected point (offset up-right). Primary (most recent) gets a stronger plate, brighter stroke, and soft outer glow so the key vertex reads immediately. Badges scale with selection density and stay zoom-invariant in screen space. Auth/DB remain off; localStorage only.
 - Path point selection connector density refinements: dash length, stroke weight, and primary-segment soft glow now scale together with selection density (thinner/finer for denser point sets). Gap connectors inherit the weight. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk shadow / stroke density polish: mixed shadow blur/X/Y/spread/colour/inset and stroke dash/offset/cap/join/miter/rhythm chips now use density-aware gap, primary (key) highlight, Unify-to-key, and Cycle from key. Auth/DB remain off; localStorage only.
@@ -37,9 +38,10 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-18 08:10 UTC** — Path-point multi-select index badges (density-aware 1-based phosphor plates, primary emphasis). Auth/DB remain off; localStorage only.
+**2026-12-18 09:11 UTC** — Export preview multi-select index badges (density-aware 1-based phosphor plates, primary emphasis). Auth/DB remain off; localStorage only.
 
 ## Next recommended
-- Export dialog density polish or multi-select export preview badges.
 - Layers panel thumbnail density / multi-select ghost improvements.
+- Type axis canvas ghost refinements.
+- Export dialog crop-handle density polish or social preset preview badges.
 - Type axis canvas ghost refinements.

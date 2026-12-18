@@ -511,6 +511,67 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       viewport: { zoom: fit, x: 0, y: 0 },
       skipChrome: true,
     });
+    // Density-aware multi-select index badges on the export preview.
+    // 1-based indices in selection order; primary (most recent) gets stronger plate + soft glow.
+    if (isSel && selection.length > 1) {
+      const primaryId = selection[selection.length - 1];
+      const nSel = selection.length;
+      const density = Math.max(0.65, Math.min(1.2, 7 / Math.sqrt(nSel)));
+      const zoom = fit;
+      const selIndex = new Map(selection.map((id, i) => [id, i + 1]));
+      ctx.save();
+      ctx.font = `${Math.max(7, (9 / zoom) * density)}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const node of previewDoc.nodes) {
+        const idx = selIndex.get(node.id);
+        if (idx == null) continue;
+        const isPrimary = node.id === primaryId;
+        const label = String(idx);
+        const off = (8 / zoom) * density;
+        const ax = node.x + node.w;
+        const ay = node.y;
+        const bx = ax + off;
+        const by = ay - off;
+        const pad = (3 / zoom) * density;
+        const tw = ctx.measureText(label).width;
+        const bw = tw + pad * 2;
+        const bh = (11 / zoom) * density;
+        const plateX = bx - bw / 2;
+        const plateY = by - bh / 2;
+        // soft outer glow on primary
+        if (isPrimary) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.strokeStyle = "rgba(63, 198, 255, 0.9)";
+          ctx.lineWidth = (2.4 / zoom) * density;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(plateX - 1.2 / zoom, plateY - 1.2 / zoom, bw + 2.4 / zoom, bh + 2.4 / zoom, 3 / zoom);
+          } else {
+            ctx.rect(plateX - 1.2 / zoom, plateY - 1.2 / zoom, bw + 2.4 / zoom, bh + 2.4 / zoom);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+        // plate
+        ctx.fillStyle = isPrimary ? "rgba(6, 23, 15, 0.95)" : "rgba(6, 23, 15, 0.82)";
+        ctx.strokeStyle = isPrimary ? "#7ee0ff" : "#3fc6ff";
+        ctx.lineWidth = (isPrimary ? 1.4 : 0.9) / zoom;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") {
+          ctx.roundRect(plateX, plateY, bw, bh, 2.5 / zoom);
+        } else {
+          ctx.rect(plateX, plateY, bw, bh);
+        }
+        ctx.fill();
+        ctx.stroke();
+        // label
+        ctx.fillStyle = isPrimary ? "#e8fffb" : "#b8e8ff";
+        ctx.fillText(label, bx, by);
+      }
+      ctx.restore();
+    }
     if (crop) {
       ctx.save();
       ctx.strokeStyle = "rgba(63,198,255,0.9)";
@@ -589,7 +650,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       ctx.stroke();
       ctx.restore();
     }
-  }, [previewDoc, isSel, scale, crop, focusedField, draggingHandle, absMode]);
+  }, [previewDoc, isSel, selection, scale, crop, focusedField, draggingHandle, absMode]);
 
   // Keyboard clear (Esc / Delete / Backspace) and arrows nudge while export preview is open.
   // Focused handle or edge chip + arrows edge-nudges. In % mode: Shift 5%, Ctrl/Cmd 0.2%. In PX mode: 1px / Shift 10px / Ctrl 0.2px (axis-aware). Alt+arrows translates the frame (or edge if hovered/Shift).
@@ -897,7 +958,7 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
         )}
       </div>
       <div className={`rounded-[3px] border px-1 py-px font-mono text-[9px] leading-none tracking-wide ${liveNudge || focusedField ? "border-phosphor bg-phosphor/15 text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.6)]" : "border-phosphor/50 bg-black/50 text-phosphor"}`}>
-        {outW}×{outH}{isSel ? ` · sel` : ""}
+        {outW}×{outH}{isSel ? ` · sel ${selection.length}` : ""}
         {crop ? (
           <span className="ml-1">
             · <span className={focusedField === "x" ? "text-white font-semibold" : ""}>X{absMode ? Math.round(crop.x * previewDoc.artboard.width) : Math.round(crop.x * 1000) / 10}</span>
