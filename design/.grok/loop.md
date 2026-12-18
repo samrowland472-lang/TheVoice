@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Social preset preview badges in export dialog: density-aware phosphor plates with short labels and mini aspect frames for each social format (IG, Story, X, YT, etc.). Selected preset gets stronger dual-glow, scale bump, and brighter fill. Clicking a badge selects it. Auth/DB remain off; localStorage only.
 - Path point multi-select hover length refinements: multi-select handle length badges now use a tighter density curve (smaller/tighter for dense sets), stronger dual-glow and size bump on primary/hot handles, and refined offset so badges clear diamonds without overlapping neighbors. When hovering a selected point, density-aware phosphor length badges appear at the midpoints of incident connectors (chord length), with primary segments getting stronger glow. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk geometry density polish: mixed rotation and radius now show the key (primary/most recent) on the slider, Unify-to-key and Cycle (snap-step for rotation, +4 for radius) buttons, density-aware chip gap/padding, and primary (key) highlight on chips. Description updated. Auth/DB remain off; localStorage only.
 - Export dialog crop-handle density polish: crop handles and frame stroke now scale size, phosphor fill, dual-glow, and dash density with crop area (smaller frames get larger hit targets and tighter, brighter presence). Auth/DB remain off; localStorage only.
@@ -43,10 +44,10 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-18 16:07 UTC** — Path point multi-select hover length refinements (density-aware handle badges + connector midpoint length plates on hover). Auth/DB remain off; localStorage only.
+**2026-12-18 17:05 UTC** — Social preset preview badges in export dialog (density-aware phosphor plates with mini aspect frames). Auth/DB remain off; localStorage only.
 
 
 ## Next recommended
-- Social preset preview badges in export dialog.
 - Export dialog crop-handle multi-select density.
 - Inspector multi-select bulk opacity density polish.
+- Type axis canvas ghost refinements.
