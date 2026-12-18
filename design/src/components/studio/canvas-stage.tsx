@@ -8273,55 +8273,64 @@ function drawSelection(
               ctx.strokeStyle = isPrimary || isHot ? "#7ee0ff" : "#3fc6ff";
               ctx.lineWidth = (isPrimary || isHot ? 1.6 : 1.3) / vp.zoom;
               ctx.stroke();
-              // Multi-select hover length preview: phosphor badge on primary or hot handle (density-aware size)
+              // Multi-select hover length preview: refined density-aware phosphor badge
+              // on primary or hot handle. Denser selections get tighter, smaller plates;
+              // primary and hot get stronger dual-glow and slightly larger presence.
               if (showLengths && (isPrimary || isHot)) {
                 const length = Math.round(Math.hypot(h.x, h.y));
                 const len = Math.hypot(h.x, h.y) || 1;
                 const ux = h.x / len;
                 const uy = h.y / len;
-                const off = 14 / vp.zoom * density;
+                // Tighter offset for dense sets so badges clear diamonds without overlapping neighbors
+                const offScale = isHot ? 1.15 : isPrimary ? 1.05 : 0.9;
+                const off = (12 / vp.zoom) * density * offScale;
                 const lx = hx + ux * off;
                 const ly = hy + uy * off;
                 const label = String(length);
                 ctx.save();
-                ctx.font = `${Math.max(8, (11 / vp.zoom) * density)}px "IBM Plex Mono", ui-monospace, monospace`;
+                // Density curve: finer for dense, fuller for sparse; primary/hot bump
+                const sizeMul = (isHot ? 1.12 : isPrimary ? 1.06 : 0.92) * Math.max(0.7, density);
+                const fontPx = Math.max(7.5, Math.min(12.5, (10.5 / vp.zoom) * sizeMul));
+                ctx.font = `${fontPx}px "IBM Plex Mono", ui-monospace, monospace`;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
-                const pad = 5 / vp.zoom * density;
+                const pad = (4.2 / vp.zoom) * sizeMul;
                 const tw = ctx.measureText(label).width;
                 const bw = tw + pad * 2;
-                const bh = (14 / vp.zoom) * density;
+                const bh = Math.max(12 / vp.zoom, fontPx + pad * 0.8);
                 const bx = lx - bw / 2;
                 const by = ly - bh / 2;
-                // soft outer rings
+                const radius = 2.8 / vp.zoom;
+                // Dual soft outer phosphor rings — stronger on primary/hot, scale with density
+                const glowMul = isHot ? 1.25 : isPrimary ? 1.1 : 0.85;
                 ctx.save();
-                ctx.globalAlpha = 0.28;
-                ctx.strokeStyle = "rgba(63, 198, 255, 0.85)";
-                ctx.lineWidth = 3.2 / vp.zoom * density;
+                ctx.globalAlpha = 0.32 * glowMul;
+                ctx.strokeStyle = "rgba(63, 198, 255, 0.9)";
+                ctx.lineWidth = (2.8 / vp.zoom) * density * glowMul;
                 ctx.beginPath();
                 if (typeof ctx.roundRect === "function") {
-                  ctx.roundRect(bx - 1.6 / vp.zoom, by - 1.6 / vp.zoom, bw + 3.2 / vp.zoom, bh + 3.2 / vp.zoom, 4.2 / vp.zoom);
+                  ctx.roundRect(bx - 1.4 / vp.zoom, by - 1.4 / vp.zoom, bw + 2.8 / vp.zoom, bh + 2.8 / vp.zoom, radius + 1 / vp.zoom);
                 } else {
-                  ctx.rect(bx - 1.6 / vp.zoom, by - 1.6 / vp.zoom, bw + 3.2 / vp.zoom, bh + 3.2 / vp.zoom);
+                  ctx.rect(bx - 1.4 / vp.zoom, by - 1.4 / vp.zoom, bw + 2.8 / vp.zoom, bh + 2.8 / vp.zoom);
                 }
                 ctx.stroke();
-                ctx.globalAlpha = 0.12;
-                ctx.lineWidth = 5.5 / vp.zoom * density;
+                ctx.globalAlpha = 0.14 * glowMul;
+                ctx.lineWidth = (4.8 / vp.zoom) * density * glowMul;
                 ctx.beginPath();
                 if (typeof ctx.roundRect === "function") {
-                  ctx.roundRect(bx - 3.2 / vp.zoom, by - 3.2 / vp.zoom, bw + 6.4 / vp.zoom, bh + 6.4 / vp.zoom, 5.5 / vp.zoom);
+                  ctx.roundRect(bx - 2.8 / vp.zoom, by - 2.8 / vp.zoom, bw + 5.6 / vp.zoom, bh + 5.6 / vp.zoom, radius + 2 / vp.zoom);
                 } else {
-                  ctx.rect(bx - 3.2 / vp.zoom, by - 3.2 / vp.zoom, bw + 6.4 / vp.zoom, bh + 6.4 / vp.zoom);
+                  ctx.rect(bx - 2.8 / vp.zoom, by - 2.8 / vp.zoom, bw + 5.6 / vp.zoom, bh + 5.6 / vp.zoom);
                 }
                 ctx.stroke();
                 ctx.restore();
-                // plate
-                ctx.fillStyle = isHot ? "rgba(6, 23, 15, 0.95)" : "rgba(6, 23, 15, 0.88)";
-                ctx.strokeStyle = isHot ? "#7ee0ff" : "#3fc6ff";
-                ctx.lineWidth = (isHot ? 1.5 : 1) / vp.zoom;
+                // plate — denser fill on hot, primary gets brighter stroke
+                ctx.fillStyle = isHot ? "rgba(6, 23, 15, 0.96)" : isPrimary ? "rgba(6, 23, 15, 0.92)" : "rgba(6, 23, 15, 0.86)";
+                ctx.strokeStyle = isHot || isPrimary ? "#7ee0ff" : "#3fc6ff";
+                ctx.lineWidth = ((isHot ? 1.6 : isPrimary ? 1.35 : 1) / vp.zoom);
                 ctx.beginPath();
                 if (typeof ctx.roundRect === "function") {
-                  ctx.roundRect(bx, by, bw, bh, 3 / vp.zoom);
+                  ctx.roundRect(bx, by, bw, bh, radius);
                 } else {
                   ctx.rect(bx, by, bw, bh);
                 }
@@ -8330,9 +8339,9 @@ function drawSelection(
                 // core + text
                 ctx.fillStyle = "#3fc6ff";
                 ctx.beginPath();
-                ctx.arc(lx, ly, 1.2 / vp.zoom * density, 0, Math.PI * 2);
+                ctx.arc(lx, ly, (1.1 / vp.zoom) * density, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.fillStyle = "#7ee0ff";
+                ctx.fillStyle = isHot || isPrimary ? "#7ee0ff" : "#3fc6ff";
                 ctx.fillText(label, lx, ly);
                 ctx.restore();
               }
@@ -8501,6 +8510,94 @@ function drawSelection(
               ctx.restore();
             }
           }
+
+          // Multi-select hover length refinements: density-aware phosphor badges
+          // on connector midpoints incident to the hovered (hot) selected point.
+          // Primary segments get stronger glow; denser selections stay tighter.
+          if (pathEditHit && pathEditHit.arm === "anchor") {
+            const hotKey = `${pathEditHit.hole ?? ""}:${pathEditHit.index}`;
+            const nSel = pathPointSelection.length;
+            const density = Math.max(0.58, Math.min(1.35, 6.2 / Math.sqrt(nSel)));
+            for (const [key, rawPts] of byRing.entries()) {
+              if (rawPts.length < 2) continue;
+              const seen = new Set<number>();
+              const pts: typeof rawPts = [];
+              for (const gp of rawPts) {
+                if (seen.has(gp.idx)) continue;
+                seen.add(gp.idx);
+                pts.push(gp);
+              }
+              pts.sort((a, b) => a.idx - b.idx);
+              if (pts.length < 2) continue;
+              const hotIdxInPts = pts.findIndex((p) => `${p.hole ?? ""}:${p.idx}` === hotKey);
+              if (hotIdxInPts < 0) continue;
+              const isClosed = key === "outer" ? n.closed : true;
+              const neighbors: number[] = [];
+              if (isClosed || hotIdxInPts > 0) neighbors.push((hotIdxInPts - 1 + pts.length) % pts.length);
+              if (isClosed || hotIdxInPts < pts.length - 1) neighbors.push((hotIdxInPts + 1) % pts.length);
+              for (const ni of neighbors) {
+                const a = pts[hotIdxInPts]!;
+                const b = pts[ni]!;
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const chord = Math.round(Math.hypot(dx, dy));
+                if (chord < 1) continue;
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                // Offset perpendicular to the segment so the badge sits clear of the dash
+                const len = Math.hypot(dx, dy) || 1;
+                const px = -dy / len;
+                const py = dx / len;
+                const off = (9 / vp.zoom) * density;
+                const lx = mx + px * off;
+                const ly = my + py * off;
+                const label = String(chord);
+                const isPrimarySeg = `${a.hole ?? ""}:${a.idx}` === primaryKey || `${b.hole ?? ""}:${b.idx}` === primaryKey;
+                ctx.save();
+                const sizeMul = (isPrimarySeg ? 1.08 : 0.92) * density;
+                const fontPx = Math.max(7, Math.min(11, (9.5 / vp.zoom) * sizeMul));
+                ctx.font = `${fontPx}px "IBM Plex Mono", ui-monospace, monospace`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                const pad = (3.6 / vp.zoom) * sizeMul;
+                const tw = ctx.measureText(label).width;
+                const bw = tw + pad * 2;
+                const bh = fontPx + pad * 0.7;
+                const bx = lx - bw / 2;
+                const by = ly - bh / 2;
+                const radius = 2.4 / vp.zoom;
+                // Dual soft glow, stronger on primary segments
+                const glow = isPrimarySeg ? 1.15 : 0.75;
+                ctx.save();
+                ctx.globalAlpha = 0.26 * glow;
+                ctx.strokeStyle = "rgba(63, 198, 255, 0.88)";
+                ctx.lineWidth = (2.4 / vp.zoom) * density * glow;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === "function") {
+                  ctx.roundRect(bx - 1.2 / vp.zoom, by - 1.2 / vp.zoom, bw + 2.4 / vp.zoom, bh + 2.4 / vp.zoom, radius + 0.8 / vp.zoom);
+                } else {
+                  ctx.rect(bx - 1.2 / vp.zoom, by - 1.2 / vp.zoom, bw + 2.4 / vp.zoom, bh + 2.4 / vp.zoom);
+                }
+                ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = isPrimarySeg ? "rgba(6, 23, 15, 0.94)" : "rgba(6, 23, 15, 0.86)";
+                ctx.strokeStyle = isPrimarySeg ? "#7ee0ff" : "#3fc6ff";
+                ctx.lineWidth = (isPrimarySeg ? 1.3 : 0.9) / vp.zoom;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === "function") {
+                  ctx.roundRect(bx, by, bw, bh, radius);
+                } else {
+                  ctx.rect(bx, by, bw, bh);
+                }
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = isPrimarySeg ? "#7ee0ff" : "#3fc6ff";
+                ctx.fillText(label, lx, ly);
+                ctx.restore();
+              }
+            }
+          }
+
           ctx.restore();
         }
         if (Number.isFinite(minX) && pathPointSelection.length > 1) {
