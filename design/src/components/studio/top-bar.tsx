@@ -621,8 +621,9 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
       ctx.save();
       // Density-aware crop frame: smaller frames get tighter dash and slightly heavier stroke + soft dual glow
       // so the crop window stays legible against dense artboard content in the export preview.
+      // Multi-select further densifies the frame so dense layer sets keep a precise crop window.
       const cropArea = crop.w * crop.h;
-      const frameDensity = Math.max(0.7, Math.min(1.6, 0.62 / Math.sqrt(cropArea + 0.04)));
+      const frameDensity = Math.max(0.7, Math.min(1.6, 0.62 / Math.sqrt(cropArea + 0.04))) * (isSel && selection.length > 1 ? Math.max(0.72, Math.min(1.2, 6 / Math.sqrt(selection.length))) : 1);
       ctx.strokeStyle = "rgba(63,198,255,0.92)";
       ctx.lineWidth = (1.05 * frameDensity) * dpr;
       const dash = Math.max(2.5, 4.2 / frameDensity) * dpr;
@@ -804,9 +805,15 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
 
   // Density-aware crop handles: smaller crop frames (higher detail density) get slightly larger hit targets,
   // brighter phosphor fill, and stronger dual-glow so precision work stays readable in the tight export preview.
-  const cropDensity = crop
+  // When the export preview is a multi-selection, further densify handles with the selection count so dense
+  // layer sets stay legible without the handles swallowing the tight crop window.
+  const cropAreaDensity = crop
     ? Math.max(0.72, Math.min(1.55, 0.58 / Math.sqrt(crop.w * crop.h + 0.035)))
     : 1;
+  const selDensity = isSel && selection.length > 1
+    ? Math.max(0.68, Math.min(1.25, 6.5 / Math.sqrt(selection.length)))
+    : 1;
+  const cropDensity = cropAreaDensity * selDensity;
 
   return (
     <div className="mb-1.5 flex flex-col items-center gap-0.5" data-export-preview>
