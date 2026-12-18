@@ -83,6 +83,88 @@ function matchSource(n: DesignNode, needle: string, caseSensitive = false): "nam
   return null;
 }
 
+function LayerThumb({
+  node,
+  active,
+  isKey,
+  selectionCount,
+}: {
+  node: DesignNode;
+  active: boolean;
+  isKey: boolean;
+  selectionCount: number;
+}) {
+  const density = Math.max(1, selectionCount);
+  // Density-aware: smaller plates when many layers are selected so the row stays legible
+  const size = density > 10 ? 9 : density > 6 ? 11 : density > 3 ? 13 : 15;
+  const fillColor =
+    typeof node.fill === "string"
+      ? node.fill
+      : node.fill && typeof node.fill === "object" && "stops" in node.fill && node.fill.stops?.[0]
+        ? node.fill.stops[0].color
+        : "var(--color-phosphor)";
+  const solid = typeof node.fill === "string";
+  const ringClass =
+    isKey && density > 1
+      ? "ring-2 ring-phosphor shadow-[0_0_5px_1px_var(--color-phosphor)]"
+      : active
+        ? "ring-1 ring-phosphor/55"
+        : "ring-1 ring-ink-faint/25";
+  const style: CSSProperties = {
+    width: size,
+    height: size,
+    background: solid ? fillColor : fillColor,
+  };
+  const cls = cn(
+    "grid shrink-0 place-items-center rounded-[3px] border border-phosphor/35",
+    ringClass,
+  );
+
+  if (node.kind === "group") {
+    return (
+      <span className={cn(cls, "bg-surface-alt")} style={style} title="Group" aria-hidden>
+        <span className="size-[5px] rounded-[1px] border border-phosphor/80" />
+      </span>
+    );
+  }
+  if (node.kind === "text") {
+    return (
+      <span className={cn(cls, "bg-surface")} style={{ ...style, background: "transparent" }} title="Text" aria-hidden>
+        <span className="font-serif text-[7px] font-bold leading-none text-phosphor">T</span>
+      </span>
+    );
+  }
+  if (node.kind === "image") {
+    return (
+      <span className={cn(cls, "bg-surface")} style={style} title="Image" aria-hidden>
+        <span className="size-[6px] rounded-[1px] bg-phosphor/50" />
+      </span>
+    );
+  }
+  if (node.kind === "ellipse") {
+    return <span className={cn(cls, "rounded-full")} style={style} title="Ellipse" aria-hidden />;
+  }
+  if (node.kind === "path" || node.kind === "paint") {
+    return (
+      <span className={cn(cls)} style={style} title={node.kind} aria-hidden>
+        <svg width={Math.max(6, size * 0.65)} height={Math.max(6, size * 0.65)} viewBox="0 0 10 10" className="text-phosphor">
+          <path d="M1.2 8.2 Q5 1.5 8.8 8.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  }
+  if (node.kind === "line" || node.kind === "arrow") {
+    return (
+      <span className={cn(cls, "bg-transparent")} style={style} title={node.kind} aria-hidden>
+        <span className="h-[1.5px] w-2/3 rounded-full bg-current" style={{ background: fillColor }} />
+      </span>
+    );
+  }
+  // rect, polygon, star, etc.
+  return <span className={cls} style={style} title={node.kind} aria-hidden />;
+}
+
+
 export function LayersPanel() {
   const doc = useDesign((s) => s.doc);
   const selection = useDesign((s) => s.selection);
@@ -665,6 +747,7 @@ export function LayersPanel() {
                 >
                   <GripVertical className="size-3" />
                 </span>
+                <LayerThumb node={n} active={active} isKey={isKey} selectionCount={selection.length} />
                 {group ? (
                   <button
                     type="button"
@@ -1191,6 +1274,29 @@ export function LayersPanel() {
         >
           <div className="flex items-center gap-1.5">
             <GripVertical className="size-3 shrink-0" />
+            {dragIds.length === 1 ? (
+              (() => {
+                const nn = doc.nodes.find((n) => n.id === dragIds[0]);
+                return nn ? <LayerThumb node={nn} active isKey selectionCount={1} /> : null;
+              })()
+            ) : (
+              <span className="flex -space-x-1">
+                {dragIds.slice(0, 4).map((id, i) => {
+                  const nn = doc.nodes.find((x) => x.id === id);
+                  if (!nn) return null;
+                  return (
+                    <span key={id} className="relative" style={{ zIndex: 10 - i }}>
+                      <LayerThumb node={nn} active isKey={i === 0} selectionCount={dragIds.length} />
+                    </span>
+                  );
+                })}
+                {dragIds.length > 4 && (
+                  <span className="grid size-3.5 place-items-center rounded-[3px] bg-phosphor/30 font-mono text-[5px] text-phosphor">
+                    +{dragIds.length - 4}
+                  </span>
+                )}
+              </span>
+            )}
             <span className="font-medium">
               {dragIds.length === 1
                 ? (doc.nodes.find((n) => n.id === dragIds[0])?.name || "Layer")
