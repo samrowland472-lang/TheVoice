@@ -4831,11 +4831,22 @@ function drawAxisScrubChips(
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
+    // Density-aware plate glow and glyph weight: finer steps get tighter, more precise phosphor rings;
+    // coarser steps get a bolder presence so the key reading stays clear.
+    const densityStep = scrubTag === "opsz" ? Math.max(0.5, typeOpszStep || 1)
+      : scrubTag === "wdth" ? Math.max(0.5, typeWdthStep || 1)
+      : scrubTag === "slnt" ? Math.max(0.05, typeSlntStep || 0.1)
+      : scrubTag === "ital" ? Math.max(0.01, typeItalStep || 0.01)
+      : scrubTag === "SOFT" ? Math.max(0.5, typeSoftStep || 1)
+      : scrubTag === "WONK" ? Math.max(0.01, typeWonkStep || 0.01)
+      : Math.max(0.5, typeGradStep || 1);
+    const densityFactor = Math.max(0.55, Math.min(1.65, 1.1 / Math.sqrt(densityStep + 0.15)));
+
     ctx.save();
-    // Dual-glow rings (tighter)
+    // Dual-glow rings (tighter, density-scaled)
     ctx.strokeStyle = "#3fc6ff";
-    ctx.globalAlpha = 0.5;
-    ctx.lineWidth = 3.2 / zoom;
+    ctx.globalAlpha = 0.42 * densityFactor;
+    ctx.lineWidth = (3.2 * densityFactor) / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
       ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
@@ -4843,8 +4854,8 @@ function drawAxisScrubChips(
       ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
     }
     ctx.stroke();
-    ctx.globalAlpha = 0.18;
-    ctx.lineWidth = 5.5 / zoom;
+    ctx.globalAlpha = 0.15 * densityFactor;
+    ctx.lineWidth = (5.5 * densityFactor) / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
       ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);
@@ -4869,11 +4880,11 @@ function drawAxisScrubChips(
     ctx.lineWidth = 1.2 / zoom;
     ctx.stroke();
 
-    // Compact axis glyph
+    // Compact axis glyph (line weight scales with density for precision)
     const gx = px + 4 / zoom;
     const gy = py + plateH / 2;
     ctx.strokeStyle = "#3fc6ff";
-    ctx.lineWidth = 1.4 / zoom;
+    ctx.lineWidth = (1.4 * Math.max(0.75, Math.min(1.35, densityFactor))) / zoom;
     ctx.beginPath();
     if (scrubTag === "opsz") {
       // small optical A-like
