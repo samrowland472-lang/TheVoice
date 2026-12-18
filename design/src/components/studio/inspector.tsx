@@ -104,6 +104,9 @@ export function Inspector() {
   const primaryBlend = primaryNode?.blend ?? "source-over";
   const densityFactor = Math.max(0.45, 1 - Math.min(8, Math.max(0, selectedNodes.length - 2)) * 0.07);
   const densityGap = densityFactor < 0.7 ? "gap-0" : densityFactor < 0.85 ? "gap-0.5" : "gap-1";
+  const chipPad = densityFactor < 0.65 ? "px-0.5" : "px-1";
+  const chipText = densityFactor < 0.6 ? "text-[6px]" : "text-[7px]";
+  const chipH = densityFactor < 0.6 ? "h-4" : "h-5";
 
   function setOpacity(v: number, commit = false) {
     updateNodes(multi ? ids : [node.id], { opacity: v }, commit);
@@ -524,7 +527,7 @@ export function Inspector() {
             <>
               <Section title="Shared">
                 <div className="grid grid-cols-2 gap-1">
-                  <Field label={mixedOpacity ? "Opacity · mixed" : `Opacity ${Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}%`}>
+                  <Field label={mixedOpacity ? `Opacity · mixed · key ${Math.round((primaryOpacity ?? 1) * 100)}%` : `Opacity ${Math.round((selectedNodes[0]?.opacity ?? 1) * 100)}%`}>
                     <div className="flex items-center gap-0.5">
                       <input
                         type="range"
@@ -558,7 +561,12 @@ export function Inspector() {
                         <>
                           <button
                             type="button"
-                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            className={cn(
+                              "flex items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt font-mono text-phosphor hover:bg-phosphor/10 shrink-0",
+                              chipH,
+                              chipPad,
+                              chipText,
+                            )}
                             title={`Unify opacity to key (${Math.round((primaryOpacity ?? 1) * 100)}%)`}
                             aria-label="Unify opacity to key"
                             onClick={() => setOpacity(primaryOpacity ?? 1, true)}
@@ -567,7 +575,12 @@ export function Inspector() {
                           </button>
                           <button
                             type="button"
-                            className="flex h-5 items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor hover:bg-phosphor/10 shrink-0"
+                            className={cn(
+                              "flex items-center gap-0.5 rounded border border-phosphor/40 bg-surface-alt font-mono text-phosphor hover:bg-phosphor/10 shrink-0",
+                              chipH,
+                              chipPad,
+                              chipText,
+                            )}
                             title="Cycle opacity by step from key"
                             aria-label="Cycle opacity"
                             onClick={() => {
@@ -585,19 +598,25 @@ export function Inspector() {
                       <div className={cn("mt-0.5 flex flex-wrap", densityGap)}>
                         {selectedNodes.map((n) => {
                           const pct = Math.round(n.opacity * 100);
+                          const isKey = n.id === primaryId;
                           return (
                             <button
                               key={`op-${n.id}`}
                               type="button"
                               className={cn(
-                                "flex h-5 items-center rounded-full border border-phosphor/40 bg-surface-alt px-1 font-mono text-[7px] text-phosphor max-w-[90px] truncate",
-                                n.id === primaryId && "border-phosphor bg-phosphor/15 font-semibold",
+                                "flex items-center rounded-full border bg-surface-alt font-mono text-phosphor max-w-[90px] truncate",
+                                chipH,
+                                chipPad,
+                                chipText,
+                                isKey
+                                  ? "border-phosphor bg-phosphor/20 font-semibold shadow-[0_0_8px_var(--phosphor)]"
+                                  : "border-phosphor/40",
                               )}
                               title={`Unify opacity with ${n.name || n.kind}: ${pct}%`}
                               aria-label={`Unify opacity with ${n.name || n.kind}: ${pct}%`}
                               onClick={() => setOpacity(n.opacity, true)}
                             >
-                              {pct}%
+                              {isKey ? `★ ${pct}%` : `${pct}%`}
                             </button>
                           );
                         })}

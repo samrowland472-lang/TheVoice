@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Inspector multi-select bulk opacity density polish: mixed-opacity chips, Unify/Cycle buttons, and label now densify with selection count (tighter padding/text/height, primary key gets phosphor glow + ★ marker). Key value shown in the field label. Auth/DB remain off; localStorage only.
 - Export dialog crop-handle multi-select density: when the export preview is a multi-selection, crop handles and the crop frame further densify (tighter size/glow/dash, larger hit targets on small crops) using a selection-count factor on top of the existing crop-area density, so dense layer sets keep precise, readable crop chrome. Auth/DB remain off; localStorage only.
 - Social preset preview badges in export dialog: density-aware phosphor plates with short labels and mini aspect frames for each social format (IG, Story, X, YT, etc.). Selected preset gets stronger dual-glow, scale bump, and brighter fill. Clicking a badge selects it. Auth/DB remain off; localStorage only.
 - Path point multi-select hover length refinements: multi-select handle length badges now use a tighter density curve (smaller/tighter for dense sets), stronger dual-glow and size bump on primary/hot handles, and refined offset so badges clear diamonds without overlapping neighbors. When hovering a selected point, density-aware phosphor length badges appear at the midpoints of incident connectors (chord length), with primary segments getting stronger glow. Auth/DB remain off; localStorage only.
@@ -45,10 +46,9 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-18 18:05 UTC** — Export dialog crop-handle multi-select density (selection-count factor on crop-area density for handles and frame). Auth/DB remain off; localStorage only.
+**2026-12-18 19:04 UTC** — Inspector multi-select bulk opacity density polish (density-aware chips/buttons/label with key glow). Auth/DB remain off; localStorage only.
 
 
 ## Next recommended
-- Inspector multi-select bulk opacity density polish.
 - Type axis canvas ghost refinements.
 - Layers panel thumbnail density / multi-select ghost improvements.
