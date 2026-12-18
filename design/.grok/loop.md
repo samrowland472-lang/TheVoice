@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Export dialog crop-handle density polish: crop handles and frame stroke now scale size, phosphor fill, dual-glow, and dash density with crop area (smaller frames get larger hit targets and tighter, brighter presence). Auth/DB remain off; localStorage only.
 - Type axis canvas ghost refinements: axis live-preview plates now scale dual phosphor glow intensity, ring weight, and glyph line thickness with step density (finer steps = tighter, more precise rings; coarser steps = bolder presence). Auth/DB remain off; localStorage only.
 - Layers panel thumbnail density / multi-select ghost improvements: density-aware phosphor thumbnails (kind + fill plates, smaller for denser selections, primary glow) appear on every layer row. Multi-select drag ghost now stacks mini thumbs of the dragged set (density-scaled, primary emphasized). Auth/DB remain off; localStorage only.
 - Export preview multi-select index badges: density-aware phosphor plates with 1-based indices appear next to every selected layer in the export canvas preview (offset up-right of each node). Primary (most recent) gets a stronger plate, brighter stroke, and soft outer glow. Badges scale with selection density and stay zoom-invariant in the preview fit. Selection readout now shows the count. Auth/DB remain off; localStorage only.
@@ -40,10 +41,10 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-18 12:10 UTC** — Type axis canvas ghost density polish (plate glow + glyph weight). Auth/DB remain off; localStorage only.
+**2026-12-18 13:08 UTC** — Export dialog crop-handle density polish (size + glow + dash). Auth/DB remain off; localStorage only.
 
 
 ## Next recommended
-- Export dialog crop-handle density polish or social preset preview badges.
 - Inspector multi-select bulk geometry density polish.
 - Path point multi-select hover length refinements.
+- Social preset preview badges in export dialog.

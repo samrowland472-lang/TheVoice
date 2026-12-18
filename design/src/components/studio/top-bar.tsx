@@ -574,13 +574,26 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     }
     if (crop) {
       ctx.save();
-      ctx.strokeStyle = "rgba(63,198,255,0.9)";
-      ctx.lineWidth = 1 * dpr;
-      ctx.setLineDash([4 * dpr, 3 * dpr]);
+      // Density-aware crop frame: smaller frames get tighter dash and slightly heavier stroke + soft dual glow
+      // so the crop window stays legible against dense artboard content in the export preview.
+      const cropArea = crop.w * crop.h;
+      const frameDensity = Math.max(0.7, Math.min(1.6, 0.62 / Math.sqrt(cropArea + 0.04)));
+      ctx.strokeStyle = "rgba(63,198,255,0.92)";
+      ctx.lineWidth = (1.05 * frameDensity) * dpr;
+      const dash = Math.max(2.5, 4.2 / frameDensity) * dpr;
+      const gap = Math.max(1.8, 3.1 / frameDensity) * dpr;
+      ctx.setLineDash([dash, gap]);
       const cx = crop.x * canvas.width;
       const cy = crop.y * canvas.height;
       const cw = crop.w * canvas.width;
       const ch = crop.h * canvas.height;
+      // soft outer glow
+      ctx.save();
+      ctx.globalAlpha = 0.28 * frameDensity;
+      ctx.lineWidth = (2.8 * frameDensity) * dpr;
+      ctx.strokeStyle = "rgba(63,198,255,0.75)";
+      ctx.strokeRect(cx, cy, cw, ch);
+      ctx.restore();
       ctx.strokeRect(cx, cy, cw, ch);
       // Always-on denser %·px phosphor chips for all four crop edges.
       // Active (focused numeric field or currently dragged handle) edges get brighter stroke + stronger dual-glow plates.
@@ -744,6 +757,12 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
     { px: 0, py: 0.5, k: "w", cursor: "ew-resize" },
   ] as const;
 
+  // Density-aware crop handles: smaller crop frames (higher detail density) get slightly larger hit targets,
+  // brighter phosphor fill, and stronger dual-glow so precision work stays readable in the tight export preview.
+  const cropDensity = crop
+    ? Math.max(0.72, Math.min(1.55, 0.58 / Math.sqrt(crop.w * crop.h + 0.035)))
+    : 1;
+
   return (
     <div className="mb-1.5 flex flex-col items-center gap-0.5" data-export-preview>
       <div
@@ -846,14 +865,31 @@ function ExportPreview({ doc, scale, selection, crop, setCrop }: { doc: DesignDo
           const cx = crop ? crop.x + px * crop.w : px;
           const cy = crop ? crop.y + py * crop.h : py;
           const isCorner = k.length === 2;
+          const baseSize = (isCorner ? 10 : 6) * cropDensity;
+          const active = hoverHandle === k || focusedHandle === k;
+          const size = active ? baseSize * 1.28 : baseSize;
+          const glowA = active ? 0.95 : isCorner ? 0.72 : 0.48;
+          const glowSpread = (active ? 11 : isCorner ? 7 : 4.5) * cropDensity;
+          const fillA = active ? 1 : isCorner ? 0.55 * cropDensity : 0.32 * cropDensity;
           return (
             <div
               key={k}
               tabIndex={0}
               role="button"
               aria-label={`Crop ${k} handle`}
-              className={`absolute -ml-1 -mt-1 rounded-full border border-phosphor outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${isCorner ? "size-2.5 bg-phosphor/50 shadow-[0_0_6px_rgba(63,198,255,0.7)]" : "size-1.5 bg-phosphor/30"} ${hoverHandle === k || focusedHandle === k ? "scale-125 bg-phosphor shadow-[0_0_10px_rgba(63,198,255,0.9)]" : ""} ${focusedHandle === k ? "ring-2 ring-phosphor" : ""}`}
-              style={{ left: `${cx * 100}%`, top: `${cy * 100}%`, cursor }}
+              className={`absolute rounded-full border border-phosphor outline-none focus-visible:ring-2 focus-visible:ring-phosphor focus-visible:ring-offset-1 focus-visible:ring-offset-black ${focusedHandle === k ? "ring-2 ring-phosphor" : ""}`}
+              style={{
+                left: `${cx * 100}%`,
+                top: `${cy * 100}%`,
+                width: size,
+                height: size,
+                marginLeft: -size / 2,
+                marginTop: -size / 2,
+                background: `rgba(63,198,255,${fillA})`,
+                boxShadow: `0 0 ${glowSpread}px rgba(63,198,255,${glowA}), 0 0 ${glowSpread * 0.45}px rgba(63,198,255,${glowA * 0.55})`,
+                cursor,
+                transition: "width 120ms ease, height 120ms ease, box-shadow 120ms ease, background 120ms ease",
+              }}
               onFocus={() => setFocusedHandle(k)}
               onBlur={() => setFocusedHandle(null)}
               onPointerEnter={() => setHoverHandle(k)}
