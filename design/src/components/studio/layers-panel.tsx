@@ -83,6 +83,17 @@ function matchSource(n: DesignNode, needle: string, caseSensitive = false): "nam
   return null;
 }
 
+
+type KindFilter = "all" | "text" | "shape" | "path" | "group" | "image" | "paint";
+
+function matchesKind(n: DesignNode, filter: KindFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "shape") {
+    return n.kind === "rect" || n.kind === "ellipse" || n.kind === "line" || n.kind === "polygon" || n.kind === "star" || n.kind === "arrow";
+  }
+  return n.kind === filter;
+}
+
 function LayerThumb({
   node,
   active,
@@ -210,6 +221,7 @@ export function LayersPanel() {
   const [query, setQuery] = useState("");
   const [matchIndex, setMatchIndex] = useState(0);
   const [caseSensitive, setCaseSensitive] = useState(false);
+  const [kindFilter, setKindFilter] = useState<KindFilter>("all");
 
   // Cmd/Ctrl+F focuses the layer filter. Arrow keys / Enter jump among matches.
   useEffect(() => {
@@ -249,13 +261,12 @@ export function LayersPanel() {
       const raw = query.trim();
       const filteringNow = raw.length > 0;
       const full = flattenLayers(liveDoc.nodes, true);
-      const matched = filteringNow
-        ? full.filter(
-            ({ node }) =>
-              nodeMatchesQuery(node, raw, caseSensitive) ||
-              descendantsOf(liveDoc.nodes, node.id).some((d) => nodeMatchesQuery(d, raw, caseSensitive)),
-          )
-        : full;
+      const matched = full.filter(({ node }) => {
+        if (!matchesKind(node, kindFilter) && !(kindFilter !== "all" && descendantsOf(liveDoc.nodes, node.id).some((d) => matchesKind(d, kindFilter)))) return false;
+        if (!filteringNow) return true;
+        return nodeMatchesQuery(node, raw, caseSensitive) ||
+          descendantsOf(liveDoc.nodes, node.id).some((d) => nodeMatchesQuery(d, raw, caseSensitive));
+      });
       const byId = new Map<string, DesignNode>(liveDoc.nodes.map((n) => [n.id, n]));
       const underCollapsed = (node: DesignNode) => {
         let pid = node.parentId;
@@ -307,20 +318,20 @@ export function LayersPanel() {
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [query, caseSensitive]);
+  }, [query, caseSensitive, kindFilter]);
 
   if (!doc) return null;
   const rawNeedle = query.trim();
   const needle = caseSensitive ? rawNeedle : rawNeedle.toLowerCase();
   const filtering = needle.length > 0;
   const fullTree = flattenLayers(doc.nodes, true);
-  const layers = filtering
-    ? fullTree.filter(
-        ({ node }) =>
-          nodeMatchesQuery(node, rawNeedle, caseSensitive) ||
-          descendantsOf(doc.nodes, node.id).some((d) => nodeMatchesQuery(d, rawNeedle, caseSensitive)),
-      )
-    : fullTree;
+  const layers = fullTree.filter(({ node }) => {
+    const kindHit = matchesKind(node, kindFilter) || (kindFilter !== "all" && descendantsOf(doc.nodes, node.id).some((d) => matchesKind(d, kindFilter)));
+    if (!kindHit) return false;
+    if (!filtering) return true;
+    return nodeMatchesQuery(node, rawNeedle, caseSensitive) ||
+      descendantsOf(doc.nodes, node.id).some((d) => nodeMatchesQuery(d, rawNeedle, caseSensitive));
+  });
   const nodeById = new Map<string, DesignNode>(doc.nodes.map((n) => [n.id, n]));
   const isUnderCollapsed = (node: DesignNode) => {
     let pid = node.parentId;
@@ -507,6 +518,40 @@ export function LayersPanel() {
             </button>
           )}
         </label>
+        <div className="mt-1 flex flex-wrap gap-0.5" role="group" aria-label="Layer kind filter">
+          {(
+            [
+              ["all", "All"],
+              ["text", "Text"],
+              ["shape", "Shape"],
+              ["path", "Path"],
+              ["group", "Group"],
+              ["image", "Image"],
+              ["paint", "Paint"],
+            ] as const
+          ).map(([id, label]) => {
+            const active = kindFilter === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`h-5 rounded-[6px] border px-1.5 font-mono text-[7px] tracking-[0.12em] uppercase ${
+                  active
+                    ? "border-phosphor bg-phosphor/15 text-phosphor-ink"
+                    : "border-border text-ink-dim hover:border-phosphor hover:text-ink"
+                }`}
+                aria-pressed={active}
+                onClick={() => {
+                  setKindFilter(id);
+                  matchIndexRef.current = 0;
+                  setMatchIndex(0);
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
         <div className="mt-1 flex gap-0.5">
           <button
             type="button"
