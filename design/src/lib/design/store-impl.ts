@@ -87,7 +87,8 @@ export const useDesign = create<any>((set: any, get: any) => ({
   grid: true,
   snap: true,
   nudgeHold: 0,
-  rulers: true,
+  rulers: typeof localStorage !== "undefined" ? localStorage.getItem("voice-design-rulers") !== "0" : true,
+  rulerUnit: (typeof localStorage !== "undefined" ? (localStorage.getItem("voice-design-ruler-unit") as "px" | "mm" | "in") : null) || "px",
   safeArea: typeof localStorage !== "undefined" ? readSafeAreaPref() : false,
   brand: loadBrand(),
   brush: { id: "ink", size: 16, opacity: 1, hardness: 0.95, spacing: 0.12, scatter: 0, color: "#0a0d0c", symmetry: "none" },
@@ -1098,6 +1099,27 @@ export const useDesign = create<any>((set: any, get: any) => ({
     writeSafeAreaPref(next);
     set({ safeArea: next });
     setStudioStatus(next ? "Safe area on" : "Safe area off");
+  },
+  toggleRulers: () => {
+    const next = !get().rulers;
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-rulers", next ? "1" : "0");
+    set({ rulers: next });
+    setStudioStatus(next ? "Rulers on" : "Rulers off");
+  },
+  cycleRulerUnit: () => {
+    const units: Array<"px" | "mm" | "in"> = ["px", "mm", "in"];
+    const cur = get().rulerUnit || "px";
+    const idx = units.indexOf(cur);
+    const next = units[(idx + 1) % units.length];
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-ruler-unit", next);
+    set({ rulerUnit: next });
+    setStudioStatus(`Ruler unit ${next}`);
+  },
+  setRulerUnit: (unit: "px" | "mm" | "in") => {
+    if (unit !== "px" && unit !== "mm" && unit !== "in") return;
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-ruler-unit", unit);
+    set({ rulerUnit: unit });
+    setStudioStatus(`Ruler unit ${unit}`);
   },
   toggleAspectLocked: () => {
     const next = !get().aspectLocked;

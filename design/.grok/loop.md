@@ -10,15 +10,16 @@
 - Layer kind filter chips under the search bar (All / Text / Shape / Path / Group / Image / Paint). Combines with text query and case-sensitive toggle. Matching parents stay visible when a descendant hits. Phosphor active state. No auth/DB.
 - Layer status filters: Locked / Hidden / Opacity <100% chips under kind filters. Independent toggles that AND with kind and text search. Parents stay if a descendant matches. Clear button when any active. Phosphor styling. No auth/DB.
 - Export presets polish: full group chips (All / Social / Print / Music / Brand / Custom), density-aware badges with aspect mini-rects for every preset, dual Export PNG + Apply board actions, localStorage persistence of last preset and group. Phosphor-on-ground. No auth/DB.
+- Ruler improvements: live cursor position readout (phosphor markers + labels on both rulers), unit switcher (px / mm / in) cycled by clicking the corner badge, unit-aware tick spacing and labels, toggleRulers now persists and reports status. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-19 22:04 — Export presets polish. Open Export, filter by group, pick a badge or select, Export PNG at that size or Apply board to magic-resize the artboard.
+- 2026-12-19 23:15 — Ruler improvements. Hover the artboard for live position marks on the rulers. Click the corner unit badge to cycle px / mm / in. Toggle rulers still works and persists.
 
 ## Backlog
-- Ruler improvements
 - Group isolation mode depth
 - Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
+- Ruler origin drag / custom origin
 
 ## Next recommended
-Ruler improvements, or group isolation mode depth.
+Group isolation mode depth, or undo stack visualizer.
