@@ -31,6 +31,12 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
           aria-label="type copy"
         />
         <CopyMeter text={node.text} />
+        <div className="mt-1 flex gap-0.5">
+          <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { const next = node.text.toUpperCase(); updateNodes([node.id], { text: next } as Partial<DesignNode>, true); setStudioStatus("Text → UPPER"); }} title="Uppercase">Aa</button>
+          <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { const next = node.text.toLowerCase(); updateNodes([node.id], { text: next } as Partial<DesignNode>, true); setStudioStatus("Text → lower"); }} title="Lowercase">aa</button>
+          <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { const next = node.text.replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()); updateNodes([node.id], { text: next } as Partial<DesignNode>, true); setStudioStatus("Text → Title"); }} title="Title Case">Aa Aa</button>
+          <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { const next = node.text.charAt(0).toUpperCase() + node.text.slice(1).toLowerCase(); updateNodes([node.id], { text: next } as Partial<DesignNode>, true); setStudioStatus("Text → Sentence"); }} title="Sentence case">Aa.</button>
+        </div>
       </Field>
       {hideType ? null : (
       <>
