@@ -4768,12 +4768,17 @@ function drawAxisScrubChips(
   };
   const targets = nodes.filter((n): n is TextNode => isText(n) && selection.includes(n.id) && n.visible && Boolean(faceAxis(n.fontFamily, scrubTag)));
   if (!targets.length) return;
+  const selCount = targets.length;
+  const selDensity = Math.max(1, selCount);
+  const selFactor = Math.max(0.68, Math.min(1.18, 1.35 / Math.sqrt(selDensity)));
+  const primaryId = selection[selection.length - 1];
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.translate(vp.x, vp.y);
   ctx.scale(vp.zoom, vp.zoom);
   const zoom = vp.zoom;
   for (const n of targets) {
+    const isPrimary = n.id === primaryId;
     const axis = faceAxis(n.fontFamily, scrubTag)!;
     const raw = nodeAxisValue(n, scrubTag);
     const clamped = scrubTag === "opsz"
@@ -4803,12 +4808,12 @@ function drawAxisScrubChips(
     const y = n.y - pad;
     const w = n.w + pad * 2;
     const h = n.h + pad * 2;
-    // Transient phosphor edge
+    // Transient phosphor edge (denser for multi-select, primary boosted)
     ctx.strokeStyle = "rgba(63, 198, 255, 0.35)";
-    ctx.lineWidth = 6 / zoom;
+    ctx.lineWidth = (6 / zoom) * selFactor * (isPrimary ? 1.15 : 1);
     ctx.strokeRect(x, y, w, h);
     ctx.strokeStyle = "rgba(63, 198, 255, 0.85)";
-    ctx.lineWidth = 1.5 / zoom;
+    ctx.lineWidth = (1.5 / zoom) * selFactor * (isPrimary ? 1.2 : 1);
     ctx.strokeRect(x, y, w, h);
     // Live value chip near top-right
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
@@ -4823,11 +4828,12 @@ function drawAxisScrubChips(
     // Denser on-canvas axis live preview plate near bottom-right:
     // compact glyph + numeric readout.
     const plateLabel = String(display);
-    ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
+    const baseFont = Math.max(7.5, 9 / zoom) * selFactor * (isPrimary ? 1.05 : 1);
+    ctx.font = `${baseFont}px "IBM Plex Mono", ui-monospace, monospace`;
     const ptw = ctx.measureText(plateLabel).width;
-    const glyphW = 9 / zoom;
-    const plateW = ptw + glyphW + 14 / zoom;
-    const plateH = 14 / zoom;
+    const glyphW = (9 / zoom) * selFactor;
+    const plateW = (ptw + glyphW + 14 / zoom) * selFactor;
+    const plateH = (14 / zoom) * selFactor;
     const px = n.x + n.w + 4 / zoom;
     const py = n.y + n.h - plateH / 2;
 
@@ -4840,13 +4846,14 @@ function drawAxisScrubChips(
       : scrubTag === "SOFT" ? Math.max(0.5, typeSoftStep || 1)
       : scrubTag === "WONK" ? Math.max(0.01, typeWonkStep || 0.01)
       : Math.max(0.5, typeGradStep || 1);
-    const densityFactor = Math.max(0.55, Math.min(1.65, 1.1 / Math.sqrt(densityStep + 0.15)));
+    const densityFactor = Math.max(0.55, Math.min(1.65, 1.1 / Math.sqrt(densityStep + 0.15))) * selFactor;
+    const primaryBoost = isPrimary ? 1.22 : 1;
 
     ctx.save();
-    // Dual-glow rings (tighter, density-scaled)
+    // Dual-glow rings (tighter, density-scaled, denser for multi-select)
     ctx.strokeStyle = "#3fc6ff";
-    ctx.globalAlpha = 0.42 * densityFactor;
-    ctx.lineWidth = (3.2 * densityFactor) / zoom;
+    ctx.globalAlpha = 0.42 * densityFactor * primaryBoost;
+    ctx.lineWidth = (3.2 * densityFactor * primaryBoost) / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
       ctx.roundRect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom, 3 / zoom);
@@ -4854,8 +4861,8 @@ function drawAxisScrubChips(
       ctx.rect(px - 2 / zoom, py - 2 / zoom, plateW + 4 / zoom, plateH + 4 / zoom);
     }
     ctx.stroke();
-    ctx.globalAlpha = 0.15 * densityFactor;
-    ctx.lineWidth = (5.5 * densityFactor) / zoom;
+    ctx.globalAlpha = 0.15 * densityFactor * primaryBoost;
+    ctx.lineWidth = (5.5 * densityFactor * primaryBoost) / zoom;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") {
       ctx.roundRect(px - 3.5 / zoom, py - 3.5 / zoom, plateW + 7 / zoom, plateH + 7 / zoom, 4 / zoom);

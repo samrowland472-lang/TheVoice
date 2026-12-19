@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Axis canvas ghost multi-select density polish: when scrubbing type axes across multiple selected text layers, the live-preview plates, dual-glow rings, edge strokes, and glyphs densify with selection count (tighter size/glow for dense sets) while the primary (most recent) selection receives a glow and scale boost. Auth/DB remain off; localStorage only.
 - Inspector multi-select bulk opacity density polish: mixed-opacity chips, Unify/Cycle buttons, and label now densify with selection count (tighter padding/text/height, primary key gets phosphor glow + ★ marker). Key value shown in the field label. Auth/DB remain off; localStorage only.
 - Export dialog crop-handle multi-select density: when the export preview is a multi-selection, crop handles and the crop frame further densify (tighter size/glow/dash, larger hit targets on small crops) using a selection-count factor on top of the existing crop-area density, so dense layer sets keep precise, readable crop chrome. Auth/DB remain off; localStorage only.
 - Social preset preview badges in export dialog: density-aware phosphor plates with short labels and mini aspect frames for each social format (IG, Story, X, YT, etc.). Selected preset gets stronger dual-glow, scale bump, and brighter fill. Clicking a badge selects it. Auth/DB remain off; localStorage only.
@@ -46,9 +47,9 @@
 - Safe-area overlay density polish: zoom-adaptive dash length plus density-aware intermediate edge ticks (target ~58 screen px spacing) on all four sides of the title-safe rect.
 
 ## Iteration
-**2026-12-18 19:04 UTC** — Inspector multi-select bulk opacity density polish (density-aware chips/buttons/label with key glow). Auth/DB remain off; localStorage only.
+**2026-12-19 00:06 UTC** — Axis canvas ghost multi-select density polish (plates/glow/edges densify with selection count; primary boosted). Auth/DB remain off; localStorage only.
 
 
 ## Next recommended
-- Type axis canvas ghost refinements.
 - Layers panel thumbnail density / multi-select ghost improvements.
+- Path point multi-select density polish for connectors/handles.
