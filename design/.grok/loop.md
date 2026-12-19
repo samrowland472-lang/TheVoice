@@ -8,9 +8,10 @@
 - Text-on-path polish: added perpendicular Side offset control in type inspector. Characters shift normal to the path. Detach clears it. Phosphor styling. No auth/DB.
 - Wired brush/eraser tools to the paint engine. Drag on the artboard paints (or erases) with live dabs. Velocity-based pressure simulation for mouse: faster strokes land lighter and smaller. Stylus pressure and tilt still respected. Phosphor-on-ground. No auth/DB.
 - Layer kind filter chips under the search bar (All / Text / Shape / Path / Group / Image / Paint). Combines with text query and case-sensitive toggle. Matching parents stay visible when a descendant hits. Phosphor active state. No auth/DB.
+- Layer status filters: Locked / Hidden / Opacity <100% chips under kind filters. Independent toggles that AND with kind and text search. Parents stay if a descendant matches. Clear button when any active. Phosphor styling. No auth/DB.
 
 ## Iteration
-- 2026-12-19 19:52 — Layer kind filters. Open Layers, click Text / Shape / Path / Group / Image / Paint chips to narrow the list. Search still works on top. Aa toggles case.
+- 2026-12-19 21:05 — Layer status filters. Open Layers, toggle Locked, Hidden, or Opacity <100% to narrow further. Works with kind chips and search. Clear resets them.
 
 ## Backlog
 - Export presets polish
@@ -18,7 +19,6 @@
 - Group isolation mode depth
 - Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
-- Layer search: locked / hidden / opacity filters
 
 ## Next recommended
-Export presets polish, or locked/hidden layer filters.
+Export presets polish, or ruler improvements.

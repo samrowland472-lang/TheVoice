@@ -94,6 +94,13 @@ function matchesKind(n: DesignNode, filter: KindFilter): boolean {
   return n.kind === filter;
 }
 
+function matchesStatus(n: DesignNode, locked: boolean, hidden: boolean, translucent: boolean): boolean {
+  if (locked && !n.locked) return false;
+  if (hidden && n.visible) return false;
+  if (translucent && (n.opacity ?? 1) >= 0.999) return false;
+  return true;
+}
+
 function LayerThumb({
   node,
   active,
@@ -222,6 +229,9 @@ export function LayersPanel() {
   const [matchIndex, setMatchIndex] = useState(0);
   const [caseSensitive, setCaseSensitive] = useState(false);
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
+  const [lockedFilter, setLockedFilter] = useState(false);
+  const [hiddenFilter, setHiddenFilter] = useState(false);
+  const [opacityFilter, setOpacityFilter] = useState(false);
 
   // Cmd/Ctrl+F focuses the layer filter. Arrow keys / Enter jump among matches.
   useEffect(() => {
@@ -262,7 +272,11 @@ export function LayersPanel() {
       const filteringNow = raw.length > 0;
       const full = flattenLayers(liveDoc.nodes, true);
       const matched = full.filter(({ node }) => {
-        if (!matchesKind(node, kindFilter) && !(kindFilter !== "all" && descendantsOf(liveDoc.nodes, node.id).some((d) => matchesKind(d, kindFilter)))) return false;
+        const kindHit = matchesKind(node, kindFilter) || (kindFilter !== "all" && descendantsOf(liveDoc.nodes, node.id).some((d) => matchesKind(d, kindFilter)));
+        if (!kindHit) return false;
+        const statusHit = matchesStatus(node, lockedFilter, hiddenFilter, opacityFilter) ||
+          descendantsOf(liveDoc.nodes, node.id).some((d) => matchesStatus(d, lockedFilter, hiddenFilter, opacityFilter));
+        if (!statusHit) return false;
         if (!filteringNow) return true;
         return nodeMatchesQuery(node, raw, caseSensitive) ||
           descendantsOf(liveDoc.nodes, node.id).some((d) => nodeMatchesQuery(d, raw, caseSensitive));
@@ -318,7 +332,7 @@ export function LayersPanel() {
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [query, caseSensitive, kindFilter]);
+  }, [query, caseSensitive, kindFilter, lockedFilter, hiddenFilter, opacityFilter]);
 
   if (!doc) return null;
   const rawNeedle = query.trim();
@@ -328,6 +342,9 @@ export function LayersPanel() {
   const layers = fullTree.filter(({ node }) => {
     const kindHit = matchesKind(node, kindFilter) || (kindFilter !== "all" && descendantsOf(doc.nodes, node.id).some((d) => matchesKind(d, kindFilter)));
     if (!kindHit) return false;
+    const statusHit = matchesStatus(node, lockedFilter, hiddenFilter, opacityFilter) ||
+      descendantsOf(doc.nodes, node.id).some((d) => matchesStatus(d, lockedFilter, hiddenFilter, opacityFilter));
+    if (!statusHit) return false;
     if (!filtering) return true;
     return nodeMatchesQuery(node, rawNeedle, caseSensitive) ||
       descendantsOf(doc.nodes, node.id).some((d) => nodeMatchesQuery(d, rawNeedle, caseSensitive));
@@ -551,6 +568,49 @@ export function LayersPanel() {
               </button>
             );
           })}
+        </div>
+        <div className="mt-1 flex flex-wrap gap-0.5" role="group" aria-label="Layer status filter">
+          {(
+            [
+              ["locked", "Locked", lockedFilter, setLockedFilter, "Show locked layers"],
+              ["hidden", "Hidden", hiddenFilter, setHiddenFilter, "Show hidden layers"],
+              ["opacity", "Opacity <100%", opacityFilter, setOpacityFilter, "Show layers below full opacity"],
+            ] as const
+          ).map(([id, label, active, setter, title]) => (
+            <button
+              key={id}
+              type="button"
+              className={`h-5 rounded-[6px] border px-1.5 font-mono text-[7px] tracking-[0.12em] uppercase ${
+                active
+                  ? "border-phosphor bg-phosphor/15 text-phosphor-ink"
+                  : "border-border text-ink-dim hover:border-phosphor hover:text-ink"
+              }`}
+              aria-pressed={active}
+              title={title}
+              onClick={() => {
+                setter((v: boolean) => !v);
+                matchIndexRef.current = 0;
+                setMatchIndex(0);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+          {(lockedFilter || hiddenFilter || opacityFilter) && (
+            <button
+              type="button"
+              className="h-5 rounded-[6px] border border-border px-1.5 font-mono text-[7px] tracking-[0.12em] uppercase text-ink-dim hover:border-phosphor hover:text-ink"
+              onClick={() => {
+                setLockedFilter(false);
+                setHiddenFilter(false);
+                setOpacityFilter(false);
+                matchIndexRef.current = 0;
+                setMatchIndex(0);
+              }}
+            >
+              Clear
+            </button>
+          )}
         </div>
         <div className="mt-1 flex gap-0.5">
           <button
