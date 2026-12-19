@@ -22,6 +22,7 @@ import { isBitmap } from "@/lib/design/types";
 import { nodeCenter, degToRad, rotatePoint, nodeCorners } from "@/lib/design/geometry";
 import { makeShape, makeText } from "@/lib/design/store";
 import { setStudioStatus, holdStudioStatus } from "@/lib/design/studio-status";
+import { beginPaintStroke, continuePaintStroke, endPaintStroke, isPainting } from "@/lib/design/paint-stroke";
 import {
   alignSelectedPathPoints,
   appendPenPoint,
@@ -2225,6 +2226,19 @@ export default function CanvasStage() {
       return;
     }
 
+    // Brush / eraser paint stroke
+    if ((tool === "brush" || tool === "eraser") && e.button === 0) {
+      const pe = e as unknown as { pressure?: number; tiltX?: number; tiltY?: number; pointerType?: string };
+      void beginPaintStroke(docPt.x, docPt.y, {
+        pressure: pe.pressure,
+        tiltX: pe.tiltX,
+        tiltY: pe.tiltY,
+        pointerType: pe.pointerType,
+      });
+      setStudioStatus(tool === "eraser" ? "Eraser · drag to erase" : "Brush · drag to paint");
+      return;
+    }
+
     // Shape / text create
     if (["rect", "ellipse", "line", "polygon", "star", "arrow", "text"].includes(tool)) {
       drag.current = { type: "create", tool, startX: docPt.x, startY: docPt.y, id: null };
@@ -2237,6 +2251,18 @@ export default function CanvasStage() {
     const sx = e.clientX - rect.left;
     const sy = e.clientY - rect.top;
     const docPt = screenToDoc(sx, sy, viewport);
+
+    // Live paint stroke
+    if (isPainting()) {
+      const pe = e as unknown as { pressure?: number; tiltX?: number; tiltY?: number; pointerType?: string };
+      continuePaintStroke(docPt.x, docPt.y, {
+        pressure: pe.pressure,
+        tiltX: pe.tiltX,
+        tiltY: pe.tiltY,
+        pointerType: pe.pointerType,
+      });
+      return;
+    }
 
     // Eyedropper live preview chip under cursor
     if (tool === "eyedropper") {
@@ -3047,6 +3073,9 @@ export default function CanvasStage() {
   }
 
   function onPointerUp() {
+    if (isPainting()) {
+      endPaintStroke();
+    }
     const d = drag.current;
     drag.current = null;
     setMarquee(null);

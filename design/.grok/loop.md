@@ -6,12 +6,12 @@
 - Added text case transforms (Upper, Lower, Title, Sentence) to the type inspector for selected text nodes. Phosphor-on-ground styling. No auth/DB changes.
 - Text-on-path vertical slice: attach selected text to a path via type inspector. Characters follow the path with tangent rotation. Offset control. Detach. Path sampling via cubic segments. No auth/DB.
 - Text-on-path polish: added perpendicular Side offset control in type inspector. Characters shift normal to the path. Detach clears it. Phosphor styling. No auth/DB.
+- Wired brush/eraser tools to the paint engine. Drag on the artboard paints (or erases) with live dabs. Velocity-based pressure simulation for mouse: faster strokes land lighter and smaller. Stylus pressure and tilt still respected. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-19 11:10 — Side offset on text-on-path. Select text attached to a path, adjust Side in type inspector. Text sits beside the curve.
+- 2026-12-19 14:12 — Brush painting + velocity pressure. Select Brush (B), drag on the artboard. Fast mouse strokes thin out; slow strokes stay full. Eraser (E) works the same.
 
 ## Backlog
-- Better brush pressure simulation
 - Layer search / filter improvements
 - Export presets polish
 - Ruler improvements
@@ -20,4 +20,4 @@
 - Text-on-path polish (start/end handles, live preview while dragging)
 
 ## Next recommended
-Improve layer search/filter or further text-on-path (handles, wrapping).
+Layer search/filter improvements, or further text-on-path (start/end handles).
