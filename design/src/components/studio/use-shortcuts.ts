@@ -145,7 +145,8 @@ export function useShortcuts(_opts?: { onPalette?: () => void }) {
       }
       if (meta && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        s.save();
+        if (e.shiftKey) s.selectSimilar();
+        else s.save();
         return;
       }
       if (meta && e.key.toLowerCase() === "d") {

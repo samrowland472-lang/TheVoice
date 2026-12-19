@@ -855,6 +855,24 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!doc) return;
     set({ selection: doc.nodes.filter((n) => !n.locked).map((n) => n.id) });
   },
+  selectSimilar: () => {
+    const { doc, selection } = get();
+    if (!doc || !selection.length) return;
+    const primaryId = selection[0];
+    const primary = doc.nodes.find((n) => n.id === primaryId);
+    if (!primary || primary.locked) return;
+    const kind = primary.kind;
+    const fill = typeof primary.fill === "string" ? primary.fill : null;
+    const matches = doc.nodes.filter((n) => {
+      if (n.locked || n.kind !== kind) return false;
+      if (fill && typeof n.fill === "string") return n.fill === fill;
+      return true;
+    });
+    if (matches.length) {
+      set({ selection: matches.map((n) => n.id) });
+      setStudioStatus(`Selected ${matches.length} similar layer${matches.length === 1 ? "" : "s"}`);
+    }
+  },
   copyOpacity: () => {
     const { doc, selection } = get();
     if (!doc || !selection.length) return;

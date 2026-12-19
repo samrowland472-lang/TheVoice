@@ -532,6 +532,15 @@ export function LayersPanel() {
           >
             Duplicate
           </button>
+          <button
+            type="button"
+            className="h-5 flex-1 rounded-[6px] border border-border font-mono text-[7px] tracking-[0.14em] text-ink-dim uppercase hover:border-phosphor hover:text-ink disabled:opacity-30"
+            disabled={!selection.length}
+            onClick={() => useDesign.getState().selectSimilar()}
+            title="Select layers of the same kind and fill (Cmd+Shift+S)"
+          >
+            Similar
+          </button>
           {selection.length >= 2 && (
             <button
               type="button"

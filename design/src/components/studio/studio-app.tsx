@@ -82,6 +82,7 @@ export function StudioApp({ id }: { id: string }) {
       },
       { id: "safe-area", label: "Show / hide safe area", group: "View", run: () => s().toggleSafeArea() },
       { id: "print-marks", label: "Show / hide print marks", group: "Print", run: () => s().togglePrintMarks() },
+      { id: "select-similar", label: "Select similar", group: "Edit", hint: "Cmd+Shift+S", run: () => s().selectSimilar() },
       { id: "select", label: "Select tool", group: "Tools", hint: "V", run: () => s().setTool("select") },
       { id: "pen", label: "Pen", group: "Tools", hint: "P", run: () => s().setTool("pen") },
       { id: "knife", label: "Knife — cut a path segment", group: "Tools", hint: "K", run: () => s().setTool("knife") },
