@@ -165,8 +165,11 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           const mid = dist + w / 2 + spacing / 2;
           const s = samplePath(path, mid);
           if (s) {
+            const side = n.pathSideOffset ?? 0;
+            const nx = -Math.sin(s.angle) * side;
+            const ny = Math.cos(s.angle) * side;
             ctx.save();
-            ctx.translate(s.x, s.y);
+            ctx.translate(s.x + nx, s.y + ny);
             ctx.rotate(s.angle);
             ctx.fillText(ch, 0, 0);
             ctx.restore();

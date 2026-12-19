@@ -1390,7 +1390,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathSideOffset: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1411,17 +1411,30 @@ function OnPathControls({ node }: { node: TextNode }) {
           </button>
         )}
         {node.onPathId && (
-          <div className="flex items-center gap-1">
-            <span className="text-[7px] text-ink-dim">Offset</span>
-            <NumField
-              className="field w-12 text-[7px] font-mono"
-              value={node.pathOffset ?? 0}
-              min={-2000}
-              max={2000}
-              aria-label="path offset"
-              onCommit={(n) => updateNodes([node.id], { pathOffset: n } as Partial<DesignNode>, true)}
-            />
-          </div>
+          <>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Offset</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathOffset ?? 0}
+                min={-2000}
+                max={2000}
+                aria-label="path offset"
+                onCommit={(n) => updateNodes([node.id], { pathOffset: n } as Partial<DesignNode>, true)}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Side</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathSideOffset ?? 0}
+                min={-400}
+                max={400}
+                aria-label="path side offset"
+                onCommit={(n) => updateNodes([node.id], { pathSideOffset: n } as Partial<DesignNode>, true)}
+              />
+            </div>
+          </>
         )}
       </div>
     </Field>

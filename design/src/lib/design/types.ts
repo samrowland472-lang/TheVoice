@@ -129,6 +129,8 @@ export interface TextNode extends BaseNode {
   onPathId?: string;
   /** Starting distance along the path in document units. */
   pathOffset?: number;
+  /** Perpendicular offset from the path (positive = one side, negative = other). */
+  pathSideOffset?: number;
 }
 
 export interface BitmapAdjust {
