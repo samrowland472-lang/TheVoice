@@ -9,16 +9,16 @@
 - Wired brush/eraser tools to the paint engine. Drag on the artboard paints (or erases) with live dabs. Velocity-based pressure simulation for mouse: faster strokes land lighter and smaller. Stylus pressure and tilt still respected. Phosphor-on-ground. No auth/DB.
 - Layer kind filter chips under the search bar (All / Text / Shape / Path / Group / Image / Paint). Combines with text query and case-sensitive toggle. Matching parents stay visible when a descendant hits. Phosphor active state. No auth/DB.
 - Layer status filters: Locked / Hidden / Opacity <100% chips under kind filters. Independent toggles that AND with kind and text search. Parents stay if a descendant matches. Clear button when any active. Phosphor styling. No auth/DB.
+- Export presets polish: full group chips (All / Social / Print / Music / Brand / Custom), density-aware badges with aspect mini-rects for every preset, dual Export PNG + Apply board actions, localStorage persistence of last preset and group. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-19 21:05 — Layer status filters. Open Layers, toggle Locked, Hidden, or Opacity <100% to narrow further. Works with kind chips and search. Clear resets them.
+- 2026-12-19 22:04 — Export presets polish. Open Export, filter by group, pick a badge or select, Export PNG at that size or Apply board to magic-resize the artboard.
 
 ## Backlog
-- Export presets polish
 - Ruler improvements
 - Group isolation mode depth
 - Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
 
 ## Next recommended
-Export presets polish, or ruler improvements.
+Ruler improvements, or group isolation mode depth.

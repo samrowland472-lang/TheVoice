@@ -59,7 +59,23 @@ export function TopBar() {
   const [scale, setScale] = useState(2);
   const [crop, setCrop] = useState<{x:number;y:number;w:number;h:number} | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
-  const [socialPreset, setSocialPreset] = useState("ig-post");
+  const [exportPreset, setExportPreset] = useState(() => {
+    if (typeof localStorage === "undefined") return "ig-post";
+    return localStorage.getItem("voice-export-preset") || "ig-post";
+  });
+  const [presetGroup, setPresetGroup] = useState(() => {
+    if (typeof localStorage === "undefined") return "Social";
+    return localStorage.getItem("voice-export-preset-group") || "Social";
+  });
+
+  useEffect(() => {
+    if (typeof localStorage === "undefined") return;
+    localStorage.setItem("voice-export-preset", exportPreset);
+  }, [exportPreset]);
+  useEffect(() => {
+    if (typeof localStorage === "undefined") return;
+    localStorage.setItem("voice-export-preset-group", presetGroup);
+  }, [presetGroup]);
 
   if (!doc) return null;
 
@@ -173,7 +189,7 @@ export function TopBar() {
     setExportOpen(false);
   }
 
-  function exportSocial(formatId: string) {
+  function exportPresetPng(formatId: string) {
     if (!doc) return;
     save();
     const fmt = formatById(formatId);
@@ -437,25 +453,45 @@ export function TopBar() {
               Print PDF
             </Button>
             <div className="mt-1.5 border-t border-border pt-1.5">
-              <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Social preset</div>
+              <div className="mb-1 font-mono text-[8px] tracking-[0.18em] text-ink-faint uppercase">Export presets</div>
+              <div className="mb-1 flex flex-wrap gap-0.5">
+                {["All", "Social", "Print", "Music", "Brand", "Custom"].map((g) => {
+                  const active = presetGroup === g;
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => setPresetGroup(g)}
+                      aria-pressed={active}
+                      className={`rounded-[3px] border px-1 py-px font-mono text-[7px] uppercase tracking-wide transition-all ${
+                        active
+                          ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_6px_rgba(63,198,255,0.7)]"
+                          : "border-phosphor/35 bg-black/40 text-phosphor/60 hover:border-phosphor/60"
+                      }`}
+                    >
+                      {g}
+                    </button>
+                  );
+                })}
+              </div>
               <select
                 className="mb-1 h-6 w-full rounded-[6px] border border-border bg-surface-alt px-1 font-mono text-[9px] text-ink"
-                value={socialPreset}
-                onChange={(e) => setSocialPreset(e.target.value)}
-                aria-label="Social export preset"
+                value={exportPreset}
+                onChange={(e) => setExportPreset(e.target.value)}
+                aria-label="Export preset"
               >
-                {FORMATS.filter((f) => f.group === "Social").map((f) => (
+                {FORMATS.filter((f) => presetGroup === "All" || f.group === presetGroup).map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.label} · {f.width}×{f.height}
                   </option>
                 ))}
               </select>
-              {/* Density-aware social preset preview badges */}
               <div className="mb-1.5 flex flex-wrap gap-0.5">
-                {FORMATS.filter((f) => f.group === "Social").map((f) => {
-                  const isSel = socialPreset === f.id;
-                  const n = FORMATS.filter((ff) => ff.group === "Social").length;
-                  const density = Math.max(0.7, Math.min(1.15, 6 / Math.sqrt(n)));
+                {FORMATS.filter((f) => presetGroup === "All" || f.group === presetGroup).map((f) => {
+                  const isSel = exportPreset === f.id;
+                  const filtered = FORMATS.filter((ff) => presetGroup === "All" || ff.group === presetGroup);
+                  const n = filtered.length;
+                  const density = Math.max(0.65, Math.min(1.1, 5.5 / Math.sqrt(Math.max(1, n))));
                   const short =
                     f.id === "ig-post" ? "IG" :
                     f.id === "ig-portrait" ? "IG·P" :
@@ -463,17 +499,26 @@ export function TopBar() {
                     f.id === "x-post" ? "X" :
                     f.id === "yt-thumb" ? "YT" :
                     f.id === "linkedin" ? "LI" :
-                    f.id === "tiktok" ? "TT" : f.id.slice(0, 3).toUpperCase();
+                    f.id === "tiktok" ? "TT" :
+                    f.id === "album" ? "Album" :
+                    f.id === "podcast" ? "Pod" :
+                    f.id === "poster" ? "Post" :
+                    f.id === "flyer" ? "Fly" :
+                    f.id === "card" ? "Card" :
+                    f.id === "logo" ? "Logo" :
+                    f.id === "wide" ? "16:9" :
+                    f.id === "a4" ? "A4" :
+                    f.id === "square" ? "1:1" : f.id.slice(0, 4).toUpperCase();
                   const aspect = f.width / f.height;
-                  const miniW = Math.round(10 * density * Math.min(1.4, aspect));
-                  const miniH = Math.round(10 * density * Math.min(1.4, 1 / aspect));
+                  const miniW = Math.round(9 * density * Math.min(1.5, aspect));
+                  const miniH = Math.round(9 * density * Math.min(1.5, 1 / aspect));
                   return (
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => setSocialPreset(f.id)}
+                      onClick={() => setExportPreset(f.id)}
                       aria-pressed={isSel}
-                      title={`${f.label} · ${f.width}×${f.height}`}
+                      title={`${f.label} · ${f.width}×${f.height} · ${f.group}`}
                       className={`relative flex items-center gap-px rounded-[3px] border px-0.5 py-px font-mono text-[7px] leading-none transition-all duration-200 ${
                         isSel
                           ? "border-phosphor bg-black/85 text-phosphor shadow-[0_0_8px_rgba(63,198,255,0.9)] scale-[1.04]"
@@ -495,9 +540,23 @@ export function TopBar() {
                   );
                 })}
               </div>
-              <Button size="sm" className="h-6 w-full rounded-[6px] px-2 text-[9px]" onClick={() => exportSocial(socialPreset)}>
-                Export PNG
-              </Button>
+              <div className="flex gap-0.5">
+                <Button size="sm" className="h-6 flex-1 rounded-[6px] px-2 text-[9px]" onClick={() => exportPresetPng(exportPreset)}>
+                  Export PNG
+                </Button>
+                <Button
+                  size="sm"
+                  className="h-6 flex-1 rounded-[6px] px-2 text-[9px]"
+                  variant="primary"
+                  onClick={() => {
+                    resizeArtboard(exportPreset, true);
+                    toast.success(`Board set to ${formatById(exportPreset).label}`);
+                    setExportOpen(false);
+                  }}
+                >
+                  Apply board
+                </Button>
+              </div>
             </div>
             {doc.campaignId && (
               <>
