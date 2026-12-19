@@ -95,8 +95,8 @@ function LayerThumb({
   selectionCount: number;
 }) {
   const density = Math.max(1, selectionCount);
-  // Density-aware: smaller plates when many layers are selected so the row stays legible
-  const size = density > 10 ? 9 : density > 6 ? 11 : density > 3 ? 13 : 15;
+  // Density-aware: smaller plates when many layers are selected so the row / ghost stack stays legible
+  const size = density > 16 ? 7 : density > 10 ? 8 : density > 6 ? 10 : density > 3 ? 12 : 15;
   const fillColor =
     typeof node.fill === "string"
       ? node.fill
@@ -1280,30 +1280,60 @@ export function LayersPanel() {
                 return nn ? <LayerThumb node={nn} active isKey selectionCount={1} /> : null;
               })()
             ) : (
-              <span className="flex -space-x-1">
-                {dragIds.slice(0, 4).map((id, i) => {
-                  const nn = doc.nodes.find((x) => x.id === id);
-                  if (!nn) return null;
-                  return (
-                    <span key={id} className="relative" style={{ zIndex: 10 - i }}>
-                      <LayerThumb node={nn} active isKey={i === 0} selectionCount={dragIds.length} />
+              (() => {
+                const dens = Math.max(1, dragIds.length);
+                const overlap = dens > 12 ? -0.25 : dens > 8 ? -0.5 : dens > 5 ? -1 : -1.5;
+                const show = dens > 10 ? 3 : dens > 6 ? 4 : 5;
+                return (
+                  <span
+                    className="relative flex items-center"
+                    style={{ marginLeft: dens > 6 ? 2 : 0 }}
+                  >
+                    <span
+                      className="pointer-events-none absolute -inset-0.5 rounded-[5px] border border-phosphor/40 bg-phosphor/8 shadow-[0_0_8px_1px_color-mix(in_srgb,var(--color-phosphor)_45%,transparent)]"
+                      aria-hidden
+                    />
+                    <span className="relative flex" style={{ gap: `${overlap * 4}px` }}>
+                      {dragIds.slice(0, show).map((id, i) => {
+                        const nn = doc.nodes.find((x) => x.id === id);
+                        if (!nn) return null;
+                        const primary = i === 0;
+                        return (
+                          <span
+                            key={id}
+                            className="relative"
+                            style={{
+                              zIndex: 20 - i,
+                              transform: primary ? "scale(1.08)" : "scale(1)",
+                              filter: primary
+                                ? "drop-shadow(0 0 3px var(--color-phosphor)) drop-shadow(0 0 6px color-mix(in srgb, var(--color-phosphor) 70%, transparent))"
+                                : undefined,
+                            }}
+                          >
+                            <LayerThumb node={nn} active isKey={primary} selectionCount={dens} />
+                          </span>
+                        );
+                      })}
+                      {dragIds.length > show && (
+                        <span className="grid size-3 place-items-center rounded-[3px] bg-phosphor/40 font-mono text-[5px] text-phosphor-ink">
+                          +{dragIds.length - show}
+                        </span>
+                      )}
                     </span>
-                  );
-                })}
-                {dragIds.length > 4 && (
-                  <span className="grid size-3.5 place-items-center rounded-[3px] bg-phosphor/30 font-mono text-[5px] text-phosphor">
-                    +{dragIds.length - 4}
                   </span>
-                )}
-              </span>
+                );
+              })()
             )}
-            <span className="font-medium">
+            <span className={cn("font-medium", dragIds.length > 8 && "text-[7px]")}>
               {dragIds.length === 1
                 ? (doc.nodes.find((n) => n.id === dragIds[0])?.name || "Layer")
                 : `${dragIds.length} layers`}
             </span>
             {dragIds.length > 1 && (
-              <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-[3px] bg-phosphor px-1 text-[6px] font-bold text-phosphor-ink">
+              <span className={cn(
+                "ml-auto flex items-center justify-center rounded-[3px] bg-phosphor font-bold text-phosphor-ink",
+                dragIds.length > 12 ? "h-3 min-w-3 text-[5px] px-0.5" : dragIds.length > 6 ? "h-3.5 min-w-3.5 text-[6px] px-0.5" : "h-4 min-w-4 text-[6px] px-1",
+              )}>
                 {dragIds.length}
               </span>
             )}
@@ -1318,18 +1348,27 @@ export function LayersPanel() {
             </div>
           )}
           {dragIds.length > 1 && (
-            <div className="mt-1 space-y-0.5 border-t border-phosphor/20 pt-1">
-              {dragIds.slice(0, 3).map((id) => {
+            <div className={cn("mt-1 border-t border-phosphor/20 pt-1", dragIds.length > 8 ? "space-y-0" : "space-y-0.5")}>
+              {dragIds.slice(0, dragIds.length > 10 ? 2 : 3).map((id, i) => {
                 const nn = doc.nodes.find((x) => x.id === id);
                 const name = nn?.name || nn?.kind || "Layer";
+                const primary = i === 0;
                 return (
-                  <div key={id} className="truncate text-[7px] text-phosphor/80">
+                  <div
+                    key={id}
+                    className={cn(
+                      "truncate",
+                      primary ? "text-phosphor font-medium" : "text-phosphor/75",
+                      dragIds.length > 8 ? "text-[6px]" : "text-[7px]",
+                    )}
+                  >
+                    {primary && <span className="mr-0.5 text-phosphor">★</span>}
                     {name}
                   </div>
                 );
               })}
-              {dragIds.length > 3 && (
-                <div className="text-[6px] text-phosphor/50">+{dragIds.length - 3} more</div>
+              {dragIds.length > (dragIds.length > 10 ? 2 : 3) && (
+                <div className="text-[5.5px] text-phosphor/50">+{dragIds.length - (dragIds.length > 10 ? 2 : 3)} more</div>
               )}
             </div>
           )}
