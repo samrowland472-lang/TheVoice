@@ -38,6 +38,7 @@ export function TextFields({ node, hideType = false }: { node: TextNode; hideTyp
           <button type="button" className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { const next = node.text.charAt(0).toUpperCase() + node.text.slice(1).toLowerCase(); updateNodes([node.id], { text: next } as Partial<DesignNode>, true); setStudioStatus("Text → Sentence"); }} title="Sentence case">Aa.</button>
         </div>
       </Field>
+      <OnPathControls node={node} />
       {hideType ? null : (
       <>
       <div className="flex gap-0.5">
@@ -1368,6 +1369,61 @@ export function HotspotField({ node }: { node: DesignNode }) {
           {pages.map((p) => (<option key={p.id} value={`doc:${p.id}`}>{p.name}</option>))}
         </select>
       )}
+    </Field>
+  );
+}
+
+function OnPathControls({ node }: { node: TextNode }) {
+  const updateNodes = useDesign((s) => s.updateNodes);
+  const doc = useDesign((s) => s.doc);
+  const selection = useDesign((s) => s.selection);
+  const paths = (doc?.nodes ?? []).filter((n): n is import("@/lib/design/types").PathNode => n.kind === "path" && n.points.length >= 2);
+  const selectedPath = paths.find((p) => selection.includes(p.id));
+  const attached = paths.find((p) => p.id === node.onPathId);
+
+  return (
+    <Field label="On path">
+      <div className="flex flex-col gap-1">
+        {attached ? (
+          <div className="flex items-center gap-1 text-[7px] text-ink-dim">
+            <span className="truncate flex-1">Following {attached.name || "path"}</span>
+            <button
+              type="button"
+              className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+            >
+              Detach
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink disabled:opacity-40"
+            disabled={!selectedPath}
+            title={selectedPath ? `Attach to ${selectedPath.name || "selected path"}` : "Select a path first"}
+            onClick={() => {
+              if (!selectedPath) return;
+              updateNodes([node.id], { onPathId: selectedPath.id, pathOffset: 0 } as Partial<DesignNode>, true);
+              setStudioStatus(`Text → ${selectedPath.name || "path"}`);
+            }}
+          >
+            {selectedPath ? `Attach to ${selectedPath.name || "path"}` : "Select a path to attach"}
+          </button>
+        )}
+        {node.onPathId && (
+          <div className="flex items-center gap-1">
+            <span className="text-[7px] text-ink-dim">Offset</span>
+            <NumField
+              className="field w-12 text-[7px] font-mono"
+              value={node.pathOffset ?? 0}
+              min={-2000}
+              max={2000}
+              aria-label="path offset"
+              onCommit={(n) => updateNodes([node.id], { pathOffset: n } as Partial<DesignNode>, true)}
+            />
+          </div>
+        )}
+      </div>
     </Field>
   );
 }

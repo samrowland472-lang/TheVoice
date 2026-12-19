@@ -125,6 +125,10 @@ export interface TextNode extends BaseNode {
   fontGrade?: number;
   fontSoft?: number;
   fontWonk?: number;
+  /** Optional path node id this text follows (text-on-path). */
+  onPathId?: string;
+  /** Starting distance along the path in document units. */
+  pathOffset?: number;
 }
 
 export interface BitmapAdjust {

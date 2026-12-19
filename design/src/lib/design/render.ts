@@ -3,11 +3,12 @@ import { cropSourceRect } from "./image-filters";
 import { degToRad, nodeCenter } from "./geometry";
 import { hitNode, nodeLocalPoint } from "./hit";
 import { tracePath } from "./path-curve";
+import { samplePath } from "./path-sample";
 import { canvasShadowParams } from "./shadow";
 import { arrowPoints } from "./shape-to-path";
 import { layoutTextLines } from "./text-layout";
 import { useDesign } from "./store";
-import { isGradient, isGroup, isImage, isPaint, isPath, isText, type DesignDocument, type DesignNode, type Fill, type GroupNode, type Shadow, type Viewport } from "./types";
+import { isGradient, isGroup, isImage, isPaint, isPath, isText, type DesignDocument, type DesignNode, type Fill, type GroupNode, type PathNode, type Shadow, type Viewport } from "./types";
 
 const imageCache = new Map<string, HTMLImageElement>();
 
@@ -148,6 +149,34 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
   ctx.fillStyle = "#000";
   if (isText(n)) {
     applyFontFace(ctx, n);
+    if (n.onPathId) {
+      const doc = useDesign.getState().doc;
+      const path = doc.nodes.find((p): p is PathNode => p.id === n.onPathId && isPath(p));
+      if (path && path.points.length >= 2) {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const text = n.uppercase ? n.text.toUpperCase() : n.text;
+        const measure = (s: string) => ctx.measureText(s).width;
+        let dist = n.pathOffset ?? 0;
+        const spacing = n.letterSpacing || 0;
+        for (const ch of text) {
+          if (ch === "\n") continue;
+          const w = measure(ch);
+          const mid = dist + w / 2 + spacing / 2;
+          const s = samplePath(path, mid);
+          if (s) {
+            ctx.save();
+            ctx.translate(s.x, s.y);
+            ctx.rotate(s.angle);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          }
+          dist += w + spacing;
+        }
+        return;
+      }
+    }
+    // Normal box text
     ctx.textAlign = n.align === "center" ? "center" : n.align === "right" ? "right" : "left";
     const baseline = useDesign.getState().typeBaseline ?? "hanging";
     ctx.textBaseline = baseline;
