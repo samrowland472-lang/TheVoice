@@ -212,8 +212,8 @@ export function PathInspector({ node }: { node: PathNode }) {
               <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); scaleSelectedPathPointsBy(1.1); }} onMouseEnter={() => previewScaleSelectedPathPoints(1.1)} title="Scale selected points to 110%">110%</button>
             </div>
             <div className="grid grid-cols-2 gap-0.5" onMouseLeave={() => clearPathPointAlignPreview()}>
-              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("x"); }} onMouseEnter={() => previewFlipSelectedPathPoints("x")} title="Flip selected points horizontally">Flip H</button>
-              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("y"); }} onMouseEnter={() => previewFlipSelectedPathPoints("y")} title="Flip selected points vertically">Flip V</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); flipSelectedPathPoints("x"); }} onMouseEnter={() => previewFlipSelectedPathPoints("x")} title="Flip selected points horizontally">Flip H</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); flipSelectedPathPoints("y"); }} onMouseEnter={() => previewFlipSelectedPathPoints("y")} title="Flip selected points vertically">Flip V</button>
             </div>
             <div className="mt-1 space-y-1" onMouseLeave={() => clearPathPointAlignPreview()}>
               <div className="text-[8px] text-ink-dim">Numeric · type to preview · Enter to apply</div>

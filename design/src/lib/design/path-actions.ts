@@ -1060,7 +1060,8 @@ export function alignSelectedPathPoints(edge: AlignEdge): boolean {
   else if (edge === "middle") targetY = midY;
   else if (edge === "bottom") targetY = maxY;
 
-  s.commit();
+  const edgeLabel = edge.charAt(0).toUpperCase() + edge.slice(1);
+  s.commit(`Align points ${edgeLabel}`);
   const nextPoints = n.points.map(clonePathPoint);
   const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
 
@@ -1460,6 +1461,8 @@ export function flipSelectedPathPoints(axis: FlipAxis): boolean {
   const sx = axis === "y" ? 1 : -1;
   const sy = axis === "x" ? 1 : -1;
 
+  const axisLabel = axis === "xy" ? "XY" : axis.toUpperCase();
+  s.commit(`Flip points ${axisLabel}`);
   const nextPoints = n.points.map(clonePathPoint);
   const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
 
