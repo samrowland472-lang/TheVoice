@@ -76,6 +76,8 @@ export type PathPointHandleNumericPreview = {
   axis: "x" | "y" | "len";
 } | null;
 
+export type HistoryEntry = { doc: DesignDocument; label: string };
+
 export const useDesign = create<any>((set: any, get: any) => ({
   index: [],
   doc: null,
@@ -561,22 +563,22 @@ export const useDesign = create<any>((set: any, get: any) => ({
       set({ selection: [...cur] });
     } else set({ selection: ids, pathEditHit: null, pathPointSelection: [] });
   },
-  commit: () => {
+  commit: (label = "Edit") => {
     const { doc, past } = get();
     if (!doc) return;
-    set({ past: [...past.slice(-MAX_HISTORY), structuredClone(doc)], future: [] });
+    set({ past: [...past.slice(-MAX_HISTORY), { doc: structuredClone(doc), label }], future: [] });
   },
   undo: () => {
     const { doc, past, future } = get();
     const prev = past[past.length - 1];
     if (!prev || !doc) return;
-    set({ doc: prev, past: past.slice(0, -1), future: [structuredClone(doc), ...future], dirty: true });
+    set({ doc: prev.doc, past: past.slice(0, -1), future: [{ doc: structuredClone(doc), label: prev.label || "Undo" }, ...future], dirty: true });
   },
   redo: () => {
     const { doc, past, future } = get();
     const next = future[0];
     if (!next || !doc) return;
-    set({ doc: next, future: future.slice(1), past: [...past, structuredClone(doc)], dirty: true });
+    set({ doc: next.doc, future: future.slice(1), past: [...past, { doc: structuredClone(doc), label: next.label || "Redo" }], dirty: true });
   },
   restoreHistory: (slot, index) => {
     const { past, future, doc } = get();
@@ -584,8 +586,8 @@ export const useDesign = create<any>((set: any, get: any) => ({
     const stack = slot === "past" ? past : future;
     const chosen = stack[index];
     if (!chosen) return;
-    get().commit();
-    set({ doc: structuredClone(chosen), dirty: true });
+    get().commit(chosen.label || "Jump");
+    set({ doc: structuredClone(chosen.doc), dirty: true });
   },
   toggleIsolate: (keepIds: string[]) => {
     const { doc, isolateSnapshot } = get();
@@ -594,7 +596,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     // so the nest stays visible when isolating a group.
     const expanded = [...withDescendants(doc.nodes, keepIds)];
     const next = applyIsolate(doc.nodes, expanded, isolateSnapshot);
-    get().commit();
+    get().commit("Isolate");
     set({
       doc: { ...doc, nodes: next.nodes },
       isolateSnapshot: next.isolateSnapshot,
@@ -606,7 +608,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!doc) return;
     const made = makeGroup(doc.nodes, selection);
     if (!made) return;
-    get().commit();
+    get().commit("Group");
     set({ doc: { ...doc, nodes: made.nodes }, selection: [made.groupId], dirty: true });
   },
   ungroupSelection: () => {
@@ -616,7 +618,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!groups.length) return;
     const kids = doc.nodes.filter((n) => n.parentId && groups.includes(n.parentId)).map((n) => n.id);
     const next = ungroup(doc.nodes, groups);
-    get().commit();
+    get().commit("Ungroup");
     set({
       doc: { ...doc, nodes: next },
       selection: kids.length ? kids : selection.filter((id) => !groups.includes(id)),
@@ -628,7 +630,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!doc || !ids.length) return;
     const next = applyLayerDrop(doc.nodes, ids, drop);
     if (!next) return;
-    get().commit();
+    get().commit("Reorder layers");
     set({ doc: { ...doc, nodes: next }, dirty: true });
   },
   reorder: (id: string, dir: "up" | "down") => {
@@ -636,7 +638,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!doc) return;
     const next = nudgeLayer(doc.nodes, id, dir);
     if (!next) return;
-    get().commit();
+    get().commit("Nudge layer");
     set({ doc: { ...doc, nodes: next }, dirty: true });
   },
   reverseStacking: () => {
@@ -644,7 +646,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (!doc || selection.length < 2) return;
     const next = reverseSelectedStacking(doc.nodes, selection);
     if (!next) return;
-    get().commit();
+    get().commit("Reverse stack");
     set({ doc: { ...doc, nodes: next }, dirty: true });
   },
   updateNodes: (ids, patch, commit = false) => {
@@ -705,13 +707,13 @@ export const useDesign = create<any>((set: any, get: any) => ({
   addNode: (node, commit = true) => {
     const { doc } = get();
     if (!doc) return;
-    if (commit) get().commit();
+    if (commit) get().commit("Add");
     set({ doc: { ...doc, nodes: [...doc.nodes, node] }, selection: [node.id], dirty: true });
   },
   resizeArtboard: (formatId, magic) => {
     const { doc } = get();
     if (!doc) return;
-    get().commit();
+    get().commit("Resize board");
     const fmt = formatById(formatId);
     const sx = fmt.width / doc.artboard.width;
     const sy = fmt.height / doc.artboard.height;
@@ -828,7 +830,7 @@ export const useDesign = create<any>((set: any, get: any) => ({
   pasteClipboard: () => {
     const { doc, clipboard, pasteCount } = get();
     if (!doc || !clipboard.length) return;
-    get().commit();
+    get().commit("Paste");
     const offset = 16 * (pasteCount || 1);
     const idMap = new Map<string, string>();
     const clones: DesignNode[] = clipboard.map((n) => {

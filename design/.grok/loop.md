@@ -18,11 +18,13 @@
 - Text-on-path start/end handles: phosphor start and end handles appear on the path for selected text-on-path nodes. Drag the start handle to slide the offset live; drag the end handle to set a fit range (letter-spacing adjusts to fill). End offset control in type inspector. Detach clears both. Live preview while dragging. Phosphor-on-ground. No auth/DB.
 - Text-on-path handle refinement: start handle is a filled circle with directional tick and "S" label; end handle is a rounded square with tick and "E" label. Active range is highlighted along the path. Dragging snaps to nearest path anchor point within threshold. Status reports snaps. Phosphor-on-ground. No auth/DB.
 
+- History action labels: past and future entries are now {doc, label}. Commit(label) records the action. History panel shows action names (Add, Delete, Group, Ungroup, Paste, Isolate, Reorder…) instead of generic State N, with node-count deltas still present. Phosphor-on-ground. No auth/DB.
+
 ## Iteration
-- 2026-12-20 05:15 — Text-on-path handle visual refinement and snap-to-path-points.
+- 2026-12-20 06:05 — History action labels for the undo visualizer.
 
 ## Backlog
-- Text-on-path further polish (start/end handle visual refinement, snap to path points)
+- Path point editing depth (multi-select transforms polish, insert-on-segment, better handle constraints)
 
 ## Next recommended
-History action labels if the store grows them, or path point editing depth.
+Path point editing depth, or text-on-path reverse direction / flip.

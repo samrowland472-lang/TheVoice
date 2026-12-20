@@ -2251,7 +2251,7 @@ function HistoryList() {
               <button
                 key={`pd${realIdx}`}
                 type="button"
-                title={`Jump to past state ${realIdx + 1} · ${nodeCount(past[realIdx])} nodes`}
+                title={`Jump to ${past[realIdx].label || "past"} · ${nodeCount(past[realIdx].doc)} nodes`}
                 onClick={() => restoreHistory("past", realIdx)}
                 className={`size-1.5 rounded-full transition-all hover:scale-150 ${isRecent ? "bg-phosphor/50 hover:bg-phosphor" : "bg-ink-faint/40 hover:bg-phosphor/70"}`}
               />
@@ -2262,7 +2262,7 @@ function HistoryList() {
             <button
               key={`fd${i}`}
               type="button"
-              title={`Jump to redo ${i + 1} · ${nodeCount(future[i])} nodes`}
+              title={`Jump to ${future[i].label || "redo"} · ${nodeCount(future[i].doc)} nodes`}
               onClick={() => restoreHistory("future", i)}
               className="size-1.5 rounded-full bg-ink-faint/25 hover:bg-phosphor/50 transition-all hover:scale-150"
             />
@@ -2283,10 +2283,10 @@ function HistoryList() {
                 title={`Restore redo ${idx + 1}`}
               >
                 <span className="size-1 rounded-full bg-ink-faint/40 group-hover:bg-phosphor/60" />
-                <span className="tabular-nums">Redo {idx + 1}</span>
+                <span className="truncate max-w-[8rem]">{future[idx].label || `Redo ${idx + 1}`}</span>
                 <span className="ml-auto font-mono text-[7px] text-ink-faint/70">
-                  {nodeCount(future[idx])}
-                  <span className="ml-1 text-phosphor/60">{delta(idx === 0 ? currentCount : nodeCount(future[idx - 1]), nodeCount(future[idx]))}</span>
+                  {nodeCount(future[idx].doc)}
+                  <span className="ml-1 text-phosphor/60">{delta(idx === 0 ? currentCount : nodeCount(future[idx - 1].doc), nodeCount(future[idx].doc))}</span>
                 </span>
               </button>
             </li>
@@ -2307,13 +2307,13 @@ function HistoryList() {
                 type="button"
                 className="group flex h-6 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-[9px] text-ink-dim hover:bg-surface-alt hover:text-ink"
                 onClick={() => restoreHistory("past", idx)}
-                title={`Restore past state ${idx + 1}`}
+                title={`Restore ${past[idx].label || "past state"}`}
               >
                 <span className="size-1 rounded-full bg-ink-dim/50 group-hover:bg-phosphor/70" />
-                <span className="tabular-nums">State {idx + 1}</span>
+                <span className="truncate max-w-[8rem]">{past[idx].label || `State ${idx + 1}`}</span>
                 <span className="ml-auto font-mono text-[7px] text-ink-faint/70">
-                  {nodeCount(past[idx])}
-                  <span className="ml-1 text-phosphor/60">{delta(nodeCount(past[idx]), idx + 1 < past.length ? nodeCount(past[idx + 1]) : currentCount)}</span>
+                  {nodeCount(past[idx].doc)}
+                  <span className="ml-1 text-phosphor/60">{delta(nodeCount(past[idx].doc), idx + 1 < past.length ? nodeCount(past[idx + 1].doc) : currentCount)}</span>
                 </span>
               </button>
             </li>
