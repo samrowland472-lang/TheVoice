@@ -9733,31 +9733,41 @@ function drawTextPathHandles(
     ctx.lineCap = "round";
     ctx.stroke();
 
-    // Direction arrow when reverse is active
+    // Direction arrow when reverse is active — larger filled phosphor arrow
     if (n.pathReverse && s0 && s1) {
       const midD = (range.start + range.end) / 2;
       const midS = samplePath(path, midD);
       if (midS) {
-        // Arrow points opposite the natural tangent (toward start when reverse)
+        // Arrow points opposite the natural tangent (text flow toward start)
         const ang = midS.angle + Math.PI;
-        const alen = 10 / vp.zoom;
-        const ax = midS.x + Math.cos(ang) * alen * 0.4;
-        const ay = midS.y + Math.sin(ang) * alen * 0.4;
+        const alen = 16 / vp.zoom;
+        const tipX = midS.x + Math.cos(ang) * alen * 0.55;
+        const tipY = midS.y + Math.sin(ang) * alen * 0.55;
+        const baseX = midS.x - Math.cos(ang) * alen * 0.35;
+        const baseY = midS.y - Math.sin(ang) * alen * 0.35;
+        const wing = 5.5 / vp.zoom;
+        // Shaft
         ctx.beginPath();
-        ctx.moveTo(midS.x - Math.cos(ang) * alen * 0.6, midS.y - Math.sin(ang) * alen * 0.6);
-        ctx.lineTo(ax, ay);
-        const wing = 4 / vp.zoom;
-        ctx.lineTo(ax - Math.cos(ang - 0.5) * wing, ay - Math.sin(ang - 0.5) * wing);
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(ax - Math.cos(ang + 0.5) * wing, ay - Math.sin(ang + 0.5) * wing);
+        ctx.moveTo(baseX, baseY);
+        ctx.lineTo(tipX - Math.cos(ang) * wing * 0.6, tipY - Math.sin(ang) * wing * 0.6);
         ctx.strokeStyle = phosphor;
-        ctx.lineWidth = 1.4 / vp.zoom;
+        ctx.lineWidth = 2.2 / vp.zoom;
+        ctx.lineCap = "round";
         ctx.stroke();
+        // Filled arrowhead
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(tipX - Math.cos(ang - 0.45) * wing, tipY - Math.sin(ang - 0.45) * wing);
+        ctx.lineTo(tipX - Math.cos(ang + 0.45) * wing, tipY - Math.sin(ang + 0.45) * wing);
+        ctx.closePath();
+        ctx.fillStyle = phosphor;
+        ctx.fill();
       }
     }
 
     if (s0) {
-      // Start handle: filled circle with directional tick
+      // Start handle: filled circle with directional tick (flow direction)
+      const flowAng = n.pathReverse ? s0.angle + Math.PI : s0.angle;
       ctx.beginPath();
       ctx.arc(s0.x, s0.y, r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(63,198,255,0.95)";
@@ -9765,11 +9775,11 @@ function drawTextPathHandles(
       ctx.strokeStyle = "#fff";
       ctx.lineWidth = strokeW;
       ctx.stroke();
-      // Directional start marker
+      // Directional start marker along text flow
       const tick = r * 1.8;
       ctx.beginPath();
-      ctx.moveTo(s0.x - Math.cos(s0.angle) * tick, s0.y - Math.sin(s0.angle) * tick);
-      ctx.lineTo(s0.x + Math.cos(s0.angle) * r * 0.3, s0.y + Math.sin(s0.angle) * r * 0.3);
+      ctx.moveTo(s0.x - Math.cos(flowAng) * tick, s0.y - Math.sin(flowAng) * tick);
+      ctx.lineTo(s0.x + Math.cos(flowAng) * r * 0.3, s0.y + Math.sin(flowAng) * r * 0.3);
       ctx.strokeStyle = "#fff";
       ctx.lineWidth = 1.6 / vp.zoom;
       ctx.stroke();
@@ -9782,6 +9792,7 @@ function drawTextPathHandles(
     }
     if (s1) {
       // End handle: rounded square, slightly larger, open style
+      const flowAng = n.pathReverse ? s1.angle + Math.PI : s1.angle;
       const half = r * 0.95;
       ctx.beginPath();
       ctx.roundRect(s1.x - half, s1.y - half, half * 2, half * 2, 1.5 / vp.zoom);
@@ -9790,10 +9801,10 @@ function drawTextPathHandles(
       ctx.strokeStyle = phosphor;
       ctx.lineWidth = strokeW;
       ctx.stroke();
-      // End tick
+      // End tick along text flow
       ctx.beginPath();
-      ctx.moveTo(s1.x - Math.cos(s1.angle) * r * 0.4, s1.y - Math.sin(s1.angle) * r * 0.4);
-      ctx.lineTo(s1.x + Math.cos(s1.angle) * r * 1.7, s1.y + Math.sin(s1.angle) * r * 1.7);
+      ctx.moveTo(s1.x - Math.cos(flowAng) * r * 0.4, s1.y - Math.sin(flowAng) * r * 0.4);
+      ctx.lineTo(s1.x + Math.cos(flowAng) * r * 1.7, s1.y + Math.sin(flowAng) * r * 1.7);
       ctx.strokeStyle = phosphor;
       ctx.lineWidth = 1.5 / vp.zoom;
       ctx.stroke();

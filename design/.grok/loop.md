@@ -25,14 +25,15 @@
 
 - Path point handle length lock + equalize: Ctrl/⌘ while dragging a Bézier handle locks length to the value at drag start (direction free; combines with Shift 45°). Status reports both. Multi-select path inspector gains an Equalize lengths button that sets selected handles to the average length (directions preserved). Phosphor-on-ground. No auth/DB.
 
+- Text-on-path reverse direction polish: larger filled phosphor arrow on the path midpoint shows reverse flow. Start and end handle ticks now follow the text flow direction (flipped when reverse). Button remains phosphor when active. Detach clears it. Phosphor-on-ground. No auth/DB.
+
 ## Iteration
-- 2026-12-20 11:05 — Path point numeric transforms (arbitrary angle / scale).
+- 2026-12-20 13:05 — Text-on-path reverse direction polish (filled arrow + flow-aware ticks).
 
 ## Backlog
-- Text-on-path reverse direction polish
 - Path point numeric transform history labels
 
 ## Next recommended
-Text-on-path reverse direction button + phosphor arrow, or path point transform action labels in history.
+Path point numeric transform history labels (Angle / Scale actions show in history panel).
 
-- Text-on-path reverse direction: new Reverse direction button in the type inspector (phosphor when active). Flips character flow along the range and facing angle. Range handles stay; a phosphor arrow on the path shows reverse direction. Detach clears it. Phosphor-on-ground. No auth/DB.
+- Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
