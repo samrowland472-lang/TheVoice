@@ -1739,7 +1739,8 @@ export function scaleSelectedPathPointsBy(factor: number): boolean {
     ring[sel.index] = { ...p, x: nx, y: ny, in: scaleH(p.in), out: scaleH(p.out) };
   }
 
-  s.commit();
+  const pct = Math.round(factor * 100);
+  s.commit(`Scale points ${pct}%`);
   s.replaceNode(
     id,
     {
@@ -1749,7 +1750,7 @@ export function scaleSelectedPathPointsBy(factor: number): boolean {
     },
     false,
   );
-  setStudioStatus(`Scaled ${coords.length} points · ${Math.round(factor * 100)}%`);
+  setStudioStatus(`Scaled ${coords.length} points · ${pct}%`);
   return true;
 }
 
@@ -1759,6 +1760,7 @@ export function rotateSelectedPathPointsBy(angleDeg: number): boolean {
   if (s.selection.length !== 1 || Math.abs(angleDeg) < 0.01) return false;
   const selected = s.pathPointSelection ?? [];
   if (selected.length < 2) return false;
-  s.commit();
+  const deg = Math.round(angleDeg);
+  s.commit(`Rotate points ${deg}°`);
   return rotateSelectedPathPoints(angleDeg);
 }

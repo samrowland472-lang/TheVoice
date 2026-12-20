@@ -27,13 +27,13 @@
 
 - Text-on-path reverse direction polish: larger filled phosphor arrow on the path midpoint shows reverse flow. Start and end handle ticks now follow the text flow direction (flipped when reverse). Button remains phosphor when active. Detach clears it. Phosphor-on-ground. No auth/DB.
 
+- Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
+
 ## Iteration
-- 2026-12-20 13:05 — Text-on-path reverse direction polish (filled arrow + flow-aware ticks).
+- 2026-12-20 16:05 — Path point numeric transform history labels (Angle / Scale actions show in history panel).
 
 ## Backlog
-- Path point numeric transform history labels
+- (none — pick a new real improvement next)
 
 ## Next recommended
-Path point numeric transform history labels (Angle / Scale actions show in history panel).
-
-- Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
+Polish path point multi-select transforms further (e.g. better history labels for flip/align, or drag-handle history labels) or ship a new vertical slice from remaining design depth.
