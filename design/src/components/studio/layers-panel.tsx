@@ -2213,11 +2213,20 @@ function OpacityQuickStrip() {
 function HistoryList() {
   const past = useDesign((s) => s.past);
   const future = useDesign((s) => s.future);
+  const doc = useDesign((s) => s.doc);
   const restoreHistory = useDesign((s) => s.restoreHistory);
   const undo = useDesign((s) => s.undo);
   const redo = useDesign((s) => s.redo);
 
   const nodeCount = (snap: any) => (Array.isArray(snap?.nodes) ? snap.nodes.length : 0);
+  const currentCount = nodeCount(doc);
+
+  const delta = (from: number, to: number) => {
+    const d = to - from;
+    if (d > 0) return `+${d}`;
+    if (d < 0) return `${d}`;
+    return "·";
+  };
 
   // Visual timeline: show up to 12 most recent past + future for the dots
   const pastDots = past.slice(-8);
@@ -2237,24 +2246,25 @@ function HistoryList() {
         <div className="flex items-center gap-0.5 px-3 pb-1.5">
           {pastDots.map((_, i) => {
             const realIdx = past.length - pastDots.length + i;
+            const isRecent = realIdx === past.length - 1;
             return (
               <button
                 key={`pd${realIdx}`}
                 type="button"
                 title={`Jump to past state ${realIdx + 1} · ${nodeCount(past[realIdx])} nodes`}
                 onClick={() => restoreHistory("past", realIdx)}
-                className="size-1.5 rounded-full bg-ink-faint/40 hover:bg-phosphor/70 transition-colors"
+                className={`size-1.5 rounded-full transition-all hover:scale-150 ${isRecent ? "bg-phosphor/50 hover:bg-phosphor" : "bg-ink-faint/40 hover:bg-phosphor/70"}`}
               />
             );
           })}
-          <span className="mx-0.5 size-2 rounded-full bg-phosphor shadow-[0_0_6px_1px_color-mix(in_srgb,var(--color-phosphor)_70%,transparent)]" title="Current" />
+          <span className="mx-0.5 size-2.5 rounded-full bg-phosphor shadow-[0_0_8px_2px_color-mix(in_srgb,var(--color-phosphor)_70%,transparent)]" title="Current" />
           {futureDots.map((_, i) => (
             <button
               key={`fd${i}`}
               type="button"
               title={`Jump to redo ${i + 1} · ${nodeCount(future[i])} nodes`}
               onClick={() => restoreHistory("future", i)}
-              className="size-1.5 rounded-full bg-ink-faint/25 hover:bg-phosphor/50 transition-colors"
+              className="size-1.5 rounded-full bg-ink-faint/25 hover:bg-phosphor/50 transition-all hover:scale-150"
             />
           ))}
         </div>
@@ -2274,7 +2284,10 @@ function HistoryList() {
               >
                 <span className="size-1 rounded-full bg-ink-faint/40 group-hover:bg-phosphor/60" />
                 <span className="tabular-nums">Redo {idx + 1}</span>
-                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">{nodeCount(future[idx])}</span>
+                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">
+                  {nodeCount(future[idx])}
+                  <span className="ml-1 text-phosphor/60">{delta(idx === 0 ? currentCount : nodeCount(future[idx - 1]), nodeCount(future[idx]))}</span>
+                </span>
               </button>
             </li>
           ))}
@@ -2282,6 +2295,7 @@ function HistoryList() {
           <span className="flex h-6 items-center gap-1.5 rounded-[6px] bg-phosphor/10 px-2 text-[9px] text-phosphor">
             <span className="size-1.5 rounded-full bg-phosphor shadow-[0_0_4px_color-mix(in_srgb,var(--color-phosphor)_80%,transparent)]" />
             Now
+            <span className="ml-auto font-mono text-[7px] text-phosphor/80 tabular-nums">{currentCount}</span>
           </span>
         </li>
         {past
@@ -2297,7 +2311,10 @@ function HistoryList() {
               >
                 <span className="size-1 rounded-full bg-ink-dim/50 group-hover:bg-phosphor/70" />
                 <span className="tabular-nums">State {idx + 1}</span>
-                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">{nodeCount(past[idx])}</span>
+                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">
+                  {nodeCount(past[idx])}
+                  <span className="ml-1 text-phosphor/60">{delta(nodeCount(past[idx]), idx + 1 < past.length ? nodeCount(past[idx + 1]) : currentCount)}</span>
+                </span>
               </button>
             </li>
           ))}
