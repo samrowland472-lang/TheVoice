@@ -258,7 +258,7 @@ export function setPathPointPosition(id: string, index: number, x: number, y: nu
   if (!n) return;
   const hit: PathEditHit = { index, arm: "anchor", hole };
   const s = useDesign.getState();
-  s.commit();
+  s.commit("Move point");
   s.replaceNode(id, applyPathEdit(n, hit, x, y, true), false);
   setPathEditHit(hit);
 }
@@ -307,7 +307,7 @@ export function setPathPointHandles(
   const nextNode: PathNode =
     hole == null ? { ...n, points: nextRing } : { ...n, holes: (n.holes ?? []).map((h, i) => (i === hole ? nextRing : h)) };
   const s = useDesign.getState();
-  s.commit();
+  s.commit("Edit handles");
   s.replaceNode(id, nextNode, false);
   setPathEditHit({ index, arm: "anchor", hole });
 }
@@ -988,7 +988,7 @@ export function nudgeSelectedPathPoints(dx: number, dy: number): boolean {
     ldy = dx * sin + dy * cos;
   }
 
-  s.commit();
+  s.commit(pointsToMove.length > 1 ? "Nudge points" : "Nudge point");
   const nextPoints = n.points.map(clonePathPoint);
   const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
 

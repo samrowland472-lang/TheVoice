@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point move/handle history labels: dragging a path point or handle (or nudging selected points) now commits specific history entries (“Move point”, “Move points”, “Edit in-handle”, “Edit out-handle”, “Nudge point”, “Nudge points”, “Edit in-handle length”…). Phosphor-on-ground. No auth/DB.
 - Path point flip/align history labels: multi-select Flip H/V and Align L/C/R/T/M/B now commit specific history entries (“Flip points H”, “Align points Left”, etc.) instead of generic Edit. Flip action now commits inside the function so canvas-drag and inspector buttons are consistent. Phosphor-on-ground. No auth/DB.
 - Path point numeric transforms: when 2+ points are selected, the inspector gains Angle ° and Scale % fields. Typing drafts a live phosphor preview (ghost targets + status). Enter or blur applies the relative rotation or uniform scale from the selection center, commits history, and resets the fields. Phosphor-on-ground. No auth/DB.
 - Multi-select path point transform live previews: inspector gains −15° / +15°, 90% / 110%, Flip H / Flip V buttons when 2+ points are selected. Hover shows phosphor ghost targets and dashed lines from current positions. Click applies and commits history. Status reports the preview or the action. Phosphor-on-ground. No auth/DB.
@@ -31,10 +32,10 @@
 - Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 19:05 — Path point flip/align history labels (Flip H/V and Align edges show specific names in history panel).
+- 2026-12-20 20:04 — Path point move/handle history labels (drag and nudge of anchors/handles show specific names in history panel).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Ship a new vertical slice from remaining design depth (e.g. better drag-handle history labels for path point moves, or layer/inspector polish) or deepen text-on-path / export.
+Deepen layer/inspector polish, text-on-path range handles, or export presets. Or path point multi-drag live move with labeled history.

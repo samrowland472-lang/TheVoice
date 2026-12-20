@@ -3072,7 +3072,8 @@ export default function CanvasStage() {
       const n = doc.nodes.find((x) => x.id === d.id);
       if (!n || !isPath(n)) return;
       if (!d.started) {
-        commit();
+        const label = d.arm === "in" ? "Edit in-handle length" : "Edit out-handle length";
+        commit(label);
         drag.current = { ...d, started: true };
       }
       const ring = d.hole == null ? n.points : (n.holes?.[d.hole] ?? []);
@@ -3119,7 +3120,17 @@ export default function CanvasStage() {
       const n = doc.nodes.find((x) => x.id === d.id);
       if (!n || !isPath(n)) return;
       if (!d.started) {
-        commit();
+        const sel = useDesign.getState().pathPointSelection ?? [];
+        const multi = sel.length > 1 && d.hit.arm === "anchor";
+        const label =
+          d.hit.arm === "anchor"
+            ? multi
+              ? "Move points"
+              : "Move point"
+            : d.hit.arm === "in"
+              ? "Edit in-handle"
+              : "Edit out-handle";
+        commit(label);
         drag.current = { ...d, started: true };
       }
       let local = pathWorldToLocal(n, docPt.x, docPt.y);
