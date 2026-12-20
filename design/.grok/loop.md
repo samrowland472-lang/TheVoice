@@ -13,13 +13,13 @@
 - Ruler improvements: live cursor position readout (phosphor markers + labels on both rulers), unit switcher (px / mm / in) cycled by clicking the corner badge, unit-aware tick spacing and labels, toggleRulers now persists and reports status. Phosphor-on-ground. No auth/DB.
 - Ruler origin polish: drag from the corner badge to set a custom origin (live phosphor crosshair). Zero ticks and cursor readouts become relative to the origin. Double-click the corner resets to 0,0. Origin persists in localStorage. Corner badge brightens when custom. No auth/DB.
 - Group isolation mode depth: isolating a group (or selection containing groups) automatically keeps every descendant visible. Layers panel shows a phosphor isolation banner naming the isolated group(s). Inspector Group section has an Isolate group button. Show all exits. No auth/DB.
+- Undo stack visualizer: history panel in Layers now shows a phosphor timeline of clickable dots (recent past / now / future), node counts on each state, and cleaner State / Redo labels. Jump by clicking a step or a dot. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 01:05 — Group isolation depth. Isolate a group and its nest stays. Banner + Isolate group button.
+- 2026-12-20 02:15 — Undo stack visualizer. Timeline dots + node counts in Layers history.
 
 ## Backlog
-- Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
 
 ## Next recommended
-Undo stack visualizer, or text-on-path handles.
+Text-on-path handles, or further history polish (action labels if store grows them).

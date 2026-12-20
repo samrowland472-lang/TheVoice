@@ -2217,10 +2217,50 @@ function HistoryList() {
   const undo = useDesign((s) => s.undo);
   const redo = useDesign((s) => s.redo);
 
+  const nodeCount = (snap: any) => (Array.isArray(snap?.nodes) ? snap.nodes.length : 0);
+
+  // Visual timeline: show up to 12 most recent past + future for the dots
+  const pastDots = past.slice(-8);
+  const futureDots = future.slice(0, 8);
+
   return (
     <div className="shrink-0 border-t border-border">
-      <div className="px-3 py-1.5 font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">History</div>
-      <ul className="max-h-36 overflow-auto px-2 pb-2 scrollbar-thin">
+      <div className="flex items-center justify-between px-3 py-1.5">
+        <div className="font-mono text-[8px] tracking-[0.2em] text-ink-faint uppercase">History</div>
+        <div className="font-mono text-[7px] text-ink-faint tabular-nums">
+          {past.length}/{past.length + future.length}
+        </div>
+      </div>
+
+      {/* Visual timeline dots */}
+      {(past.length > 0 || future.length > 0) && (
+        <div className="flex items-center gap-0.5 px-3 pb-1.5">
+          {pastDots.map((_, i) => {
+            const realIdx = past.length - pastDots.length + i;
+            return (
+              <button
+                key={`pd${realIdx}`}
+                type="button"
+                title={`Jump to past state ${realIdx + 1} · ${nodeCount(past[realIdx])} nodes`}
+                onClick={() => restoreHistory("past", realIdx)}
+                className="size-1.5 rounded-full bg-ink-faint/40 hover:bg-phosphor/70 transition-colors"
+              />
+            );
+          })}
+          <span className="mx-0.5 size-2 rounded-full bg-phosphor shadow-[0_0_6px_1px_color-mix(in_srgb,var(--color-phosphor)_70%,transparent)]" title="Current" />
+          {futureDots.map((_, i) => (
+            <button
+              key={`fd${i}`}
+              type="button"
+              title={`Jump to redo ${i + 1} · ${nodeCount(future[i])} nodes`}
+              onClick={() => restoreHistory("future", i)}
+              className="size-1.5 rounded-full bg-ink-faint/25 hover:bg-phosphor/50 transition-colors"
+            />
+          ))}
+        </div>
+      )}
+
+      <ul className="max-h-32 overflow-auto px-2 pb-2 scrollbar-thin">
         {future
           .map((_, i) => i)
           .reverse()
@@ -2228,15 +2268,21 @@ function HistoryList() {
             <li key={`f${idx}`}>
               <button
                 type="button"
-                className="flex h-6 w-full items-center rounded-[6px] px-2 text-left text-[9px] text-ink-faint hover:bg-surface-alt hover:text-ink"
+                className="group flex h-6 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-[9px] text-ink-faint hover:bg-surface-alt hover:text-ink"
                 onClick={() => restoreHistory("future", idx)}
+                title={`Restore redo ${idx + 1}`}
               >
-                Redo {idx + 1}
+                <span className="size-1 rounded-full bg-ink-faint/40 group-hover:bg-phosphor/60" />
+                <span className="tabular-nums">Redo {idx + 1}</span>
+                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">{nodeCount(future[idx])}</span>
               </button>
             </li>
           ))}
         <li>
-          <span className="flex h-6 items-center rounded-[6px] bg-phosphor/10 px-2 text-[9px] text-phosphor">Now</span>
+          <span className="flex h-6 items-center gap-1.5 rounded-[6px] bg-phosphor/10 px-2 text-[9px] text-phosphor">
+            <span className="size-1.5 rounded-full bg-phosphor shadow-[0_0_4px_color-mix(in_srgb,var(--color-phosphor)_80%,transparent)]" />
+            Now
+          </span>
         </li>
         {past
           .map((_, i) => i)
@@ -2245,10 +2291,13 @@ function HistoryList() {
             <li key={`p${idx}`}>
               <button
                 type="button"
-                className="flex h-6 w-full items-center rounded-[6px] px-2 text-left text-[9px] text-ink-dim hover:bg-surface-alt hover:text-ink"
+                className="group flex h-6 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-[9px] text-ink-dim hover:bg-surface-alt hover:text-ink"
                 onClick={() => restoreHistory("past", idx)}
+                title={`Restore past state ${idx + 1}`}
               >
-                Step {idx + 1}
+                <span className="size-1 rounded-full bg-ink-dim/50 group-hover:bg-phosphor/70" />
+                <span className="tabular-nums">State {idx + 1}</span>
+                <span className="ml-auto font-mono text-[7px] text-ink-faint/70">{nodeCount(past[idx])}</span>
               </button>
             </li>
           ))}
