@@ -1,5 +1,5 @@
 import { autoSmoothPoint, smoothPathCorners } from "@/lib/design/path-curve";
-import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit } from "@/lib/design/path-actions";
+import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
 import { useDesign } from "@/lib/design/store";
 import { setStudioStatus } from "@/lib/design/studio-status";
@@ -203,7 +203,17 @@ export function PathInspector({ node }: { node: PathNode }) {
             )}
           </div>
         )}
-        {pointSel.length >= 2 && (() => {
+                {pointSel.length >= 2 && (
+          <button
+            type="button"
+            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            title="Set all selected handles to the average length (directions preserved)"
+            onClick={() => equalizeSelectedHandleLengths()}
+          >
+            Equalize lengths
+          </button>
+        )}
+{pointSel.length >= 2 && (() => {
           const outerIdx = pointSel.filter((s) => s.hole == null).map((s) => s.index);
           if (outerIdx.length < 2) return null;
           const smoothCount = outerIdx.filter((i) => {

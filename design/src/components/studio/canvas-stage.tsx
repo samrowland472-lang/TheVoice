@@ -88,6 +88,8 @@ type DragKind =
       hit: PathEditHit;
       keepSmooth: boolean;
       started: boolean;
+      /** Original handle length captured on first move (for Ctrl/⌘ length lock). */
+      origLen?: number;
     }
   | {
       type: "marquee";
@@ -3121,27 +3123,45 @@ export default function CanvasStage() {
         drag.current = { ...d, started: true };
       }
       let local = pathWorldToLocal(n, docPt.x, docPt.y);
+      const ring = d.hit.hole == null ? n.points : (n.holes?.[d.hit.hole] ?? []);
+      const pt = ring[d.hit.index];
+      let origLen = d.origLen;
+      if (d.hit.arm !== "anchor" && pt && origLen == null) {
+        const h = d.hit.arm === "in" ? pt.in : pt.out;
+        if (h) origLen = Math.hypot(h.x, h.y);
+        else origLen = 0;
+        drag.current = { ...d, origLen };
+      }
       // Shift constrains handle direction to 45° increments
-      if (d.hit.arm !== "anchor" && e.shiftKey) {
-        const ring = d.hit.hole == null ? n.points : (n.holes?.[d.hit.hole] ?? []);
-        const pt = ring[d.hit.index];
-        if (pt) {
-          const dx = local.x - pt.x;
-          const dy = local.y - pt.y;
-          const len = Math.hypot(dx, dy);
-          if (len > 0.5) {
-            const ang = Math.atan2(dy, dx);
-            const snap = Math.PI / 4;
-            const snapped = Math.round(ang / snap) * snap;
-            local = { x: pt.x + Math.cos(snapped) * len, y: pt.y + Math.sin(snapped) * len };
-          }
+      if (d.hit.arm !== "anchor" && pt && e.shiftKey) {
+        const dx = local.x - pt.x;
+        const dy = local.y - pt.y;
+        const len = Math.hypot(dx, dy);
+        if (len > 0.5) {
+          const ang = Math.atan2(dy, dx);
+          const snap = Math.PI / 4;
+          const snapped = Math.round(ang / snap) * snap;
+          local = { x: pt.x + Math.cos(snapped) * len, y: pt.y + Math.sin(snapped) * len };
+        }
+      }
+      // Ctrl/⌘ locks handle length to the value at drag start (direction free)
+      if (d.hit.arm !== "anchor" && pt && (e.ctrlKey || e.metaKey) && origLen != null && origLen > 0.5) {
+        const dx = local.x - pt.x;
+        const dy = local.y - pt.y;
+        const len = Math.hypot(dx, dy);
+        if (len > 0.5) {
+          const scale = origLen / len;
+          local = { x: pt.x + dx * scale, y: pt.y + dy * scale };
         }
       }
       editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
       if (d.hit.arm === "anchor") {
         setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}`);
       } else {
-        const constrained = e.shiftKey ? " · 45°" : "";
+        const bits: string[] = [];
+        if (e.shiftKey) bits.push("45°");
+        if (e.ctrlKey || e.metaKey) bits.push("len");
+        const constrained = bits.length ? ` · ${bits.join(" · ")}` : "";
         setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}${constrained}`);
       }
       return;

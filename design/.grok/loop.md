@@ -21,11 +21,13 @@
 - History action labels: past and future entries are now {doc, label}. Commit(label) records the action. History panel shows action names (Add, Delete, Group, Ungroup, Paste, Isolate, Reorder…) instead of generic State N, with node-count deltas still present. Phosphor-on-ground. No auth/DB.
 - Path point insert-on-segment + handle constraints: with the Pen tool, click a segment of any selected path (open or closed, including holes) to insert a new anchor, splitting the cubic and preserving handles. Shift while dragging a Bézier handle snaps direction to 45° increments. Status reports both. Phosphor-on-ground. No auth/DB.
 
+- Path point handle length lock + equalize: Ctrl/⌘ while dragging a Bézier handle locks length to the value at drag start (direction free; combines with Shift 45°). Status reports both. Multi-select path inspector gains an Equalize lengths button that sets selected handles to the average length (directions preserved). Phosphor-on-ground. No auth/DB.
+
 ## Iteration
-- 2026-12-20 07:10 — Path point insert-on-segment and Shift 45° handle constraints.
+- 2026-12-20 08:05 — Path point handle length lock (Ctrl/⌘) and Equalize lengths action.
 
 ## Backlog
-- Path point editing depth (multi-select transforms polish, better handle length constraints)
+- Path point editing depth (multi-select transform live previews, text-on-path reverse)
 
 ## Next recommended
-Multi-select path point transform polish, or text-on-path reverse direction / flip.
+Text-on-path reverse direction / flip, or multi-select path point transform live preview polish.

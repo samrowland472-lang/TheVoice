@@ -1538,3 +1538,72 @@ export function previewFlipSelectedPathPoints(axis: FlipAxis): boolean {
   setStudioStatus(`Preview · Flip ${axis === "xy" ? "XY" : axis.toUpperCase()} · ${points.length} points`);
   return true;
 }
+
+/** Equalize Bézier handle lengths of multi-selected points to the average of existing handles.
+ * Preserves direction of each handle. Works per contour. Returns true if changed. */
+export function equalizeSelectedHandleLengths(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  const byHole = new Map<number | null, number[]>();
+  for (const p of selected) {
+    const h = p.hole ?? null;
+    if (!byHole.has(h)) byHole.set(h, []);
+    const arr = byHole.get(h)!;
+    if (!arr.includes(p.index)) arr.push(p.index);
+  }
+
+  let changed = false;
+  let nextPoints = n.points.slice();
+  let nextHoles = n.holes ? n.holes.map((h) => h.slice()) : undefined;
+
+  for (const [h, indices] of byHole) {
+    const ring = h == null ? nextPoints : nextHoles?.[h];
+    if (!ring) continue;
+    const lens: number[] = [];
+    for (const idx of indices) {
+      const pt = ring[idx];
+      if (!pt) continue;
+      if (pt.in) lens.push(Math.hypot(pt.in.x, pt.in.y));
+      if (pt.out) lens.push(Math.hypot(pt.out.x, pt.out.y));
+    }
+    if (lens.length === 0) continue;
+    const target = lens.reduce((a, b) => a + b, 0) / lens.length;
+    if (target < 0.5) continue;
+    for (const idx of indices) {
+      const pt = ring[idx];
+      if (!pt) continue;
+      const scaleVec = (v: { x: number; y: number } | null | undefined) => {
+        if (!v) return v;
+        const len = Math.hypot(v.x, v.y);
+        if (len < 0.5) return v;
+        const sc = target / len;
+        return { x: v.x * sc, y: v.y * sc };
+      };
+      const nextIn = scaleVec(pt.in);
+      const nextOut = scaleVec(pt.out);
+      if (nextIn !== pt.in || nextOut !== pt.out) {
+        ring[idx] = { ...pt, in: nextIn ?? null, out: nextOut ?? null };
+        changed = true;
+      }
+    }
+  }
+  if (!changed) return false;
+  s.commit();
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles,
+    },
+    false,
+  );
+  setStudioStatus(`Equalized handle lengths · ${selected.length} points`);
+  return true;
+}
