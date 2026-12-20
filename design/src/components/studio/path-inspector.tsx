@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { autoSmoothPoint, smoothPathCorners } from "@/lib/design/path-curve";
 import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
@@ -31,6 +32,8 @@ function ringBounds(points: PathPoint[]) {
 export function PathInspector({ node }: { node: PathNode }) {
   const hit = useDesign((s) => s.pathEditHit);
   const pointSel = useDesign((s) => s.pathPointSelection);
+  const [transformAngle, setTransformAngle] = useState(0);
+  const [transformScale, setTransformScale] = useState(100);
   const outerActive = hit && hit.hole == null ? hit.index : -1;
   const holes = node.holes ?? [];
 
@@ -211,6 +214,58 @@ export function PathInspector({ node }: { node: PathNode }) {
             <div className="grid grid-cols-2 gap-0.5" onMouseLeave={() => clearPathPointAlignPreview()}>
               <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("x"); }} onMouseEnter={() => previewFlipSelectedPathPoints("x")} title="Flip selected points horizontally">Flip H</button>
               <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("y"); }} onMouseEnter={() => previewFlipSelectedPathPoints("y")} title="Flip selected points vertically">Flip V</button>
+            </div>
+            <div className="mt-1 space-y-1" onMouseLeave={() => clearPathPointAlignPreview()}>
+              <div className="text-[8px] text-ink-dim">Numeric · type to preview · Enter to apply</div>
+              <div className="grid grid-cols-2 gap-1">
+                <div className="space-y-0.5">
+                  <div className="text-[7px] text-ink-dim">Angle °</div>
+                  <NumField
+                    value={transformAngle}
+                    onDraft={(n) => {
+                      if (n == null || Math.abs(n) < 0.01) {
+                        clearPathPointAlignPreview();
+                        return;
+                      }
+                      previewRotateSelectedPathPoints(n);
+                    }}
+                    onCommit={(n) => {
+                      clearPathPointAlignPreview();
+                      if (Math.abs(n) >= 0.01) {
+                        rotateSelectedPathPointsBy(n);
+                      }
+                      setTransformAngle(0);
+                    }}
+                    className="field font-mono h-5 text-[8px] px-1"
+                    aria-label="Rotate selected points by degrees"
+                  />
+                </div>
+                <div className="space-y-0.5">
+                  <div className="text-[7px] text-ink-dim">Scale %</div>
+                  <NumField
+                    value={transformScale}
+                    min={1}
+                    max={1000}
+                    onDraft={(n) => {
+                      if (n == null || Math.abs(n - 100) < 0.1) {
+                        clearPathPointAlignPreview();
+                        return;
+                      }
+                      previewScaleSelectedPathPoints(n / 100);
+                    }}
+                    onCommit={(n) => {
+                      clearPathPointAlignPreview();
+                      const factor = n / 100;
+                      if (Math.abs(factor - 1) >= 0.001) {
+                        scaleSelectedPathPointsBy(factor);
+                      }
+                      setTransformScale(100);
+                    }}
+                    className="field font-mono h-5 text-[8px] px-1"
+                    aria-label="Scale selected points by percent"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}

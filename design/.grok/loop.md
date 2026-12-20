@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point numeric transforms: when 2+ points are selected, the inspector gains Angle ° and Scale % fields. Typing drafts a live phosphor preview (ghost targets + status). Enter or blur applies the relative rotation or uniform scale from the selection center, commits history, and resets the fields. Phosphor-on-ground. No auth/DB.
 - Multi-select path point transform live previews: inspector gains −15° / +15°, 90% / 110%, Flip H / Flip V buttons when 2+ points are selected. Hover shows phosphor ghost targets and dashed lines from current positions. Click applies and commits history. Status reports the preview or the action. Phosphor-on-ground. No auth/DB.
 - Initial clone and workspace setup from TheVoice design/ on main.
 - Typecheck, build, and browser-smoke pass. Server on 0.0.0.0:8080.
@@ -25,12 +26,13 @@
 - Path point handle length lock + equalize: Ctrl/⌘ while dragging a Bézier handle locks length to the value at drag start (direction free; combines with Shift 45°). Status reports both. Multi-select path inspector gains an Equalize lengths button that sets selected handles to the average length (directions preserved). Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 10:05 — Multi-select path point transform live previews.
+- 2026-12-20 11:05 — Path point numeric transforms (arbitrary angle / scale).
 
 ## Backlog
-- Path point editing depth (multi-select transform live previews)
+- Text-on-path reverse direction polish
+- Path point numeric transform history labels
 
 ## Next recommended
-Further path point numeric transform fields (arbitrary angle / scale), or text-on-path fit range polish.
+Text-on-path reverse direction button + phosphor arrow, or path point transform action labels in history.
 
 - Text-on-path reverse direction: new Reverse direction button in the type inspector (phosphor when active). Flips character flow along the range and facing angle. Range handles stay; a phosphor arrow on the path shows reverse direction. Detach clears it. Phosphor-on-ground. No auth/DB.
