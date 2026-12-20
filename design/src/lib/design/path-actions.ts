@@ -1607,3 +1607,158 @@ export function equalizeSelectedHandleLengths(): boolean {
   setStudioStatus(`Equalized handle lengths · ${selected.length} points`);
   return true;
 }
+
+/** Preview a rotation of multi-selected path points around their bbox center (does not commit). */
+export function previewRotateSelectedPathPoints(angleDeg: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(angleDeg) < 0.01) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const xs = coords.map((c) => c.x);
+  const ys = coords.map((c) => c.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const rad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + dx * cos - dy * sin,
+      toY: cy + dx * sin + dy * cos,
+    };
+  });
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `rot-${Math.round(angleDeg)}`,
+    points,
+  });
+  setStudioStatus(`Preview · Rotate ${Math.round(angleDeg)}° · ${points.length} points`);
+  return true;
+}
+
+/** Preview a uniform scale of multi-selected path points from their bbox center (does not commit). */
+export function previewScaleSelectedPathPoints(factor: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(factor - 1) < 0.001) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const xs = coords.map((c) => c.x);
+  const ys = coords.map((c) => c.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const points = coords.map((item) => ({
+    index: item.sel.index,
+    hole: item.sel.hole,
+    fromX: item.x,
+    fromY: item.y,
+    toX: cx + (item.x - cx) * factor,
+    toY: cy + (item.y - cy) * factor,
+  }));
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `scale-${Math.round(factor * 100)}`,
+    points,
+  });
+  setStudioStatus(`Preview · Scale ${Math.round(factor * 100)}% · ${points.length} points`);
+  return true;
+}
+
+/** Scale multi-selected path points uniformly from their bbox center. Commits history. */
+export function scaleSelectedPathPointsBy(factor: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(factor - 1) < 0.001) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 2) return false;
+
+  const xs = coords.map((c) => c.x);
+  const ys = coords.map((c) => c.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const { sel } of coords) {
+    const ring = sel.hole == null ? nextPoints : nextHoles?.[sel.hole];
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const dx = p.x - cx;
+    const dy = p.y - cy;
+    const nx = cx + dx * factor;
+    const ny = cy + dy * factor;
+    const scaleH = (h: { x: number; y: number } | null | undefined) => {
+      if (!h) return h ?? null;
+      return { x: h.x * factor, y: h.y * factor };
+    };
+    ring[sel.index] = { ...p, x: nx, y: ny, in: scaleH(p.in), out: scaleH(p.out) };
+  }
+
+  s.commit();
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Scaled ${coords.length} points · ${Math.round(factor * 100)}%`);
+  return true;
+}
+
+/** Rotate multi-selected path points around their bbox center by angleDeg. Commits history. */
+export function rotateSelectedPathPointsBy(angleDeg: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(angleDeg) < 0.01) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+  s.commit();
+  return rotateSelectedPathPoints(angleDeg);
+}

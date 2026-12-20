@@ -1,5 +1,5 @@
 import { autoSmoothPoint, smoothPathCorners } from "@/lib/design/path-curve";
-import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths } from "@/lib/design/path-actions";
+import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
 import { useDesign } from "@/lib/design/store";
 import { setStudioStatus } from "@/lib/design/studio-status";
@@ -201,6 +201,17 @@ export function PathInspector({ node }: { node: PathNode }) {
                 <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); distributeSelectedPathPoints("v"); }} onMouseEnter={() => previewDistributeSelectedPathPoints("v")} title="Distribute selected points vertically">Dist V</button>
               </div>
             )}
+            <div className="text-[8px] text-ink-dim pt-0.5">Transform · hover to preview</div>
+            <div className="grid grid-cols-4 gap-0.5" onMouseLeave={() => clearPathPointAlignPreview()}>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); rotateSelectedPathPointsBy(-15); }} onMouseEnter={() => previewRotateSelectedPathPoints(-15)} title="Rotate selected points −15°">−15°</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); rotateSelectedPathPointsBy(15); }} onMouseEnter={() => previewRotateSelectedPathPoints(15)} title="Rotate selected points +15°">+15°</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); scaleSelectedPathPointsBy(0.9); }} onMouseEnter={() => previewScaleSelectedPathPoints(0.9)} title="Scale selected points to 90%">90%</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); scaleSelectedPathPointsBy(1.1); }} onMouseEnter={() => previewScaleSelectedPathPoints(1.1)} title="Scale selected points to 110%">110%</button>
+            </div>
+            <div className="grid grid-cols-2 gap-0.5" onMouseLeave={() => clearPathPointAlignPreview()}>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("x"); }} onMouseEnter={() => previewFlipSelectedPathPoints("x")} title="Flip selected points horizontally">Flip H</button>
+              <button type="button" className="h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink" onClick={() => { clearPathPointAlignPreview(); useDesign.getState().commit(); flipSelectedPathPoints("y"); }} onMouseEnter={() => previewFlipSelectedPathPoints("y")} title="Flip selected points vertically">Flip V</button>
+            </div>
           </div>
         )}
                 {pointSel.length >= 2 && (
