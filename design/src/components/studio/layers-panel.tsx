@@ -684,13 +684,29 @@ export function LayersPanel() {
           </div>
         )}
         {isolateSnapshot ? (
-          <button
-            type="button"
-            className="mt-1 h-5 w-full rounded-[6px] bg-phosphor/10 px-2 font-mono text-[7px] tracking-[0.16em] text-phosphor uppercase hover:bg-phosphor/20"
-            onClick={() => toggleIsolate(selection.length ? selection : doc.nodes.map((n) => n.id))}
-          >
-            Show all
-          </button>
+          <div className="mt-1 flex flex-col gap-1 rounded-[6px] bg-phosphor/10 px-2 py-1">
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[7px] tracking-[0.16em] text-phosphor uppercase">
+                Isolating
+              </span>
+              <button
+                type="button"
+                className="h-4 rounded-[4px] bg-phosphor/20 px-1.5 font-mono text-[7px] tracking-[0.14em] text-phosphor uppercase hover:bg-phosphor/30"
+                onClick={() => toggleIsolate([])}
+              >
+                Show all
+              </button>
+            </div>
+            <p className="font-mono text-[8px] leading-tight text-ink-dim">
+              {(() => {
+                const kept = doc.nodes.filter((n) => n.visible);
+                const groupRoots = kept.filter((n) => isGroup(n) && (!n.parentId || !kept.some((k) => k.id === n.parentId)));
+                if (groupRoots.length === 1) return `Group “${groupRoots[0].name}” and its contents`;
+                if (groupRoots.length > 1) return `${groupRoots.length} groups and their contents`;
+                return `${kept.length} layer${kept.length === 1 ? "" : "s"}`;
+              })()}
+            </p>
+          </div>
         ) : null}
         <OpacityQuickStrip />
         <TypeQuickStrip />

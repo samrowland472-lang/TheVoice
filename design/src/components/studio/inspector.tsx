@@ -482,6 +482,13 @@ export function Inspector() {
                     Rotation rides the group on the board, PNG, and SVG. The nest turns as one unit against the artboard.
                     Children still wrap that nest. Each layer still keeps its own opacity. Isolates this group. Do not paint a box.
                   </p>
+                  <button
+                    type="button"
+                    className="mt-1 h-5 w-full rounded-[6px] bg-phosphor/10 px-2 font-mono text-[7px] tracking-[0.16em] text-phosphor uppercase hover:bg-phosphor/20"
+                    onClick={() => useDesign.getState().toggleIsolate([node.id])}
+                  >
+                    Isolate group
+                  </button>
                 </Section>
               )}
 

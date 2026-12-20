@@ -12,14 +12,14 @@
 - Export presets polish: full group chips (All / Social / Print / Music / Brand / Custom), density-aware badges with aspect mini-rects for every preset, dual Export PNG + Apply board actions, localStorage persistence of last preset and group. Phosphor-on-ground. No auth/DB.
 - Ruler improvements: live cursor position readout (phosphor markers + labels on both rulers), unit switcher (px / mm / in) cycled by clicking the corner badge, unit-aware tick spacing and labels, toggleRulers now persists and reports status. Phosphor-on-ground. No auth/DB.
 - Ruler origin polish: drag from the corner badge to set a custom origin (live phosphor crosshair). Zero ticks and cursor readouts become relative to the origin. Double-click the corner resets to 0,0. Origin persists in localStorage. Corner badge brightens when custom. No auth/DB.
+- Group isolation mode depth: isolating a group (or selection containing groups) automatically keeps every descendant visible. Layers panel shows a phosphor isolation banner naming the isolated group(s). Inspector Group section has an Isolate group button. Show all exits. No auth/DB.
 
 ## Iteration
-- 2026-12-20 00:05 — Ruler origin drag. Drag the corner badge onto the artboard to set a custom zero. Double-click resets. Labels and cursor readouts are relative to the origin. Persists.
+- 2026-12-20 01:05 — Group isolation depth. Isolate a group and its nest stays. Banner + Isolate group button.
 
 ## Backlog
-- Group isolation mode depth
 - Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
 
 ## Next recommended
-Group isolation mode depth, or undo stack visualizer.
+Undo stack visualizer, or text-on-path handles.

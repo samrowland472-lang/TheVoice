@@ -590,7 +590,10 @@ export const useDesign = create<any>((set: any, get: any) => ({
   toggleIsolate: (keepIds: string[]) => {
     const { doc, isolateSnapshot } = get();
     if (!doc) return;
-    const next = applyIsolate(doc.nodes, keepIds, isolateSnapshot);
+    // Group isolation depth: include every descendant of any group in the keep set
+    // so the nest stays visible when isolating a group.
+    const expanded = [...withDescendants(doc.nodes, keepIds)];
+    const next = applyIsolate(doc.nodes, expanded, isolateSnapshot);
     get().commit();
     set({
       doc: { ...doc, nodes: next.nodes },
