@@ -3137,16 +3137,18 @@ export default function CanvasStage() {
         commit(label);
         let multiOrig: { index: number; hole?: number; x: number; y: number }[] | undefined;
         let origHitLocal: { x: number; y: number } | undefined;
+        const ringOf = (hole?: number) => (hole == null ? n.points : (n.holes?.[hole] ?? []));
+        if (d.hit.arm === "anchor") {
+          const hitRing = ringOf(d.hit.hole);
+          const hitPt = hitRing[d.hit.index];
+          if (hitPt) origHitLocal = { x: hitPt.x, y: hitPt.y };
+        }
         if (multi) {
-          const ringOf = (hole?: number) => (hole == null ? n.points : (n.holes?.[hole] ?? []));
           multiOrig = sel.map((s) => {
             const ring = ringOf(s.hole);
             const pt = ring[s.index];
             return pt ? { index: s.index, hole: s.hole, x: pt.x, y: pt.y } : null;
           }).filter((x): x is { index: number; hole?: number; x: number; y: number } => !!x);
-          const hitRing = ringOf(d.hit.hole);
-          const hitPt = hitRing[d.hit.index];
-          if (hitPt) origHitLocal = { x: hitPt.x, y: hitPt.y };
         }
         drag.current = { ...d, started: true, multiOrig, origHitLocal };
       }
@@ -3211,9 +3213,24 @@ export default function CanvasStage() {
         const axis = e.shiftKey ? (deltaY === 0 ? " · H" : " · V") : "";
         setStudioStatus(`Move points · ${dd.multiOrig.length} · ${Math.round(deltaX)}, ${Math.round(deltaY)}${axis}`);
       } else {
+        // Shift constrains single-point move to the dominant axis
+        if (dd && dd.type === "path-point" && dd.origHitLocal && dd.hit.arm === "anchor" && e.shiftKey) {
+          let deltaX = local.x - dd.origHitLocal.x;
+          let deltaY = local.y - dd.origHitLocal.y;
+          if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+            deltaY = 0;
+          } else {
+            deltaX = 0;
+          }
+          local = { x: dd.origHitLocal.x + deltaX, y: dd.origHitLocal.y + deltaY };
+        }
         editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
         if (d.hit.arm === "anchor") {
-          setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}`);
+          let axis = "";
+          if (e.shiftKey && dd && dd.type === "path-point" && dd.origHitLocal) {
+            axis = local.y === dd.origHitLocal.y ? " · H" : " · V";
+          }
+          setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}${axis}`);
         } else {
           const bits: string[] = [];
           if (e.shiftKey) bits.push("45°");
