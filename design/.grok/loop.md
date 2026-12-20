@@ -16,12 +16,13 @@
 - Undo stack visualizer: history panel in Layers now shows a phosphor timeline of clickable dots (recent past / now / future), node counts on each state, and cleaner State / Redo labels. Jump by clicking a step or a dot. Phosphor-on-ground. No auth/DB.
 - History visualizer polish: node-count deltas (+N / −N) next to each State and Redo entry, current count on Now, brighter recent-past dots with hover scale. Phosphor-on-ground. No auth/DB.
 - Text-on-path start/end handles: phosphor start and end handles appear on the path for selected text-on-path nodes. Drag the start handle to slide the offset live; drag the end handle to set a fit range (letter-spacing adjusts to fill). End offset control in type inspector. Detach clears both. Live preview while dragging. Phosphor-on-ground. No auth/DB.
+- Text-on-path handle refinement: start handle is a filled circle with directional tick and "S" label; end handle is a rounded square with tick and "E" label. Active range is highlighted along the path. Dragging snaps to nearest path anchor point within threshold. Status reports snaps. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 04:05 — Text-on-path start/end handles with live drag preview and end-range fitting.
+- 2026-12-20 05:15 — Text-on-path handle visual refinement and snap-to-path-points.
 
 ## Backlog
 - Text-on-path further polish (start/end handle visual refinement, snap to path points)
 
 ## Next recommended
-Further text-on-path handle refinement, or history action labels if the store grows them.
+History action labels if the store grows them, or path point editing depth.

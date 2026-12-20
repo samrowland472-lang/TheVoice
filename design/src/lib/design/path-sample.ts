@@ -97,3 +97,20 @@ export function samplePath(path: PathNode, d: number): Sample | null {
 export function pathLength(path: PathNode): number {
   return buildSegments(path).reduce((s, g) => s + g.len, 0);
 }
+
+/** Cumulative distances along the path to each anchor point (including close if closed). */
+export function pathPointDistances(path: PathNode): number[] {
+  const segs = buildSegments(path);
+  if (!segs.length) return [0];
+  const dists: number[] = [0];
+  let acc = 0;
+  for (const g of segs) {
+    acc += g.len;
+    dists.push(acc);
+  }
+  // For closed paths the last point is the first; avoid duplicate zero
+  if (path.closed && dists.length > 1 && Math.abs(dists[dists.length - 1] - dists[0]) < 0.5) {
+    dists.pop();
+  }
+  return dists;
+}

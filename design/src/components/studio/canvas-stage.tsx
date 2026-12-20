@@ -58,7 +58,7 @@ import {
 } from "@/lib/design/path-edit";
 import { closePathWithCubic, nearPenClose, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
 import { isPath, type DesignNode, type DesignDocument, type PathNode, type PathPoint, type Tool, type Viewport } from "@/lib/design/types";
-import { samplePath, pathLength } from "@/lib/design/path-sample";
+import { samplePath, pathLength, pathPointDistances } from "@/lib/design/path-sample";
 import type { PathEditHit } from "@/lib/design/path-edit";
 import { nodesInMarquee } from "@/lib/design/marquee-nodes";
 import {
@@ -2717,15 +2717,30 @@ export default function CanvasStage() {
               bestD = dist;
             }
           }
+          // Snap to nearest path point if close
+          const pointDists = pathPointDistances(path);
+          const snapThresh = 18 / viewport.zoom; // screen-aware threshold
+          let snapped = bestD;
+          let didSnap = false;
+          for (const pd of pointDists) {
+            if (Math.abs(bestD - pd) < snapThresh) {
+              snapped = pd;
+              didSnap = true;
+              break;
+            }
+          }
           const patch: Partial<import("@/lib/design/types").TextNode> = {};
           if (d.which === "start") {
             const end = node.pathEndOffset ?? (d.startOffset + 80);
-            patch.pathOffset = Math.max(0, Math.min(bestD, end - 8));
+            patch.pathOffset = Math.max(0, Math.min(snapped, end - 8));
           } else {
             const start = node.pathOffset ?? 0;
-            patch.pathEndOffset = Math.max(start + 8, bestD);
+            patch.pathEndOffset = Math.max(start + 8, snapped);
           }
           useDesign.getState().updateNodes([d.id], patch, false);
+          if (didSnap) {
+            setStudioStatus(d.which === "start" ? "Start snapped to path point" : "End snapped to path point");
+          }
         }
       }
       return;
@@ -9637,6 +9652,7 @@ function drawTextPathHandles(
   ctx.translate(vp.x, vp.y);
   ctx.scale(vp.zoom, vp.zoom);
   const phosphor = "#3fc6ff";
+  const phosphorDim = "rgba(63,198,255,0.35)";
   for (const n of selected) {
     if (!isText(n) || !n.onPathId) continue;
     const path = nodes.find((p) => p.id === n.onPathId && isPath(p)) as PathNode | undefined;
@@ -9645,31 +9661,73 @@ function drawTextPathHandles(
     if (!range) continue;
     const s0 = samplePath(path, range.start);
     const s1 = samplePath(path, range.end);
-    const r = 6 / vp.zoom;
+    const r = 7 / vp.zoom;
+    const strokeW = 1.4 / vp.zoom;
+
+    // Highlight the active range along the path
+    const total = pathLength(path);
+    const steps = Math.max(24, Math.min(80, Math.ceil((range.end - range.start) / 6)));
+    ctx.beginPath();
+    let first = true;
+    for (let i = 0; i <= steps; i++) {
+      const d = range.start + (i / steps) * (range.end - range.start);
+      const s = samplePath(path, Math.min(d, total - 0.1));
+      if (!s) continue;
+      if (first) { ctx.moveTo(s.x, s.y); first = false; }
+      else ctx.lineTo(s.x, s.y);
+    }
+    ctx.strokeStyle = phosphorDim;
+    ctx.lineWidth = 2.2 / vp.zoom;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
     if (s0) {
+      // Start handle: filled circle with directional tick
       ctx.beginPath();
       ctx.arc(s0.x, s0.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(63,198,255,0.9)";
+      ctx.fillStyle = "rgba(63,198,255,0.95)";
       ctx.fill();
       ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 1.2 / vp.zoom;
+      ctx.lineWidth = strokeW;
       ctx.stroke();
-      // small start bar
+      // Directional start marker
+      const tick = r * 1.8;
       ctx.beginPath();
-      ctx.moveTo(s0.x - Math.cos(s0.angle) * r * 1.6, s0.y - Math.sin(s0.angle) * r * 1.6);
-      ctx.lineTo(s0.x + Math.cos(s0.angle) * r * 0.4, s0.y + Math.sin(s0.angle) * r * 0.4);
+      ctx.moveTo(s0.x - Math.cos(s0.angle) * tick, s0.y - Math.sin(s0.angle) * tick);
+      ctx.lineTo(s0.x + Math.cos(s0.angle) * r * 0.3, s0.y + Math.sin(s0.angle) * r * 0.3);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 1.6 / vp.zoom;
+      ctx.stroke();
+      // Small "S" label
+      ctx.fillStyle = "#fff";
+      ctx.font = `${Math.max(7, 8 / vp.zoom)}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("S", s0.x, s0.y - r - 9 / vp.zoom);
+    }
+    if (s1) {
+      // End handle: rounded square, slightly larger, open style
+      const half = r * 0.95;
+      ctx.beginPath();
+      ctx.roundRect(s1.x - half, s1.y - half, half * 2, half * 2, 1.5 / vp.zoom);
+      ctx.fillStyle = "rgba(63,198,255,0.45)";
+      ctx.fill();
+      ctx.strokeStyle = phosphor;
+      ctx.lineWidth = strokeW;
+      ctx.stroke();
+      // End tick
+      ctx.beginPath();
+      ctx.moveTo(s1.x - Math.cos(s1.angle) * r * 0.4, s1.y - Math.sin(s1.angle) * r * 0.4);
+      ctx.lineTo(s1.x + Math.cos(s1.angle) * r * 1.7, s1.y + Math.sin(s1.angle) * r * 1.7);
       ctx.strokeStyle = phosphor;
       ctx.lineWidth = 1.5 / vp.zoom;
       ctx.stroke();
-    }
-    if (s1) {
-      ctx.beginPath();
-      ctx.arc(s1.x, s1.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(63,198,255,0.55)";
-      ctx.fill();
-      ctx.strokeStyle = phosphor;
-      ctx.lineWidth = 1.2 / vp.zoom;
-      ctx.stroke();
+      // Small "E" label
+      ctx.fillStyle = phosphor;
+      ctx.font = `${Math.max(7, 8 / vp.zoom)}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("E", s1.x, s1.y - r - 9 / vp.zoom);
     }
   }
   ctx.restore();
