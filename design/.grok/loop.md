@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point multi-drag Shift axis constraint: when 2+ path points are selected, hold Shift while dragging any selected anchor to lock the move to the dominant axis (horizontal or vertical). Status reports · H or · V. Single-point and handle drags unchanged. Phosphor-on-ground. No auth/DB.
 - Path point multi-drag live move: when 2+ path points are selected, dragging any selected anchor moves all of them by the same delta. History commits “Move points”. Status reports count and delta. Single-point and handle drags unchanged. Phosphor-on-ground. No auth/DB.
 - Path point move/handle history labels: dragging a path point or handle (or nudging selected points) now commits specific history entries (“Move point”, “Move points”, “Edit in-handle”, “Edit out-handle”, “Nudge point”, “Nudge points”, “Edit in-handle length”…). Phosphor-on-ground. No auth/DB.
 - Path point flip/align history labels: multi-select Flip H/V and Align L/C/R/T/M/B now commit specific history entries (“Flip points H”, “Align points Left”, etc.) instead of generic Edit. Flip action now commits inside the function so canvas-drag and inspector buttons are consistent. Phosphor-on-ground. No auth/DB.
@@ -33,10 +34,10 @@
 - Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 21:05 — Path point multi-drag live move (selected anchors move together with labeled history).
+- 2026-12-20 22:05 — Path point multi-drag Shift axis constraint (hold Shift to lock move to dominant H/V axis).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, text-on-path range handles, or export presets. Or add Shift-axis constraint to multi-point drag.
+Deepen layer/inspector polish, text-on-path range handles, or export presets. Or add Shift-axis constraint to single-point drag for consistency.

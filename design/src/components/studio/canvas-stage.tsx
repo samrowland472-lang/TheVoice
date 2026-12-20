@@ -3184,8 +3184,16 @@ export default function CanvasStage() {
       }
       const dd = drag.current;
       if (dd && dd.type === "path-point" && dd.multiOrig && dd.origHitLocal && dd.hit.arm === "anchor") {
-        const deltaX = local.x - dd.origHitLocal.x;
-        const deltaY = local.y - dd.origHitLocal.y;
+        let deltaX = local.x - dd.origHitLocal.x;
+        let deltaY = local.y - dd.origHitLocal.y;
+        // Shift constrains multi-point move to the dominant axis
+        if (e.shiftKey) {
+          if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+            deltaY = 0;
+          } else {
+            deltaX = 0;
+          }
+        }
         const ringOf = (hole?: number) => (hole == null ? n.points : (n.holes?.[hole] ?? []));
         const nextPoints = n.points.map((p, i) => {
           const m = dd.multiOrig!.find((o) => o.hole == null && o.index === i);
@@ -3200,7 +3208,8 @@ export default function CanvasStage() {
         const nextNode = { ...n, points: nextPoints, holes: nextHoles };
         replaceNode(d.id, nextNode, false);
         setPathEditHit(d.hit);
-        setStudioStatus(`Move points · ${dd.multiOrig.length} · ${Math.round(deltaX)}, ${Math.round(deltaY)}`);
+        const axis = e.shiftKey ? (deltaY === 0 ? " · H" : " · V") : "";
+        setStudioStatus(`Move points · ${dd.multiOrig.length} · ${Math.round(deltaX)}, ${Math.round(deltaY)}${axis}`);
       } else {
         editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
         if (d.hit.arm === "anchor") {
