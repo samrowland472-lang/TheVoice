@@ -9733,6 +9733,29 @@ function drawTextPathHandles(
     ctx.lineCap = "round";
     ctx.stroke();
 
+    // Direction arrow when reverse is active
+    if (n.pathReverse && s0 && s1) {
+      const midD = (range.start + range.end) / 2;
+      const midS = samplePath(path, midD);
+      if (midS) {
+        // Arrow points opposite the natural tangent (toward start when reverse)
+        const ang = midS.angle + Math.PI;
+        const alen = 10 / vp.zoom;
+        const ax = midS.x + Math.cos(ang) * alen * 0.4;
+        const ay = midS.y + Math.sin(ang) * alen * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(midS.x - Math.cos(ang) * alen * 0.6, midS.y - Math.sin(ang) * alen * 0.6);
+        ctx.lineTo(ax, ay);
+        const wing = 4 / vp.zoom;
+        ctx.lineTo(ax - Math.cos(ang - 0.5) * wing, ay - Math.sin(ang - 0.5) * wing);
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(ax - Math.cos(ang + 0.5) * wing, ay - Math.sin(ang + 0.5) * wing);
+        ctx.strokeStyle = phosphor;
+        ctx.lineWidth = 1.4 / vp.zoom;
+        ctx.stroke();
+      }
+    }
+
     if (s0) {
       // Start handle: filled circle with directional tick
       ctx.beginPath();

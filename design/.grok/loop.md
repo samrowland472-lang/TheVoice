@@ -24,10 +24,12 @@
 - Path point handle length lock + equalize: Ctrl/⌘ while dragging a Bézier handle locks length to the value at drag start (direction free; combines with Shift 45°). Status reports both. Multi-select path inspector gains an Equalize lengths button that sets selected handles to the average length (directions preserved). Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 08:05 — Path point handle length lock (Ctrl/⌘) and Equalize lengths action.
+- 2026-12-20 09:05 — Text-on-path reverse direction / flip.
 
 ## Backlog
-- Path point editing depth (multi-select transform live previews, text-on-path reverse)
+- Path point editing depth (multi-select transform live previews)
 
 ## Next recommended
-Text-on-path reverse direction / flip, or multi-select path point transform live preview polish.
+Multi-select path point transform live preview polish, or further text-on-path fit controls.
+
+- Text-on-path reverse direction: new Reverse direction button in the type inspector (phosphor when active). Flips character flow along the range and facing angle. Range handles stay; a phosphor arrow on the path shows reverse direction. Detach clears it. Phosphor-on-ground. No auth/DB.

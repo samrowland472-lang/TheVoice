@@ -133,6 +133,8 @@ export interface TextNode extends BaseNode {
   pathEndOffset?: number;
   /** Perpendicular offset from the path (positive = one side, negative = other). */
   pathSideOffset?: number;
+  /** Reverse the direction text flows along the path (and flip character facing). */
+  pathReverse?: boolean;
 }
 
 export interface BitmapAdjust {
