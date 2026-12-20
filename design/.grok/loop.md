@@ -11,15 +11,15 @@
 - Layer status filters: Locked / Hidden / Opacity <100% chips under kind filters. Independent toggles that AND with kind and text search. Parents stay if a descendant matches. Clear button when any active. Phosphor styling. No auth/DB.
 - Export presets polish: full group chips (All / Social / Print / Music / Brand / Custom), density-aware badges with aspect mini-rects for every preset, dual Export PNG + Apply board actions, localStorage persistence of last preset and group. Phosphor-on-ground. No auth/DB.
 - Ruler improvements: live cursor position readout (phosphor markers + labels on both rulers), unit switcher (px / mm / in) cycled by clicking the corner badge, unit-aware tick spacing and labels, toggleRulers now persists and reports status. Phosphor-on-ground. No auth/DB.
+- Ruler origin polish: drag from the corner badge to set a custom origin (live phosphor crosshair). Zero ticks and cursor readouts become relative to the origin. Double-click the corner resets to 0,0. Origin persists in localStorage. Corner badge brightens when custom. No auth/DB.
 
 ## Iteration
-- 2026-12-19 23:15 — Ruler improvements. Hover the artboard for live position marks on the rulers. Click the corner unit badge to cycle px / mm / in. Toggle rulers still works and persists.
+- 2026-12-20 00:05 — Ruler origin drag. Drag the corner badge onto the artboard to set a custom zero. Double-click resets. Labels and cursor readouts are relative to the origin. Persists.
 
 ## Backlog
 - Group isolation mode depth
 - Undo stack visualizer
 - Text-on-path polish (start/end handles, live preview while dragging)
-- Ruler origin drag / custom origin
 
 ## Next recommended
 Group isolation mode depth, or undo stack visualizer.

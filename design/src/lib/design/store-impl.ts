@@ -89,6 +89,18 @@ export const useDesign = create<any>((set: any, get: any) => ({
   nudgeHold: 0,
   rulers: typeof localStorage !== "undefined" ? localStorage.getItem("voice-design-rulers") !== "0" : true,
   rulerUnit: (typeof localStorage !== "undefined" ? (localStorage.getItem("voice-design-ruler-unit") as "px" | "mm" | "in") : null) || "px",
+  rulerOrigin: (() => {
+    if (typeof localStorage === "undefined") return { x: 0, y: 0 };
+    try {
+      const raw = localStorage.getItem("voice-design-ruler-origin");
+      if (!raw) return { x: 0, y: 0 };
+      const p = JSON.parse(raw);
+      const x = Number(p?.x);
+      const y = Number(p?.y);
+      if (Number.isFinite(x) && Number.isFinite(y)) return { x, y };
+    } catch {}
+    return { x: 0, y: 0 };
+  })(),
   safeArea: typeof localStorage !== "undefined" ? readSafeAreaPref() : false,
   brand: loadBrand(),
   brush: { id: "ink", size: 16, opacity: 1, hardness: 0.95, spacing: 0.12, scatter: 0, color: "#0a0d0c", symmetry: "none" },
@@ -1120,6 +1132,19 @@ export const useDesign = create<any>((set: any, get: any) => ({
     if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-ruler-unit", unit);
     set({ rulerUnit: unit });
     setStudioStatus(`Ruler unit ${unit}`);
+  },
+  setRulerOrigin: (x: number, y: number) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const next = { x: Math.round(x), y: Math.round(y) };
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-ruler-origin", JSON.stringify(next));
+    set({ rulerOrigin: next });
+    setStudioStatus(`Ruler origin ${next.x}, ${next.y}`);
+  },
+  resetRulerOrigin: () => {
+    const next = { x: 0, y: 0 };
+    if (typeof localStorage !== "undefined") localStorage.setItem("voice-design-ruler-origin", JSON.stringify(next));
+    set({ rulerOrigin: next });
+    setStudioStatus("Ruler origin reset");
   },
   toggleAspectLocked: () => {
     const next = !get().aspectLocked;

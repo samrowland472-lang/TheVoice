@@ -298,6 +298,8 @@ export function drawRulers(
   h: number,
   unit: RulerUnit = "px",
   cursor?: { x: number | null; y: number | null } | null,
+  origin: { x: number; y: number } = { x: 0, y: 0 },
+  liveOrigin?: { x: number; y: number } | null,
 ) {
   const zoom = viewport.zoom || 1;
   ctx.save();
@@ -347,15 +349,28 @@ export function drawRulers(
     ctx.stroke();
   }
 
+  const ox = origin.x || 0;
+  const oy = origin.y || 0;
   const x0 = Math.floor(docFromScreen(RULER, viewport.x, zoom) / step) * step;
   const x1 = docFromScreen(w, viewport.x, zoom);
   for (let v = x0; v <= x1 + step; v += step) {
     const sx = screenFromDoc(v, viewport.x, zoom);
     if (sx < RULER) continue;
-    const major = Math.abs(v % (step * 5)) < 0.001 || Math.abs(v) < 0.001;
+    const rel = v - ox;
+    const isZero = Math.abs(rel) < 0.001;
+    const major = isZero || Math.abs(rel % (step * 5)) < 0.001;
     drawPhosphorTick(sx + 0.5, major ? 4 : 10, sx + 0.5, RULER, major);
-    if (major && v >= -0.5 && v <= aw + 0.5) {
-      ctx.fillText(formatRulerValue(v, unit), sx + 2, 3);
+    if (isZero) {
+      ctx.strokeStyle = "rgba(196,255,77,0.95)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sx + 0.5, 1);
+      ctx.lineTo(sx + 0.5, RULER);
+      ctx.stroke();
+    }
+    if (major && (isZero || (v >= -0.5 && v <= aw + 0.5))) {
+      ctx.fillStyle = isZero ? "rgba(196,255,77,0.98)" : "rgba(63,198,255,0.72)";
+      ctx.fillText(formatRulerValue(rel, unit), sx + 2, 3);
     }
   }
 
@@ -365,14 +380,25 @@ export function drawRulers(
   for (let v = y0; v <= y1 + step; v += step) {
     const sy = screenFromDoc(v, viewport.y, zoom);
     if (sy < RULER) continue;
-    const major = Math.abs(v % (step * 5)) < 0.001 || Math.abs(v) < 0.001;
+    const rel = v - oy;
+    const isZero = Math.abs(rel) < 0.001;
+    const major = isZero || Math.abs(rel % (step * 5)) < 0.001;
     drawPhosphorTick(major ? 4 : 10, sy + 0.5, RULER, sy + 0.5, major);
-    if (major && v >= -0.5 && v <= ah + 0.5) {
+    if (isZero) {
+      ctx.strokeStyle = "rgba(196,255,77,0.95)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(1, sy + 0.5);
+      ctx.lineTo(RULER, sy + 0.5);
+      ctx.stroke();
+    }
+    if (major && (isZero || (v >= -0.5 && v <= ah + 0.5))) {
       ctx.save();
       ctx.translate(RULER - 3, sy + 2);
       ctx.rotate(-Math.PI / 2);
       ctx.textAlign = "left";
-      ctx.fillText(formatRulerValue(v, unit), 0, 0);
+      ctx.fillStyle = isZero ? "rgba(196,255,77,0.98)" : "rgba(63,198,255,0.72)";
+      ctx.fillText(formatRulerValue(rel, unit), 0, 0);
       ctx.restore();
     }
   }
@@ -392,7 +418,7 @@ export function drawRulers(
         ctx.moveTo(sx + 0.5, 0);
         ctx.lineTo(sx + 0.5, RULER);
         ctx.stroke();
-        const label = formatRulerValue(cursor.x, unit);
+        const label = formatRulerValue(cursor.x - ox, unit);
         ctx.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
@@ -411,7 +437,7 @@ export function drawRulers(
         ctx.moveTo(0, sy + 0.5);
         ctx.lineTo(RULER, sy + 0.5);
         ctx.stroke();
-        const label = formatRulerValue(cursor.y, unit);
+        const label = formatRulerValue(cursor.y - oy, unit);
         ctx.save();
         ctx.translate(RULER - 3, sy + 2);
         ctx.rotate(-Math.PI / 2);
@@ -429,12 +455,47 @@ export function drawRulers(
     ctx.restore();
   }
 
-  // Corner unit badge
+  // Live origin crosshair while dragging
+  if (liveOrigin) {
+    const lsx = screenFromDoc(liveOrigin.x, viewport.x, zoom);
+    const lsy = screenFromDoc(liveOrigin.y, viewport.y, zoom);
+    ctx.save();
+    ctx.strokeStyle = "rgba(196,255,77,0.9)";
+    ctx.fillStyle = "rgba(196,255,77,0.95)";
+    ctx.lineWidth = 1.25;
+    if (lsx >= RULER && lsx <= w) {
+      ctx.beginPath();
+      ctx.moveTo(lsx + 0.5, RULER);
+      ctx.lineTo(lsx + 0.5, h);
+      ctx.stroke();
+    }
+    if (lsy >= RULER && lsy <= h) {
+      ctx.beginPath();
+      ctx.moveTo(RULER, lsy + 0.5);
+      ctx.lineTo(w, lsy + 0.5);
+      ctx.stroke();
+    }
+    if (lsx >= RULER && lsx <= w && lsy >= RULER && lsy <= h) {
+      ctx.beginPath();
+      ctx.arc(lsx, lsy, 4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lsx - 6, lsy);
+      ctx.lineTo(lsx + 6, lsy);
+      ctx.moveTo(lsx, lsy - 6);
+      ctx.lineTo(lsx, lsy + 6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Corner unit badge (phosphor when origin is custom)
+  const custom = Math.abs(ox) > 0.5 || Math.abs(oy) > 0.5;
   ctx.fillStyle = "#0c100e";
   ctx.fillRect(0, 0, RULER, RULER);
-  ctx.strokeStyle = "rgba(63,198,255,0.45)";
+  ctx.strokeStyle = custom ? "rgba(196,255,77,0.75)" : "rgba(63,198,255,0.45)";
   ctx.strokeRect(0.5, 0.5, RULER - 1, RULER - 1);
-  ctx.fillStyle = "rgba(196,255,77,0.9)";
+  ctx.fillStyle = custom ? "rgba(196,255,77,0.98)" : "rgba(196,255,77,0.9)";
   ctx.font = "8px ui-monospace, SFMono-Regular, Menlo, monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
