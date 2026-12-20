@@ -90,6 +90,10 @@ type DragKind =
       started: boolean;
       /** Original handle length captured on first move (for Ctrl/⌘ length lock). */
       origLen?: number;
+      /** Snapshot of selected anchors for multi-drag (local positions at drag start). */
+      multiOrig?: { index: number; hole?: number; x: number; y: number }[];
+      /** Local position of the dragged anchor at drag start. */
+      origHitLocal?: { x: number; y: number };
     }
   | {
       type: "marquee";
@@ -3131,7 +3135,20 @@ export default function CanvasStage() {
               ? "Edit in-handle"
               : "Edit out-handle";
         commit(label);
-        drag.current = { ...d, started: true };
+        let multiOrig: { index: number; hole?: number; x: number; y: number }[] | undefined;
+        let origHitLocal: { x: number; y: number } | undefined;
+        if (multi) {
+          const ringOf = (hole?: number) => (hole == null ? n.points : (n.holes?.[hole] ?? []));
+          multiOrig = sel.map((s) => {
+            const ring = ringOf(s.hole);
+            const pt = ring[s.index];
+            return pt ? { index: s.index, hole: s.hole, x: pt.x, y: pt.y } : null;
+          }).filter((x): x is { index: number; hole?: number; x: number; y: number } => !!x);
+          const hitRing = ringOf(d.hit.hole);
+          const hitPt = hitRing[d.hit.index];
+          if (hitPt) origHitLocal = { x: hitPt.x, y: hitPt.y };
+        }
+        drag.current = { ...d, started: true, multiOrig, origHitLocal };
       }
       let local = pathWorldToLocal(n, docPt.x, docPt.y);
       const ring = d.hit.hole == null ? n.points : (n.holes?.[d.hit.hole] ?? []);
@@ -3165,15 +3182,36 @@ export default function CanvasStage() {
           local = { x: pt.x + dx * scale, y: pt.y + dy * scale };
         }
       }
-      editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
-      if (d.hit.arm === "anchor") {
-        setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}`);
+      const dd = drag.current;
+      if (dd && dd.type === "path-point" && dd.multiOrig && dd.origHitLocal && dd.hit.arm === "anchor") {
+        const deltaX = local.x - dd.origHitLocal.x;
+        const deltaY = local.y - dd.origHitLocal.y;
+        const ringOf = (hole?: number) => (hole == null ? n.points : (n.holes?.[hole] ?? []));
+        const nextPoints = n.points.map((p, i) => {
+          const m = dd.multiOrig!.find((o) => o.hole == null && o.index === i);
+          return m ? { ...p, x: m.x + deltaX, y: m.y + deltaY } : p;
+        });
+        const nextHoles = n.holes?.map((ring, hi) =>
+          ring.map((p, i) => {
+            const m = dd.multiOrig!.find((o) => o.hole === hi && o.index === i);
+            return m ? { ...p, x: m.x + deltaX, y: m.y + deltaY } : p;
+          }),
+        );
+        const nextNode = { ...n, points: nextPoints, holes: nextHoles };
+        replaceNode(d.id, nextNode, false);
+        setPathEditHit(d.hit);
+        setStudioStatus(`Move points · ${dd.multiOrig.length} · ${Math.round(deltaX)}, ${Math.round(deltaY)}`);
       } else {
-        const bits: string[] = [];
-        if (e.shiftKey) bits.push("45°");
-        if (e.ctrlKey || e.metaKey) bits.push("len");
-        const constrained = bits.length ? ` · ${bits.join(" · ")}` : "";
-        setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}${constrained}`);
+        editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
+        if (d.hit.arm === "anchor") {
+          setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}`);
+        } else {
+          const bits: string[] = [];
+          if (e.shiftKey) bits.push("45°");
+          if (e.ctrlKey || e.metaKey) bits.push("len");
+          const constrained = bits.length ? ` · ${bits.join(" · ")}` : "";
+          setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}${constrained}`);
+        }
       }
       return;
     }
