@@ -157,12 +157,23 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         ctx.textBaseline = "middle";
         const text = n.uppercase ? n.text.toUpperCase() : n.text;
         const measure = (s: string) => ctx.measureText(s).width;
-        let dist = n.pathOffset ?? 0;
-        const spacing = n.letterSpacing || 0;
-        for (const ch of text) {
-          if (ch === "\n") continue;
-          const w = measure(ch);
-          const mid = dist + w / 2 + spacing / 2;
+        const chars = [...text].filter((ch) => ch !== "\n");
+        if (!chars.length) return;
+        const widths = chars.map(measure);
+        const natural = widths.reduce((a, b) => a + b, 0);
+        const start = n.pathOffset ?? 0;
+        const end = n.pathEndOffset;
+        let spacing = n.letterSpacing || 0;
+        let available = natural + spacing * Math.max(0, chars.length - 1);
+        if (end != null && end > start + 4) {
+          available = end - start;
+          const gaps = Math.max(1, chars.length - 1);
+          spacing = (available - natural) / gaps;
+        }
+        let dist = start;
+        for (let i = 0; i < chars.length; i++) {
+          const w = widths[i]!;
+          const mid = dist + w / 2;
           const s = samplePath(path, mid);
           if (s) {
             const side = n.pathSideOffset ?? 0;
@@ -171,10 +182,10 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             ctx.save();
             ctx.translate(s.x + nx, s.y + ny);
             ctx.rotate(s.angle);
-            ctx.fillText(ch, 0, 0);
+            ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }
-          dist += w + spacing;
+          dist += w + (i < chars.length - 1 ? spacing : 0);
         }
         return;
       }

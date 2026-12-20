@@ -57,7 +57,8 @@ import {
   pathWorldToLocal,
 } from "@/lib/design/path-edit";
 import { closePathWithCubic, nearPenClose, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
-import { isPath, type DesignNode, type DesignDocument, type PathPoint, type Tool, type Viewport } from "@/lib/design/types";
+import { isPath, type DesignNode, type DesignDocument, type PathNode, type PathPoint, type Tool, type Viewport } from "@/lib/design/types";
+import { samplePath, pathLength } from "@/lib/design/path-sample";
 import type { PathEditHit } from "@/lib/design/path-edit";
 import { nodesInMarquee } from "@/lib/design/marquee-nodes";
 import {
@@ -146,7 +147,8 @@ type DragKind =
       baseVec: { x: number; y: number };
       started: boolean;
     }
-  | { type: "knife"; startX: number; startY: number; endX?: number; endY?: number };
+  | { type: "knife"; startX: number; startY: number; endX?: number; endY?: number }
+  | { type: "text-path-handle"; id: string; which: "start" | "end"; startOffset: number; startEnd?: number };
 
 function snapGap(gap: number, shift: boolean): number {
   const step = shift ? 5 : 1;
@@ -443,6 +445,7 @@ export default function CanvasStage() {
       ctx.restore();
     }
     drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate" || drag.current?.type === "move", liveSize, livePos);
+    drawTextPathHandles(ctx, doc.nodes, selection, viewport, dpr);
     if (selection.length === 1) {
       const n = doc.nodes.find((x) => x.id === selection[0]);
       if (n && n.visible && isBitmap(n)) {
@@ -991,6 +994,7 @@ export default function CanvasStage() {
         ctx.restore();
     }
       drawSelection(ctx, doc.nodes, selection, viewport, dpr, pathEditHit, pathPointSelection, scaleFlip, showTangentLengths, rotateAngle, alignHover, drag.current?.type === "resize" || drag.current?.type === "rotate" || drag.current?.type === "move", liveSize, livePos);
+    drawTextPathHandles(ctx, doc.nodes, selection, viewport, dpr);
       if (selection.length === 1) {
         const n = doc.nodes.find((x) => x.id === selection[0]);
         if (n && n.visible && isBitmap(n)) {
@@ -1689,6 +1693,24 @@ export default function CanvasStage() {
 
     if (tool === "select") {
       const selected = doc.nodes.filter((n) => selection.includes(n.id));
+
+      // Text-on-path start/end handles
+      const tpHit = hitTextPathHandle(doc.nodes, selection, docPt, viewport.zoom);
+      if (tpHit && e.button === 0) {
+        const node = doc.nodes.find((n) => n.id === tpHit.id);
+        if (node && isText(node)) {
+          drag.current = {
+            type: "text-path-handle",
+            id: tpHit.id,
+            which: tpHit.which,
+            startOffset: node.pathOffset ?? 0,
+            startEnd: node.pathEndOffset,
+          };
+          useDesign.getState().commit();
+          setStudioStatus(tpHit.which === "start" ? "Drag start along path" : "Drag end along path");
+          return;
+        }
+      }
 
       // Path points group rotation handle (when 2+ points selected on a single path)
       if (selection.length === 1 && pathPointSelection.length > 1) {
@@ -2675,6 +2697,39 @@ export default function CanvasStage() {
       setViewport({ x: d.vx + (sx - d.startX), y: d.vy + (sy - d.startY) });
       return;
     }
+    if (d.type === "text-path-handle") {
+      const node = doc.nodes.find((n) => n.id === d.id);
+      if (node && isText(node) && node.onPathId) {
+        const path = doc.nodes.find((p) => p.id === node.onPathId && isPath(p)) as PathNode | undefined;
+        if (path) {
+          // Project pointer onto path by sampling many points and finding closest
+          const total = pathLength(path);
+          let bestD = 0;
+          let bestDist = Infinity;
+          const steps = Math.max(32, Math.min(180, Math.ceil(total / 4)));
+          for (let i = 0; i <= steps; i++) {
+            const dist = (i / steps) * total;
+            const s = samplePath(path, dist);
+            if (!s) continue;
+            const dd = Math.hypot(docPt.x - s.x, docPt.y - s.y);
+            if (dd < bestDist) {
+              bestDist = dd;
+              bestD = dist;
+            }
+          }
+          const patch: Partial<import("@/lib/design/types").TextNode> = {};
+          if (d.which === "start") {
+            const end = node.pathEndOffset ?? (d.startOffset + 80);
+            patch.pathOffset = Math.max(0, Math.min(bestD, end - 8));
+          } else {
+            const start = node.pathOffset ?? 0;
+            patch.pathEndOffset = Math.max(start + 8, bestD);
+          }
+          useDesign.getState().updateNodes([d.id], patch, false);
+        }
+      }
+      return;
+    }
     if (d.type === "knife") {
       d.endX = docPt.x;
       d.endY = docPt.y;
@@ -3090,6 +3145,10 @@ export default function CanvasStage() {
     setDistCursorLabel(null);
     setFlipHover(null);
     setAlignHover(null);
+    if (d?.type === "text-path-handle") {
+      setStudioStatus(d.which === "start" ? "Start set" : "End set");
+      return;
+    }
     if (d?.type === "path-points-align") {
       alignSelectedPathPoints(d.edge);
       clearPathPointAlignPreview();
@@ -9548,4 +9607,92 @@ function drawKnifeHover(
   }
 
   ctx.restore();
+}
+
+function textPathRange(n: TextNode, path: PathNode): { start: number; end: number } | null {
+  if (!n.onPathId || path.id !== n.onPathId) return null;
+  const start = n.pathOffset ?? 0;
+  let end = n.pathEndOffset;
+  if (end == null) {
+    // Approximate natural length for visual end handle
+    const approx = Math.max(40, (n.text?.length ?? 1) * (n.fontSize || 16) * 0.55);
+    end = start + approx;
+  }
+  const total = pathLength(path);
+  if (total < 1) return null;
+  return { start: Math.max(0, Math.min(start, total - 1)), end: Math.max(start + 8, Math.min(end, total)) };
+}
+
+function drawTextPathHandles(
+  ctx: CanvasRenderingContext2D,
+  nodes: DesignNode[],
+  selection: string[],
+  vp: Viewport,
+  dpr: number,
+) {
+  const selected = nodes.filter((n) => selection.includes(n.id) && n.visible && isText(n) && n.onPathId);
+  if (!selected.length) return;
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.translate(vp.x, vp.y);
+  ctx.scale(vp.zoom, vp.zoom);
+  const phosphor = "#3fc6ff";
+  for (const n of selected) {
+    if (!isText(n) || !n.onPathId) continue;
+    const path = nodes.find((p) => p.id === n.onPathId && isPath(p)) as PathNode | undefined;
+    if (!path) continue;
+    const range = textPathRange(n, path);
+    if (!range) continue;
+    const s0 = samplePath(path, range.start);
+    const s1 = samplePath(path, range.end);
+    const r = 6 / vp.zoom;
+    if (s0) {
+      ctx.beginPath();
+      ctx.arc(s0.x, s0.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(63,198,255,0.9)";
+      ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 1.2 / vp.zoom;
+      ctx.stroke();
+      // small start bar
+      ctx.beginPath();
+      ctx.moveTo(s0.x - Math.cos(s0.angle) * r * 1.6, s0.y - Math.sin(s0.angle) * r * 1.6);
+      ctx.lineTo(s0.x + Math.cos(s0.angle) * r * 0.4, s0.y + Math.sin(s0.angle) * r * 0.4);
+      ctx.strokeStyle = phosphor;
+      ctx.lineWidth = 1.5 / vp.zoom;
+      ctx.stroke();
+    }
+    if (s1) {
+      ctx.beginPath();
+      ctx.arc(s1.x, s1.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(63,198,255,0.55)";
+      ctx.fill();
+      ctx.strokeStyle = phosphor;
+      ctx.lineWidth = 1.2 / vp.zoom;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+export function hitTextPathHandle(
+  nodes: DesignNode[],
+  selection: string[],
+  docPt: { x: number; y: number },
+  zoom: number,
+): { id: string; which: "start" | "end" } | null {
+  const hitR = 14 / zoom;
+  for (const id of selection) {
+    const n = nodes.find((x) => x.id === id);
+    if (!n || !isText(n) || !n.onPathId) continue;
+    const path = nodes.find((p) => p.id === n.onPathId && isPath(p)) as PathNode | undefined;
+    if (!path) continue;
+    const range = textPathRange(n, path);
+    if (!range) continue;
+    const s0 = samplePath(path, range.start);
+    const s1 = samplePath(path, range.end);
+    if (s0 && Math.hypot(docPt.x - s0.x, docPt.y - s0.y) <= hitR) return { id, which: "start" };
+    if (s1 && Math.hypot(docPt.x - s1.x, docPt.y - s1.y) <= hitR) return { id, which: "end" };
+  }
+  return null;
 }

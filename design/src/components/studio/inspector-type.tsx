@@ -1390,7 +1390,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathSideOffset: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1421,6 +1421,17 @@ function OnPathControls({ node }: { node: TextNode }) {
                 max={2000}
                 aria-label="path offset"
                 onCommit={(n) => updateNodes([node.id], { pathOffset: n } as Partial<DesignNode>, true)}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">End</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathEndOffset ?? 0}
+                min={0}
+                max={4000}
+                aria-label="path end offset"
+                onCommit={(n) => updateNodes([node.id], { pathEndOffset: n > 0 ? n : undefined } as Partial<DesignNode>, true)}
               />
             </div>
             <div className="flex items-center gap-1">

@@ -15,12 +15,13 @@
 - Group isolation mode depth: isolating a group (or selection containing groups) automatically keeps every descendant visible. Layers panel shows a phosphor isolation banner naming the isolated group(s). Inspector Group section has an Isolate group button. Show all exits. No auth/DB.
 - Undo stack visualizer: history panel in Layers now shows a phosphor timeline of clickable dots (recent past / now / future), node counts on each state, and cleaner State / Redo labels. Jump by clicking a step or a dot. Phosphor-on-ground. No auth/DB.
 - History visualizer polish: node-count deltas (+N / −N) next to each State and Redo entry, current count on Now, brighter recent-past dots with hover scale. Phosphor-on-ground. No auth/DB.
+- Text-on-path start/end handles: phosphor start and end handles appear on the path for selected text-on-path nodes. Drag the start handle to slide the offset live; drag the end handle to set a fit range (letter-spacing adjusts to fill). End offset control in type inspector. Detach clears both. Live preview while dragging. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 03:05 — History visualizer polish. Deltas + current count + hover-scale dots.
+- 2026-12-20 04:05 — Text-on-path start/end handles with live drag preview and end-range fitting.
 
 ## Backlog
-- Text-on-path polish (start/end handles, live preview while dragging)
+- Text-on-path further polish (start/end handle visual refinement, snap to path points)
 
 ## Next recommended
-Text-on-path handles, or further history polish (action labels if store grows them).
+Further text-on-path handle refinement, or history action labels if the store grows them.

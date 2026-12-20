@@ -129,6 +129,8 @@ export interface TextNode extends BaseNode {
   onPathId?: string;
   /** Starting distance along the path in document units. */
   pathOffset?: number;
+  /** Ending distance along the path in document units (optional; text fits between start and end). */
+  pathEndOffset?: number;
   /** Perpendicular offset from the path (positive = one side, negative = other). */
   pathSideOffset?: number;
 }
