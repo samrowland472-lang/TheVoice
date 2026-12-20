@@ -140,6 +140,19 @@ function applySplit(pts: PathPoint[], closed: boolean, hit: SegmentHit): PathPoi
   return next;
 }
 
+/** Insert a point on a segment of a path (outer or hole), splitting the cubic and adjusting handles. */
+export function insertPointOnPath(n: PathNode, hole: number | null, hit: SegmentHit): PathNode {
+  const closed = hole == null ? n.closed : true;
+  const ring = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ring.length < 2) return n;
+  const nextRing = applySplit(ring, closed, hit);
+  if (hole == null) {
+    return { ...n, points: nextRing };
+  }
+  const holes = (n.holes ?? []).map((r, i) => (i === hole ? nextRing : r.map(clonePt)));
+  return { ...n, holes };
+}
+
 export interface CutResult {
   keep: PathPoint[];
   extra: PathPoint[] | null;

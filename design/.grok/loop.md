@@ -19,12 +19,13 @@
 - Text-on-path handle refinement: start handle is a filled circle with directional tick and "S" label; end handle is a rounded square with tick and "E" label. Active range is highlighted along the path. Dragging snaps to nearest path anchor point within threshold. Status reports snaps. Phosphor-on-ground. No auth/DB.
 
 - History action labels: past and future entries are now {doc, label}. Commit(label) records the action. History panel shows action names (Add, Delete, Group, Ungroup, Paste, Isolate, Reorder…) instead of generic State N, with node-count deltas still present. Phosphor-on-ground. No auth/DB.
+- Path point insert-on-segment + handle constraints: with the Pen tool, click a segment of any selected path (open or closed, including holes) to insert a new anchor, splitting the cubic and preserving handles. Shift while dragging a Bézier handle snaps direction to 45° increments. Status reports both. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 06:05 — History action labels for the undo visualizer.
+- 2026-12-20 07:10 — Path point insert-on-segment and Shift 45° handle constraints.
 
 ## Backlog
-- Path point editing depth (multi-select transforms polish, insert-on-segment, better handle constraints)
+- Path point editing depth (multi-select transforms polish, better handle length constraints)
 
 ## Next recommended
-Path point editing depth, or text-on-path reverse direction / flip.
+Multi-select path point transform polish, or text-on-path reverse direction / flip.

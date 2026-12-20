@@ -47,7 +47,7 @@ import {
   type AlignEdge,
 } from "@/lib/design/path-actions";
 import { asEditablePath } from "@/lib/design/shape-to-path";
-import { knifeStrokePreview, knifePreviewPoint, knifeSplitPieces, knifePointSplitPieces } from "@/lib/design/path-cut";
+import { knifeStrokePreview, knifePreviewPoint, knifeSplitPieces, knifePointSplitPieces, hitCompoundSegment, insertPointOnPath } from "@/lib/design/path-cut";
 import { collectKnifeResidual, drawKnifeResidual, type KnifeResidual } from "@/lib/design/knife-residual";
 import { hitResizeHandle, handlePoint, type ResizeHandle } from "@/lib/design/box-resize";
 import {
@@ -1651,7 +1651,7 @@ export default function CanvasStage() {
       return;
     }
 
-    // Pen tool: continue path / close / start
+    // Pen tool: continue path / close / insert-on-segment / start
     if (tool === "pen" && e.button === 0) {
       const sel = selection[0] ? doc.nodes.find((n) => n.id === selection[0]) : null;
       if (sel && isPath(sel) && !sel.closed && sel.points.length >= 1) {
@@ -1668,6 +1668,21 @@ export default function CanvasStage() {
         }
         if (joinSelectedPathToNearest(docPt.x, docPt.y, viewport.zoom)) {
           setStudioStatus("Paths joined");
+          return;
+        }
+      }
+      // Insert on segment of any selected path (open or closed)
+      if (sel && isPath(sel)) {
+        const local = pathWorldToLocal(sel, docPt.x, docPt.y);
+        const compound = hitCompoundSegment(sel, local.x, local.y, viewport.zoom);
+        if (compound) {
+          commit();
+          const next = insertPointOnPath(sel, compound.hole, compound.hit);
+          replaceNode(sel.id, next, false);
+          const newIndex = compound.hit.index + 1;
+          setPathEditHit({ index: newIndex, arm: "anchor", hole: compound.hole ?? undefined });
+          setPathPointSelection([{ index: newIndex, hole: compound.hole ?? undefined }]);
+          setStudioStatus(`Point inserted · segment ${compound.hit.index + 1}${compound.hole != null ? ` · hole ${compound.hole + 1}` : ""}`);
           return;
         }
       }
@@ -3105,12 +3120,29 @@ export default function CanvasStage() {
         commit();
         drag.current = { ...d, started: true };
       }
-      const local = pathWorldToLocal(n, docPt.x, docPt.y);
+      let local = pathWorldToLocal(n, docPt.x, docPt.y);
+      // Shift constrains handle direction to 45° increments
+      if (d.hit.arm !== "anchor" && e.shiftKey) {
+        const ring = d.hit.hole == null ? n.points : (n.holes?.[d.hit.hole] ?? []);
+        const pt = ring[d.hit.index];
+        if (pt) {
+          const dx = local.x - pt.x;
+          const dy = local.y - pt.y;
+          const len = Math.hypot(dx, dy);
+          if (len > 0.5) {
+            const ang = Math.atan2(dy, dx);
+            const snap = Math.PI / 4;
+            const snapped = Math.round(ang / snap) * snap;
+            local = { x: pt.x + Math.cos(snapped) * len, y: pt.y + Math.sin(snapped) * len };
+          }
+        }
+      }
       editPathHit(d.id, d.hit, local.x, local.y, d.keepSmooth && !e.altKey, false);
       if (d.hit.arm === "anchor") {
         setStudioStatus(`Point ${d.hit.index + 1} · ${Math.round(local.x)}, ${Math.round(local.y)}`);
       } else {
-        setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}`);
+        const constrained = e.shiftKey ? " · 45°" : "";
+        setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}${constrained}`);
       }
       return;
     }
