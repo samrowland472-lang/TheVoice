@@ -137,6 +137,8 @@ export interface TextNode extends BaseNode {
   pathBaselineShift?: number;
   /** Additional rotation applied to each character (degrees, clockwise). */
   pathCharRotation?: number;
+  /** Uniform scale multiplier applied to each character along the path (1 = natural). */
+  pathCharScale?: number;
   /** Reverse the direction text flows along the path (and flip character facing). */
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */

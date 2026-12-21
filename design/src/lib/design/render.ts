@@ -159,7 +159,9 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         const measure = (s: string) => ctx.measureText(s).width;
         const chars = [...text].filter((ch) => ch !== "\n");
         if (!chars.length) return;
-        const widths = chars.map(measure);
+        const baseWidths = chars.map(measure);
+        const scale = Math.max(0.05, n.pathCharScale ?? 1);
+        const widths = scale === 1 ? baseWidths : baseWidths.map((w) => w * scale);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
         const end = n.pathEndOffset;
@@ -248,6 +250,7 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             ctx.save();
             ctx.translate(s.x + nx, s.y + ny);
             ctx.rotate(angle + extra);
+            if (scale !== 1) ctx.scale(scale, scale);
             ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }
