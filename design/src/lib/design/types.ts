@@ -137,6 +137,8 @@ export interface TextNode extends BaseNode {
   pathBaselineShift?: number;
   /** Additional rotation applied to each character (degrees, clockwise). */
   pathCharRotation?: number;
+  /** Amount of sinusoidal rotation variation across characters (degrees, 0 = uniform). */
+  pathCharRotationVar?: number;
   /** Uniform scale multiplier applied to each character along the path (1 = natural). */
   pathCharScale?: number;
   /** Amount of sinusoidal scale variation across characters (0 = uniform, 1 = strong pulse). */

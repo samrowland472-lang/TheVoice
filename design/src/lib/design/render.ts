@@ -168,6 +168,14 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           const pulse = Math.sin(i * 0.85 + 0.4);
           return baseScale * Math.max(0.25, 1 + varAmt * pulse * 0.55);
         });
+        const baseRot = n.pathCharRotation ?? 0;
+        const rotVar = Math.max(0, Math.min(90, n.pathCharRotationVar ?? 0));
+        const charRots = chars.map((_, i) => {
+          if (rotVar === 0) return baseRot;
+          // Gentle sine wobble so characters rock along the path
+          const pulse = Math.sin(i * 0.7 + 1.2);
+          return baseRot + rotVar * pulse;
+        });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
@@ -253,7 +261,7 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             const ny = Math.cos(s.angle) * side;
             let angle = s.angle;
             if (reverse) angle += Math.PI;
-            const extra = ((n.pathCharRotation ?? 0) * Math.PI) / 180;
+            const extra = (charRots[i]! * Math.PI) / 180;
             ctx.save();
             ctx.translate(s.x + nx, s.y + ny);
             ctx.rotate(angle + extra);

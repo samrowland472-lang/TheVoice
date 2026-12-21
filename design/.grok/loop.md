@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path character rotation variation: when text is attached to a path, the type inspector shows a Rot Var field (0–90, default 0). Value applies a gentle sinusoidal rotation wobble to successive characters (around the base Rotate). Live in rendering; combines with Scale, Var, Density, Leading, Optical. Detach clears it. Status reports the degrees. Phosphor-on-ground. No auth/DB.
 - Text-on-path character scale variation: when text is attached to a path, the type inspector shows a Var field (0–1.5, default 0). Value applies a gentle sinusoidal scale pulse to successive characters (advances and drawing scale together; average ~1 so total length stays close). Combines with Scale, Density, Leading, Optical. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path character scale: when text is attached to a path, the type inspector shows a Scale field (0.2–4, default 1). Value multiplies each character’s size and path advance. Live in rendering; combines with Density, Leading, Optical, Fit/range, and rotation. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path bake optical: when Optical spacing is on, a Bake optical button computes the current pair adjustments (table + overrides × strength), averages them into a fixed advance, adds that to Leading, then clears optical, strength, and overrides. Live; status reports the baked px. Phosphor-on-ground. No auth/DB.
@@ -47,10 +48,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 22:04 — Text-on-path character scale variation (sinusoidal per-character size pulse; advances and drawing scale together; status reports factor).
+- 2026-12-21 23:04 — Text-on-path character rotation variation (sinusoidal per-character rotation wobble; status reports degrees).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. baseline per glyph or rotation variation).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. baseline variation per glyph).

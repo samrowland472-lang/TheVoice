@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1607,6 +1607,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                 onCommit={(n) => {
                   updateNodes([node.id], { pathCharRotation: n === 0 ? undefined : n } as Partial<DesignNode>, true);
                   setStudioStatus(n === 0 ? "Character rotation cleared" : `Character rotation · ${n}°`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Rot Var</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathCharRotationVar ?? 0}
+                min={0}
+                max={90}
+                aria-label="path character rotation variation"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.5 ? undefined : n;
+                  updateNodes([node.id], { pathCharRotationVar: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Rotation variation cleared" : `Rotation variation · ${next.toFixed(0)}°`);
                 }}
               />
             </div>
