@@ -141,6 +141,8 @@ export interface TextNode extends BaseNode {
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */
   pathAlign?: "start" | "center" | "end";
+  /** Vertical alignment of characters relative to the path (using font metrics). Defaults to middle. */
+  pathVAlign?: "top" | "middle" | "bottom";
 }
 
 export interface BitmapAdjust {

@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1542,6 +1542,29 @@ function OnPathControls({ node }: { node: TextNode }) {
                     const next = a === "start" ? undefined : a;
                     updateNodes([node.id], { pathAlign: next } as Partial<DesignNode>, true);
                     setStudioStatus(`Path align · ${a}`);
+                  }}
+                >
+                  {a}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Vertical</span>
+              {(["top", "middle", "bottom"] as const).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  className={cn(
+                    "h-5 flex-1 rounded-[6px] border px-1 text-[7px] capitalize hover:border-phosphor hover:text-ink",
+                    (node.pathVAlign ?? "middle") === a
+                      ? "border-phosphor bg-phosphor/15 text-phosphor-ink"
+                      : "border-border text-ink-dim",
+                  )}
+                  title={`Align text ${a} relative to the path (font metrics)`}
+                  onClick={() => {
+                    const next = a === "middle" ? undefined : a;
+                    updateNodes([node.id], { pathVAlign: next } as Partial<DesignNode>, true);
+                    setStudioStatus(`Path vertical · ${a}`);
                   }}
                 >
                   {a}
