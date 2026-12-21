@@ -189,9 +189,10 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             const ny = Math.cos(s.angle) * side;
             let angle = s.angle;
             if (reverse) angle += Math.PI;
+            const extra = ((n.pathCharRotation ?? 0) * Math.PI) / 180;
             ctx.save();
             ctx.translate(s.x + nx, s.y + ny);
-            ctx.rotate(angle);
+            ctx.rotate(angle + extra);
             ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }
