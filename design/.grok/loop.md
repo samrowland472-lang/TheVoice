@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path bake optical: when Optical spacing is on, a Bake optical button computes the current pair adjustments (table + overrides × strength), averages them into a fixed advance, adds that to Leading, then clears optical, strength, and overrides. Live; status reports the baked px. Phosphor-on-ground. No auth/DB.
 - Text-on-path custom kerning overrides: when Optical spacing is on, a Pairs panel lists detected letter pairs in the text. Each shows the current adjustment (table or override). Edit any pair to set a custom fraction (clears to table default when matching). Overrides are phosphor-highlighted. Clear button resets all. Live in rendering (overrides take precedence, then scaled by Strength). Detach clears them. Status reports changes. Phosphor-on-ground. No auth/DB.
 - Text-on-path optical spacing strength: when Optical spacing is on, a Strength field (0–3, default 1) multiplies the pair adjustments. Expanded pair table (more common tight pairs). Live in rendering; total length and alignment account for scaled extras. Detach and toggle-off clear strength. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path optical spacing: type inspector gains an Optical spacing toggle when text is attached to a path. When on, common tight pairs (AV, TA, WA, etc.) receive a small negative advance adjustment (fraction of font size). Live in rendering; total length and alignment account for the extras. Detach clears it. Status reports on/off. Phosphor-on-ground. No auth/DB.
@@ -44,10 +45,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 13:05 — Text-on-path custom kerning overrides (Pairs panel for detected pairs; edit fractions; overrides take precedence over table; live; clears on detach).
+- 2026-12-21 16:15 — Text-on-path bake optical (averages current pair adjustments into Leading, clears optical/strength/overrides; status reports baked px).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. per-character scale, bake optical into spacing).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. per-character scale).
