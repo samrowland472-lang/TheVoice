@@ -147,6 +147,8 @@ export interface TextNode extends BaseNode {
   pathDensity?: number;
   /** Extra fixed advance (px) added between characters along the path. */
   pathLeading?: number;
+  /** Apply simple optical/kerning pair adjustments along the path. */
+  pathOptical?: boolean;
 }
 
 export interface BitmapAdjust {

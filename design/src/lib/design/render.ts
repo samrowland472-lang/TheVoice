@@ -180,6 +180,23 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           spacing += leading;
           available = natural + spacing * Math.max(0, chars.length - 1);
         }
+        // Optical pair adjustments (fraction of fontSize, negative = tighter)
+        const OPTICAL: Record<string, number> = {
+          AV: -0.18, AW: -0.14, AY: -0.12, FA: -0.12, PA: -0.1, TA: -0.12,
+          VA: -0.16, WA: -0.12, YA: -0.12, AT: -0.1, TO: -0.08, TY: -0.07,
+          WE: -0.06, YO: -0.08, LT: -0.05, RT: -0.04,
+        };
+        const optical = !!n.pathOptical;
+        const pairExtras: number[] = [];
+        if (optical && chars.length > 1) {
+          for (let i = 0; i < chars.length - 1; i++) {
+            const pair = (chars[i]! + chars[i + 1]!).toUpperCase();
+            const frac = OPTICAL[pair] ?? 0;
+            pairExtras.push(frac * n.fontSize);
+          }
+          const extraSum = pairExtras.reduce((a, b) => a + b, 0);
+          available = natural + spacing * (chars.length - 1) + extraSum;
+        }
         const total = pathLength(path);
         const rangeEnd = (end != null && end > start + 4) ? end : start + available;
         const reverse = !!n.pathReverse;
@@ -230,7 +247,8 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }
-          dist += w + (i < chars.length - 1 ? spacing : 0);
+          const gapExtra = (optical && i < chars.length - 1) ? (pairExtras[i] ?? 0) : 0;
+          dist += w + (i < chars.length - 1 ? spacing + gapExtra : 0);
         }
         return;
       }

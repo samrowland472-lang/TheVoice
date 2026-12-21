@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1643,6 +1643,23 @@ function OnPathControls({ node }: { node: TextNode }) {
                 }}
               />
             </div>
+            <button
+              type="button"
+              className={cn(
+                "h-5 rounded-[6px] border px-1.5 text-[7px]",
+                node.pathOptical
+                  ? "border-phosphor bg-phosphor/15 text-phosphor"
+                  : "border-border text-ink-dim hover:border-phosphor hover:text-ink",
+              )}
+              title="Apply simple optical kerning adjustments for common pairs"
+              onClick={() => {
+                const next = !node.pathOptical;
+                updateNodes([node.id], { pathOptical: next || undefined } as Partial<DesignNode>, true);
+                setStudioStatus(next ? "Optical spacing on" : "Optical spacing off");
+              }}
+            >
+              Optical spacing
+            </button>
             <button
               type="button"
               className={cn(
