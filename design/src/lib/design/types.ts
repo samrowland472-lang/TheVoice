@@ -143,6 +143,8 @@ export interface TextNode extends BaseNode {
   pathAlign?: "start" | "center" | "end";
   /** Vertical alignment of characters relative to the path (using font metrics). Defaults to middle. */
   pathVAlign?: "top" | "middle" | "bottom";
+  /** Multiplier on computed letter spacing along the path (1 = natural). */
+  pathDensity?: number;
 }
 
 export interface BitmapAdjust {

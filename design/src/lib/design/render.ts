@@ -170,6 +170,11 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           const gaps = Math.max(1, chars.length - 1);
           spacing = (available - natural) / gaps;
         }
+        const density = n.pathDensity ?? 1;
+        if (density !== 1) {
+          spacing *= density;
+          available = natural + spacing * Math.max(0, chars.length - 1);
+        }
         const total = pathLength(path);
         const rangeEnd = (end != null && end > start + 4) ? end : start + available;
         const reverse = !!n.pathReverse;

@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path density scale: type inspector gains a Density field when text is attached to a path. Value multiplies computed letter spacing (1 = natural; range 0.2–4). Live in rendering; combines with Fit/range and letter-spacing. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path vertical align: type inspector gains Top / Middle / Bottom buttons when text is attached to a path. Positions characters relative to the path using font metrics (ascent/descent). Live in rendering; combines with Side and Baseline. Detach clears it. Status reports the mode. Phosphor-on-ground. No auth/DB.
 - Text-on-path alignment: type inspector gains Start / Center / End buttons when text is attached to a path. Positions the text block within the active range (or natural length on the full path). Live in rendering; does not alter stored Offset/End. Detach clears it. Status reports the mode. Phosphor-on-ground. No auth/DB.
 - Text-on-path character rotation: type inspector gains a Rotate field when text is attached to a path. Value adds extra clockwise degrees to each character's path-aligned angle. Combines with reverse. Detach clears it. Status reports the angle. Phosphor-on-ground. No auth/DB.
@@ -39,10 +40,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 06:15 — Text-on-path vertical align (Top / Middle / Bottom buttons using font metrics; live; detach clears).
+- 2026-12-21 09:03 — Text-on-path density scale (Density field multiplies letter spacing; live; detach clears).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. per-character tweaks, spacing modes).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. per-character optical spacing, leading along path).
