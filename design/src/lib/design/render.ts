@@ -160,8 +160,15 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         const chars = [...text].filter((ch) => ch !== "\n");
         if (!chars.length) return;
         const baseWidths = chars.map(measure);
-        const scale = Math.max(0.05, n.pathCharScale ?? 1);
-        const widths = scale === 1 ? baseWidths : baseWidths.map((w) => w * scale);
+        const baseScale = Math.max(0.05, n.pathCharScale ?? 1);
+        const varAmt = Math.max(0, Math.min(1.5, n.pathCharScaleVar ?? 0));
+        const charScales = chars.map((_, i) => {
+          if (varAmt === 0) return baseScale;
+          // Gentle sine pulse so characters breathe along the path; average ~1
+          const pulse = Math.sin(i * 0.85 + 0.4);
+          return baseScale * Math.max(0.25, 1 + varAmt * pulse * 0.55);
+        });
+        const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
         const end = n.pathEndOffset;
@@ -250,7 +257,8 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             ctx.save();
             ctx.translate(s.x + nx, s.y + ny);
             ctx.rotate(angle + extra);
-            if (scale !== 1) ctx.scale(scale, scale);
+            const cscale = charScales[i]!;
+            if (cscale !== 1) ctx.scale(cscale, cscale);
             ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }

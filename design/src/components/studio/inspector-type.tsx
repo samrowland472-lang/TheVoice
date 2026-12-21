@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathCharScale: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1622,6 +1622,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                   const next = Math.abs(n - 1) < 0.01 ? undefined : n;
                   updateNodes([node.id], { pathCharScale: next } as Partial<DesignNode>, true);
                   setStudioStatus(next == null ? "Character scale cleared" : `Character scale · ${next.toFixed(2)}`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Var</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathCharScaleVar ?? 0}
+                min={0}
+                max={1.5}
+                aria-label="path character scale variation"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.01 ? undefined : n;
+                  updateNodes([node.id], { pathCharScaleVar: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Scale variation cleared" : `Scale variation · ${next.toFixed(2)}`);
                 }}
               />
             </div>
