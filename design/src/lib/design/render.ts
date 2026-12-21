@@ -189,11 +189,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         };
         const optical = !!n.pathOptical;
         const strength = n.pathOpticalStrength ?? 1;
+        const overrides = n.pathKernOverrides ?? {};
         const pairExtras: number[] = [];
         if (optical && chars.length > 1) {
           for (let i = 0; i < chars.length - 1; i++) {
             const pair = (chars[i]! + chars[i + 1]!).toUpperCase();
-            const frac = (OPTICAL[pair] ?? 0) * strength;
+            const base = overrides[pair] ?? OPTICAL[pair] ?? 0;
+            const frac = base * strength;
             pairExtras.push(frac * n.fontSize);
           }
           const extraSum = pairExtras.reduce((a, b) => a + b, 0);

@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1677,6 +1677,71 @@ function OnPathControls({ node }: { node: TextNode }) {
                 />
               </div>
             )}
+            {node.pathOptical && (() => {
+              const raw = node.uppercase ? node.text.toUpperCase() : node.text;
+              const text = raw.replace(/\n/g, "");
+              const pairs = new Set<string>();
+              for (let i = 0; i < text.length - 1; i++) {
+                const p = (text[i]! + text[i + 1]!).toUpperCase();
+                if (/^[A-Z]{2}$/.test(p)) pairs.add(p);
+              }
+              const list = Array.from(pairs).slice(0, 10);
+              if (!list.length) return null;
+              const overrides = node.pathKernOverrides ?? {};
+              const OPTICAL: Record<string, number> = {
+                AV: -0.18, AW: -0.14, AY: -0.12, FA: -0.12, FO: -0.04, PA: -0.10, PO: -0.05,
+                TA: -0.12, TO: -0.08, TY: -0.07, VA: -0.16, VO: -0.06, WA: -0.12, WO: -0.05,
+                YA: -0.12, YO: -0.08, AT: -0.10, OT: -0.04, WE: -0.06, LT: -0.05, LY: -0.06,
+                RT: -0.04, RY: -0.05, TT: -0.03, VV: -0.14, WW: -0.10, YY: -0.08,
+              };
+              return (
+                <div className="mt-1 flex flex-col gap-0.5 rounded border border-phosphor/30 bg-phosphor/5 p-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[7px] text-phosphor">Pairs</span>
+                    {Object.keys(overrides).length > 0 && (
+                      <button
+                        type="button"
+                        className="text-[6px] text-ink-dim hover:text-phosphor"
+                        onClick={() => {
+                          updateNodes([node.id], { pathKernOverrides: undefined } as Partial<DesignNode>, true);
+                          setStudioStatus("Kern overrides cleared");
+                        }}
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  {list.map((pair) => {
+                    const base = overrides[pair] ?? OPTICAL[pair] ?? 0;
+                    const isOverride = pair in overrides;
+                    return (
+                      <div key={pair} className="flex items-center gap-1">
+                        <span className={cn("w-6 font-mono text-[7px]", isOverride ? "text-phosphor" : "text-ink-dim")}>{pair}</span>
+                        <NumField
+                          className="field w-10 text-[7px] font-mono"
+                          value={base}
+                          min={-0.5}
+                          max={0.5}
+                          aria-label={"kern " + pair}
+                          onCommit={(n) => {
+                            const nextOverrides = { ...overrides };
+                            const table = OPTICAL[pair] ?? 0;
+                            if (Math.abs(n - table) < 0.005) {
+                              delete nextOverrides[pair];
+                            } else {
+                              nextOverrides[pair] = Math.round(n * 100) / 100;
+                            }
+                            const clean = Object.keys(nextOverrides).length ? nextOverrides : undefined;
+                            updateNodes([node.id], { pathKernOverrides: clean } as Partial<DesignNode>, true);
+                            setStudioStatus(clean ? "Kern " + pair + " · " + n.toFixed(2) : "Kern " + pair + " cleared");
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
             <button
               type="button"
               className={cn(

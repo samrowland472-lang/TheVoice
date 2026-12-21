@@ -151,6 +151,8 @@ export interface TextNode extends BaseNode {
   pathOptical?: boolean;
   /** Strength multiplier for optical pair adjustments (1 = default). */
   pathOpticalStrength?: number;
+  /** Per-pair kerning overrides (fraction of fontSize, uppercase pair keys like "AV"). Applied before strength. */
+  pathKernOverrides?: Record<string, number>;
 }
 
 export interface BitmapAdjust {
