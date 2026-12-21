@@ -145,6 +145,8 @@ export interface TextNode extends BaseNode {
   pathVAlign?: "top" | "middle" | "bottom";
   /** Multiplier on computed letter spacing along the path (1 = natural). */
   pathDensity?: number;
+  /** Extra fixed advance (px) added between characters along the path. */
+  pathLeading?: number;
 }
 
 export interface BitmapAdjust {

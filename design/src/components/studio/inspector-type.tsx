@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1625,6 +1625,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                   const next = Math.abs(n - 1) < 0.01 ? undefined : n;
                   updateNodes([node.id], { pathDensity: next } as Partial<DesignNode>, true);
                   setStudioStatus(next == null ? "Density cleared" : `Density · ${next.toFixed(1)}`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Leading</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathLeading ?? 0}
+                min={-50}
+                max={100}
+                aria-label="path leading"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.1 ? undefined : n;
+                  updateNodes([node.id], { pathLeading: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Leading cleared" : `Leading · ${next}`);
                 }}
               />
             </div>
