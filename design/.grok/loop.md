@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path alignment: type inspector gains Start / Center / End buttons when text is attached to a path. Positions the text block within the active range (or natural length on the full path). Live in rendering; does not alter stored Offset/End. Detach clears it. Status reports the mode. Phosphor-on-ground. No auth/DB.
 - Text-on-path character rotation: type inspector gains a Rotate field when text is attached to a path. Value adds extra clockwise degrees to each character's path-aligned angle. Combines with reverse. Detach clears it. Status reports the angle. Phosphor-on-ground. No auth/DB.
 - Text-on-path baseline shift: type inspector gains a Baseline field when text is attached to a path. Value shifts characters along the path normal (positive = same side as Side offset). Combined with Side in rendering. Detach clears it. Status reports the shift. Phosphor-on-ground. No auth/DB.
 - Path point single-drag Shift axis constraint: when dragging a single path point anchor, hold Shift to lock the move to the dominant axis (horizontal or vertical). Status reports · H or · V. Multi-point, handle, and other drags unchanged. Phosphor-on-ground. No auth/DB.
@@ -37,10 +38,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 03:02 — Text-on-path character rotation (inspector Rotate field adds extra degrees to each character; combines with reverse; detach clears).
+- 2026-12-21 04:15 — Text-on-path alignment (Start / Center / End buttons position text within the path range; live; detach clears).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. baseline shift, character rotation).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. vertical align, per-character tweaks).

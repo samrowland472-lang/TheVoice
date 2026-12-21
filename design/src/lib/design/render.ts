@@ -173,13 +173,24 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         const total = pathLength(path);
         const rangeEnd = (end != null && end > start + 4) ? end : start + available;
         const reverse = !!n.pathReverse;
-        let dist = start;
+        const pathAlign = n.pathAlign ?? "start";
+        let effectiveStart = start;
+        if (pathAlign !== "start") {
+          const rangeLen = rangeEnd - start;
+          const textLen = available;
+          if (pathAlign === "center") {
+            effectiveStart = start + Math.max(0, (rangeLen - textLen) / 2);
+          } else if (pathAlign === "end") {
+            effectiveStart = start + Math.max(0, rangeLen - textLen);
+          }
+        }
+        let dist = effectiveStart;
         for (let i = 0; i < chars.length; i++) {
           const w = widths[i]!;
           const mid = dist + w / 2;
           let sampleDist = mid;
           if (reverse) {
-            sampleDist = rangeEnd - (mid - start);
+            sampleDist = rangeEnd - (mid - effectiveStart);
           }
           const s = samplePath(path, sampleDist);
           if (s) {
