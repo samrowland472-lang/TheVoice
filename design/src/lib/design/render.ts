@@ -182,16 +182,18 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
         }
         // Optical pair adjustments (fraction of fontSize, negative = tighter)
         const OPTICAL: Record<string, number> = {
-          AV: -0.18, AW: -0.14, AY: -0.12, FA: -0.12, PA: -0.1, TA: -0.12,
-          VA: -0.16, WA: -0.12, YA: -0.12, AT: -0.1, TO: -0.08, TY: -0.07,
-          WE: -0.06, YO: -0.08, LT: -0.05, RT: -0.04,
+          AV: -0.18, AW: -0.14, AY: -0.12, FA: -0.12, FO: -0.04, PA: -0.10, PO: -0.05,
+          TA: -0.12, TO: -0.08, TY: -0.07, VA: -0.16, VO: -0.06, WA: -0.12, WO: -0.05,
+          YA: -0.12, YO: -0.08, AT: -0.10, OT: -0.04, WE: -0.06, LT: -0.05, LY: -0.06,
+          RT: -0.04, RY: -0.05, TT: -0.03, VV: -0.14, WW: -0.10, YY: -0.08,
         };
         const optical = !!n.pathOptical;
+        const strength = n.pathOpticalStrength ?? 1;
         const pairExtras: number[] = [];
         if (optical && chars.length > 1) {
           for (let i = 0; i < chars.length - 1; i++) {
             const pair = (chars[i]! + chars[i + 1]!).toUpperCase();
-            const frac = OPTICAL[pair] ?? 0;
+            const frac = (OPTICAL[pair] ?? 0) * strength;
             pairExtras.push(frac * n.fontSize);
           }
           const extraSum = pairExtras.reduce((a, b) => a + b, 0);

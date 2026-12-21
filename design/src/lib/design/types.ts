@@ -149,6 +149,8 @@ export interface TextNode extends BaseNode {
   pathLeading?: number;
   /** Apply simple optical/kerning pair adjustments along the path. */
   pathOptical?: boolean;
+  /** Strength multiplier for optical pair adjustments (1 = default). */
+  pathOpticalStrength?: number;
 }
 
 export interface BitmapAdjust {

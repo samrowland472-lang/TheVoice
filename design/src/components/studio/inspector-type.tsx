@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1654,12 +1654,29 @@ function OnPathControls({ node }: { node: TextNode }) {
               title="Apply simple optical kerning adjustments for common pairs"
               onClick={() => {
                 const next = !node.pathOptical;
-                updateNodes([node.id], { pathOptical: next || undefined } as Partial<DesignNode>, true);
+                updateNodes([node.id], { pathOptical: next || undefined, pathOpticalStrength: next ? node.pathOpticalStrength : undefined } as Partial<DesignNode>, true);
                 setStudioStatus(next ? "Optical spacing on" : "Optical spacing off");
               }}
             >
               Optical spacing
             </button>
+            {node.pathOptical && (
+              <div className="flex items-center gap-1">
+                <span className="text-[7px] text-ink-dim">Strength</span>
+                <NumField
+                  className="field w-12 text-[7px] font-mono"
+                  value={node.pathOpticalStrength ?? 1}
+                  min={0}
+                  max={3}
+                  aria-label="optical strength"
+                  onCommit={(n) => {
+                    const next = Math.abs(n - 1) < 0.05 ? undefined : n;
+                    updateNodes([node.id], { pathOpticalStrength: next } as Partial<DesignNode>, true);
+                    setStudioStatus(next == null ? "Optical strength cleared" : `Optical strength · ${next.toFixed(1)}`);
+                  }}
+                />
+              </div>
+            )}
             <button
               type="button"
               className={cn(
