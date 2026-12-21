@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathReverse: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathReverse: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1534,6 +1534,20 @@ function OnPathControls({ node }: { node: TextNode }) {
                 max={400}
                 aria-label="path side offset"
                 onCommit={(n) => updateNodes([node.id], { pathSideOffset: n } as Partial<DesignNode>, true)}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Baseline</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathBaselineShift ?? 0}
+                min={-200}
+                max={200}
+                aria-label="path baseline shift"
+                onCommit={(n) => {
+                  updateNodes([node.id], { pathBaselineShift: n === 0 ? undefined : n } as Partial<DesignNode>, true);
+                  setStudioStatus(n === 0 ? "Baseline shift cleared" : `Baseline shift · ${n}`);
+                }}
               />
             </div>
             <button

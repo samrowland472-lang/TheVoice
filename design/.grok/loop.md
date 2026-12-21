@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path baseline shift: type inspector gains a Baseline field when text is attached to a path. Value shifts characters along the path normal (positive = same side as Side offset). Combined with Side in rendering. Detach clears it. Status reports the shift. Phosphor-on-ground. No auth/DB.
 - Path point single-drag Shift axis constraint: when dragging a single path point anchor, hold Shift to lock the move to the dominant axis (horizontal or vertical). Status reports · H or · V. Multi-point, handle, and other drags unchanged. Phosphor-on-ground. No auth/DB.
 - Path point multi-drag live move: when 2+ path points are selected, dragging any selected anchor moves all of them by the same delta. History commits “Move points”. Status reports count and delta. Single-point and handle drags unchanged. Phosphor-on-ground. No auth/DB.
 - Path point move/handle history labels: dragging a path point or handle (or nudging selected points) now commits specific history entries (“Move point”, “Move points”, “Edit in-handle”, “Edit out-handle”, “Nudge point”, “Nudge points”, “Edit in-handle length”…). Phosphor-on-ground. No auth/DB.
@@ -35,7 +36,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 01:05 — Text-on-path Bake tracking (inspector shows effective Tracking when range active; Bake writes it to letter-spacing and clears end offset).
+- 2026-12-21 02:05 — Text-on-path baseline shift (inspector Baseline field shifts characters along the path normal; combines with Side; detach clears).
 
 ## Backlog
 - (none — pick a new real improvement next)

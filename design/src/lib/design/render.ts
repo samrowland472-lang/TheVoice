@@ -183,7 +183,7 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           }
           const s = samplePath(path, sampleDist);
           if (s) {
-            const side = n.pathSideOffset ?? 0;
+            const side = (n.pathSideOffset ?? 0) + (n.pathBaselineShift ?? 0);
             // Normal from original tangent so side stays consistent relative to path
             const nx = -Math.sin(s.angle) * side;
             const ny = Math.cos(s.angle) * side;
