@@ -32,12 +32,13 @@
 - Text-on-path reverse direction polish: larger filled phosphor arrow on the path midpoint shows reverse flow. Start and end handle ticks now follow the text flow direction (flipped when reverse). Button remains phosphor when active. Detach clears it. Phosphor-on-ground. No auth/DB.
 
 - Text-on-path Fit + range readout: when text is attached to a path, the type inspector shows Range X / total and a Fit button. Fit measures the natural text length (with letter-spacing) and sets the end offset so the characters fill that span, clamped to the path. Status reports the fitted length. Phosphor-on-ground. No auth/DB.
+- Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-21 00:05 — Text-on-path Fit + range readout (inspector shows Range / total and Fit button sets end offset to natural text length).
+- 2026-12-21 01:05 — Text-on-path Bake tracking (inspector shows effective Tracking when range active; Bake writes it to letter-spacing and clears end offset).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. baseline shift, character rotation).

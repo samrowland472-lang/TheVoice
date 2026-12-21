@@ -1474,6 +1474,57 @@ function OnPathControls({ node }: { node: TextNode }) {
                 </button>
               </div>
             )}
+            {attached && node.pathEndOffset != null && node.pathEndOffset > (node.pathOffset ?? 0) + 4 && (
+              <div className="flex items-center gap-1 text-[7px] text-ink-dim font-mono">
+                <span className="flex-1">
+                  {(() => {
+                    const canvas = document.createElement("canvas");
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return "Tracking —";
+                    ctx.font = `${node.fontWeight || 400} ${node.fontSize}px ${node.fontFamily || "Outfit"}`;
+                    const text = node.uppercase ? node.text.toUpperCase() : node.text;
+                    const chars = [...text].filter((ch) => ch !== "\n");
+                    if (chars.length < 2) return "Tracking 0";
+                    const widths = chars.map((ch) => ctx.measureText(ch).width);
+                    const natural = widths.reduce((a, b) => a + b, 0);
+                    const start = node.pathOffset ?? 0;
+                    const available = node.pathEndOffset! - start;
+                    const gaps = chars.length - 1;
+                    const effective = (available - natural) / gaps;
+                    return `Tracking ${effective.toFixed(1)}`;
+                  })()}
+                </span>
+                <button
+                  type="button"
+                  className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
+                  title="Bake the fitted tracking into letter-spacing and clear the range"
+                  onClick={() => {
+                    if (!attached) return;
+                    const canvas = document.createElement("canvas");
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return;
+                    ctx.font = `${node.fontWeight || 400} ${node.fontSize}px ${node.fontFamily || "Outfit"}`;
+                    const text = node.uppercase ? node.text.toUpperCase() : node.text;
+                    const chars = [...text].filter((ch) => ch !== "\n");
+                    if (chars.length < 2) {
+                      updateNodes([node.id], { letterSpacing: 0, pathEndOffset: undefined } as Partial<DesignNode>, true);
+                      setStudioStatus("Tracking baked · 0");
+                      return;
+                    }
+                    const widths = chars.map((ch) => ctx.measureText(ch).width);
+                    const natural = widths.reduce((a, b) => a + b, 0);
+                    const start = node.pathOffset ?? 0;
+                    const available = node.pathEndOffset! - start;
+                    const gaps = chars.length - 1;
+                    const effective = (available - natural) / gaps;
+                    updateNodes([node.id], { letterSpacing: Math.round(effective * 10) / 10, pathEndOffset: undefined } as Partial<DesignNode>, true);
+                    setStudioStatus(`Tracking baked · ${effective.toFixed(1)}`);
+                  }}
+                >
+                  Bake
+                </button>
+              </div>
+            )}
             <div className="flex items-center gap-1">
               <span className="text-[7px] text-ink-dim">Side</span>
               <NumField
