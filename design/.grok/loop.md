@@ -31,13 +31,13 @@
 
 - Text-on-path reverse direction polish: larger filled phosphor arrow on the path midpoint shows reverse flow. Start and end handle ticks now follow the text flow direction (flipped when reverse). Button remains phosphor when active. Detach clears it. Phosphor-on-ground. No auth/DB.
 
-- Path point numeric transform history labels: when applying arbitrary angle or scale from the multi-select path inspector, the history entry uses a specific label (e.g. “Rotate points 15°” or “Scale points 110%”) instead of generic Edit. Phosphor-on-ground. No auth/DB.
+- Text-on-path Fit + range readout: when text is attached to a path, the type inspector shows Range X / total and a Fit button. Fit measures the natural text length (with letter-spacing) and sets the end offset so the characters fill that span, clamped to the path. Status reports the fitted length. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-20 23:05 — Path point single-drag Shift axis constraint (hold Shift to lock single anchor move to dominant H/V axis).
+- 2026-12-21 00:05 — Text-on-path Fit + range readout (inspector shows Range / total and Fit button sets end offset to natural text length).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, text-on-path range handles, or export presets. Or add more path point constraints.
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls.

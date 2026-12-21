@@ -6,6 +6,7 @@ import { bestInk, contrastRatio, solidHex, wcagLevel } from "@/lib/design/contra
 import { useDesign } from "@/lib/design/store";
 import { applyTypeGhost } from "@/lib/design/type-ghost";
 import { setStudioStatus } from "@/lib/design/studio-status";
+import { pathLength } from "@/lib/design/path-sample";
 import type { Align, DesignNode, ImageNode, TextNode } from "@/lib/design/types";
 import { Field } from "./inspector-parts";
 import { NumField } from "./num-field";
@@ -1434,6 +1435,45 @@ function OnPathControls({ node }: { node: TextNode }) {
                 onCommit={(n) => updateNodes([node.id], { pathEndOffset: n > 0 ? n : undefined } as Partial<DesignNode>, true)}
               />
             </div>
+            {attached && (
+              <div className="flex items-center gap-1 text-[7px] text-ink-dim font-mono">
+                <span className="flex-1">
+                  {(() => {
+                    const total = Math.round(pathLength(attached));
+                    const start = node.pathOffset ?? 0;
+                    const end = node.pathEndOffset;
+                    const range = end != null && end > start + 4 ? Math.round(end - start) : "auto";
+                    return `Range ${range} / ${total}`;
+                  })()}
+                </span>
+                <button
+                  type="button"
+                  className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
+                  title="Fit end offset to natural text length"
+                  onClick={() => {
+                    if (!attached) return;
+                    const canvas = document.createElement("canvas");
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return;
+                    ctx.font = `${node.fontWeight || 400} ${node.fontSize}px ${node.fontFamily || "Outfit"}`;
+                    const text = node.uppercase ? node.text.toUpperCase() : node.text;
+                    const chars = [...text].filter((ch) => ch !== "\n");
+                    if (!chars.length) return;
+                    const widths = chars.map((ch) => ctx.measureText(ch).width);
+                    const natural = widths.reduce((a, b) => a + b, 0);
+                    const spacing = node.letterSpacing || 0;
+                    const needed = natural + spacing * Math.max(0, chars.length - 1);
+                    const start = Math.max(0, node.pathOffset ?? 0);
+                    const total = pathLength(attached);
+                    const end = Math.min(total, start + Math.max(needed, 8));
+                    updateNodes([node.id], { pathEndOffset: end } as Partial<DesignNode>, true);
+                    setStudioStatus(`Fit to path · ${Math.round(end - start)} of ${Math.round(total)}`);
+                  }}
+                >
+                  Fit
+                </button>
+              </div>
+            )}
             <div className="flex items-center gap-1">
               <span className="text-[7px] text-ink-dim">Side</span>
               <NumField
