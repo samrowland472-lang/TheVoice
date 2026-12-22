@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathBaselineVar: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathOpacityVar: undefined, pathTrackingVar: undefined, pathColorVar: undefined, pathColorFreq: undefined, pathStrokeVar: undefined, pathStrokeFreq: undefined, pathStrokeWidthVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathBaselineVar: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathOpacityVar: undefined, pathTrackingVar: undefined, pathColorVar: undefined, pathColorFreq: undefined, pathStrokeVar: undefined, pathStrokeFreq: undefined, pathStrokeWidthVar: undefined, pathStrokeOpacityVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1773,6 +1773,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                   const next = Math.abs(n) < 0.01 ? undefined : n;
                   updateNodes([node.id], { pathStrokeWidthVar: next } as Partial<DesignNode>, true);
                   setStudioStatus(next == null ? "Stroke width variation cleared" : `Stroke width variation · ${next.toFixed(2)}`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Stroke Op Var</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathStrokeOpacityVar ?? 0}
+                min={0}
+                max={1}
+                aria-label="path stroke opacity variation"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.01 ? undefined : n;
+                  updateNodes([node.id], { pathStrokeOpacityVar: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Stroke opacity variation cleared" : `Stroke opacity variation · ${next.toFixed(2)}`);
                 }}
               />
             </div>

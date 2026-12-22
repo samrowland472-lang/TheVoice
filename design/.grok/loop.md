@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path stroke opacity variation: when text is attached to a path and has a stroke, the type inspector shows Stroke Op Var (0–1, default 0). Value applies an independent sinusoidal opacity pulse to the glyph stroke (separate phase from fill Op Var). When 0 the stroke follows the character opacity. Live in rendering; combines with other stroke and opacity controls. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path stroke width variation: when text is attached to a path and has a stroke, the type inspector shows Stroke W Var (0–1.5, default 0). Value multiplies the base strokeWidth with a gentle sinusoidal pulse (using Stroke Freq or Color Freq). Live in rendering; combines with Stroke Var lightness pulse. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path independent stroke variation: when text is attached to a path and has a stroke, the type inspector shows Stroke Var (0–1, default 0) and Stroke Freq (0.1–3, default follows Color Freq). Stroke Var applies an independent sinusoidal lightness pulse to the glyph stroke (separate phase and frequency from fill Color Var). When Stroke Var is 0 the stroke follows the color pulse if Color Var is set. Detach clears both. Status reports the values. Phosphor-on-ground. No auth/DB.
 - Text-on-path color frequency + glyph stroke: Color Var gains a Color Freq field (0.1–3, default 0.65) that controls the sine pulse speed along characters. Path text with a stroke now draws per-character strokeText (lightness also pulses with the same variation). Detach clears the frequency. Box stroke is skipped for path-attached text. Phosphor-on-ground. No auth/DB.
@@ -55,8 +56,8 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-22 09:05 — Text-on-path stroke opacity variation (Stroke Op Var applies independent sine pulse to glyph stroke opacity).
 - 2026-12-22 08:05 — Text-on-path stroke width variation (Stroke W Var multiplies stroke weight with a sine pulse along characters).
-- 2026-12-22 06:05 — Text-on-path independent stroke variation (Stroke Var / Stroke Freq control glyph stroke lightness pulse separately from fill).
 
 ## Backlog
 - (none — pick a new real improvement next)

@@ -159,6 +159,8 @@ export interface TextNode extends BaseNode {
   pathStrokeFreq?: number;
   /** Amount of sinusoidal stroke width variation across characters (0 = uniform, 1 = strong pulse). Multiplies the base strokeWidth. */
   pathStrokeWidthVar?: number;
+  /** Amount of independent sinusoidal stroke opacity variation across characters (0 = follow main opacity or uniform, 1 = full pulse fade). */
+  pathStrokeOpacityVar?: number;
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */
   pathAlign?: "start" | "center" | "end";
