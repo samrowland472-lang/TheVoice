@@ -208,6 +208,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           const pulse = Math.sin(i * 0.75 + 0.6);
           return Math.max(0.08, 1 - opVar * 0.75 * Math.max(0, pulse));
         });
+        const baseOpVar = Math.max(0, Math.min(1, n.pathBaselineOpacityVar ?? 0));
+        const charBaseOps = chars.map((_, i) => {
+          if (baseOpVar === 0) return 1;
+          // Independent sine tied to baseline wave (different phase) so opacity follows the rise/fall
+          const pulse = Math.sin(i * 0.9 + 0.3 + Math.PI / 2); // phase shift from baseline position pulse
+          return Math.max(0.08, 1 - baseOpVar * 0.75 * Math.max(0, pulse));
+        });
         const trackVar = Math.max(0, Math.min(40, n.pathTrackingVar ?? 0));
         const charTrackVars = chars.map((_, i) => {
           if (trackVar === 0 || i >= chars.length - 1) return 0;
@@ -336,7 +343,9 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             const cscale = charScales[i]!;
             if (cscale !== 1) ctx.scale(cscale, cscale);
             const cop = charOps[i]!;
+            const bop = charBaseOps[i]!;
             if (cop !== 1) ctx.globalAlpha *= cop;
+            if (bop !== 1) ctx.globalAlpha *= bop;
             const pulse = charColorPulses[i]!;
             if (colorVar > 0 && typeof baseFill === "string" && baseFill.startsWith("#")) {
               ctx.fillStyle = varyLightness(baseFill, pulse * colorVar * 0.55);

@@ -137,6 +137,8 @@ export interface TextNode extends BaseNode {
   pathBaselineShift?: number;
   /** Amount of sinusoidal baseline variation across characters (px, 0 = uniform). */
   pathBaselineVar?: number;
+  /** Amount of independent sinusoidal opacity variation tied to baseline wave (0 = uniform, 1 = full pulse fade). Separate phase from main Op Var. */
+  pathBaselineOpacityVar?: number;
   /** Additional rotation applied to each character (degrees, clockwise). */
   pathCharRotation?: number;
   /** Amount of sinusoidal rotation variation across characters (degrees, 0 = uniform). */
