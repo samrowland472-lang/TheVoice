@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point multi-delete: in the path inspector a Delete selected button removes every multi-selected point (outer contour and holes). Holes that drop below 3 points are removed; the path opens if the outer contour falls below 3; the node is deleted if emptied. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Mirror selected: in the path inspector a Mirror selected button forces selected outer points to re-mirror their handles (averages lengths when both exist, uses the out direction as master, sets smooth). Status reports the count. Complements Alt break-mirror. Phosphor-on-ground. No auth/DB.
 - Path point Alt break-mirror polish: while dragging a Bézier handle, hold Alt to break the smooth mirror (opposite handle stays put, point becomes corner). Status reports “broken” (combines with 45° and len). Independent (non-smooth) handles draw with warm dashed arms so the break is visible. Phosphor-on-ground. No auth/DB.
 - Path reverse: in the path inspector a Reverse button flips point order and swaps in/out handles (applies to the main contour and any holes). Status reports the action. Phosphor-on-ground. No auth/DB.
@@ -60,6 +61,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-22 23:05 — Path point multi-delete (inspector button removes selected outer and hole points; status reports count).
 - 2026-12-22 20:05 — Path point Mirror selected (re-mirrors handles, averages lengths, sets smooth; status reports count).
 - 2026-12-22 15:07 — Path point Alt break-mirror polish (status “broken”, warm dashed independent arms).
 - 2026-12-22 12:05 — Path reverse (inspector button reverses contour and holes, swaps handles).
@@ -71,4 +73,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints, or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. collapse to average), or export presets. Or more text-on-path controls.

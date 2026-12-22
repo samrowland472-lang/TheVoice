@@ -1,4 +1,4 @@
-import { dropHole, setHoleFillRule as stampHoleFillRule, type PathFillRule } from "./fill-rule";
+import { dropHole, setHoleFillRule as stampHoleFillRule, pathFillRule, type PathFillRule } from "./fill-rule";
 import { applyPathEdit, clonePathPoint, type PathEditHit } from "./path-edit";
 import { autoSmoothPoint, closePathWithCubic, hasHandle } from "./path-curve";
 import { joinOpenPathNodes, nearestOpenPathEnd, PEN_SNAP_PX, type PathEnd } from "./path-join";
@@ -1766,4 +1766,77 @@ export function rotateSelectedPathPointsBy(angleDeg: number): boolean {
   const deg = Math.round(angleDeg);
   s.commit(`Rotate points ${deg}°`);
   return rotateSelectedPathPoints(angleDeg);
+}
+
+
+/** Delete all multi-selected path points (outer contour and holes).
+ * Filters each ring independently. Drops a hole if fewer than 3 points remain.
+ * Opens the path if the outer contour falls below 3 points.
+ * Removes the node entirely if the outer contour is emptied.
+ * Clears the point selection and reports the count. */
+export function deleteSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  const byHole = new Map<number | null, Set<number>>();
+  for (const p of selected) {
+    const h = p.hole ?? null;
+    if (!byHole.has(h)) byHole.set(h, new Set());
+    byHole.get(h)!.add(p.index);
+  }
+
+  let removed = 0;
+
+  // Outer contour
+  const outerDel = byHole.get(null) ?? new Set<number>();
+  const nextPoints = n.points.filter((_, i) => !outerDel.has(i));
+  removed += n.points.length - nextPoints.length;
+
+  // Holes — rebuild surviving rings and matching fill rules
+  const origHoles = n.holes ?? [];
+  const origRules = n.holeFillRules ?? [];
+  const nextHoles: PathPoint[][] = [];
+  const nextRules: PathFillRule[] = [];
+
+  for (let h = 0; h < origHoles.length; h++) {
+    const del = byHole.get(h) ?? new Set<number>();
+    const filtered = origHoles[h]!.filter((_, i) => !del.has(i));
+    removed += origHoles[h]!.length - filtered.length;
+    if (filtered.length >= 3) {
+      nextHoles.push(filtered);
+      nextRules.push(origRules[h] ?? pathFillRule(n));
+    }
+  }
+
+  if (removed === 0) return false;
+
+  const closed = nextPoints.length >= 3 ? n.closed : false;
+
+  s.commit(`Delete ${removed} point${removed === 1 ? "" : "s"}`);
+
+  if (nextPoints.length === 0) {
+    s.removeSelected();
+    setStudioStatus(`Deleted path · ${removed} points`);
+  } else {
+    s.replaceNode(
+      id,
+      {
+        ...n,
+        points: nextPoints,
+        holes: nextHoles.length ? nextHoles : undefined,
+        holeFillRules: nextRules.length ? nextRules : undefined,
+        closed,
+      },
+      false,
+    );
+    setStudioStatus(`Deleted ${removed} point${removed === 1 ? "" : "s"}`);
+  }
+
+  useDesign.setState({ pathPointSelection: [], pathEditHit: null });
+  return true;
 }
