@@ -53,6 +53,19 @@ export function PathInspector({ node }: { node: PathNode }) {
     );
   };
 
+  const reversePath = () => {
+    const reverseRing = (pts: PathPoint[]): PathPoint[] =>
+      [...pts].reverse().map((p) => ({
+        ...p,
+        in: p.out ?? null,
+        out: p.in ?? null,
+      }));
+    const nextPoints = reverseRing(node.points);
+    const nextHoles = node.holes?.map(reverseRing);
+    writeNode(node, { ...node, points: nextPoints, holes: nextHoles });
+    setStudioStatus("Path reversed");
+  };
+
   const patchPoint = (index: number, next: PathPoint) => {
     writePoints(
       node,
@@ -183,6 +196,14 @@ export function PathInspector({ node }: { node: PathNode }) {
             onClick={() => useDesign.getState().popLastPathPoint()}
           >
             Drop last
+          </button>
+          <button
+            type="button"
+            className="col-span-2 h-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            onClick={reversePath}
+            title="Reverse point order (swaps in/out handles)"
+          >
+            Reverse
           </button>
         </div>
         {pointSel.length >= 2 && (
