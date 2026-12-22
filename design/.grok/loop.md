@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path opacity variation: when text is attached to a path, the type inspector shows an Op Var field (0–1, default 0). Value applies a gentle sinusoidal fade pulse to successive characters (lower opacity on the positive sine peaks). Live in rendering; combines with other path controls. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path baseline variation: when text is attached to a path, the type inspector shows a Base Var field (0–80, default 0). Value applies a gentle sinusoidal baseline shift to successive characters (around the base Baseline). Live in rendering; combines with Side, Baseline, Vertical, Scale, Rot Var. Detach clears it. Status reports the px. Phosphor-on-ground. No auth/DB.
 - Text-on-path character rotation variation: when text is attached to a path, the type inspector shows a Rot Var field (0–90, default 0). Value applies a gentle sinusoidal rotation wobble to successive characters (around the base Rotate). Live in rendering; combines with Scale, Var, Density, Leading, Optical. Detach clears it. Status reports the degrees. Phosphor-on-ground. No auth/DB.
 - Text-on-path character scale variation: when text is attached to a path, the type inspector shows a Var field (0–1.5, default 0). Value applies a gentle sinusoidal scale pulse to successive characters (advances and drawing scale together; average ~1 so total length stays close). Combines with Scale, Density, Leading, Optical. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
@@ -49,10 +50,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-22 00:05 — Text-on-path baseline variation (sinusoidal per-character baseline shift; status reports px).
+- 2026-12-22 01:05 — Text-on-path opacity variation (sinusoidal per-character fade pulse; status reports factor).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. opacity variation or tracking per glyph).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. tracking per glyph or color variation).
