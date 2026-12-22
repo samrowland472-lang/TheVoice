@@ -230,6 +230,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           // Independent sine for stroke lightness (different phase by default)
           return Math.sin(i * strokeFreq + 1.6);
         });
+        const widthVar = Math.max(0, Math.min(1.5, n.pathStrokeWidthVar ?? 0));
+        const charStrokeWidths = chars.map((_, i) => {
+          if (widthVar === 0) return n.strokeWidth;
+          // Gentle sine so stroke weight breathes along the path
+          const pulse = Math.sin(i * strokeFreq + 0.3);
+          return Math.max(0.15, n.strokeWidth * (1 + widthVar * pulse * 0.65));
+        });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
@@ -334,7 +341,7 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
               const sPulse = strokeVar > 0 ? charStrokePulses[i]! : pulse;
               const sVar = strokeVar > 0 ? strokeVar : colorVar;
               ctx.strokeStyle = sVar > 0 ? varyLightness(baseStroke, sPulse * sVar * 0.55) : baseStroke;
-              ctx.lineWidth = n.strokeWidth;
+              ctx.lineWidth = charStrokeWidths[i]! ?? n.strokeWidth;
               applyStrokeStyle(ctx, n);
               ctx.strokeText(chars[i]!, 0, 0);
             }
