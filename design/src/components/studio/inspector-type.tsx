@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathBaselineVar: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1593,6 +1593,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                 onCommit={(n) => {
                   updateNodes([node.id], { pathBaselineShift: n === 0 ? undefined : n } as Partial<DesignNode>, true);
                   setStudioStatus(n === 0 ? "Baseline shift cleared" : `Baseline shift · ${n}`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Base Var</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathBaselineVar ?? 0}
+                min={0}
+                max={80}
+                aria-label="path baseline variation"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.5 ? undefined : n;
+                  updateNodes([node.id], { pathBaselineVar: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Baseline variation cleared" : `Baseline variation · ${next.toFixed(0)}`);
                 }}
               />
             </div>

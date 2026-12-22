@@ -135,6 +135,8 @@ export interface TextNode extends BaseNode {
   pathSideOffset?: number;
   /** Additional baseline shift along the path normal (positive = same side as side offset). */
   pathBaselineShift?: number;
+  /** Amount of sinusoidal baseline variation across characters (px, 0 = uniform). */
+  pathBaselineVar?: number;
   /** Additional rotation applied to each character (degrees, clockwise). */
   pathCharRotation?: number;
   /** Amount of sinusoidal rotation variation across characters (degrees, 0 = uniform). */
