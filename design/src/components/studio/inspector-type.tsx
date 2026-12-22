@@ -1391,7 +1391,7 @@ function OnPathControls({ node }: { node: TextNode }) {
             <button
               type="button"
               className="h-5 shrink-0 rounded-[6px] border border-border px-1.5 hover:border-phosphor hover:text-ink"
-              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathBaselineVar: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathOpacityVar: undefined, pathTrackingVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
+              onClick={() => { updateNodes([node.id], { onPathId: undefined, pathOffset: undefined, pathEndOffset: undefined, pathSideOffset: undefined, pathBaselineShift: undefined, pathBaselineVar: undefined, pathCharRotation: undefined, pathCharRotationVar: undefined, pathCharScale: undefined, pathCharScaleVar: undefined, pathOpacityVar: undefined, pathTrackingVar: undefined, pathColorVar: undefined, pathReverse: undefined, pathAlign: undefined, pathVAlign: undefined, pathDensity: undefined, pathLeading: undefined, pathOptical: undefined, pathOpticalStrength: undefined, pathKernOverrides: undefined } as Partial<DesignNode>, true); setStudioStatus("Text detached from path"); }}
             >
               Detach
             </button>
@@ -1697,6 +1697,21 @@ function OnPathControls({ node }: { node: TextNode }) {
                   const next = Math.abs(n) < 0.5 ? undefined : n;
                   updateNodes([node.id], { pathTrackingVar: next } as Partial<DesignNode>, true);
                   setStudioStatus(next == null ? "Tracking variation cleared" : `Tracking variation · ${next.toFixed(0)}`);
+                }}
+              />
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[7px] text-ink-dim">Color Var</span>
+              <NumField
+                className="field w-12 text-[7px] font-mono"
+                value={node.pathColorVar ?? 0}
+                min={0}
+                max={1}
+                aria-label="path color variation"
+                onCommit={(n) => {
+                  const next = Math.abs(n) < 0.01 ? undefined : n;
+                  updateNodes([node.id], { pathColorVar: next } as Partial<DesignNode>, true);
+                  setStudioStatus(next == null ? "Color variation cleared" : `Color variation · ${next.toFixed(2)}`);
                 }}
               />
             </div>

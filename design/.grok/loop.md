@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path color variation: when text is attached to a path, the type inspector shows a Color Var field (0–1, default 0). Value applies a gentle sinusoidal lightness pulse to successive characters (brighter and darker around the base fill). Live in rendering; combines with other path controls. Detach clears it. Status reports the factor. Path text now respects the node fill color. Phosphor-on-ground. No auth/DB.
 - Text-on-path tracking variation: when text is attached to a path, the type inspector shows a Track Var field (0–40, default 0). Value applies a gentle sinusoidal extra gap (positive and negative) between successive characters. Live in rendering; combines with Density, Leading, Optical, Scale, and other vars. Detach clears it. Status reports the px. Phosphor-on-ground. No auth/DB.
 - Text-on-path opacity variation: when text is attached to a path, the type inspector shows an Op Var field (0–1, default 0). Value applies a gentle sinusoidal fade pulse to successive characters (lower opacity on the positive sine peaks). Live in rendering; combines with other path controls. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
 - Text-on-path baseline variation: when text is attached to a path, the type inspector shows a Base Var field (0–80, default 0). Value applies a gentle sinusoidal baseline shift to successive characters (around the base Baseline). Live in rendering; combines with Side, Baseline, Vertical, Scale, Rot Var. Detach clears it. Status reports the px. Phosphor-on-ground. No auth/DB.
@@ -51,10 +52,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-22 02:05 — Text-on-path tracking variation (sinusoidal per-gap extra spacing; status reports px).
+- 2026-12-22 03:15 — Text-on-path color variation (sinusoidal lightness pulse; path text respects fill).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. color variation or per-glyph tracking overrides).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. per-glyph tracking overrides or stroke variation).

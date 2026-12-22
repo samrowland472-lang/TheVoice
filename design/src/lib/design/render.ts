@@ -2,6 +2,7 @@ import { applyFontFace } from "./fonts";
 import { cropSourceRect } from "./image-filters";
 import { degToRad, nodeCenter } from "./geometry";
 import { hitNode, nodeLocalPoint } from "./hit";
+import { solidOf } from "./ink";
 import { tracePath } from "./path-curve";
 import { samplePath, pathLength } from "./path-sample";
 import { canvasShadowParams } from "./shadow";
@@ -145,8 +146,24 @@ export function applyStrokeStyle(ctx: CanvasRenderingContext2D, n: DesignNode) {
   ctx.miterLimit = n.miterLimit ?? 10;
 }
 
+function varyLightness(hex: string, delta: number): string {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 3 && clean.length !== 6) return hex;
+  const full = clean.length === 3
+    ? clean.split("").map((c) => c + c).join("")
+    : clean;
+  const num = parseInt(full, 16);
+  let r = (num >> 16) & 255;
+  let g = (num >> 8) & 255;
+  let b = num & 255;
+  const factor = 1 + delta;
+  r = Math.max(0, Math.min(255, Math.round(r * factor)));
+  g = Math.max(0, Math.min(255, Math.round(g * factor)));
+  b = Math.max(0, Math.min(255, Math.round(b * factor)));
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+}
+
 function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
-  ctx.fillStyle = "#000";
   if (isText(n)) {
     applyFontFace(ctx, n);
     if (n.onPathId) {
@@ -197,6 +214,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           // Gentle sine so gaps breathe along the path
           const pulse = Math.sin(i * 0.8 + 0.5);
           return trackVar * pulse;
+        });
+        const colorVar = Math.max(0, Math.min(1, n.pathColorVar ?? 0));
+        const baseFill = solidOf(n.fill, "#d9f5e3");
+        const charColorPulses = chars.map((_, i) => {
+          if (colorVar === 0) return 0;
+          // Gentle sine so color lightness pulses along the path
+          return Math.sin(i * 0.65 + 0.8);
         });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
@@ -291,6 +315,10 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             if (cscale !== 1) ctx.scale(cscale, cscale);
             const cop = charOps[i]!;
             if (cop !== 1) ctx.globalAlpha *= cop;
+            if (colorVar > 0 && typeof baseFill === "string" && baseFill.startsWith("#")) {
+              const pulse = charColorPulses[i]!;
+              ctx.fillStyle = varyLightness(baseFill, pulse * colorVar * 0.55);
+            }
             ctx.fillText(chars[i]!, 0, 0);
             ctx.restore();
           }
