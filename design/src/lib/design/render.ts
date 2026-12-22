@@ -191,6 +191,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           const pulse = Math.sin(i * 0.75 + 0.6);
           return Math.max(0.08, 1 - opVar * 0.75 * Math.max(0, pulse));
         });
+        const trackVar = Math.max(0, Math.min(40, n.pathTrackingVar ?? 0));
+        const charTrackVars = chars.map((_, i) => {
+          if (trackVar === 0 || i >= chars.length - 1) return 0;
+          // Gentle sine so gaps breathe along the path
+          const pulse = Math.sin(i * 0.8 + 0.5);
+          return trackVar * pulse;
+        });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
@@ -288,7 +295,8 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             ctx.restore();
           }
           const gapExtra = (optical && i < chars.length - 1) ? (pairExtras[i] ?? 0) : 0;
-          dist += w + (i < chars.length - 1 ? spacing + gapExtra : 0);
+          const trackExtra = charTrackVars[i] ?? 0;
+          dist += w + (i < chars.length - 1 ? spacing + gapExtra + trackExtra : 0);
         }
         return;
       }

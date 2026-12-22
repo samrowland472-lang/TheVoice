@@ -147,6 +147,8 @@ export interface TextNode extends BaseNode {
   pathCharScaleVar?: number;
   /** Amount of sinusoidal opacity variation across characters (0 = uniform, 1 = full pulse fade). */
   pathOpacityVar?: number;
+  /** Amount of sinusoidal tracking variation between characters (px, 0 = uniform). */
+  pathTrackingVar?: number;
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */
   pathAlign?: "start" | "center" | "end";
