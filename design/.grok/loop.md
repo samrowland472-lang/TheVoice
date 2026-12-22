@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Text-on-path independent stroke variation: when text is attached to a path and has a stroke, the type inspector shows Stroke Var (0–1, default 0) and Stroke Freq (0.1–3, default follows Color Freq). Stroke Var applies an independent sinusoidal lightness pulse to the glyph stroke (separate phase and frequency from fill Color Var). When Stroke Var is 0 the stroke follows the color pulse if Color Var is set. Detach clears both. Status reports the values. Phosphor-on-ground. No auth/DB.
 - Text-on-path color frequency + glyph stroke: Color Var gains a Color Freq field (0.1–3, default 0.65) that controls the sine pulse speed along characters. Path text with a stroke now draws per-character strokeText (lightness also pulses with the same variation). Detach clears the frequency. Box stroke is skipped for path-attached text. Phosphor-on-ground. No auth/DB.
 - Text-on-path color variation: when text is attached to a path, the type inspector shows a Color Var field (0–1, default 0). Value applies a gentle sinusoidal lightness pulse to successive characters (brighter and darker around the base fill). Live in rendering; combines with other path controls. Detach clears it. Status reports the factor. Path text now respects the node fill color. Phosphor-on-ground. No auth/DB.
 - Text-on-path tracking variation: when text is attached to a path, the type inspector shows a Track Var field (0–40, default 0). Value applies a gentle sinusoidal extra gap (positive and negative) between successive characters. Live in rendering; combines with Density, Leading, Optical, Scale, and other vars. Detach clears it. Status reports the px. Phosphor-on-ground. No auth/DB.
@@ -53,10 +54,10 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-- 2026-12-22 04:03 — Text-on-path color frequency + per-character stroke (freq control; glyph strokes vary with lightness pulse).
+- 2026-12-22 06:05 — Text-on-path independent stroke variation (Stroke Var / Stroke Freq control glyph stroke lightness pulse separately from fill).
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. independent stroke variation or per-glyph overrides).
+Deepen layer/inspector polish, path point constraints, or export presets. Or more text-on-path controls (e.g. stroke width variation or per-glyph overrides).

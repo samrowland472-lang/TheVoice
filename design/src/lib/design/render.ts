@@ -223,6 +223,13 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           // Gentle sine so color lightness pulses along the path
           return Math.sin(i * colorFreq + 0.8);
         });
+        const strokeVar = Math.max(0, Math.min(1, n.pathStrokeVar ?? 0));
+        const strokeFreq = Math.max(0.1, Math.min(3, n.pathStrokeFreq ?? colorFreq));
+        const charStrokePulses = chars.map((_, i) => {
+          if (strokeVar === 0) return 0;
+          // Independent sine for stroke lightness (different phase by default)
+          return Math.sin(i * strokeFreq + 1.6);
+        });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
         const start = n.pathOffset ?? 0;
@@ -321,10 +328,12 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
               ctx.fillStyle = varyLightness(baseFill, pulse * colorVar * 0.55);
             }
             ctx.fillText(chars[i]!, 0, 0);
-            // Per-character stroke when stroke is set (varies lightness with the same pulse)
+            // Per-character stroke when stroke is set (independent lightness pulse when Stroke Var is set)
             if (n.strokeWidth > 0 && n.stroke && n.stroke !== "transparent" && typeof n.stroke === "string" && n.stroke.startsWith("#")) {
               const baseStroke = n.stroke;
-              ctx.strokeStyle = colorVar > 0 ? varyLightness(baseStroke, pulse * colorVar * 0.55) : baseStroke;
+              const sPulse = strokeVar > 0 ? charStrokePulses[i]! : pulse;
+              const sVar = strokeVar > 0 ? strokeVar : colorVar;
+              ctx.strokeStyle = sVar > 0 ? varyLightness(baseStroke, sPulse * sVar * 0.55) : baseStroke;
               ctx.lineWidth = n.strokeWidth;
               applyStrokeStyle(ctx, n);
               ctx.strokeText(chars[i]!, 0, 0);

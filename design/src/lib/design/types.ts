@@ -153,6 +153,10 @@ export interface TextNode extends BaseNode {
   pathColorVar?: number;
   /** Frequency of the color variation sine pulse (higher = faster oscillation along characters). Defaults to 0.65. */
   pathColorFreq?: number;
+  /** Amount of independent sinusoidal stroke lightness variation across characters (0 = follow color var or uniform, 1 = strong pulse). When set, overrides the color pulse for the stroke only. */
+  pathStrokeVar?: number;
+  /** Frequency of the stroke variation sine pulse. Defaults to the color frequency (or 0.65). */
+  pathStrokeFreq?: number;
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */
   pathAlign?: "start" | "center" | "end";
