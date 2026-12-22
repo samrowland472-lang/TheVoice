@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { autoSmoothPoint, smoothPathCorners } from "@/lib/design/path-curve";
+import { autoSmoothPoint, smoothPathCorners, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
 import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
 import { useDesign } from "@/lib/design/store";
@@ -51,6 +51,37 @@ export function PathInspector({ node }: { node: PathNode }) {
       node,
       node.points.map((p) => ({ ...p, in: null, out: null, smooth: false })),
     );
+  };
+
+  const forceMirrorPoint = (pt: PathPoint): PathPoint => {
+    const out = pt.out;
+    const inn = pt.in;
+    const hasOut = hasHandle(out);
+    const hasIn = hasHandle(inn);
+    if (!hasOut && !hasIn) return { ...pt, smooth: true };
+    if (hasOut && hasIn) {
+      const outLen = Math.hypot(out!.x, out!.y);
+      const inLen = Math.hypot(inn!.x, inn!.y);
+      const avg = (outLen + inLen) / 2;
+      const dir =
+        outLen > 0.2
+          ? { x: out!.x / outLen, y: out!.y / outLen }
+          : { x: -inn!.x / inLen, y: -inn!.y / inLen };
+      const newOut = { x: dir.x * avg, y: dir.y * avg };
+      return { ...pt, out: newOut, in: mirrorHandle(newOut), smooth: true };
+    }
+    if (hasOut) return { ...pt, out, in: mirrorHandle(out!), smooth: true };
+    return { ...pt, in: inn, out: mirrorHandle(inn!), smooth: true };
+  };
+
+  const mirrorSelected = () => {
+    const outerIdx = (pointSel ?? []).filter((s) => s.hole == null).map((s) => s.index);
+    if (outerIdx.length === 0) return;
+    const nextPoints = node.points.map((pt, i) =>
+      outerIdx.includes(i) ? forceMirrorPoint(pt) : pt,
+    );
+    writePoints(node, nextPoints);
+    setStudioStatus(`Mirrored ${outerIdx.length} point${outerIdx.length === 1 ? "" : "s"}`);
   };
 
   const reversePath = () => {
@@ -366,6 +397,16 @@ export function PathInspector({ node }: { node: PathNode }) {
             </div>
           );
         })()}
+        {(pointSel?.length ?? 0) >= 1 && (
+          <button
+            type="button"
+            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            title="Force selected handles to mirror (averages lengths when both exist; sets smooth)"
+            onClick={mirrorSelected}
+          >
+            Mirror selected
+          </button>
+        )}
         <Field label="Points">
           <ul className="max-h-56 space-y-1 overflow-auto scrollbar-thin">
             {node.points.map((pt, i) => {

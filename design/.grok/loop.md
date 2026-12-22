@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point Mirror selected: in the path inspector a Mirror selected button forces selected outer points to re-mirror their handles (averages lengths when both exist, uses the out direction as master, sets smooth). Status reports the count. Complements Alt break-mirror. Phosphor-on-ground. No auth/DB.
 - Path point Alt break-mirror polish: while dragging a Bézier handle, hold Alt to break the smooth mirror (opposite handle stays put, point becomes corner). Status reports “broken” (combines with 45° and len). Independent (non-smooth) handles draw with warm dashed arms so the break is visible. Phosphor-on-ground. No auth/DB.
 - Path reverse: in the path inspector a Reverse button flips point order and swaps in/out handles (applies to the main contour and any holes). Status reports the action. Phosphor-on-ground. No auth/DB.
 - Text-on-path baseline opacity variation: when text is attached to a path, the type inspector shows Base Op Var (0–1, default 0). Value applies an independent sinusoidal opacity pulse to characters (phase-shifted from the baseline position wave and main Op Var). Live in rendering; combines with other path controls. Detach clears it. Status reports the factor. Phosphor-on-ground. No auth/DB.
@@ -59,6 +60,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-22 20:05 — Path point Mirror selected (re-mirrors handles, averages lengths, sets smooth; status reports count).
 - 2026-12-22 15:07 — Path point Alt break-mirror polish (status “broken”, warm dashed independent arms).
 - 2026-12-22 12:05 — Path reverse (inspector button reverses contour and holes, swaps handles).
 - 2026-12-22 10:03 — Text-on-path baseline opacity variation (Base Op Var applies independent sine pulse to character opacity, phase-shifted from baseline).
