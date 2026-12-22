@@ -151,6 +151,8 @@ export interface TextNode extends BaseNode {
   pathTrackingVar?: number;
   /** Amount of sinusoidal color (lightness) variation across characters (0 = uniform, 1 = strong pulse). */
   pathColorVar?: number;
+  /** Frequency of the color variation sine pulse (higher = faster oscillation along characters). Defaults to 0.65. */
+  pathColorFreq?: number;
   pathReverse?: boolean;
   /** How the text is aligned within the path range (or full path). Defaults to start. */
   pathAlign?: "start" | "center" | "end";

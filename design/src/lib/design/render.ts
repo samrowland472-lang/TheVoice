@@ -216,11 +216,12 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
           return trackVar * pulse;
         });
         const colorVar = Math.max(0, Math.min(1, n.pathColorVar ?? 0));
+        const colorFreq = Math.max(0.1, Math.min(3, n.pathColorFreq ?? 0.65));
         const baseFill = solidOf(n.fill, "#d9f5e3");
         const charColorPulses = chars.map((_, i) => {
           if (colorVar === 0) return 0;
           // Gentle sine so color lightness pulses along the path
-          return Math.sin(i * 0.65 + 0.8);
+          return Math.sin(i * colorFreq + 0.8);
         });
         const widths = baseWidths.map((w, i) => w * charScales[i]!);
         const natural = widths.reduce((a, b) => a + b, 0);
@@ -315,11 +316,19 @@ function fillSilhouette(ctx: CanvasRenderingContext2D, n: DesignNode) {
             if (cscale !== 1) ctx.scale(cscale, cscale);
             const cop = charOps[i]!;
             if (cop !== 1) ctx.globalAlpha *= cop;
+            const pulse = charColorPulses[i]!;
             if (colorVar > 0 && typeof baseFill === "string" && baseFill.startsWith("#")) {
-              const pulse = charColorPulses[i]!;
               ctx.fillStyle = varyLightness(baseFill, pulse * colorVar * 0.55);
             }
             ctx.fillText(chars[i]!, 0, 0);
+            // Per-character stroke when stroke is set (varies lightness with the same pulse)
+            if (n.strokeWidth > 0 && n.stroke && n.stroke !== "transparent" && typeof n.stroke === "string" && n.stroke.startsWith("#")) {
+              const baseStroke = n.stroke;
+              ctx.strokeStyle = colorVar > 0 ? varyLightness(baseStroke, pulse * colorVar * 0.55) : baseStroke;
+              ctx.lineWidth = n.strokeWidth;
+              applyStrokeStyle(ctx, n);
+              ctx.strokeText(chars[i]!, 0, 0);
+            }
             ctx.restore();
           }
           const gapExtra = (optical && i < chars.length - 1) ? (pairExtras[i] ?? 0) : 0;
@@ -556,7 +565,7 @@ function drawNode(ctx: CanvasRenderingContext2D, n: DesignNode) {
     applyFill(ctx, n.fill, n.x, n.y, n.w, n.h);
     fillSilhouette(ctx, n);
   }
-  if (n.strokeWidth > 0 && n.stroke && n.stroke !== "transparent") {
+  if (n.strokeWidth > 0 && n.stroke && n.stroke !== "transparent" && !(isText(n) && n.onPathId)) {
     ctx.shadowColor = "transparent";
     ctx.shadowBlur = 0;
     ctx.shadowOffsetX = 0;
