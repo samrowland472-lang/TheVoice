@@ -260,12 +260,16 @@ export function drawPathTangents(
       const hx = ax + h.x;
       const hy = ay + h.y;
       const hot = active?.index === i && active.arm === arm;
+      const independent = p.smooth === false && hasHandle(p.in) && hasHandle(p.out);
       ctx.beginPath();
       ctx.moveTo(ax, ay);
       ctx.lineTo(hx, hy);
-      ctx.strokeStyle = hot ? "#7ee0ff" : "rgba(63,198,255,0.85)";
+      ctx.strokeStyle = hot ? "#7ee0ff" : independent ? "rgba(255, 180, 80, 0.9)" : "rgba(63,198,255,0.85)";
       ctx.lineWidth = hot ? armW * 2.4 : armW;
+      if (independent) ctx.setLineDash([5 / zoom, 3 / zoom]);
+      else ctx.setLineDash([]);
       ctx.stroke();
+      ctx.setLineDash([]);
       if (hot) {
         // Live tangent guide: faint extension past the handle so the direction stays readable while scrubbing.
         const len = Math.hypot(h.x, h.y) || 1;

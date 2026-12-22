@@ -3235,6 +3235,7 @@ export default function CanvasStage() {
           const bits: string[] = [];
           if (e.shiftKey) bits.push("45°");
           if (e.ctrlKey || e.metaKey) bits.push("len");
+          if (e.altKey) bits.push("broken");
           const constrained = bits.length ? ` · ${bits.join(" · ")}` : "";
           setStudioStatus(`Handle ${d.hit.arm} · point ${d.hit.index + 1}${constrained}`);
         }
