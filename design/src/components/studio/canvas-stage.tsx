@@ -3638,6 +3638,55 @@ function drawPathPointAlignPreview(
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  // Projection axis for Project to line — visible phosphor spine through the farthest pair, extended
+  if (preview.edge === "project" && targets.length >= 2) {
+    let maxD = 0;
+    let pa = targets[0]!;
+    let pb = targets[0]!;
+    for (let i = 0; i < targets.length; i++) {
+      for (let j = i + 1; j < targets.length; j++) {
+        const d = Math.hypot(targets[i]!.x - targets[j]!.x, targets[i]!.y - targets[j]!.y);
+        if (d > maxD) {
+          maxD = d;
+          pa = targets[i]!;
+          pb = targets[j]!;
+        }
+      }
+    }
+    if (maxD > 1) {
+      const dx = pb.x - pa.x;
+      const dy = pb.y - pa.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const extend = 16 / vp.zoom;
+      const sx = pa.x - ux * extend;
+      const sy = pa.y - uy * extend;
+      const ex = pb.x + ux * extend;
+      const ey = pb.y + uy * extend;
+      ctx.save();
+      ctx.setLineDash([5 / vp.zoom, 4 / vp.zoom]);
+      ctx.strokeStyle = phosphor;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 1.4 / vp.zoom;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      // small ticks at the defining extremes
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.9;
+      ctx.lineWidth = 1.6 / vp.zoom;
+      const tick = 4 / vp.zoom;
+      ctx.beginPath();
+      ctx.moveTo(pa.x - uy * tick, pa.y + ux * tick);
+      ctx.lineTo(pa.x + uy * tick, pa.y - ux * tick);
+      ctx.moveTo(pb.x - uy * tick, pb.y + ux * tick);
+      ctx.lineTo(pb.x + uy * tick, pb.y - ux * tick);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
   // Denser on-canvas align edge live plate near bottom-right of the node:
   // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
   // with small align glyph + edge name. Complements denser blend/cap/fill-rule plates.
