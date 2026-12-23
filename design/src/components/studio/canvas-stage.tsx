@@ -3638,6 +3638,40 @@ function drawPathPointAlignPreview(
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  // Equal angles preview: phosphor centroid cross and dashed rays to each target ghost
+  if (preview.edge === "angles" && preview.points.length >= 3) {
+    let sumFx = 0, sumFy = 0;
+    for (const pt of preview.points) {
+      sumFx += pt.fromX;
+      sumFy += pt.fromY;
+    }
+    const cx = n.x + sumFx / preview.points.length;
+    const cy = n.y + sumFy / preview.points.length;
+    const phosphor = "#3fc6ff";
+    ctx.save();
+    ctx.strokeStyle = phosphor;
+    ctx.globalAlpha = 0.7;
+    ctx.lineWidth = 1.2 / vp.zoom;
+    // small cross at centroid
+    const arm = 5 / vp.zoom;
+    ctx.beginPath();
+    ctx.moveTo(cx - arm, cy);
+    ctx.lineTo(cx + arm, cy);
+    ctx.moveTo(cx, cy - arm);
+    ctx.lineTo(cx, cy + arm);
+    ctx.stroke();
+    // dashed rays to targets
+    ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1 / vp.zoom;
+    for (const t of targets) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(t.x, t.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   // Projection axis for Project to line — visible phosphor spine through the farthest pair, extended
   if (preview.edge === "project" && targets.length >= 2) {
     let maxD = 0;
