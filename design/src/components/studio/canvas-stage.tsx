@@ -3672,6 +3672,45 @@ function drawPathPointAlignPreview(
     }
     ctx.restore();
   }
+  // Straighten preview: dashed phosphor spine through the index extremes, extended, with end ticks
+  if (preview.edge === "straighten" && targets.length >= 2) {
+    const pa = targets[0]!;
+    const pb = targets[targets.length - 1]!;
+    const dx = pb.x - pa.x;
+    const dy = pb.y - pa.y;
+    const len = Math.hypot(dx, dy) || 1;
+    if (len > 1) {
+      const ux = dx / len;
+      const uy = dy / len;
+      const extend = 12 / vp.zoom;
+      const sx = pa.x - ux * extend;
+      const sy = pa.y - uy * extend;
+      const ex = pb.x + ux * extend;
+      const ey = pb.y + uy * extend;
+      ctx.save();
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 1.1 / vp.zoom;
+      ctx.setLineDash([5 / vp.zoom, 3 / vp.zoom]);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      // small ticks at the defining ends
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.85;
+      const tick = 4 / vp.zoom;
+      const px = -uy * tick;
+      const py = ux * tick;
+      ctx.beginPath();
+      ctx.moveTo(pa.x - px, pa.y - py);
+      ctx.lineTo(pa.x + px, pa.y + py);
+      ctx.moveTo(pb.x - px, pb.y - py);
+      ctx.lineTo(pb.x + px, pb.y + py);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
   // Projection axis for Project to line — visible phosphor spine through the farthest pair, extended
   if (preview.edge === "project" && targets.length >= 2) {
     let maxD = 0;
@@ -3727,7 +3766,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;

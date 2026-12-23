@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point Straighten: in the path inspector a Straighten button (shown with 3+ points selected on the same ring) projects the selected points onto the line defined by the index-min and index-max selected points, making them collinear while preserving relative projected spacing along that line. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor spine through the index extremes (extended) with end ticks, and a Straighten plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal angles: in the path inspector an Equal angles button (shown with 3+ points selected on the same ring) equalizes angular spacing of the selected points around their centroid while preserving each point’s radius. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a centroid cross, dashed rays to the new positions, and an Angles plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Project to line: in the path inspector a Project to line button (shown with 3+ points selected) projects the selected points onto the line defined by their two farthest points, making them collinear while preserving relative order and projected spacing along the line. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, the projection axis (dashed spine with ticks at the extremes), and a Project plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal chords: in the path inspector an Equal chords button (shown with 3+ points selected on the same ring) redistributes the selected points (sorted by index) so consecutive chord lengths along their polyline are equal. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Chords plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -69,6 +70,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-23 11:05 — Path point Straighten (inspector button projects 3+ selected points on the same ring onto the line of their index extremes so they become collinear while keeping relative spacing; hover preview with Straighten plate and dashed spine; status reports count).
 - 2026-12-23 10:03 — Path point Equal angles polish (hover preview now draws a phosphor centroid cross and dashed rays from the center to each equalized target ghost).
 - 2026-12-23 09:15 — Path point Equal angles (inspector button equalizes angular spacing of 3+ selected points on the same ring around their centroid while keeping each point’s radius; hover preview with Angles plate; status reports count).
 - 2026-12-23 08:05 — Path point Project to line polish (hover preview now draws the defining projection axis as a dashed phosphor spine extended beyond the extremes, with tick marks at the two farthest points).
@@ -91,4 +93,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances or best-fit line), or export presets. Or more text-on-path controls.
