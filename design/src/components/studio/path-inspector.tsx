@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { autoSmoothPoint, smoothPathCorners, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
-import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, deleteSelectedPathPoints, collapseSelectedPathPointsToAverage, spaceSelectedPathPointsEvenlyOnLine, previewSpaceSelectedPathPointsEvenlyOnLine, spaceSelectedPathPointsAlongPath, previewSpaceSelectedPathPointsAlongPath, spaceSelectedPathPointsOnCircle, previewSpaceSelectedPathPointsOnCircle, equalizeSelectedPathPointsRadius, previewEqualizeSelectedPathPointsRadius, equalizeSelectedPathPointsChords, previewEqualizeSelectedPathPointsChords, projectSelectedPathPointsToLine, previewProjectSelectedPathPointsToLine, equalizeSelectedPathPointsAngles, previewEqualizeSelectedPathPointsAngles, straightenSelectedPathPoints, previewStraightenSelectedPathPoints, fitSelectedPathPointsToLine, previewFitSelectedPathPointsToLine, fitSelectedPathPointsToCircle, previewFitSelectedPathPointsToCircle, fitSelectedPathPointsToEllipse, previewFitSelectedPathPointsToEllipse, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
+import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, deleteSelectedPathPoints, collapseSelectedPathPointsToAverage, spaceSelectedPathPointsEvenlyOnLine, previewSpaceSelectedPathPointsEvenlyOnLine, spaceSelectedPathPointsAlongPath, previewSpaceSelectedPathPointsAlongPath, spaceSelectedPathPointsOnCircle, previewSpaceSelectedPathPointsOnCircle, equalizeSelectedPathPointsRadius, previewEqualizeSelectedPathPointsRadius, equalizeSelectedPathPointsChords, previewEqualizeSelectedPathPointsChords, projectSelectedPathPointsToLine, previewProjectSelectedPathPointsToLine, equalizeSelectedPathPointsAngles, previewEqualizeSelectedPathPointsAngles, straightenSelectedPathPoints, previewStraightenSelectedPathPoints, fitSelectedPathPointsToLine, previewFitSelectedPathPointsToLine, fitSelectedPathPointsToCircle, previewFitSelectedPathPointsToCircle, fitSelectedPathPointsToEllipse, previewFitSelectedPathPointsToEllipse, spaceSelectedPathPointsOnEllipse, previewSpaceSelectedPathPointsOnEllipse, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
 import { useDesign } from "@/lib/design/store";
 import { setStudioStatus } from "@/lib/design/studio-status";
@@ -481,6 +481,18 @@ export function PathInspector({ node }: { node: PathNode }) {
             onClick={() => { clearPathPointAlignPreview(); fitSelectedPathPointsToEllipse(); }}
           >
             Fit to ellipse
+          </button>
+        )}
+        {pointSel.length >= 3 && (
+          <button
+            type="button"
+            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            title="Space selected points evenly by angle on the ellipse of their centroid and average |dx| |dy| (same ring)"
+            onMouseEnter={() => previewSpaceSelectedPathPointsOnEllipse()}
+            onMouseLeave={() => clearPathPointAlignPreview()}
+            onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsOnEllipse(); }}
+          >
+            Space on ellipse
           </button>
         )}
 {pointSel.length >= 2 && (() => {
