@@ -2186,3 +2186,158 @@ export function previewSpaceSelectedPathPointsAlongPath(): boolean {
   setStudioStatus(`Preview · Space on path · ${points.length} points`);
   return true;
 }
+
+/** Space selected path points evenly by angle on the circle of their centroid + average radius (same ring, 3+). */
+export function spaceSelectedPathPointsOnCircle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  // Require all selected points on the same ring
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  // Centroid as center
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  // Average radius
+  const radii = coords.map((c) => Math.hypot(c.x - cx, c.y - cy));
+  const r = radii.reduce((sum, rad) => sum + rad, 0) / radii.length;
+  if (r < 1) return false;
+
+  // Sort by current angle
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  // Even angle step (full circle)
+  const step = (Math.PI * 2) / withAngle.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const angle = withAngle[0]!.angle + step * i;
+    const newX = cx + Math.cos(angle) * r;
+    const newY = cy + Math.sin(angle) * r;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${withAngle.length} points on circle`);
+  return true;
+}
+
+/** Preview space selected path points evenly by angle on their circle. */
+export function previewSpaceSelectedPathPointsOnCircle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+  const radii = coords.map((c) => Math.hypot(c.x - cx, c.y - cy));
+  const r = radii.reduce((sum, rad) => sum + rad, 0) / radii.length;
+  if (r < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const step = (Math.PI * 2) / withAngle.length;
+
+  const points = withAngle.map((item, i) => {
+    const angle = withAngle[0]!.angle + step * i;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + Math.cos(angle) * r,
+      toY: cy + Math.sin(angle) * r,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "circle",
+    points,
+  });
+  setStudioStatus(`Preview · Space on circle · ${points.length} points`);
+  return true;
+}
