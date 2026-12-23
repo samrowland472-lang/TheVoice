@@ -1840,3 +1840,47 @@ export function deleteSelectedPathPoints(): boolean {
   useDesign.setState({ pathPointSelection: [], pathEditHit: null });
   return true;
 }
+
+/** Collapse multi-selected path points to their average (centroid) position.
+ * Moves anchors; relative handles travel with them. Works on outer contour and holes. */
+export function collapseSelectedPathPointsToAverage(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 2) return false;
+
+  const sumX = coords.reduce((a, c) => a + c.x, 0);
+  const sumY = coords.reduce((a, c) => a + c.y, 0);
+  const avgX = sumX / coords.length;
+  const avgY = sumY / coords.length;
+
+  s.commit(`Collapse ${coords.length} points to average`);
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const { sel } of coords) {
+    const ring = sel.hole == null ? nextPoints : nextHoles?.[sel.hole];
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    ring[sel.index] = { ...p, x: avgX, y: avgY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Collapsed ${coords.length} point${coords.length === 1 ? "" : "s"} to average`);
+  return true;
+}
