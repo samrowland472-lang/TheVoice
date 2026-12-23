@@ -3239,3 +3239,147 @@ export function previewFitSelectedPathPointsToLine(): boolean {
   setStudioStatus(`Preview · Fit to line · ${points.length} points`);
   return true;
 }
+
+/** Fit selected path points to the circle of their centroid + average radius (same ring, 3+). Radial projection, relative handles travel. */
+export function fitSelectedPathPointsToCircle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  let sumR = 0;
+  for (const c of coords) {
+    sumR += Math.hypot(c.x - cx, c.y - cy);
+  }
+  const R = sumR / coords.length;
+  if (R < 0.5) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const item of coords) {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const dist = Math.hypot(dx, dy) || 1;
+    const newX = cx + (dx / dist) * R;
+    const newY = cy + (dy / dist) * R;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Fitted ${coords.length} points to circle`);
+  return true;
+}
+
+/** Preview fit selected path points to circle (centroid + avg radius). */
+export function previewFitSelectedPathPointsToCircle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  let sumR = 0;
+  for (const c of coords) {
+    sumR += Math.hypot(c.x - cx, c.y - cy);
+  }
+  const R = sumR / coords.length;
+  if (R < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const dist = Math.hypot(dx, dy) || 1;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + (dx / dist) * R,
+      toY: cy + (dy / dist) * R,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "fitcircle",
+    points,
+  });
+  setStudioStatus(`Preview · Fit to circle · ${points.length} points`);
+  return true;
+}

@@ -1,4 +1,6 @@
 # The Voice Design — Improvement Loop
+- Path point Fit to circle: in the path inspector a Fit to circle button (shown with 3+ points selected on the same ring) projects the selected points radially onto the circle defined by their centroid and average radius, making them equidistant from the center while preserving each point’s angle. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor circle, a centroid cross, and a Circle plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 
 ## Done
 - Path point Fit to line: in the path inspector a Fit to line button (shown with 3+ points selected on the same ring) projects the selected points onto the least-squares best-fit line through their centroid, making them collinear while preserving relative projected spacing. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor spine through the fit extremes (extended) with end ticks and a centroid cross, and a Fit plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -71,6 +73,8 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-23 13:04 — Path point Fit to circle (inspector button projects 3+ selected points on the same ring radially onto the centroid + average-radius circle so they become equidistant while keeping angles; hover preview with Circle plate, dashed circle, and centroid cross; status reports count).
+
 - 2026-12-23 12:05 — Path point Fit to line (inspector button projects 3+ selected points on the same ring onto the least-squares best-fit line through their centroid so they become collinear while keeping relative spacing; hover preview with Fit plate, dashed spine, ticks, and centroid cross; status reports count).
 - 2026-12-23 11:05 — Path point Straighten (inspector button projects 3+ selected points on the same ring onto the line of their index extremes so they become collinear while keeping relative spacing; hover preview with Straighten plate and dashed spine; status reports count).
 - 2026-12-23 10:03 — Path point Equal angles polish (hover preview now draws a phosphor centroid cross and dashed rays from the center to each equalized target ghost).
