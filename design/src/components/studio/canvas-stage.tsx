@@ -3711,6 +3711,66 @@ function drawPathPointAlignPreview(
       ctx.restore();
     }
   }
+  // Fit to line preview: dashed phosphor spine through the best-fit line, extended, with centroid cross and end ticks
+  if (preview.edge === "fit" && targets.length >= 2) {
+    // Compute centroid from targets for drawing
+    let sumX = 0, sumY = 0;
+    for (const t of targets) { sumX += t.x; sumY += t.y; }
+    const cx = sumX / targets.length;
+    const cy = sumY / targets.length;
+    // Approximate direction from first to last for drawing (good enough for preview)
+    const dx0 = targets[targets.length - 1]!.x - targets[0]!.x;
+    const dy0 = targets[targets.length - 1]!.y - targets[0]!.y;
+    const len0 = Math.hypot(dx0, dy0) || 1;
+    const ux = dx0 / len0;
+    const uy = dy0 / len0;
+    // Find extremes along the fit direction by projecting
+    let minT = Infinity, maxT = -Infinity;
+    let pa = targets[0]!, pb = targets[0]!;
+    for (const t of targets) {
+      const tt = (t.x - cx) * ux + (t.y - cy) * uy;
+      if (tt < minT) { minT = tt; pa = t; }
+      if (tt > maxT) { maxT = tt; pb = t; }
+    }
+    if (maxT - minT > 1) {
+      const extend = 12 / vp.zoom;
+      const sx = pa.x - ux * extend;
+      const sy = pa.y - uy * extend;
+      const ex = pb.x + ux * extend;
+      const ey = pb.y + uy * extend;
+      ctx.save();
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 1.1 / vp.zoom;
+      ctx.setLineDash([5 / vp.zoom, 3 / vp.zoom]);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      // ticks at extremes
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.85;
+      const tick = 4 / vp.zoom;
+      const px = -uy * tick;
+      const py = ux * tick;
+      ctx.beginPath();
+      ctx.moveTo(pa.x - px, pa.y - py);
+      ctx.lineTo(pa.x + px, pa.y + py);
+      ctx.moveTo(pb.x - px, pb.y - py);
+      ctx.lineTo(pb.x + px, pb.y + py);
+      ctx.stroke();
+      // small cross at centroid
+      ctx.globalAlpha = 0.7;
+      const arm = 5 / vp.zoom;
+      ctx.beginPath();
+      ctx.moveTo(cx - arm, cy);
+      ctx.lineTo(cx + arm, cy);
+      ctx.moveTo(cx, cy - arm);
+      ctx.lineTo(cx, cy + arm);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
   // Projection axis for Project to line — visible phosphor spine through the farthest pair, extended
   if (preview.edge === "project" && targets.length >= 2) {
     let maxD = 0;
@@ -3766,7 +3826,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;
