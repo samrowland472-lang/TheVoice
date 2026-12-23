@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { autoSmoothPoint, smoothPathCorners, mirrorHandle, hasHandle } from "@/lib/design/path-curve";
-import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, deleteSelectedPathPoints, collapseSelectedPathPointsToAverage, spaceSelectedPathPointsEvenlyOnLine, previewSpaceSelectedPathPointsEvenlyOnLine, spaceSelectedPathPointsAlongPath, previewSpaceSelectedPathPointsAlongPath, spaceSelectedPathPointsOnCircle, previewSpaceSelectedPathPointsOnCircle, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
+import { alignSelectedPathPoints, distributeSelectedPathPoints, previewAlignSelectedPathPoints, previewDistributeSelectedPathPoints, clearPathPointAlignPreview, setPathEditHit, equalizeSelectedHandleLengths, deleteSelectedPathPoints, collapseSelectedPathPointsToAverage, spaceSelectedPathPointsEvenlyOnLine, previewSpaceSelectedPathPointsEvenlyOnLine, spaceSelectedPathPointsAlongPath, previewSpaceSelectedPathPointsAlongPath, spaceSelectedPathPointsOnCircle, previewSpaceSelectedPathPointsOnCircle, equalizeSelectedPathPointsRadius, previewEqualizeSelectedPathPointsRadius, previewRotateSelectedPathPoints, previewScaleSelectedPathPoints, previewFlipSelectedPathPoints, rotateSelectedPathPointsBy, scaleSelectedPathPointsBy, flipSelectedPathPoints } from "@/lib/design/path-actions";
 import { dropHole, holeFillRule, pathFillRule, setHoleFillRule, type PathFillRule } from "@/lib/design/fill-rule";
 import { useDesign } from "@/lib/design/store";
 import { setStudioStatus } from "@/lib/design/studio-status";
@@ -385,6 +385,18 @@ export function PathInspector({ node }: { node: PathNode }) {
             onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsOnCircle(); }}
           >
             Space on circle
+          </button>
+        )}
+        {pointSel.length >= 2 && (
+          <button
+            type="button"
+            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            title="Move selected points to equal radius around their centroid (keep angles)"
+            onMouseEnter={() => previewEqualizeSelectedPathPointsRadius()}
+            onMouseLeave={() => clearPathPointAlignPreview()}
+            onClick={() => { clearPathPointAlignPreview(); equalizeSelectedPathPointsRadius(); }}
+          >
+            Equal radius
           </button>
         )}
 {pointSel.length >= 2 && (() => {
