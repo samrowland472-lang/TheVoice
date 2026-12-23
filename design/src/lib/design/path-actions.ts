@@ -1884,3 +1884,158 @@ export function collapseSelectedPathPointsToAverage(): boolean {
   setStudioStatus(`Collapsed ${coords.length} point${coords.length === 1 ? "" : "s"} to average`);
   return true;
 }
+
+/** Space selected path points evenly along the line of their two farthest points. */
+export function spaceSelectedPathPointsEvenlyOnLine(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 3) return false;
+
+  // Farthest pair defines the line
+  let maxDist = 0;
+  let a = coords[0]!;
+  let b = coords[0]!;
+  for (let i = 0; i < coords.length; i++) {
+    for (let j = i + 1; j < coords.length; j++) {
+      const d = Math.hypot(coords[i]!.x - coords[j]!.x, coords[i]!.y - coords[j]!.y);
+      if (d > maxDist) {
+        maxDist = d;
+        a = coords[i]!;
+        b = coords[j]!;
+      }
+    }
+  }
+  if (maxDist < 1) return false;
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+
+  const projected = coords
+    .map((c) => {
+      const t = (c.x - a.x) * ux + (c.y - a.y) * uy;
+      return { ...c, t };
+    })
+    .sort((p, q) => p.t - q.t);
+
+  const startT = projected[0]!.t;
+  const endT = projected[projected.length - 1]!.t;
+  const step = (endT - startT) / (projected.length - 1);
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  projected.forEach((item, i) => {
+    const t = startT + step * i;
+    const newX = a.x + t * ux;
+    const newY = a.y + t * uy;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${coords.length} points evenly on line`);
+  return true;
+}
+
+/** Preview space selected path points evenly along the line of their two farthest points. */
+export function previewSpaceSelectedPathPointsEvenlyOnLine(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let maxDist = 0;
+  let a = coords[0]!;
+  let b = coords[0]!;
+  for (let i = 0; i < coords.length; i++) {
+    for (let j = i + 1; j < coords.length; j++) {
+      const d = Math.hypot(coords[i]!.x - coords[j]!.x, coords[i]!.y - coords[j]!.y);
+      if (d > maxDist) {
+        maxDist = d;
+        a = coords[i]!;
+        b = coords[j]!;
+      }
+    }
+  }
+  if (maxDist < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+
+  const projected = coords
+    .map((c) => {
+      const t = (c.x - a.x) * ux + (c.y - a.y) * uy;
+      return { ...c, t };
+    })
+    .sort((p, q) => p.t - q.t);
+
+  const startT = projected[0]!.t;
+  const endT = projected[projected.length - 1]!.t;
+  const step = (endT - startT) / (projected.length - 1);
+
+  const points = projected.map((item, i) => {
+    const t = startT + step * i;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: a.x + t * ux,
+      toY: a.y + t * uy,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "line",
+    points,
+  });
+  setStudioStatus(`Preview · Space on line · ${points.length} points`);
+  return true;
+}

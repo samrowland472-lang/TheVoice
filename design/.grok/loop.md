@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point Space on line: in the path inspector a Space on line button (shown with 3+ points selected) spaces the selected points evenly along the line defined by their two farthest points. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Line plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Collapse to average: in the path inspector a Collapse to average button moves every multi-selected point (outer contour and holes) to the centroid of the selection. Relative handles travel with the anchors. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point multi-delete: in the path inspector a Delete selected button removes every multi-selected point (outer contour and holes). Holes that drop below 3 points are removed; the path opens if the outer contour falls below 3; the node is deleted if emptied. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Mirror selected: in the path inspector a Mirror selected button forces selected outer points to re-mirror their handles (averages lengths when both exist, uses the out direction as master, sets smooth). Status reports the count. Complements Alt break-mirror. Phosphor-on-ground. No auth/DB.
@@ -62,6 +63,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-23 01:03 — Path point Space on line (inspector button spaces 3+ selected points evenly along farthest-pair line; hover preview; status reports count).
 - 2026-12-23 00:05 — Path point Collapse to average (inspector button moves selected points to centroid; status reports count).
 - 2026-12-22 23:05 — Path point multi-delete (inspector button removes selected outer and hole points; status reports count).
 - 2026-12-22 20:05 — Path point Mirror selected (re-mirrors handles, averages lengths, sets smooth; status reports count).
@@ -75,4 +77,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. space evenly on line, or lock relative distances), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, or space along current path length), or export presets. Or more text-on-path controls.
