@@ -2787,3 +2787,160 @@ export function previewProjectSelectedPathPointsToLine(): boolean {
   setStudioStatus(`Preview · Project to line · ${points.length} points`);
   return true;
 }
+
+/** Equalize angular spacing of selected path points around their centroid while preserving each point’s radius. Same ring required. */
+export function equalizeSelectedPathPointsAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  // Require all selected points on the same ring
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  // Centroid as center
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((c) => {
+    const dx = c.x - cx;
+    const dy = c.y - cy;
+    return {
+      ...c,
+      radius: Math.hypot(dx, dy),
+      angle: Math.atan2(dy, dx),
+    };
+  });
+
+  // Sort by current angle
+  withPolar.sort((a, b) => a.angle - b.angle);
+
+  // Even angle step (full circle)
+  const step = (Math.PI * 2) / withPolar.length;
+  const baseAngle = withPolar[0]!.angle;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withPolar.forEach((item, i) => {
+    const angle = baseAngle + step * i;
+    const newX = cx + Math.cos(angle) * item.radius;
+    const newY = cy + Math.sin(angle) * item.radius;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equalized angles for ${withPolar.length} points`);
+  return true;
+}
+
+/** Preview equalize angular spacing of selected path points around centroid, preserving radii. */
+export function previewEqualizeSelectedPathPointsAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((c) => {
+    const dx = c.x - cx;
+    const dy = c.y - cy;
+    return {
+      ...c,
+      radius: Math.hypot(dx, dy),
+      angle: Math.atan2(dy, dx),
+    };
+  });
+
+  withPolar.sort((a, b) => a.angle - b.angle);
+
+  const step = (Math.PI * 2) / withPolar.length;
+  const baseAngle = withPolar[0]!.angle;
+
+  const points = withPolar.map((item, i) => {
+    const angle = baseAngle + step * i;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + Math.cos(angle) * item.radius,
+      toY: cy + Math.sin(angle) * item.radius,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "angles",
+    points,
+  });
+  setStudioStatus(`Preview · Equal angles · ${points.length} points`);
+  return true;
+}
