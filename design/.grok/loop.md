@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point Space on path: in the path inspector a Space on path button (shown with 3+ points selected on the same ring) spaces the selected points evenly along the current path arc between the extreme selected points. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Path plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on line: in the path inspector a Space on line button (shown with 3+ points selected) spaces the selected points evenly along the line defined by their two farthest points. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Line plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Collapse to average: in the path inspector a Collapse to average button moves every multi-selected point (outer contour and holes) to the centroid of the selection. Relative handles travel with the anchors. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point multi-delete: in the path inspector a Delete selected button removes every multi-selected point (outer contour and holes). Holes that drop below 3 points are removed; the path opens if the outer contour falls below 3; the node is deleted if emptied. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -63,6 +64,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-23 02:05 — Path point Space on path (inspector button spaces 3+ selected points on the same ring evenly along the current arc; hover preview with Path plate; status reports count).
 - 2026-12-23 01:03 — Path point Space on line (inspector button spaces 3+ selected points evenly along farthest-pair line; hover preview; status reports count).
 - 2026-12-23 00:05 — Path point Collapse to average (inspector button moves selected points to centroid; status reports count).
 - 2026-12-22 23:05 — Path point multi-delete (inspector button removes selected outer and hole points; status reports count).

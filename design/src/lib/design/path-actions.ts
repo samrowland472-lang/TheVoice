@@ -10,6 +10,7 @@ import { setStudioStatus } from "./studio-status";
 import type { PathNode, PathPoint } from "./types";
 import { isPath } from "./types";
 import { formatDistributeGap } from "./distribute-preview";
+import { pathPointDistances, samplePath } from "./path-sample";
 
 export function cornerLastPenPoint(): boolean {
   const s = useDesign.getState();
@@ -2037,5 +2038,151 @@ export function previewSpaceSelectedPathPointsEvenlyOnLine(): boolean {
     points,
   });
   setStudioStatus(`Preview · Space on line · ${points.length} points`);
+  return true;
+}
+
+/** Space selected path points evenly along the current path arc (same ring, 3+). */
+export function spaceSelectedPathPointsAlongPath(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  // Require all selected points on the same ring
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const tempPath: PathNode = {
+    ...n,
+    points: ringPoints,
+    holes: undefined,
+    closed: hole != null || n.closed,
+    x: 0,
+    y: 0,
+  };
+  const dists = pathPointDistances(tempPath);
+  const withDist = selected
+    .map((sel) => ({
+      sel,
+      dist: dists[sel.index] ?? 0,
+      x: ringPoints[sel.index]!.x,
+      y: ringPoints[sel.index]!.y,
+    }))
+    .sort((a, b) => a.dist - b.dist);
+
+  const startD = withDist[0]!.dist;
+  const endD = withDist[withDist.length - 1]!.dist;
+  if (endD - startD < 1) return false;
+  const step = (endD - startD) / (withDist.length - 1);
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withDist.forEach((item, i) => {
+    const targetD = startD + step * i;
+    const sample = samplePath(tempPath, targetD);
+    if (!sample) return;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: sample.x, y: sample.y };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${withDist.length} points along path`);
+  return true;
+}
+
+/** Preview space selected path points evenly along the current path arc. */
+export function previewSpaceSelectedPathPointsAlongPath(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const tempPath: PathNode = {
+    ...n,
+    points: ringPoints,
+    holes: undefined,
+    closed: hole != null || n.closed,
+    x: 0,
+    y: 0,
+  };
+  const dists = pathPointDistances(tempPath);
+  const withDist = selected
+    .map((sel) => ({
+      sel,
+      dist: dists[sel.index] ?? 0,
+      x: ringPoints[sel.index]!.x,
+      y: ringPoints[sel.index]!.y,
+    }))
+    .sort((a, b) => a.dist - b.dist);
+
+  const startD = withDist[0]!.dist;
+  const endD = withDist[withDist.length - 1]!.dist;
+  if (endD - startD < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const step = (endD - startD) / (withDist.length - 1);
+
+  const points = withDist.map((item, i) => {
+    const targetD = startD + step * i;
+    const sample = samplePath(tempPath, targetD);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: sample ? sample.x : item.x,
+      toY: sample ? sample.y : item.y,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "path",
+    points,
+  });
+  setStudioStatus(`Preview · Space on path · ${points.length} points`);
   return true;
 }
