@@ -1,6 +1,7 @@
 # The Voice Design — Improvement Loop
 
 ## Done
+- Path point Equal chords: in the path inspector an Equal chords button (shown with 3+ points selected on the same ring) redistributes the selected points (sorted by index) so consecutive chord lengths along their polyline are equal. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Chords plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal radius: in the path inspector an Equal radius button (shown with 2+ points selected on the same ring) moves the selected points to the average radius around their centroid while keeping each point’s angle. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Radius plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on circle: in the path inspector a Space on circle button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the circle defined by their centroid and average radius. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Circle plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on path: in the path inspector a Space on path button (shown with 3+ points selected on the same ring) spaces the selected points evenly along the current path arc between the extreme selected points. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Path plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -66,6 +67,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-23 05:02 — Path point Equal chords (inspector button redistributes 3+ selected points on the same ring so consecutive chord lengths are equal along their polyline; hover preview with Chords plate; status reports count).
 - 2026-12-23 04:10 — Path point Equal radius (inspector button moves 2+ selected points on the same ring to average radius around centroid, keeping angles; hover preview with Radius plate; status reports count).
 - 2026-12-23 03:05 — Path point Space on circle (inspector button spaces 3+ selected points on the same ring evenly by angle on centroid+avg-radius circle; hover preview with Circle plate; status reports count).
 - 2026-12-23 02:05 — Path point Space on path (inspector button spaces 3+ selected points on the same ring evenly along the current arc; hover preview with Path plate; status reports count).
@@ -83,4 +85,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, equal chord lengths), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances), or export presets. Or more text-on-path controls.
