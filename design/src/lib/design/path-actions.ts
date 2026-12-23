@@ -2654,3 +2654,136 @@ export function previewEqualizeSelectedPathPointsChords(): boolean {
   setStudioStatus(`Preview · Equal chords · ${points.length} points`);
   return true;
 }
+
+/** Project selected path points onto the line defined by their two farthest points, preserving relative order and projected positions (so they become collinear). */
+export function projectSelectedPathPointsToLine(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 3) return false;
+
+  // Farthest pair defines the line
+  let maxDist = 0;
+  let a = coords[0]!;
+  let b = coords[0]!;
+  for (let i = 0; i < coords.length; i++) {
+    for (let j = i + 1; j < coords.length; j++) {
+      const d = Math.hypot(coords[i]!.x - coords[j]!.x, coords[i]!.y - coords[j]!.y);
+      if (d > maxDist) {
+        maxDist = d;
+        a = coords[i]!;
+        b = coords[j]!;
+      }
+    }
+  }
+  if (maxDist < 1) return false;
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const item of coords) {
+    const t = (item.x - a.x) * ux + (item.y - a.y) * uy;
+    const newX = a.x + t * ux;
+    const newY = a.y + t * uy;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Projected ${coords.length} points to line`);
+  return true;
+}
+
+/** Preview project selected path points onto the line of their two farthest points. */
+export function previewProjectSelectedPathPointsToLine(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selectedPointCoords(n, selected);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let maxDist = 0;
+  let a = coords[0]!;
+  let b = coords[0]!;
+  for (let i = 0; i < coords.length; i++) {
+    for (let j = i + 1; j < coords.length; j++) {
+      const d = Math.hypot(coords[i]!.x - coords[j]!.x, coords[i]!.y - coords[j]!.y);
+      if (d > maxDist) {
+        maxDist = d;
+        a = coords[i]!;
+        b = coords[j]!;
+      }
+    }
+  }
+  if (maxDist < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+
+  const points = coords.map((item) => {
+    const t = (item.x - a.x) * ux + (item.y - a.y) * uy;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: a.x + t * ux,
+      toY: a.y + t * uy,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "project",
+    points,
+  });
+  setStudioStatus(`Preview · Project to line · ${points.length} points`);
+  return true;
+}
