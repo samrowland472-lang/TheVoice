@@ -5907,3 +5907,197 @@ export function previewEqualizeCurvatureSelectedPathPoints(): boolean {
   setStudioStatus(`Preview · Equalize curvature · ${points.length} points`);
   return true;
 }
+
+/** Space selected path points evenly by angle on the superellipse (squircle, n=4) of their AABB (same ring). Relative handles travel with anchors. */
+export function spaceSelectedPathPointsOnSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) return false;
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = Math.max((maxX - minX) / 2, 0.25);
+  const halfH = Math.max((maxY - minY) / 2, 0.25);
+
+  const N = 4;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const step = (Math.PI * 2) / withAngle.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const angle = withAngle[0]!.angle + step * i;
+    const c = Math.cos(angle);
+    const sn = Math.sin(angle);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    const newX = cx + t * c;
+    const newY = cy + t * sn;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    // Preserve relative handle offsets
+    const hxIn = p.in ? p.in.x - p.x : 0;
+    const hyIn = p.in ? p.in.y - p.y : 0;
+    const hxOut = p.out ? p.out.x - p.x : 0;
+    const hyOut = p.out ? p.out.y - p.y : 0;
+    ring[item.sel.index] = {
+      ...p,
+      x: newX,
+      y: newY,
+      in: p.in ? { x: newX + hxIn, y: newY + hyIn } : null,
+      out: p.out ? { x: newX + hxOut, y: newY + hyOut } : null,
+    };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${withAngle.length} points on superellipse`);
+  return true;
+}
+
+/** Preview space selected path points evenly by angle on the superellipse (squircle, n=4) of their AABB. */
+export function previewSpaceSelectedPathPointsOnSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = Math.max((maxX - minX) / 2, 0.25);
+  const halfH = Math.max((maxY - minY) / 2, 0.25);
+
+  const N = 4;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const step = (Math.PI * 2) / withAngle.length;
+
+  const points = withAngle.map((item, i) => {
+    const angle = withAngle[0]!.angle + step * i;
+    const c = Math.cos(angle);
+    const sn = Math.sin(angle);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + t * c,
+      toY: cy + t * sn,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "spacesuper",
+    points,
+  });
+  setStudioStatus(`Preview · Space on superellipse · ${points.length} points`);
+  return true;
+}
