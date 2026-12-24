@@ -4,6 +4,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Equalize curvature: in the path inspector an Equalize curvature button (shown with 3+ points selected on the same ring) adjusts the selected points so that discrete curvature (turning angle divided by average adjacent chord length) is equalized. The first side is preserved and chord lengths are kept; subsequent turns are set from the average κ. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor polyline connecting the targets, and a Curv plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Lock relative distances: in the path inspector a Lock relative distances button (shown with 3+ points selected on the same ring) places the selected points on the line from the first to the last, with consecutive distances proportional to the original ratios. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor line connecting the targets, and a Rel Dist plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 
@@ -92,6 +93,8 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+
+- 2026-12-24 13:05 — Path point Equalize curvature (inspector button equalizes discrete curvature of 3+ selected points on the same ring by setting turns from average κ = Δθ / avg-chord, preserving first side and chord lengths; hover preview with Curv plate and dashed polyline; status reports count).
 
 - 2026-12-24 12:05 — Path point Lock relative distances (inspector button places 3+ selected points on the same ring on the line from first to last, with consecutive distances proportional to original ratios; hover preview with Rel Dist plate and dashed line; status reports count).
 
