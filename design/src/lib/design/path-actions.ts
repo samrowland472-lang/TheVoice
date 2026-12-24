@@ -4791,3 +4791,142 @@ export function previewMakeSelectedPathPointsRegularPolygon(): boolean {
   setStudioStatus(`Preview · Regular polygon · ${points.length} points`);
   return true;
 }
+
+/** Smooth selected path points toward the average of their previous and next neighbors on the same ring (original positions). Relative handles travel with anchors. */
+export function smoothSelectedPathPointsToNeighbors(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  // Require all selected points on the same ring
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const closed = hole == null ? !!n.closed : true; // holes are typically closed
+  const len = ringPoints.length;
+
+  const targets: { sel: (typeof selected)[0]; toX: number; toY: number }[] = [];
+  for (const sel of selected) {
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+    let prevIdx = sel.index - 1;
+    let nextIdx = sel.index + 1;
+    if (closed) {
+      prevIdx = (sel.index - 1 + len) % len;
+      nextIdx = (sel.index + 1) % len;
+    } else {
+      if (prevIdx < 0 || nextIdx >= len) continue; // endpoints stay
+    }
+    const prev = ringPoints[prevIdx];
+    const next = ringPoints[nextIdx];
+    if (!prev || !next) continue;
+    targets.push({
+      sel,
+      toX: (prev.x + next.x) / 2,
+      toY: (prev.y + next.y) / 2,
+    });
+  }
+  if (targets.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const t of targets) {
+    const ring = t.sel.hole == null ? nextPoints : nextHoles?.[t.sel.hole];
+    if (!ring) continue;
+    const p = ring[t.sel.index];
+    if (!p) continue;
+    ring[t.sel.index] = { ...p, x: t.toX, y: t.toY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Smoothed ${targets.length} point${targets.length === 1 ? "" : "s"}`);
+  return true;
+}
+
+/** Preview smooth selected path points toward neighbor averages. */
+export function previewSmoothSelectedPathPointsToNeighbors(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const closed = hole == null ? !!n.closed : true;
+  const len = ringPoints.length;
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+  for (const sel of selected) {
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+    let prevIdx = sel.index - 1;
+    let nextIdx = sel.index + 1;
+    if (closed) {
+      prevIdx = (sel.index - 1 + len) % len;
+      nextIdx = (sel.index + 1) % len;
+    } else {
+      if (prevIdx < 0 || nextIdx >= len) continue;
+    }
+    const prev = ringPoints[prevIdx];
+    const next = ringPoints[nextIdx];
+    if (!prev || !next) continue;
+    points.push({
+      index: sel.index,
+      hole: sel.hole,
+      fromX: p.x,
+      fromY: p.y,
+      toX: (prev.x + next.x) / 2,
+      toY: (prev.y + next.y) / 2,
+    });
+  }
+  if (points.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "smooth",
+    points,
+  });
+  setStudioStatus(`Preview · Smooth · ${points.length} points`);
+  return true;
+}
