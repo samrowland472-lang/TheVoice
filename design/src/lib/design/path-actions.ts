@@ -5124,3 +5124,189 @@ export function previewFitSelectedPathPointsToRectangle(): boolean {
   setStudioStatus(`Preview · Fit to rectangle · ${points.length} points`);
   return true;
 }
+
+/** Fit selected path points to a superellipse (squircle, n=4) of their AABB (same ring, angle-preserving from centroid). Relative handles travel with anchors. */
+export function fitSelectedPathPointsToSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) return false;
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = (maxX - minX) / 2;
+  const halfH = (maxY - minY) / 2;
+  if (halfW < 0.25 && halfH < 0.25) return false;
+
+  const N = 4; // superellipse exponent (squircle)
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const item of coords) {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) continue;
+    const ang = Math.atan2(dy, dx);
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    if (denom < 1e-12) continue;
+    const t = Math.pow(denom, -1 / N);
+    const newX = cx + t * c;
+    const newY = cy + t * sn;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Fitted ${coords.length} points to superellipse`);
+  return true;
+}
+
+/** Preview fit selected path points to a superellipse (squircle, n=4) of their AABB. */
+export function previewFitSelectedPathPointsToSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = (maxX - minX) / 2;
+  const halfH = (maxY - minY) / 2;
+  if (halfW < 0.25 && halfH < 0.25) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const N = 4;
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) {
+      return {
+        index: item.sel.index,
+        hole: item.sel.hole,
+        fromX: item.x,
+        fromY: item.y,
+        toX: item.x,
+        toY: item.y,
+      };
+    }
+    const ang = Math.atan2(dy, dx);
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    const newX = cx + t * c;
+    const newY = cy + t * sn;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: newX,
+      toY: newY,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "fitsuper",
+    points,
+  });
+  setStudioStatus(`Preview · Fit to superellipse · ${points.length} points`);
+  return true;
+}
