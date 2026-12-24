@@ -3997,7 +3997,7 @@ function drawPathPointAlignPreview(
 
 
   // Space on rectangle preview: dashed phosphor rectangle of the selected points' AABB, with centroid cross
-  if (preview.edge === "spacerect" && targets.length >= 3) {
+  if ((preview.edge === "spacerect" || preview.edge === "fitrect") && targets.length >= 3) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const t of targets) {
       minX = Math.min(minX, t.x);
@@ -4036,7 +4036,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;

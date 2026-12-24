@@ -3,6 +3,8 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+
+- Path point Fit to rectangle: in the path inspector a Fit to rectangle button (shown with 3+ points selected on the same ring) projects the selected points onto their axis-aligned bounding rectangle, preserving each point’s angle from the centroid. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor rectangle, a centroid cross, and a Rect plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Smooth to neighbors: in the path inspector a Smooth to neighbors button (shown with 1+ points selected on the same ring) moves each selected point to the average of its previous and next neighbors on the ring (using original positions; endpoints of open paths stay put). Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor polyline connecting the targets in index order, and a Smooth plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Regular polygon: in the path inspector a Regular polygon button (shown with 3+ points selected on the same ring) places the selected points at equal radius and equal angles around their centroid, forming a regular n-gon. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, dashed phosphor sides connecting the targets, a dashed circle, a centroid cross, and a Polygon plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal sides: in the path inspector an Equal sides button (shown with 3+ points selected on the same ring) equalizes consecutive side lengths of the selected points (sorted by index). The first point stays fixed; each subsequent point is placed at the average original side length in the direction of its original next segment. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a Sides plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -82,6 +84,8 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+
+- 2026-12-24 08:05 — Path point Fit to rectangle (inspector button projects 3+ selected points on the same ring onto their AABB so they become angle-preserving rectangular while keeping angles; hover preview with Rect plate, dashed rectangle, and centroid cross; status reports count).
 - 2026-12-24 07:05 — Path point Smooth to neighbors (inspector button moves 1+ selected points on the same ring toward the average of their previous and next neighbors using original positions; hover preview with Smooth plate and dashed polyline; status reports count).
 - 2026-12-24 05:15 — Path point Regular polygon (inspector button places 3+ selected points on the same ring at equal radius and equal angles around centroid to form a regular n-gon; hover preview with Polygon plate, dashed sides, circle, and centroid cross; status reports count).
 - 2026-12-24 04:06 — Path point Equal sides (inspector button equalizes consecutive side lengths of 3+ selected points on the same ring by fixing the first and placing each next at average distance in original direction; hover preview with Sides plate; status reports count).
@@ -117,4 +121,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, fit to rectangle, equalize turning angles), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, equalize turning angles, fit to superellipse), or export presets. Or more text-on-path controls.

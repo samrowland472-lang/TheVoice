@@ -4930,3 +4930,197 @@ export function previewSmoothSelectedPathPointsToNeighbors(): boolean {
   setStudioStatus(`Preview · Smooth · ${points.length} points`);
   return true;
 }
+
+/** Fit selected path points to their axis-aligned bounding rectangle (same ring, angle-preserving from centroid). Relative handles travel with anchors. */
+export function fitSelectedPathPointsToRectangle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) return false;
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = (maxX - minX) / 2;
+  const halfH = (maxY - minY) / 2;
+  if (halfW < 0.25 && halfH < 0.25) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (const item of coords) {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) continue;
+    const ang = Math.atan2(dy, dx);
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    // Intersect ray from center with AABB
+    let t = Infinity;
+    if (Math.abs(c) > 1e-6) {
+      const tx = c > 0 ? halfW / c : -halfW / c;
+      if (tx > 0) t = Math.min(t, tx);
+    }
+    if (Math.abs(sn) > 1e-6) {
+      const ty = sn > 0 ? halfH / sn : -halfH / sn;
+      if (ty > 0) t = Math.min(t, ty);
+    }
+    if (!isFinite(t) || t <= 0) continue;
+    const newX = cx + t * c;
+    const newY = cy + t * sn;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Fitted ${coords.length} points to rectangle`);
+  return true;
+}
+
+/** Preview fit selected path points to their AABB (angle-preserving from centroid). */
+export function previewFitSelectedPathPointsToRectangle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = (maxX - minX) / 2;
+  const halfH = (maxY - minY) / 2;
+  if (halfW < 0.25 && halfH < 0.25) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) {
+      return {
+        index: item.sel.index,
+        hole: item.sel.hole,
+        fromX: item.x,
+        fromY: item.y,
+        toX: item.x,
+        toY: item.y,
+      };
+    }
+    const ang = Math.atan2(dy, dx);
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    let t = Infinity;
+    if (Math.abs(c) > 1e-6) {
+      const tx = c > 0 ? halfW / c : -halfW / c;
+      if (tx > 0) t = Math.min(t, tx);
+    }
+    if (Math.abs(sn) > 1e-6) {
+      const ty = sn > 0 ? halfH / sn : -halfH / sn;
+      if (ty > 0) t = Math.min(t, ty);
+    }
+    const newX = isFinite(t) && t > 0 ? cx + t * c : item.x;
+    const newY = isFinite(t) && t > 0 ? cy + t * sn : item.y;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: newX,
+      toY: newY,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "fitrect",
+    points,
+  });
+  setStudioStatus(`Preview · Fit to rectangle · ${points.length} points`);
+  return true;
+}
