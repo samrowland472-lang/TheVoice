@@ -4,6 +4,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Equal polar angles: in the path inspector an Equal polar angles button (shown with 3+ points selected on the same ring) equalizes the polar angles of the selected points around their centroid while preserving each point’s individual radius. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and an Angles plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal curv on superellipse: in the path inspector an Equal curv on superellipse button (shown with 3+ points selected on the same ring) spaces the selected points by equal arc length on the superellipse (squircle, n=4) of their axis-aligned bounding box and sets smooth tangent handles approximating the local curvature. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and a Curv Super plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Equal arc on superellipse: in the path inspector an Equal arc on superellipse button (shown with 3+ points selected on the same ring) spaces the selected points by equal arc length on the superellipse (squircle, n=4) of their axis-aligned bounding box. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and an Arc plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -99,6 +100,8 @@
 
 
 ## Iteration
+2026-12-24 22:15 — Path point Equal polar angles (inspector button equalizes polar angles of 3+ selected points on the same ring around their centroid while preserving individual radii; hover preview with Angles plate; status reports count).
+
 2026-12-24 21:05 — Path point Equal curv on superellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the AABB superellipse/squircle n=4 and sets smooth tangent handles approximating local curvature; hover preview with Curv Super plate, dashed superellipse, and centroid cross; status reports count).
 
 2026-12-24 15:10 — Path point Equal arc on superellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the AABB superellipse/squircle n=4; hover preview with Arc plate, dashed superellipse, and centroid cross; status reports count).

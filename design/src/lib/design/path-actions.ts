@@ -6697,3 +6697,166 @@ export function previewEqualCurvSelectedPathPointsOnSuperellipse(): boolean {
   setStudioStatus(`Preview · Equal curv on superellipse · ${points.length} points`);
   return true;
 }
+
+/** Equalize polar angles of selected path points around their centroid while preserving individual radii (same ring, 3+). Relative handles travel with anchors. */
+export function equalizeSelectedPathPointsPolarAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      r: Math.hypot(c.x - cx, c.y - cy),
+      ang: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.ang - b.ang);
+
+  if (withAngle.every((w) => w.r < 0.5)) return false;
+
+  const nPts = withAngle.length;
+  const step = (2 * Math.PI) / nPts;
+  const startAng = withAngle[0]!.ang;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const newAng = startAng + step * i;
+    const newX = cx + item.r * Math.cos(newAng);
+    const newY = cy + item.r * Math.sin(newAng);
+    const dx = newX - item.x;
+    const dy = newY - item.y;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = {
+      ...p,
+      x: newX,
+      y: newY,
+      in: p.in ? { x: p.in.x + dx, y: p.in.y + dy } : p.in,
+      out: p.out ? { x: p.out.x + dx, y: p.out.y + dy } : p.out,
+    };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equalized polar angles for ${nPts} points`);
+  return true;
+}
+
+/** Preview equalize polar angles of selected path points around centroid, preserving radii. */
+export function previewEqualizeSelectedPathPointsPolarAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      r: Math.hypot(c.x - cx, c.y - cy),
+      ang: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.ang - b.ang);
+
+  if (withAngle.every((w) => w.r < 0.5)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const nPts = withAngle.length;
+  const step = (2 * Math.PI) / nPts;
+  const startAng = withAngle[0]!.ang;
+
+  const points = withAngle.map((item, i) => {
+    const newAng = startAng + step * i;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + item.r * Math.cos(newAng),
+      toY: cy + item.r * Math.sin(newAng),
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "polarangles",
+    points,
+  });
+  setStudioStatus(`Preview · Equal polar angles · ${points.length} points`);
+  return true;
+}
