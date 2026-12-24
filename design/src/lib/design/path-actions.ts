@@ -6392,3 +6392,308 @@ export function previewEqualArcSelectedPathPointsOnSuperellipse(): boolean {
   setStudioStatus(`Preview · Equal arc on superellipse · ${points.length} points`);
   return true;
 }
+
+/** Equal curvature spacing of selected path points on the superellipse (squircle, n=4) of their AABB. Places by equal arc and sets tangent handles approximating local curvature. Relative handles travel with anchors. */
+export function equalCurvSelectedPathPointsOnSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) return false;
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = Math.max((maxX - minX) / 2, 0.25);
+  const halfH = Math.max((maxY - minY) / 2, 0.25);
+  const N = 4;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  // Sample superellipse arc length
+  const STEPS = 720;
+  const samples: { ang: number; cum: number }[] = [];
+  let cum = 0;
+  let prevX = 0, prevY = 0;
+  for (let i = 0; i <= STEPS; i++) {
+    const ang = (i / STEPS) * Math.PI * 2;
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    const x = cx + t * c;
+    const y = cy + t * sn;
+    if (i > 0) {
+      cum += Math.hypot(x - prevX, y - prevY);
+    }
+    samples.push({ ang, cum });
+    prevX = x;
+    prevY = y;
+  }
+  const totalArc = samples[samples.length - 1]!.cum;
+  if (totalArc < 1) return false;
+
+  const stepArc = totalArc / withAngle.length;
+  const startAng = withAngle[0]!.angle;
+  let normStart = ((startAng % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let startCum = 0;
+  for (let i = 0; i < samples.length - 1; i++) {
+    if (samples[i]!.ang <= normStart && normStart <= samples[i + 1]!.ang) {
+      const frac = (normStart - samples[i]!.ang) / (samples[i + 1]!.ang - samples[i]!.ang || 1);
+      startCum = samples[i]!.cum + frac * (samples[i + 1]!.cum - samples[i]!.cum);
+      break;
+    }
+  }
+
+  function angleAtCum(targetCum: number): number {
+    let tc = ((targetCum % totalArc) + totalArc) % totalArc;
+    for (let i = 0; i < samples.length - 1; i++) {
+      if (samples[i]!.cum <= tc && tc <= samples[i + 1]!.cum) {
+        const frac = (tc - samples[i]!.cum) / (samples[i + 1]!.cum - samples[i]!.cum || 1);
+        return samples[i]!.ang + frac * (samples[i + 1]!.ang - samples[i]!.ang);
+      }
+    }
+    return samples[samples.length - 1]!.ang;
+  }
+
+  function pointAtAngle(angle: number) {
+    const c = Math.cos(angle);
+    const sn = Math.sin(angle);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    return { x: cx + t * c, y: cy + t * sn };
+  }
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const targetCum = startCum + stepArc * i;
+    const angle = angleAtCum(targetCum);
+    const pt = pointAtAngle(angle);
+    const newX = pt.x;
+    const newY = pt.y;
+
+    // Approximate tangent by finite difference
+    const dAng = 0.01;
+    const p1 = pointAtAngle(angle - dAng);
+    const p2 = pointAtAngle(angle + dAng);
+    let tx = p2.x - p1.x;
+    let ty = p2.y - p1.y;
+    const tlen = Math.hypot(tx, ty) || 1;
+    tx /= tlen;
+    ty /= tlen;
+    // Handle length ~ 0.25 of average radius
+    const avgR = (halfW + halfH) / 2;
+    const hlen = Math.max(avgR * 0.18, 4);
+    const hx = tx * hlen;
+    const hy = ty * hlen;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = {
+      ...p,
+      x: newX,
+      y: newY,
+      in: { x: newX - hx, y: newY - hy },
+      out: { x: newX + hx, y: newY + hy },
+      smooth: true,
+    };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equal-curv spaced ${withAngle.length} points on superellipse`);
+  return true;
+}
+
+/** Preview equal curvature spacing of selected path points on their superellipse. */
+export function previewEqualCurvSelectedPathPointsOnSuperellipse(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  if (maxX - minX < 0.5 && maxY - minY < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const halfW = Math.max((maxX - minX) / 2, 0.25);
+  const halfH = Math.max((maxY - minY) / 2, 0.25);
+  const N = 4;
+
+  const withAngle = coords
+    .map((c) => ({
+      ...c,
+      angle: Math.atan2(c.y - cy, c.x - cx),
+    }))
+    .sort((a, b) => a.angle - b.angle);
+
+  // Sample superellipse arc length
+  const STEPS = 720;
+  const samples: { ang: number; cum: number }[] = [];
+  let cum = 0;
+  let prevX = 0, prevY = 0;
+  for (let i = 0; i <= STEPS; i++) {
+    const ang = (i / STEPS) * Math.PI * 2;
+    const c = Math.cos(ang);
+    const sn = Math.sin(ang);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    const x = cx + t * c;
+    const y = cy + t * sn;
+    if (i > 0) {
+      cum += Math.hypot(x - prevX, y - prevY);
+    }
+    samples.push({ ang, cum });
+    prevX = x;
+    prevY = y;
+  }
+  const totalArc = samples[samples.length - 1]!.cum;
+  if (totalArc < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const stepArc = totalArc / withAngle.length;
+  const startAng = withAngle[0]!.angle;
+  let normStart = ((startAng % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let startCum = 0;
+  for (let i = 0; i < samples.length - 1; i++) {
+    if (samples[i]!.ang <= normStart && normStart <= samples[i + 1]!.ang) {
+      const frac = (normStart - samples[i]!.ang) / (samples[i + 1]!.ang - samples[i]!.ang || 1);
+      startCum = samples[i]!.cum + frac * (samples[i + 1]!.cum - samples[i]!.cum);
+      break;
+    }
+  }
+
+  function angleAtCum(targetCum: number): number {
+    let tc = ((targetCum % totalArc) + totalArc) % totalArc;
+    for (let i = 0; i < samples.length - 1; i++) {
+      if (samples[i]!.cum <= tc && tc <= samples[i + 1]!.cum) {
+        const frac = (tc - samples[i]!.cum) / (samples[i + 1]!.cum - samples[i]!.cum || 1);
+        return samples[i]!.ang + frac * (samples[i + 1]!.ang - samples[i]!.ang);
+      }
+    }
+    return samples[samples.length - 1]!.ang;
+  }
+
+  const points = withAngle.map((item, i) => {
+    const targetCum = startCum + stepArc * i;
+    const angle = angleAtCum(targetCum);
+    const c = Math.cos(angle);
+    const sn = Math.sin(angle);
+    const ac = Math.abs(c) / halfW;
+    const as = Math.abs(sn) / halfH;
+    const denom = Math.pow(ac, N) + Math.pow(as, N);
+    const t = denom < 1e-12 ? 0 : Math.pow(denom, -1 / N);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + t * c,
+      toY: cy + t * sn,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "curvsuper",
+    points,
+  });
+  setStudioStatus(`Preview · Equal curv on superellipse · ${points.length} points`);
+  return true;
+}
