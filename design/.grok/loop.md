@@ -4,6 +4,9 @@
 
 ## Done
 
+- Path point Equal turning angles: in the path inspector an Equal turning angles button (shown with 3+ points selected on the same ring) equalizes subsequent interior turning angles to their average while preserving original side lengths and fixing the first side. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor polyline connecting the targets, and a Turns plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
+
 - Path point Fit to superellipse: in the path inspector a Fit to superellipse button (shown with 3+ points selected on the same ring) projects the selected points onto a superellipse (squircle, n=4) of their axis-aligned bounding box, preserving each point’s angle from the centroid. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and a Super plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Fit to rectangle: in the path inspector a Fit to rectangle button (shown with 3+ points selected on the same ring) projects the selected points onto their axis-aligned bounding rectangle, preserving each point’s angle from the centroid. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor rectangle, a centroid cross, and a Rect plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -86,6 +89,9 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+
+- 2026-12-24 11:05 — Path point Equal turning angles (inspector button equalizes interior turning angles of 3+ selected points on the same ring to their average, fixing first side and preserving side lengths; hover preview with Turns plate and dashed polyline; status reports count).
+
 
 - 2026-12-24 10:05 — Path point Fit to superellipse (inspector button projects 3+ selected points on the same ring onto a superellipse (squircle, n=4) of their AABB so they become angle-preserving squircle while keeping angles; hover preview with Super plate, dashed superellipse, and centroid cross; status reports count).
 

@@ -4031,6 +4031,22 @@ function drawPathPointAlignPreview(
   }
 
   // Fit to superellipse preview: dashed phosphor superellipse (n=4) of the AABB, with centroid cross
+  // Equal turning angles preview: dashed phosphor polyline connecting targets in order
+  if (preview.edge === "turns" && targets.length >= 3) {
+    ctx.save();
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 1.1 / vp.zoom;
+    ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+    ctx.beginPath();
+    ctx.moveTo(targets[0]!.x, targets[0]!.y);
+    for (let i = 1; i < targets.length; i++) {
+      ctx.lineTo(targets[i]!.x, targets[i]!.y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
   if (preview.edge === "fitsuper" && targets.length >= 3) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const t of targets) {
@@ -4087,7 +4103,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : edge === "turns" ? "Turns" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;

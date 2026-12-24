@@ -5310,3 +5310,200 @@ export function previewFitSelectedPathPointsToSuperellipse(): boolean {
   setStudioStatus(`Preview · Fit to superellipse · ${points.length} points`);
   return true;
 }
+
+/** Equalize turning angles of selected path points (same ring, 3+). Fixes the first side and equalizes subsequent interior turning angles to their average while preserving original side lengths. Relative handles travel with anchors. */
+export function equalizeSelectedPathPointsTurningAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const sides: { len: number; ang: number }[] = [];
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const dx = curr.x - prev.x;
+    const dy = curr.y - prev.y;
+    const len = Math.hypot(dx, dy);
+    const ang = Math.atan2(dy, dx);
+    sides.push({ len: Math.max(len, 0.5), ang });
+  }
+  if (sides.length < 2) return false;
+
+  const turns: number[] = [];
+  for (let i = 1; i < sides.length; i++) {
+    let diff = sides[i]!.ang - sides[i - 1]!.ang;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    turns.push(diff);
+  }
+  if (turns.length === 0) return false;
+  const avgTurn = turns.reduce((a, b) => a + b, 0) / turns.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  // Place sequentially
+  const positions: { x: number; y: number }[] = [{ x: coords[0]!.x, y: coords[0]!.y }];
+  let currX = coords[0]!.x;
+  let currY = coords[0]!.y;
+  let currAng = sides[0]!.ang;
+  // First side original
+  currX += Math.cos(currAng) * sides[0]!.len;
+  currY += Math.sin(currAng) * sides[0]!.len;
+  positions.push({ x: currX, y: currY });
+  for (let i = 1; i < sides.length; i++) {
+    currAng += avgTurn;
+    currX += Math.cos(currAng) * sides[i]!.len;
+    currY += Math.sin(currAng) * sides[i]!.len;
+    positions.push({ x: currX, y: currY });
+  }
+
+  for (let i = 0; i < coords.length; i++) {
+    const item = coords[i]!;
+    const pos = positions[i]!;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: pos.x, y: pos.y };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equalized turning angles for ${coords.length} points`);
+  return true;
+}
+
+/** Preview equalize turning angles of selected path points. */
+export function previewEqualizeSelectedPathPointsTurningAngles(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const sides: { len: number; ang: number }[] = [];
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const dx = curr.x - prev.x;
+    const dy = curr.y - prev.y;
+    const len = Math.hypot(dx, dy);
+    const ang = Math.atan2(dy, dx);
+    sides.push({ len: Math.max(len, 0.5), ang });
+  }
+  if (sides.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const turns: number[] = [];
+  for (let i = 1; i < sides.length; i++) {
+    let diff = sides[i]!.ang - sides[i - 1]!.ang;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    turns.push(diff);
+  }
+  if (turns.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const avgTurn = turns.reduce((a, b) => a + b, 0) / turns.length;
+
+  const positions: { x: number; y: number }[] = [{ x: coords[0]!.x, y: coords[0]!.y }];
+  let currX = coords[0]!.x;
+  let currY = coords[0]!.y;
+  let currAng = sides[0]!.ang;
+  currX += Math.cos(currAng) * sides[0]!.len;
+  currY += Math.sin(currAng) * sides[0]!.len;
+  positions.push({ x: currX, y: currY });
+  for (let i = 1; i < sides.length; i++) {
+    currAng += avgTurn;
+    currX += Math.cos(currAng) * sides[i]!.len;
+    currY += Math.sin(currAng) * sides[i]!.len;
+    positions.push({ x: currX, y: currY });
+  }
+
+  const points = coords.map((item, i) => ({
+    index: item.sel.index,
+    hole: item.sel.hole,
+    fromX: item.x,
+    fromY: item.y,
+    toX: positions[i]!.x,
+    toY: positions[i]!.y,
+  }));
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "turns",
+    points,
+  });
+  setStudioStatus(`Preview · Equal turning angles · ${points.length} points`);
+  return true;
+}
