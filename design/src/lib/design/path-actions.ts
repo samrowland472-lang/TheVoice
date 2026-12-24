@@ -4465,3 +4465,174 @@ export function previewSpaceSelectedPathPointsOnDiamond(): boolean {
   setStudioStatus(`Preview · Space on diamond · ${points.length} points`);
   return true;
 }
+
+/** Equalize consecutive side lengths of selected points on the same ring (sorted by index). First point fixed; each subsequent placed at average distance in original direction. */
+export function equalizeSelectedPathPointsSides(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  coords.sort((a, b) => a.index - b.index);
+
+  let total = 0;
+  const dirs: { ux: number; uy: number }[] = [];
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const dx = curr.x - prev.x;
+    const dy = curr.y - prev.y;
+    const d = Math.hypot(dx, dy);
+    total += d;
+    dirs.push({ ux: d > 0.5 ? dx / d : 1, uy: d > 0.5 ? dy / d : 0 });
+  }
+  if (total < 2) return false;
+  const avg = total / (coords.length - 1);
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  // Place sequentially from first, equal sides in original directions
+  let cx = coords[0]!.x;
+  let cy = coords[0]!.y;
+  for (let i = 1; i < coords.length; i++) {
+    const dir = dirs[i - 1]!;
+    cx += dir.ux * avg;
+    cy += dir.uy * avg;
+    const item = coords[i]!;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    ring[item.sel.index] = { ...p, x: cx, y: cy };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equalized sides for ${coords.length} points`);
+  return true;
+}
+
+/** Preview equalize consecutive side lengths for selected points. */
+export function previewEqualizeSelectedPathPointsSides(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  coords.sort((a, b) => a.index - b.index);
+
+  let total = 0;
+  const dirs: { ux: number; uy: number }[] = [];
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const dx = curr.x - prev.x;
+    const dy = curr.y - prev.y;
+    const d = Math.hypot(dx, dy);
+    total += d;
+    dirs.push({ ux: d > 0.5 ? dx / d : 1, uy: d > 0.5 ? dy / d : 0 });
+  }
+  if (total < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const avg = total / (coords.length - 1);
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+  // First stays put
+  points.push({
+    index: coords[0]!.sel.index,
+    hole: coords[0]!.sel.hole,
+    fromX: coords[0]!.x,
+    fromY: coords[0]!.y,
+    toX: coords[0]!.x,
+    toY: coords[0]!.y,
+  });
+  let cx = coords[0]!.x;
+  let cy = coords[0]!.y;
+  for (let i = 1; i < coords.length; i++) {
+    const dir = dirs[i - 1]!;
+    cx += dir.ux * avg;
+    cy += dir.uy * avg;
+    const item = coords[i]!;
+    points.push({
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx,
+      toY: cy,
+    });
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "sides",
+    points,
+  });
+  setStudioStatus(`Preview · Equal sides · ${points.length} points`);
+  return true;
+}
