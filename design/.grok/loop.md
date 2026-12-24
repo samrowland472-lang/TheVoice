@@ -4,6 +4,8 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Equal arc on superellipse: in the path inspector an Equal arc on superellipse button (shown with 3+ points selected on the same ring) spaces the selected points by equal arc length on the superellipse (squircle, n=4) of their axis-aligned bounding box. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and an Arc plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Space on superellipse: in the path inspector a Space on superellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the superellipse (squircle, n=4) of their axis-aligned bounding box. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and a Super plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equalize curvature: in the path inspector an Equalize curvature button (shown with 3+ points selected on the same ring) adjusts the selected points so that discrete curvature (turning angle divided by average adjacent chord length) is equalized. The first side is preserved and chord lengths are kept; subsequent turns are set from the average κ. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor polyline connecting the targets, and a Curv plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Lock relative distances: in the path inspector a Lock relative distances button (shown with 3+ points selected on the same ring) places the selected points on the line from the first to the last, with consecutive distances proportional to the original ratios. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor line connecting the targets, and a Rel Dist plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -93,7 +95,10 @@
 - Text-on-path Fit + range readout: when text is attached to a path, the type inspector shows Range X / total and a Fit button. Fit measures the natural text length (with letter-spacing) and sets the end offset so the characters fill that span, clamped to the path. Status reports the fitted length. Phosphor-on-ground. No auth/DB.
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
+
 ## Iteration
+2026-12-24 15:10 — Path point Equal arc on superellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the AABB superellipse/squircle n=4; hover preview with Arc plate, dashed superellipse, and centroid cross; status reports count).
+
 2026-12-24 14:05 — Path point Space on superellipse (inspector button spaces 3+ selected points on the same ring evenly by angle on the AABB superellipse/squircle n=4; hover preview with Super plate, dashed superellipse, and centroid cross; status reports count).
 
 - 2026-12-24 13:05 — Path point Equalize curvature (inspector button equalizes discrete curvature of 3+ selected points on the same ring by setting turns from average κ = Δθ / avg-chord, preserving first side and chord lengths; hover preview with Curv plate and dashed polyline; status reports count).
@@ -141,4 +146,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. equal arc on superellipse, fit to bezier, lock angles), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. fit to bezier, lock angles, equal curvature on superellipse), or export presets. Or more text-on-path controls.
