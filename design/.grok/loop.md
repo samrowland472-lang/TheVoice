@@ -1,8 +1,11 @@
+- Path point Lock relative distances: in the path inspector a Lock relative distances button (shown with 3+ points selected on the same ring) places the selected points on the line from the first to the last, with consecutive distances proportional to the original ratios. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor line connecting the targets, and a Rel Dist plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Fit to diamond: in the path inspector a Fit to diamond button (shown with 3+ points selected on the same ring) projects the selected points onto the diamond defined by their centroid and average absolute deviations in x and y, preserving each point’s angle. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor diamond, a centroid cross, and a Diamond plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal arc on ellipse: in the path inspector an Equal arc on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points by equal arc length on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Arc plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Lock relative distances: in the path inspector a Lock relative distances button (shown with 3+ points selected on the same ring) places the selected points on the line from the first to the last, with consecutive distances proportional to the original ratios. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor line connecting the targets, and a Rel Dist plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 
 - Path point Equal turning angles: in the path inspector an Equal turning angles button (shown with 3+ points selected on the same ring) equalizes subsequent interior turning angles to their average while preserving original side lengths and fixing the first side. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor polyline connecting the targets, and a Turns plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
@@ -90,6 +93,8 @@
 
 ## Iteration
 
+- 2026-12-24 12:05 — Path point Lock relative distances (inspector button places 3+ selected points on the same ring on the line from first to last, with consecutive distances proportional to original ratios; hover preview with Rel Dist plate and dashed line; status reports count).
+
 - 2026-12-24 11:05 — Path point Equal turning angles (inspector button equalizes interior turning angles of 3+ selected points on the same ring to their average, fixing first side and preserving side lengths; hover preview with Turns plate and dashed polyline; status reports count).
 
 
@@ -131,4 +136,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, equalize turning angles, fit to superellipse), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. equalize curvature, fit to bezier, lock angles), or export presets. Or more text-on-path controls.

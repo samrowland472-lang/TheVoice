@@ -5507,3 +5507,188 @@ export function previewEqualizeSelectedPathPointsTurningAngles(): boolean {
   setStudioStatus(`Preview · Equal turning angles · ${points.length} points`);
   return true;
 }
+
+/** Lock relative distances of selected path points (same ring, 3+). Places them on the line from first to last, with consecutive distances proportional to the original ratios. Relative handles travel with anchors. */
+export function lockRelativeDistancesSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const dists: number[] = [];
+  let totalOrig = 0;
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const d = Math.hypot(curr.x - prev.x, curr.y - prev.y);
+    dists.push(Math.max(d, 0.5));
+    totalOrig += dists[dists.length - 1]!;
+  }
+  if (totalOrig < 2) return false;
+
+  const start = coords[0]!;
+  const end = coords[coords.length - 1]!;
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const lineLen = Math.hypot(dx, dy);
+  if (lineLen < 1) return false;
+  const ux = dx / lineLen;
+  const uy = dy / lineLen;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let acc = 0;
+  for (let i = 0; i < coords.length; i++) {
+    const item = coords[i]!;
+    const t = i === 0 ? 0 : (acc / totalOrig);
+    if (i > 0) acc += dists[i - 1]!;
+    const px = start.x + ux * (t * lineLen);
+    const py = start.y + uy * (t * lineLen);
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    // Preserve relative handle offsets
+    const hxIn = p.in ? p.in.x - p.x : 0;
+    const hyIn = p.in ? p.in.y - p.y : 0;
+    const hxOut = p.out ? p.out.x - p.x : 0;
+    const hyOut = p.out ? p.out.y - p.y : 0;
+    ring[item.sel.index] = {
+      ...p,
+      x: px,
+      y: py,
+      in: p.in ? { x: px + hxIn, y: py + hyIn } : null,
+      out: p.out ? { x: px + hxOut, y: py + hyOut } : null,
+    };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Locked relative distances for ${coords.length} points`);
+  return true;
+}
+
+/** Preview lock relative distances of selected path points. */
+export function previewLockRelativeDistancesSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const dists: number[] = [];
+  let totalOrig = 0;
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1]!;
+    const curr = coords[i]!;
+    const d = Math.hypot(curr.x - prev.x, curr.y - prev.y);
+    dists.push(Math.max(d, 0.5));
+    totalOrig += dists[dists.length - 1]!;
+  }
+  if (totalOrig < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const start = coords[0]!;
+  const end = coords[coords.length - 1]!;
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const lineLen = Math.hypot(dx, dy);
+  if (lineLen < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const ux = dx / lineLen;
+  const uy = dy / lineLen;
+
+  let acc = 0;
+  const points = coords.map((item, i) => {
+    const t = i === 0 ? 0 : (acc / totalOrig);
+    if (i > 0) acc += dists[i - 1]!;
+    const px = start.x + ux * (t * lineLen);
+    const py = start.y + uy * (t * lineLen);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: px,
+      toY: py,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "reldist",
+    points,
+  });
+  setStudioStatus(`Preview · Lock relative distances · ${points.length} points`);
+  return true;
+}
