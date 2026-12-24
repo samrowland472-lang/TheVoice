@@ -3,6 +3,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Space on diamond: in the path inspector a Space on diamond button (shown with 3+ points selected on the same ring) spaces the selected points evenly by perimeter on the diamond defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor diamond, a centroid cross, and a Diamond plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Fit to diamond: in the path inspector a Fit to diamond button (shown with 3+ points selected on the same ring) projects the selected points onto the diamond defined by their centroid and average absolute deviations in x and y, preserving each point’s angle. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor diamond, a centroid cross, and a Diamond plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on rectangle: in the path inspector a Space on rectangle button (shown with 3+ points selected on the same ring) spaces the selected points evenly by perimeter on their axis-aligned bounding box. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor rectangle, a centroid cross, and a Rect plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -78,6 +79,7 @@
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+- 2026-12-24 03:15 — Path point Space on diamond (inspector button spaces 3+ selected points on the same ring evenly by perimeter on the centroid + avg-|dx|/|dy| diamond; hover preview with Diamond plate, dashed diamond, and centroid cross; status reports count).
 - 2026-12-24 02:05 — Path point Fit to diamond (inspector button projects 3+ selected points on the same ring onto the centroid + avg-|dx|/|dy| diamond so they become angle-preserving diamond while keeping angles; hover preview with Diamond plate, dashed diamond, and centroid cross; status reports count).
 - 2026-12-24 01:05 — Path point Space on rectangle (inspector button spaces 3+ selected points on the same ring evenly by perimeter on their AABB; hover preview with Rect plate, dashed rectangle, and centroid cross; status reports count).
 - 2026-12-24 00:05 — Path point Equal arc on ellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the centroid + avg-|dx|/|dy| ellipse; hover preview with Arc plate, dashed ellipse, and centroid cross; status reports count).
@@ -109,4 +111,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, fit to diamond), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock relative distances, space on diamond polish, equal side lengths), or export presets. Or more text-on-path controls.

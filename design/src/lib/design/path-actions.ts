@@ -4254,3 +4254,214 @@ export function previewFitSelectedPathPointsToDiamond(): boolean {
   setStudioStatus(`Preview · Fit to diamond · ${points.length} points`);
   return true;
 }
+
+/** Map a perimeter distance (starting at right vertex, counterclockwise) to a point on the diamond (centroid + rx/ry). */
+function positionOnDiamond(perim: number, cx: number, cy: number, rx: number, ry: number): { x: number; y: number } {
+  const sideLen = Math.hypot(rx, ry);
+  const peri = 4 * sideLen;
+  if (peri < 1e-3) return { x: cx, y: cy };
+  let d = ((perim % peri) + peri) % peri;
+  const t = (dd: number) => dd / sideLen;
+  if (d <= sideLen) {
+    // right -> top
+    const u = t(d);
+    return { x: cx + rx * (1 - u), y: cy + ry * u };
+  }
+  d -= sideLen;
+  if (d <= sideLen) {
+    // top -> left
+    const u = t(d);
+    return { x: cx - rx * u, y: cy + ry * (1 - u) };
+  }
+  d -= sideLen;
+  if (d <= sideLen) {
+    // left -> bottom
+    const u = t(d);
+    return { x: cx - rx * (1 - u), y: cy - ry * u };
+  }
+  d -= sideLen;
+  // bottom -> right
+  const u = t(d);
+  return { x: cx + rx * u, y: cy - ry * (1 - u) };
+}
+
+/** Perim parameter (from right vertex, ccw) of the ray at given angle on the diamond. */
+function perimAtAngleOnDiamond(ang: number, sideLen: number): number {
+  // Normalize ang to [-π, π]
+  let a = ang;
+  while (a > Math.PI) a -= 2 * Math.PI;
+  while (a < -Math.PI) a += 2 * Math.PI;
+  const halfPi = Math.PI / 2;
+  if (a >= 0 && a <= halfPi) return (a / halfPi) * sideLen;
+  if (a > halfPi && a <= Math.PI) return sideLen + ((a - halfPi) / halfPi) * sideLen;
+  if (a < 0 && a >= -halfPi) return 3 * sideLen + ((a + halfPi) / halfPi) * sideLen;
+  // a in (-π, -halfPi)
+  return 2 * sideLen + ((a + Math.PI) / halfPi) * sideLen;
+}
+
+/** Space selected path points evenly by perimeter on the diamond of their centroid and average |dx| |dy| (same ring). Relative handles travel with anchors. */
+export function spaceSelectedPathPointsOnDiamond(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+  let sumAbsX = 0, sumAbsY = 0;
+  for (const c of coords) {
+    sumAbsX += Math.abs(c.x - cx);
+    sumAbsY += Math.abs(c.y - cy);
+  }
+  const rx = sumAbsX / coords.length;
+  const ry = sumAbsY / coords.length;
+  if (rx < 0.5 && ry < 0.5) return false;
+  const sideLen = Math.hypot(rx, ry);
+  if (sideLen < 0.5) return false;
+
+  const withAngle = coords
+    .map((c) => ({ ...c, angle: Math.atan2(c.y - cy, c.x - cx) }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const first = withAngle[0]!;
+  const startPerim = perimAtAngleOnDiamond(first.angle, sideLen);
+  const peri = 4 * sideLen;
+  const step = peri / withAngle.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const target = startPerim + step * i;
+    const pos = positionOnDiamond(target, cx, cy, rx, ry);
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: pos.x, y: pos.y };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${withAngle.length} points on diamond`);
+  return true;
+}
+
+/** Preview space selected path points evenly by perimeter on their centroid+avg-|dx|/|dy| diamond. */
+export function previewSpaceSelectedPathPointsOnDiamond(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+  let sumAbsX = 0, sumAbsY = 0;
+  for (const c of coords) {
+    sumAbsX += Math.abs(c.x - cx);
+    sumAbsY += Math.abs(c.y - cy);
+  }
+  const rx = sumAbsX / coords.length;
+  const ry = sumAbsY / coords.length;
+  if (rx < 0.5 && ry < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const sideLen = Math.hypot(rx, ry);
+  if (sideLen < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const withAngle = coords
+    .map((c) => ({ ...c, angle: Math.atan2(c.y - cy, c.x - cx) }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const first = withAngle[0]!;
+  const startPerim = perimAtAngleOnDiamond(first.angle, sideLen);
+  const peri = 4 * sideLen;
+  const step = peri / withAngle.length;
+
+  const points = withAngle.map((item, i) => {
+    const target = startPerim + step * i;
+    const pos = positionOnDiamond(target, cx, cy, rx, ry);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: pos.x,
+      toY: pos.y,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "spacediamond",
+    points,
+  });
+  setStudioStatus(`Preview · Space on diamond · ${points.length} points`);
+  return true;
+}
