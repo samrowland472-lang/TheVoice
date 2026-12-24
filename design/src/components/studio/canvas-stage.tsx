@@ -3889,13 +3889,48 @@ function drawPathPointAlignPreview(
     }
   }
 
+
+  // Space on rectangle preview: dashed phosphor rectangle of the selected points' AABB, with centroid cross
+  if (preview.edge === "spacerect" && targets.length >= 3) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const t of targets) {
+      minX = Math.min(minX, t.x);
+      minY = Math.min(minY, t.y);
+      maxX = Math.max(maxX, t.x);
+      maxY = Math.max(maxY, t.y);
+    }
+    if (maxX - minX > 1 || maxY - minY > 1) {
+      ctx.save();
+      ctx.strokeStyle = "#3fc6ff";
+      ctx.globalAlpha = 0.6;
+      ctx.lineWidth = 1.1 / vp.zoom;
+      ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+      ctx.beginPath();
+      ctx.rect(minX, minY, maxX - minX, maxY - minY);
+      ctx.stroke();
+      // centroid cross
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.75;
+      const arm = 5 / vp.zoom;
+      ctx.beginPath();
+      ctx.moveTo(cx - arm, cy);
+      ctx.lineTo(cx + arm, cy);
+      ctx.moveTo(cx, cy - arm);
+      ctx.lineTo(cx, cy + arm);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   // Denser on-canvas align edge live plate near bottom-right of the node:
   // compact phosphor-bordered plate (14px height, 9px font, tighter dual-glow)
   // with small align glyph + edge name. Complements denser blend/cap/fill-rule plates.
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;

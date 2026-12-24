@@ -3890,3 +3890,211 @@ export function previewEqualArcSelectedPathPointsOnEllipse(): boolean {
   setStudioStatus(`Preview · Equal arc on ellipse · ${points.length} points`);
   return true;
 }
+
+/** Map a perimeter distance (starting top-left, clockwise) to a point on the axis-aligned rectangle. */
+function positionOnRectangle(perim: number, minX: number, maxX: number, minY: number, maxY: number): { x: number; y: number } {
+  const w = maxX - minX;
+  const h = maxY - minY;
+  const peri = 2 * (w + h);
+  if (peri < 1e-3) return { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+  let d = ((perim % peri) + peri) % peri;
+  if (d <= w) return { x: minX + d, y: minY };
+  d -= w;
+  if (d <= h) return { x: maxX, y: minY + d };
+  d -= h;
+  if (d <= w) return { x: maxX - d, y: maxY };
+  d -= w;
+  return { x: minX, y: maxY - d };
+}
+
+/** Space selected path points evenly by perimeter on the axis-aligned bounding box of the selected points (same ring). Relative handles travel with anchors. */
+export function spaceSelectedPathPointsOnRectangle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) return false;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  const w = maxX - minX;
+  const h = maxY - minY;
+  const peri = 2 * (w + h);
+  if (peri < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+  const withAngle = coords
+    .map((c) => ({ ...c, angle: Math.atan2(c.y - cy, c.x - cx) }))
+    .sort((a, b) => a.angle - b.angle);
+
+  // Offset so the first point stays near its current perimeter location
+  const first = withAngle[0]!;
+  // Approximate starting perimeter by projecting first point onto rect (simple: use its relative position)
+  let startPerim = 0;
+  // For robustness, compute the perimeter parameter of the first point by walking the sides
+  const proj = (px: number, py: number) => {
+    // Find closest side parameter roughly
+    const distTop = Math.abs(py - minY);
+    const distBottom = Math.abs(py - maxY);
+    const distLeft = Math.abs(px - minX);
+    const distRight = Math.abs(px - maxX);
+    const minDist = Math.min(distTop, distBottom, distLeft, distRight);
+    if (minDist === distTop) return px - minX;
+    if (minDist === distRight) return w + (py - minY);
+    if (minDist === distBottom) return w + h + (maxX - px);
+    return w + h + w + (maxY - py);
+  };
+  startPerim = proj(first.x, first.y);
+
+  const step = peri / withAngle.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  withAngle.forEach((item, i) => {
+    const target = startPerim + step * i;
+    const pos = positionOnRectangle(target, minX, maxX, minY, maxY);
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: pos.x, y: pos.y };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Spaced ${withAngle.length} points on rectangle`);
+  return true;
+}
+
+/** Preview space selected path points evenly by perimeter on their bounding rectangle. */
+export function previewSpaceSelectedPathPointsOnRectangle(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of coords) {
+    minX = Math.min(minX, c.x);
+    minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x);
+    maxY = Math.max(maxY, c.y);
+  }
+  const w = maxX - minX;
+  const h = maxY - minY;
+  const peri = 2 * (w + h);
+  if (peri < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+  const withAngle = coords
+    .map((c) => ({ ...c, angle: Math.atan2(c.y - cy, c.x - cx) }))
+    .sort((a, b) => a.angle - b.angle);
+
+  const first = withAngle[0]!;
+  const proj = (px: number, py: number) => {
+    const distTop = Math.abs(py - minY);
+    const distBottom = Math.abs(py - maxY);
+    const distLeft = Math.abs(px - minX);
+    const distRight = Math.abs(px - maxX);
+    const minDist = Math.min(distTop, distBottom, distLeft, distRight);
+    if (minDist === distTop) return px - minX;
+    if (minDist === distRight) return w + (py - minY);
+    if (minDist === distBottom) return w + h + (maxX - px);
+    return w + h + w + (maxY - py);
+  };
+  const startPerim = proj(first.x, first.y);
+  const step = peri / withAngle.length;
+
+  const points = withAngle.map((item, i) => {
+    const target = startPerim + step * i;
+    const pos = positionOnRectangle(target, minX, maxX, minY, maxY);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: pos.x,
+      toY: pos.y,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "spacerect",
+    points,
+  });
+  setStudioStatus(`Preview · Space on rectangle · ${points.length} points`);
+  return true;
+}
