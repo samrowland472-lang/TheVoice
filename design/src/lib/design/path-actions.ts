@@ -8976,3 +8976,252 @@ export function previewHandlesToBisectorSelectedPathPoints(): boolean {
   setStudioStatus(`Preview · Handles to bisector · ${selected.length} points`);
   return true;
 }
+
+/** Equalize the angles of in/out handles of selected points relative to the local tangent (average absolute deviation), preserving lengths. Missing handles get short ones at the equalized angle. Smooth points re-mirror preferring the out arm. */
+export function equalHandleAnglesToTangentSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? nextHoles?.[sel.hole!] : nextPoints;
+    if (!ring || ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const tangent = getLocalTangent(prevPt, p, nextPt);
+    if (!tangent) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let nn = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); nn++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); nn++; }
+      return nn ? c / nn : 40;
+    })();
+
+    // Compute current relative angles
+    const angleOf = (handle: { x: number; y: number } | null | undefined, ref: { x: number; y: number }): number | null => {
+      if (!handle || Math.hypot(handle.x, handle.y) < 0.5) return null;
+      const hLen = Math.hypot(handle.x, handle.y);
+      const ux = handle.x / hLen;
+      const uy = handle.y / hLen;
+      // signed angle from ref
+      const cross = ref.x * uy - ref.y * ux;
+      const dot = ref.x * ux + ref.y * uy;
+      return Math.atan2(cross, dot);
+    };
+
+    const outAngle = angleOf(p.out, tangent);
+    const inAngle = angleOf(p.in, { x: -tangent.x, y: -tangent.y });
+
+    let theta = 0;
+    let count = 0;
+    if (outAngle != null) { theta += Math.abs(outAngle); count++; }
+    if (inAngle != null) { theta += Math.abs(inAngle); count++; }
+    if (count > 0) theta /= count;
+    else theta = 0; // default along tangent
+
+    const setAtAngle = (current: { x: number; y: number } | null | undefined, baseDir: { x: number; y: number }, signedAngle: number, fallbackLen: number) => {
+      const cos = Math.cos(signedAngle);
+      const sin = Math.sin(signedAngle);
+      const dirX = baseDir.x * cos - baseDir.y * sin;
+      const dirY = baseDir.x * sin + baseDir.y * cos;
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      return { x: dirX * targetLen, y: dirY * targetLen };
+    };
+
+    let newOut = setAtAngle(p.out, tangent, theta, avgChord / 4);
+    let newIn = setAtAngle(p.in, { x: -tangent.x, y: -tangent.y }, -theta, avgChord / 4);
+
+    // Smooth re-mirror preferring out
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Equal handle angles to tangent for ${moved} points`);
+  return true;
+}
+
+function getLocalTangent(
+  prevPt: { x: number; y: number } | null,
+  p: { x: number; y: number },
+  nextPt: { x: number; y: number } | null,
+): { x: number; y: number } | null {
+  if (prevPt && nextPt) {
+    const dx = nextPt.x - prevPt.x;
+    const dy = nextPt.y - prevPt.y;
+    const len = Math.hypot(dx, dy);
+    if (len > 0.5) return { x: dx / len, y: dy / len };
+  }
+  if (nextPt) {
+    const dx = nextPt.x - p.x;
+    const dy = nextPt.y - p.y;
+    const len = Math.hypot(dx, dy);
+    if (len > 0.5) return { x: dx / len, y: dy / len };
+  }
+  if (prevPt) {
+    const dx = p.x - prevPt.x;
+    const dy = p.y - prevPt.y;
+    const len = Math.hypot(dx, dy);
+    if (len > 0.5) return { x: dx / len, y: dy / len };
+  }
+  return null;
+}
+
+/** Preview equal handle angles to tangent. Ghosts show new handle tip positions. */
+export function previewEqualHandleAnglesToTangentSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? (n.holes?.[sel.hole!] ?? []) : n.points;
+    if (ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const tangent = getLocalTangent(prevPt, p, nextPt);
+    if (!tangent) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let nn = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); nn++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); nn++; }
+      return nn ? c / nn : 40;
+    })();
+
+    const angleOf = (handle: { x: number; y: number } | null | undefined, ref: { x: number; y: number }): number | null => {
+      if (!handle || Math.hypot(handle.x, handle.y) < 0.5) return null;
+      const hLen = Math.hypot(handle.x, handle.y);
+      const ux = handle.x / hLen;
+      const uy = handle.y / hLen;
+      const cross = ref.x * uy - ref.y * ux;
+      const dot = ref.x * ux + ref.y * uy;
+      return Math.atan2(cross, dot);
+    };
+
+    const outAngle = angleOf(p.out, tangent);
+    const inAngle = angleOf(p.in, { x: -tangent.x, y: -tangent.y });
+
+    let theta = 0;
+    let count = 0;
+    if (outAngle != null) { theta += Math.abs(outAngle); count++; }
+    if (inAngle != null) { theta += Math.abs(inAngle); count++; }
+    if (count > 0) theta /= count;
+
+    const tipFor = (current: { x: number; y: number } | null | undefined, baseDir: { x: number; y: number }, signedAngle: number, fallbackLen: number) => {
+      const cos = Math.cos(signedAngle);
+      const sin = Math.sin(signedAngle);
+      const dirX = baseDir.x * cos - baseDir.y * sin;
+      const dirY = baseDir.x * sin + baseDir.y * cos;
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      const newV = { x: dirX * targetLen, y: dirY * targetLen };
+      const fromX = current && Math.hypot(current.x, current.y) > 0.5 ? p.x + current.x : p.x;
+      const fromY = current && Math.hypot(current.x, current.y) > 0.5 ? p.y + current.y : p.y;
+      return {
+        fromX,
+        fromY,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    const tOut = tipFor(p.out, tangent, theta, avgChord / 4);
+    if (tOut) points.push({ index: sel.index, hole: sel.hole, ...tOut });
+    const tIn = tipFor(p.in, { x: -tangent.x, y: -tangent.y }, -theta, avgChord / 4);
+    if (tIn) points.push({ index: sel.index, hole: sel.hole, ...tIn });
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "eqangle",
+    points,
+  });
+  setStudioStatus(`Preview · Equal handle angles to tangent · ${selected.length} points`);
+  return true;
+}

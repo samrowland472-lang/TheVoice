@@ -1,3 +1,5 @@
+- Path point Equal handle angles to tangent: in the path inspector an Equal handle angles button (shown with 1+ points selected) equalizes the absolute angles of in/out handles of each selected point relative to the local tangent (average absolute deviation), preserving lengths or creating short handles at the equalized angle. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and an Eq Angle plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Balance handles: in the path inspector a Balance handles button (shown with 1+ points selected) averages the lengths of in/out handles of each selected point (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Balance plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Lock relative distances: in the path inspector a Lock relative distances button (shown with 3+ points selected on the same ring) places the selected points on the line from the first to the last, with consecutive distances proportional to the original ratios. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and a dashed phosphor line connecting the targets, and a Rel Dist plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Fit to diamond: in the path inspector a Fit to diamond button (shown with 3+ points selected on the same ring) projects the selected points onto the diamond defined by their centroid and average absolute deviations in x and y, preserving each point’s angle. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor diamond, a centroid cross, and a Diamond plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -120,6 +122,8 @@
 
 
 ## Iteration
+
+2026-12-25 13:15 — Path point Equal handle angles to tangent (inspector button equalizes the absolute angles of in/out handles of 1+ selected points relative to the local tangent, preserving lengths or creating short at equalized angle; smooth re-mirror preferring out; hover preview with Eq Angle plate and handle-tip ghosts; status reports count).
 
 2026-12-25 12:04 — Path point Handles to bisector (inspector button aligns in/out handle directions of 1+ selected points to the angle bisector of adjacent chords, preserving lengths or creating short at 1/4 avg chord; smooth re-mirror preferring out; hover preview with Bisector plate and handle-tip ghosts; status reports count).
 
