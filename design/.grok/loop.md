@@ -4,6 +4,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Snap handles to 15°: in the path inspector a Snap handles to 15° button (shown with 1+ points selected) snaps the angles of in/out handles of selected points to the nearest 15° (absolute direction) while preserving lengths. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Snap H 15° plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Snap angles to 15°: in the path inspector a Snap angles to 15° button (shown with 2+ points selected on the same ring) snaps each selected point’s polar angle to the nearest 15° around the selection centroid while preserving its radius. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a centroid cross, dashed rays, and a Snap 15° plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Fit to Quadratic: in the path inspector a Fit to Quadratic button (shown with 3+ points selected on the same ring) least-squares fits a quadratic Bezier (endpoints fixed) to the selected points and places them at uniform parameter on the curve. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor polyline through the targets, and a Quad plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Fit to Bezier: in the path inspector a Fit to Bezier button (shown with 4+ points selected on the same ring) least-squares fits a cubic Bezier (endpoints fixed) to the selected points and places them at uniform parameter on the curve. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor polyline through the targets, and a Bezier plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -104,6 +105,8 @@
 
 
 ## Iteration
+2026-12-25 04:05 — Path point Snap handles to 15° (inspector button snaps in/out handle angles of 1+ selected points to nearest 15° absolute, preserving lengths; smooth points re-mirror preferring out; hover preview with Snap H 15° plate and handle-tip ghosts; status reports count).
+
 2026-12-25 03:04 — Path point Snap angles to 15° (inspector button snaps 2+ selected points’ polar angles to nearest 15° around centroid, preserving radii; hover preview with Snap 15° plate, centroid cross and rays; status reports count).
 
 2026-12-25 02:05 — Path point Fit to Quadratic (inspector button least-squares fits a quadratic Bezier to 3+ selected points on the same ring with endpoints fixed and places them at uniform parameter; hover preview with Quad plate and dashed polyline; status reports count).
@@ -165,4 +168,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock angles, equal curvature handles polish, fit to quadratic), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock handle lengths relative, snap handles to 45°, equal curvature polish), or export presets. Or more text-on-path controls.

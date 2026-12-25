@@ -7582,3 +7582,150 @@ export function previewSnapSelectedPathPointsPolarAnglesTo15(): boolean {
   setStudioStatus(`Preview · Snap polar angles to 15° · ${points.length} points`);
   return true;
 }
+
+/** Snap angles of in/out handles of selected path points to nearest 15° (absolute direction), preserving lengths. For smooth points, re-mirrors after snap preferring the out arm. */
+export function snapSelectedPathPointHandlesTo15(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  const SNAP = (15 * Math.PI) / 180;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const ring = sel.hole == null ? nextPoints : nextHoles?.[sel.hole];
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+
+    const snapVec = (v: { x: number; y: number } | null | undefined): { x: number; y: number } | null => {
+      if (!v || (Math.abs(v.x) < 0.1 && Math.abs(v.y) < 0.1)) return null;
+      const len = Math.hypot(v.x, v.y);
+      if (len < 0.5) return null;
+      const ang = Math.atan2(v.y, v.x);
+      const snapped = Math.round(ang / SNAP) * SNAP;
+      return { x: len * Math.cos(snapped), y: len * Math.sin(snapped) };
+    };
+
+    let newIn = snapVec(p.in);
+    let newOut = snapVec(p.out);
+
+    // If smooth and both present, re-mirror preferring the snapped out (or in if no out)
+    if (p.smooth !== false && newIn && newOut) {
+      const outLen = Math.hypot(newOut.x, newOut.y);
+      const inLen = Math.hypot(newIn.x, newIn.y);
+      if (outLen > 0.5) {
+        const dir = { x: newOut.x / outLen, y: newOut.y / outLen };
+        newIn = { x: -dir.x * inLen, y: -dir.y * inLen };
+      } else if (inLen > 0.5) {
+        const dir = { x: newIn.x / inLen, y: newIn.y / inLen };
+        newOut = { x: -dir.x * outLen, y: -dir.y * outLen };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Snapped handle angles to 15° for ${moved} points`);
+  return true;
+}
+
+/** Preview snap of selected path point handles to nearest 15°. Ghosts show new handle tip positions. */
+export function previewSnapSelectedPathPointHandlesTo15(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const SNAP = (15 * Math.PI) / 180;
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const ringPoints = sel.hole == null ? n.points : (n.holes?.[sel.hole] ?? []);
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+
+    const snapTip = (v: { x: number; y: number } | null | undefined): { fromX: number; fromY: number; toX: number; toY: number } | null => {
+      if (!v || Math.hypot(v.x, v.y) < 0.5) return null;
+      const len = Math.hypot(v.x, v.y);
+      const ang = Math.atan2(v.y, v.x);
+      const snapped = Math.round(ang / SNAP) * SNAP;
+      const newV = { x: len * Math.cos(snapped), y: len * Math.sin(snapped) };
+      return {
+        fromX: p.x + v.x,
+        fromY: p.y + v.y,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    // Prefer showing out tip, then in (or both if we push both)
+    const outTip = snapTip(p.out);
+    if (outTip) {
+      points.push({
+        index: sel.index,
+        hole: sel.hole,
+        ...outTip,
+      });
+    }
+    const inTip = snapTip(p.in);
+    if (inTip) {
+      points.push({
+        index: sel.index,
+        hole: sel.hole,
+        ...inTip,
+      });
+    }
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "snapHandle15",
+    points,
+  });
+  setStudioStatus(`Preview · Snap handle angles to 15° · ${selected.length} points`);
+  return true;
+}
