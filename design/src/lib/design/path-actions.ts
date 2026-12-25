@@ -7047,3 +7047,197 @@ export function previewSpaceSelectedPathPointsOnBestFitLine(): boolean {
   setStudioStatus(`Preview · Space on best-fit line · ${points.length} points`);
   return true;
 }
+
+/** Compute cubic Bezier control points that least-squares fit intermediate points at uniform t. Endpoints fixed. */
+function fitCubicBezierControls(coords: { x: number; y: number }[]): { p1x: number; p1y: number; p2x: number; p2y: number } | null {
+  const n = coords.length;
+  if (n < 4) return null;
+  const p0 = coords[0]!;
+  const p3 = coords[n - 1]!;
+  let a11 = 0, a12 = 0, a22 = 0;
+  let bx = 0, b2x = 0, by = 0, b2y = 0;
+  for (let i = 1; i < n - 1; i++) {
+    const t = i / (n - 1);
+    const mt = 1 - t;
+    const a1 = 3 * mt * mt * t;
+    const a2 = 3 * mt * t * t;
+    const a0 = mt * mt * mt;
+    const a3 = t * t * t;
+    const qx = coords[i]!.x - a0 * p0.x - a3 * p3.x;
+    const qy = coords[i]!.y - a0 * p0.y - a3 * p3.y;
+    a11 += a1 * a1;
+    a12 += a1 * a2;
+    a22 += a2 * a2;
+    bx += a1 * qx;
+    b2x += a2 * qx;
+    by += a1 * qy;
+    b2y += a2 * qy;
+  }
+  const det = a11 * a22 - a12 * a12;
+  if (Math.abs(det) < 1e-8) return null;
+  const p1x = (bx * a22 - b2x * a12) / det;
+  const p2x = (a11 * b2x - a12 * bx) / det;
+  const p1y = (by * a22 - b2y * a12) / det;
+  const p2y = (a11 * b2y - a12 * by) / det;
+  return { p1x, p1y, p2x, p2y };
+}
+
+function evalCubicBezier(t: number, p0x: number, p0y: number, p1x: number, p1y: number, p2x: number, p2y: number, p3x: number, p3y: number) {
+  const mt = 1 - t;
+  const mt2 = mt * mt;
+  const mt3 = mt2 * mt;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return {
+    x: mt3 * p0x + 3 * mt2 * t * p1x + 3 * mt * t2 * p2x + t3 * p3x,
+    y: mt3 * p0y + 3 * mt2 * t * p1y + 3 * mt * t2 * p2y + t3 * p3y,
+  };
+}
+
+/** Fit selected path points to a cubic Bezier (same ring, 4+). Endpoints fixed, control points least-squares fitted to intermediate points at uniform parameter. Points placed at uniform t. Relative handles travel with anchors. */
+export function fitSelectedPathPointsToBezier(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 4) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 4) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 4) return false;
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const fit = fitCubicBezierControls(coords);
+  if (!fit) return false;
+
+  const p0 = coords[0]!;
+  const p3 = coords[coords.length - 1]!;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (let i = 0; i < coords.length; i++) {
+    const item = coords[i]!;
+    const t = i / (coords.length - 1);
+    const pos = evalCubicBezier(t, p0.x, p0.y, fit.p1x, fit.p1y, fit.p2x, fit.p2y, p3.x, p3.y);
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    const hxIn = p.in ? p.in.x - p.x : 0;
+    const hyIn = p.in ? p.in.y - p.y : 0;
+    const hxOut = p.out ? p.out.x - p.x : 0;
+    const hyOut = p.out ? p.out.y - p.y : 0;
+    ring[item.sel.index] = {
+      ...p,
+      x: pos.x,
+      y: pos.y,
+      in: p.in ? { x: pos.x + hxIn, y: pos.y + hyIn } : null,
+      out: p.out ? { x: pos.x + hxOut, y: pos.y + hyOut } : null,
+    };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Fitted ${coords.length} points to Bezier`);
+  return true;
+}
+
+/** Preview fit selected path points to cubic Bezier. */
+export function previewFitSelectedPathPointsToBezier(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 4) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 4) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 4) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const fit = fitCubicBezierControls(coords);
+  if (!fit) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const p0 = coords[0]!;
+  const p3 = coords[coords.length - 1]!;
+
+  const points = coords.map((item, i) => {
+    const t = i / (coords.length - 1);
+    const pos = evalCubicBezier(t, p0.x, p0.y, fit.p1x, fit.p1y, fit.p2x, fit.p2y, p3.x, p3.y);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: pos.x,
+      toY: pos.y,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "bezier",
+    points,
+  });
+  setStudioStatus(`Preview · Fit to Bezier · ${points.length} points`);
+  return true;
+}
+

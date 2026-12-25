@@ -3749,6 +3749,21 @@ function drawPathPointAlignPreview(
       ctx.restore();
     }
   }
+  // Fit to Bezier preview: dashed phosphor curve through the target points
+  if (preview.edge === "bezier" && targets.length >= 4) {
+    ctx.save();
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.globalAlpha = 0.65;
+    ctx.lineWidth = 1.2 / vp.zoom;
+    ctx.setLineDash([5 / vp.zoom, 3 / vp.zoom]);
+    ctx.beginPath();
+    ctx.moveTo(targets[0]!.x, targets[0]!.y);
+    for (let i = 1; i < targets.length; i++) {
+      ctx.lineTo(targets[i]!.x, targets[i]!.y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
   // Fit to line preview: dashed phosphor spine through the best-fit line, extended, with centroid cross and end ticks
   if (preview.edge === "fit" && targets.length >= 2) {
     // Compute centroid from targets for drawing
@@ -4192,7 +4207,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "spacesuper" ? "Super" : edge === "arcsuper" ? "Arc" : edge === "curvsuper" ? "Curv Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : edge === "turns" ? "Turns" : edge === "reldist" ? "Rel Dist" : edge === "curv" ? "Curv" : edge === "polarangles" ? "Angles" : edge === "bestfit" ? "Best Fit" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "spacesuper" ? "Super" : edge === "arcsuper" ? "Arc" : edge === "curvsuper" ? "Curv Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : edge === "turns" ? "Turns" : edge === "reldist" ? "Rel Dist" : edge === "curv" ? "Curv" : edge === "polarangles" ? "Angles" : edge === "bestfit" ? "Best Fit" : edge === "bezier" ? "Bezier" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;

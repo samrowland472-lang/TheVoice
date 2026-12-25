@@ -4,6 +4,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- Path point Fit to Bezier: in the path inspector a Fit to Bezier button (shown with 4+ points selected on the same ring) least-squares fits a cubic Bezier (endpoints fixed) to the selected points and places them at uniform parameter on the curve. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor polyline through the targets, and a Bezier plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Space on best-fit line: in the path inspector a Space on best-fit line button (shown with 3+ points selected on the same ring) spaces the selected points evenly along the principal axis (least-squares line of best fit) of their positions. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor line through the targets, end ticks, and a Best Fit plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal polar angles: in the path inspector an Equal polar angles button (shown with 3+ points selected on the same ring) equalizes the polar angles of the selected points around their centroid while preserving each point’s individual radius. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts and an Angles plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Equal curv on superellipse: in the path inspector an Equal curv on superellipse button (shown with 3+ points selected on the same ring) spaces the selected points by equal arc length on the superellipse (squircle, n=4) of their axis-aligned bounding box and sets smooth tangent handles approximating the local curvature. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor superellipse, a centroid cross, and a Curv Super plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -101,6 +102,8 @@
 
 
 ## Iteration
+2026-12-25 01:05 — Path point Fit to Bezier (inspector button least-squares fits a cubic Bezier to 4+ selected points on the same ring with endpoints fixed and places them at uniform parameter; hover preview with Bezier plate and dashed polyline; status reports count).
+
 2026-12-25 00:15 — Path point Space on best-fit line (inspector button spaces 3+ selected points on the same ring evenly along their least-squares line of best fit; hover preview with Best Fit plate, dashed line, and end ticks; status reports count).
 
 2026-12-24 22:15 — Path point Equal polar angles (inspector button equalizes polar angles of 3+ selected points on the same ring around their centroid while preserving individual radii; hover preview with Angles plate; status reports count).
@@ -156,4 +159,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. fit to bezier, lock angles, equal curvature handles polish), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. lock angles, equal curvature handles polish, fit to quadratic), or export presets. Or more text-on-path controls.
