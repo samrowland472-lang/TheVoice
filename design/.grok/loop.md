@@ -6,6 +6,8 @@
 
 ## Done
 
+- Path point Handles to bisector: in the path inspector a Handles to bisector button (shown with 1+ points selected) aligns the directions of in/out handles of each selected point to the angle bisector of the adjacent chords (preserving lengths when present; creates short handles at 1/4 average chord if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Bisector plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Handles by curvature: in the path inspector a Handles by curvature button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point relative to local curvature (sharper turning angles get shorter handles). Directions are preserved when present; otherwise chord directions. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Curv Len plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to tangent: in the path inspector a Handles to tangent button (shown with 1+ points selected) aligns the directions of in/out handles of each selected point to the adjacent chord tangents (preserving lengths when present; creates short handles at 1/4 chord in the tangent direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -118,6 +120,8 @@
 
 
 ## Iteration
+
+2026-12-25 12:04 — Path point Handles to bisector (inspector button aligns in/out handle directions of 1+ selected points to the angle bisector of adjacent chords, preserving lengths or creating short at 1/4 avg chord; smooth re-mirror preferring out; hover preview with Bisector plate and handle-tip ghosts; status reports count).
 
 2026-12-25 11:05 — Path point Handles by curvature (inspector button sets in/out handle lengths of 1+ selected points relative to local curvature — sharper turns shorter; directions preserved; smooth re-mirror preferring out; hover preview with Curv Len plate and handle-tip ghosts; status reports count).
 

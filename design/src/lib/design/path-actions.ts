@@ -8778,3 +8778,201 @@ export function previewHandlesByCurvatureSelectedPathPoints(): boolean {
   setStudioStatus(`Preview · Handles by curvature · ${selected.length} points`);
   return true;
 }
+
+/** Compute the unit bisector direction for a smooth handle (average of unit reverse-incoming and outgoing chords). Returns null if degenerate. */
+function bisectorDirection(
+  prevPt: { x: number; y: number } | null,
+  p: { x: number; y: number },
+  nextPt: { x: number; y: number } | null,
+): { x: number; y: number } | null {
+  if (!prevPt || !nextPt) return null;
+  const inX = p.x - prevPt.x;
+  const inY = p.y - prevPt.y;
+  const outX = nextPt.x - p.x;
+  const outY = nextPt.y - p.y;
+  const inLen = Math.hypot(inX, inY);
+  const outLen = Math.hypot(outX, outY);
+  if (inLen < 0.5 || outLen < 0.5) return null;
+  const ux = inX / inLen + outX / outLen;
+  const uy = inY / inLen + outY / outLen;
+  const uLen = Math.hypot(ux, uy);
+  if (uLen < 0.05) return null; // nearly opposite, no clear bisector
+  return { x: ux / uLen, y: uy / uLen };
+}
+
+/** Align in/out handle directions of selected points to the angle bisector of the adjacent chords (preserving lengths when present; creates short handles at 1/4 average chord if missing). Smooth points re-mirror preferring the out arm. */
+export function handlesToBisectorSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? nextHoles?.[sel.hole!] : nextPoints;
+    if (!ring || ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const bis = bisectorDirection(prevPt, p, nextPt);
+    if (!bis) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let n = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); n++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); n++; }
+      return n ? c / n : 40;
+    })();
+
+    const setDir = (current: { x: number; y: number } | null | undefined, dir: { x: number; y: number }, fallbackLen: number): { x: number; y: number } | null => {
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      return { x: dir.x * targetLen, y: dir.y * targetLen };
+    };
+
+    let newOut = p.out ? { ...p.out } : null;
+    let newIn = p.in ? { ...p.in } : null;
+
+    newOut = setDir(p.out, bis, avgChord / 4);
+    newIn = setDir(p.in, { x: -bis.x, y: -bis.y }, avgChord / 4);
+
+    // Smooth re-mirror preferring out
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Handles to bisector for ${moved} points`);
+  return true;
+}
+
+/** Preview handles to bisector. Ghosts show new handle tip positions. */
+export function previewHandlesToBisectorSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? (n.holes?.[sel.hole!] ?? []) : n.points;
+    if (ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const bis = bisectorDirection(prevPt, p, nextPt);
+    if (!bis) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let n = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); n++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); n++; }
+      return n ? c / n : 40;
+    })();
+
+    const tipFor = (current: { x: number; y: number } | null | undefined, dir: { x: number; y: number }, fallbackLen: number) => {
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      const newV = { x: dir.x * targetLen, y: dir.y * targetLen };
+      const fromX = current && Math.hypot(current.x, current.y) > 0.5 ? p.x + current.x : p.x;
+      const fromY = current && Math.hypot(current.x, current.y) > 0.5 ? p.y + current.y : p.y;
+      return {
+        fromX,
+        fromY,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    const tOut = tipFor(p.out, bis, avgChord / 4);
+    if (tOut) points.push({ index: sel.index, hole: sel.hole, ...tOut });
+    const tIn = tipFor(p.in, { x: -bis.x, y: -bis.y }, avgChord / 4);
+    if (tIn) points.push({ index: sel.index, hole: sel.hole, ...tIn });
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "bisector",
+    points,
+  });
+  setStudioStatus(`Preview · Handles to bisector · ${selected.length} points`);
+  return true;
+}
