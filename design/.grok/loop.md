@@ -6,6 +6,8 @@
 
 ## Done
 
+- Path point Uniform handle lengths: in the path inspector a Uniform handle lengths button (shown with 1+ points selected) sets all in/out handles of the selected points to the average length of all existing handles among them (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Uniform plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Balance handles: in the path inspector a Balance handles button (shown with 1+ points selected) averages the lengths of in/out handles of each selected point (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Balance plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Snap handles to 45°: in the path inspector a Snap handles to 45° button (shown with 1+ points selected) snaps the angles of in/out handles of selected points to the nearest 45° (absolute direction) while preserving lengths. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Snap H 45° plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 - Path point Snap handles to 15°: in the path inspector a Snap handles to 15° button (shown with 1+ points selected) snaps the angles of in/out handles of selected points to the nearest 15° (absolute direction) while preserving lengths. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Snap H 15° plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -110,6 +112,8 @@
 
 
 ## Iteration
+
+2026-12-25 07:10 — Path point Uniform handle lengths (inspector button sets all in/out handles of 1+ selected points to the average length of all existing handles among them, preserving directions; smooth points re-mirror preferring out; hover preview with Uniform plate and handle-tip ghosts; status reports count).
 
 2026-12-25 06:10 — Path point Balance handles (inspector button averages in/out handle lengths of 1+ selected points, preserving directions; smooth points re-mirror preferring out; hover preview with Balance plate and handle-tip ghosts; status reports count).
 2026-12-25 05:05 — Path point Snap handles to 45° (inspector button snaps in/out handle angles of 1+ selected points to nearest 45° absolute, preserving lengths; smooth points re-mirror preferring out; hover preview with Snap H 45° plate and handle-tip ghosts; status reports count).

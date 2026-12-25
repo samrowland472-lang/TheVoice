@@ -8030,3 +8030,172 @@ export function previewBalanceSelectedPathPointHandles(): boolean {
   setStudioStatus(`Preview · Balance handles · ${selected.length} points`);
   return true;
 }
+
+/** Uniform handle lengths: set all in/out handles of selected points to the average length of all existing handles among them (preserving directions). Smooth points re-mirror preferring the out arm. */
+export function uniformSelectedPathPointHandleLengths(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  // Collect all handle lengths
+  const lengths: number[] = [];
+  for (const sel of selected) {
+    const ringPoints = sel.hole == null ? n.points : (n.holes?.[sel.hole] ?? []);
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+    if (p.in && Math.hypot(p.in.x, p.in.y) > 0.5) lengths.push(Math.hypot(p.in.x, p.in.y));
+    if (p.out && Math.hypot(p.out.x, p.out.y) > 0.5) lengths.push(Math.hypot(p.out.x, p.out.y));
+  }
+  if (lengths.length === 0) return false;
+  const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+  if (avg < 0.5) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  const scaleTo = (v: { x: number; y: number } | null | undefined, target: number): { x: number; y: number } | null => {
+    if (!v || Math.hypot(v.x, v.y) < 0.5) return v ? { ...v } : null;
+    const len = Math.hypot(v.x, v.y);
+    const sc = target / len;
+    return { x: v.x * sc, y: v.y * sc };
+  };
+
+  for (const sel of selected) {
+    const ring = sel.hole == null ? nextPoints : nextHoles?.[sel.hole];
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+
+    let newIn = scaleTo(p.in, avg);
+    let newOut = scaleTo(p.out, avg);
+
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Uniform handle lengths for ${moved} points`);
+  return true;
+}
+
+/** Preview uniform handle lengths. Ghosts show new handle tip positions. */
+export function previewUniformSelectedPathPointHandleLengths(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const lengths: number[] = [];
+  for (const sel of selected) {
+    const ringPoints = sel.hole == null ? n.points : (n.holes?.[sel.hole] ?? []);
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+    if (p.in && Math.hypot(p.in.x, p.in.y) > 0.5) lengths.push(Math.hypot(p.in.x, p.in.y));
+    if (p.out && Math.hypot(p.out.x, p.out.y) > 0.5) lengths.push(Math.hypot(p.out.x, p.out.y));
+  }
+  if (lengths.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+  if (avg < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const ringPoints = sel.hole == null ? n.points : (n.holes?.[sel.hole] ?? []);
+    const p = ringPoints[sel.index];
+    if (!p) continue;
+
+    const tip = (v: { x: number; y: number } | null | undefined, target: number) => {
+      if (!v || Math.hypot(v.x, v.y) < 0.5) return null;
+      const len = Math.hypot(v.x, v.y);
+      const sc = target / len;
+      const newV = { x: v.x * sc, y: v.y * sc };
+      return {
+        fromX: p.x + v.x,
+        fromY: p.y + v.y,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    const outTip = tip(p.out, avg);
+    if (outTip) {
+      points.push({
+        index: sel.index,
+        hole: sel.hole,
+        ...outTip,
+      });
+    }
+    const inTip = tip(p.in, avg);
+    if (inTip) {
+      points.push({
+        index: sel.index,
+        hole: sel.hole,
+        ...inTip,
+      });
+    }
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "uniformHandle",
+    points,
+  });
+  setStudioStatus(`Preview · Uniform handles · ${selected.length} points`);
+  return true;
+}
