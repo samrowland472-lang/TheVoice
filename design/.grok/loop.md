@@ -6,6 +6,8 @@
 
 ## Done
 
+- Path point Handles to tangent: in the path inspector a Handles to tangent button (shown with 1+ points selected) aligns the directions of in/out handles of each selected point to the adjacent chord tangents (preserving lengths when present; creates short handles at 1/4 chord in the tangent direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Handles to ⅓ chord: in the path inspector a Handles to ⅓ chord button (shown with 1+ points selected) sets the in/out handles of each selected point to one-third the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅓ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Uniform handle lengths: in the path inspector a Uniform handle lengths button (shown with 1+ points selected) sets all in/out handles of the selected points to the average length of all existing handles among them (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Uniform plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -114,6 +116,8 @@
 
 
 ## Iteration
+
+2026-12-25 10:05 — Path point Handles to tangent (inspector button aligns in/out handle directions of 1+ selected points to adjacent chord tangents, preserving lengths or creating short in tangent dir; smooth re-mirror preferring out; hover preview with handle-tip ghosts; status reports count).
 
 2026-12-25 08:05 — Path point Handles to ⅓ chord (inspector button sets in/out handles of 1+ selected points to 1/3 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ⅓ Chord plate and handle-tip ghosts; status reports count).
 

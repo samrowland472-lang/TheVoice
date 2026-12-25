@@ -8383,3 +8383,186 @@ export function previewHandlesToThirdChordSelectedPathPoints(): boolean {
   setStudioStatus(`Preview · Handles to ⅓ chord · ${selected.length} points`);
   return true;
 }
+
+/** Align in/out handle directions of selected path points to the adjacent chord tangents (preserving lengths when present). Missing handles are created at 1/4 chord length in the tangent direction. Smooth points re-mirror preferring the out arm. */
+export function handlesToTangentSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? nextHoles?.[sel.hole!] : nextPoints;
+    if (!ring || ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const alignOrCreate = (current: { x: number; y: number } | null | undefined, dirX: number, dirY: number, fallbackLen: number): { x: number; y: number } | null => {
+      const dLen = Math.hypot(dirX, dirY);
+      if (dLen < 0.5) return current ? { ...current } : null;
+      const ux = dirX / dLen;
+      const uy = dirY / dLen;
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      return { x: ux * targetLen, y: uy * targetLen };
+    };
+
+    let newOut = p.out ? { ...p.out } : null;
+    let newIn = p.in ? { ...p.in } : null;
+
+    if (nextPt) {
+      const dx = nextPt.x - p.x;
+      const dy = nextPt.y - p.y;
+      const chord = Math.hypot(dx, dy);
+      newOut = alignOrCreate(p.out, dx, dy, chord / 4);
+    }
+    if (prevPt) {
+      const dx = prevPt.x - p.x;
+      const dy = prevPt.y - p.y;
+      const chord = Math.hypot(dx, dy);
+      newIn = alignOrCreate(p.in, dx, dy, chord / 4);
+    }
+
+    // Smooth re-mirror preferring out
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Handles to tangent for ${moved} points`);
+  return true;
+}
+
+/** Preview handles to tangent. Ghosts show new handle tip positions. */
+export function previewHandlesToTangentSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? (n.holes?.[sel.hole!] ?? []) : n.points;
+    if (ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const tipFor = (current: { x: number; y: number } | null | undefined, dirX: number, dirY: number, fallbackLen: number) => {
+      const dLen = Math.hypot(dirX, dirY);
+      if (dLen < 0.5) return null;
+      const ux = dirX / dLen;
+      const uy = dirY / dLen;
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      const newV = { x: ux * targetLen, y: uy * targetLen };
+      const fromX = current && Math.hypot(current.x, current.y) > 0.5 ? p.x + current.x : p.x;
+      const fromY = current && Math.hypot(current.x, current.y) > 0.5 ? p.y + current.y : p.y;
+      return {
+        fromX,
+        fromY,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    if (nextPt) {
+      const dx = nextPt.x - p.x;
+      const dy = nextPt.y - p.y;
+      const chord = Math.hypot(dx, dy);
+      const t = tipFor(p.out, dx, dy, chord / 4);
+      if (t) points.push({ index: sel.index, hole: sel.hole, ...t });
+    }
+    if (prevPt) {
+      const dx = prevPt.x - p.x;
+      const dy = prevPt.y - p.y;
+      const chord = Math.hypot(dx, dy);
+      const t = tipFor(p.in, dx, dy, chord / 4);
+      if (t) points.push({ index: sel.index, hole: sel.hole, ...t });
+    }
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "tangent",
+    points,
+  });
+  setStudioStatus(`Preview · Handles to tangent · ${selected.length} points`);
+  return true;
+}
