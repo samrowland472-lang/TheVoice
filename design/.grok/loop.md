@@ -1,3 +1,5 @@
+- Path point Handles to ¼ chord: in the path inspector a Handles to ¼ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/4 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ¼ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Equal handle angles to tangent: in the path inspector an Equal handle angles button (shown with 1+ points selected) equalizes the absolute angles of in/out handles of each selected point relative to the local tangent (average absolute deviation), preserving lengths or creating short handles at the equalized angle. Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and an Eq Angle plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Balance handles: in the path inspector a Balance handles button (shown with 1+ points selected) averages the lengths of in/out handles of each selected point (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Balance plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -7,6 +9,8 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+
+- Path point Handles to ¼ chord: in the path inspector a Handles to ¼ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/4 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ¼ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to bisector: in the path inspector a Handles to bisector button (shown with 1+ points selected) aligns the directions of in/out handles of each selected point to the angle bisector of the adjacent chords (preserving lengths when present; creates short handles at 1/4 average chord if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Bisector plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
@@ -123,6 +127,8 @@
 
 ## Iteration
 
+2026-12-25 22:15 — Path point Handles to ¼ chord (inspector button sets in/out handles of 1+ selected points to 1/4 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ¼ Chord plate and handle-tip ghosts; status reports count).
+
 2026-12-25 21:01 — Path point Handles angle by curvature (inspector button sets in/out handle angles of 1+ selected points relative to the local tangent proportional to local turning angle; sharper turns get larger angular offset toward the inside of the curve, preserving lengths or creating short; smooth re-mirror preferring out; hover preview with Curv Ang plate and handle-tip ghosts; status reports count).
 
 2026-12-25 13:15 — Path point Equal handle angles to tangent (inspector button equalizes the absolute angles of in/out handles of 1+ selected points relative to the local tangent, preserving lengths or creating short at equalized angle; smooth re-mirror preferring out; hover preview with Eq Angle plate and handle-tip ghosts; status reports count).
@@ -203,4 +209,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/5 chord), or export presets. Or more text-on-path controls.
