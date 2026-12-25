@@ -3638,6 +3638,38 @@ function drawPathPointAlignPreview(
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  // Snap 15° polar angles preview: phosphor centroid cross and dashed rays to each target ghost
+  if (preview.edge === "snap15" && preview.points.length >= 2) {
+    let sumFx = 0, sumFy = 0;
+    for (const pt of preview.points) {
+      sumFx += pt.fromX;
+      sumFy += pt.fromY;
+    }
+    const cx = n.x + sumFx / preview.points.length;
+    const cy = n.y + sumFy / preview.points.length;
+    const phosphor = "#3fc6ff";
+    ctx.save();
+    ctx.strokeStyle = phosphor;
+    ctx.globalAlpha = 0.7;
+    ctx.lineWidth = 1.2 / vp.zoom;
+    const arm = 5 / vp.zoom;
+    ctx.beginPath();
+    ctx.moveTo(cx - arm, cy);
+    ctx.lineTo(cx + arm, cy);
+    ctx.moveTo(cx, cy - arm);
+    ctx.lineTo(cx, cy + arm);
+    ctx.stroke();
+    ctx.setLineDash([4 / vp.zoom, 3 / vp.zoom]);
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1 / vp.zoom;
+    for (const t of targets) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(t.x, t.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   // Equal angles preview: phosphor centroid cross and dashed rays to each target ghost
   if (preview.edge === "angles" && preview.points.length >= 3) {
     let sumFx = 0, sumFy = 0;
@@ -4222,7 +4254,7 @@ function drawPathPointAlignPreview(
   {
     const zoom = vp.zoom;
     const edge = preview.edge;
-    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "spacesuper" ? "Super" : edge === "arcsuper" ? "Arc" : edge === "curvsuper" ? "Curv Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : edge === "turns" ? "Turns" : edge === "reldist" ? "Rel Dist" : edge === "curv" ? "Curv" : edge === "polarangles" ? "Angles" : edge === "bestfit" ? "Best Fit" : edge === "bezier" ? "Bezier" : edge === "quadratic" ? "Quad" : String(edge);
+    const edgeLabel = edge === "left" ? "Left" : edge === "center" ? "Center" : edge === "right" ? "Right" : edge === "top" ? "Top" : edge === "middle" ? "Middle" : edge === "bottom" ? "Bottom" : edge === "dist-h" ? "Dist H" : edge === "dist-v" ? "Dist V" : edge === "line" ? "Line" : edge === "path" ? "Path" : edge === "circle" ? "Circle" : edge === "radius" ? "Radius" : edge === "chord" ? "Chords" : edge === "project" ? "Project" : edge === "angles" ? "Angles" : edge === "straighten" ? "Straighten" : edge === "fit" ? "Fit" : edge === "fitcircle" ? "Circle" : edge === "fitellipse" ? "Ellipse" : edge === "spaceellipse" ? "Ellipse" : edge === "arcellipse" ? "Arc" : edge === "spacerect" ? "Rect" : edge === "fitrect" ? "Rect" : edge === "fitsuper" ? "Super" : edge === "spacesuper" ? "Super" : edge === "arcsuper" ? "Arc" : edge === "curvsuper" ? "Curv Super" : edge === "fitdiamond" ? "Diamond" : edge === "spacediamond" ? "Diamond" : edge === "sides" ? "Sides" : edge === "polygon" ? "Polygon" : edge === "smooth" ? "Smooth" : edge === "turns" ? "Turns" : edge === "reldist" ? "Rel Dist" : edge === "curv" ? "Curv" : edge === "polarangles" ? "Angles" : edge === "bestfit" ? "Best Fit" : edge === "bezier" ? "Bezier" : edge === "quadratic" ? "Quad" : edge === "snap15" ? "Snap 15°" : String(edge);
     ctx.font = `${Math.max(7.5, 9 / zoom)}px "IBM Plex Mono", ui-monospace, monospace`;
     const etw = ctx.measureText(edgeLabel).width;
     const glyphW = 9 / zoom;
