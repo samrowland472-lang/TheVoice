@@ -123,6 +123,8 @@
 
 ## Iteration
 
+2026-12-25 21:01 — Path point Handles angle by curvature (inspector button sets in/out handle angles of 1+ selected points relative to the local tangent proportional to local turning angle; sharper turns get larger angular offset toward the inside of the curve, preserving lengths or creating short; smooth re-mirror preferring out; hover preview with Curv Ang plate and handle-tip ghosts; status reports count).
+
 2026-12-25 13:15 — Path point Equal handle angles to tangent (inspector button equalizes the absolute angles of in/out handles of 1+ selected points relative to the local tangent, preserving lengths or creating short at equalized angle; smooth re-mirror preferring out; hover preview with Eq Angle plate and handle-tip ghosts; status reports count).
 
 2026-12-25 12:04 — Path point Handles to bisector (inspector button aligns in/out handle directions of 1+ selected points to the angle bisector of adjacent chords, preserving lengths or creating short at 1/4 avg chord; smooth re-mirror preferring out; hover preview with Bisector plate and handle-tip ghosts; status reports count).
@@ -201,4 +203,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. equal handle angles to tangent, handle angle relative to curvature), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature), or export presets. Or more text-on-path controls.

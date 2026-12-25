@@ -9225,3 +9225,232 @@ export function previewEqualHandleAnglesToTangentSelectedPathPoints(): boolean {
   setStudioStatus(`Preview · Equal handle angles to tangent · ${selected.length} points`);
   return true;
 }
+
+/** Set in/out handle angles of selected points relative to the local tangent proportional to local turning angle (curvature). Sharper turns get larger angular offset toward the inside of the curve, preserving lengths. Creates short handles if missing. Smooth points re-mirror preferring the out arm. */
+export function handlesAngleByCurvatureSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? nextHoles?.[sel.hole!] : nextPoints;
+    if (!ring || ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const tangent = getLocalTangent(prevPt, p, nextPt);
+    if (!tangent) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let n = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); n++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); n++; }
+      return n ? c / n : 40;
+    })();
+
+    // Turning angle (0 = straight, π = reverse)
+    let turn = 0;
+    let turnSign = 1;
+    if (prevPt && nextPt) {
+      const inX = p.x - prevPt.x;
+      const inY = p.y - prevPt.y;
+      const outX = nextPt.x - p.x;
+      const outY = nextPt.y - p.y;
+      const inLen = Math.hypot(inX, inY);
+      const outLen = Math.hypot(outX, outY);
+      if (inLen > 0.5 && outLen > 0.5) {
+        const cos = Math.max(-1, Math.min(1, (inX * outX + inY * outY) / (inLen * outLen)));
+        turn = Math.acos(cos);
+        const cross = inX * outY - inY * outX;
+        turnSign = cross >= 0 ? 1 : -1;
+      }
+    }
+    const phi = Math.min(turn * 0.4, Math.PI / 2.5); // offset toward inside
+
+    const rotate = (dir: { x: number; y: number }, ang: number) => {
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+      return { x: dir.x * cos - dir.y * sin, y: dir.x * sin + dir.y * cos };
+    };
+
+    const outDir = rotate(tangent, phi * turnSign);
+    const inDir = rotate({ x: -tangent.x, y: -tangent.y }, -phi * turnSign);
+
+    const setDir = (current: { x: number; y: number } | null | undefined, dir: { x: number; y: number }, fallbackLen: number): { x: number; y: number } | null => {
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      return { x: dir.x * targetLen, y: dir.y * targetLen };
+    };
+
+    let newOut = setDir(p.out, outDir, avgChord / 4);
+    let newIn = setDir(p.in, inDir, avgChord / 4);
+
+    // Smooth re-mirror preferring out
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Handles angle by curvature for ${moved} points`);
+  return true;
+}
+
+/** Preview handles angle by curvature. Ghosts show new handle tip positions. */
+export function previewHandlesAngleByCurvatureSelectedPathPoints(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: { index: number; hole?: number; fromX: number; fromY: number; toX: number; toY: number }[] = [];
+
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? (n.holes?.[sel.hole!] ?? []) : n.points;
+    if (ring.length < 2) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+    const closed = isHole || n.closed;
+    const len = ring.length;
+
+    const nextIdx = closed ? (sel.index + 1) % len : (sel.index + 1 < len ? sel.index + 1 : -1);
+    const prevIdx = closed ? (sel.index - 1 + len) % len : (sel.index - 1 >= 0 ? sel.index - 1 : -1);
+
+    const nextPt = nextIdx >= 0 ? ring[nextIdx] : null;
+    const prevPt = prevIdx >= 0 ? ring[prevIdx] : null;
+
+    const tangent = getLocalTangent(prevPt, p, nextPt);
+    if (!tangent) continue;
+
+    const avgChord = (() => {
+      let c = 0;
+      let n = 0;
+      if (nextPt) { c += Math.hypot(nextPt.x - p.x, nextPt.y - p.y); n++; }
+      if (prevPt) { c += Math.hypot(p.x - prevPt.x, p.y - prevPt.y); n++; }
+      return n ? c / n : 40;
+    })();
+
+    let turn = 0;
+    let turnSign = 1;
+    if (prevPt && nextPt) {
+      const inX = p.x - prevPt.x;
+      const inY = p.y - prevPt.y;
+      const outX = nextPt.x - p.x;
+      const outY = nextPt.y - p.y;
+      const inLen = Math.hypot(inX, inY);
+      const outLen = Math.hypot(outX, outY);
+      if (inLen > 0.5 && outLen > 0.5) {
+        const cos = Math.max(-1, Math.min(1, (inX * outX + inY * outY) / (inLen * outLen)));
+        turn = Math.acos(cos);
+        const cross = inX * outY - inY * outX;
+        turnSign = cross >= 0 ? 1 : -1;
+      }
+    }
+    const phi = Math.min(turn * 0.4, Math.PI / 2.5);
+
+    const rotate = (dir: { x: number; y: number }, ang: number) => {
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+      return { x: dir.x * cos - dir.y * sin, y: dir.x * sin + dir.y * cos };
+    };
+
+    const outDir = rotate(tangent, phi * turnSign);
+    const inDir = rotate({ x: -tangent.x, y: -tangent.y }, -phi * turnSign);
+
+    const tipFor = (current: { x: number; y: number } | null | undefined, dir: { x: number; y: number }, fallbackLen: number) => {
+      let targetLen = fallbackLen;
+      if (current && Math.hypot(current.x, current.y) > 0.5) {
+        targetLen = Math.hypot(current.x, current.y);
+      }
+      if (targetLen < 0.5) return null;
+      const newV = { x: dir.x * targetLen, y: dir.y * targetLen };
+      const fromX = current && Math.hypot(current.x, current.y) > 0.5 ? p.x + current.x : p.x;
+      const fromY = current && Math.hypot(current.x, current.y) > 0.5 ? p.y + current.y : p.y;
+      return {
+        fromX,
+        fromY,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    const tOut = tipFor(p.out, outDir, avgChord / 4);
+    if (tOut) points.push({ index: sel.index, hole: sel.hole, ...tOut });
+    const tIn = tipFor(p.in, inDir, avgChord / 4);
+    if (tIn) points.push({ index: sel.index, hole: sel.hole, ...tIn });
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "curvang",
+    points,
+  });
+  setStudioStatus(`Preview · Handles angle by curvature · ${selected.length} points`);
+  return true;
+}
