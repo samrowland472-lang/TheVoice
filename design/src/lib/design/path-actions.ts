@@ -7241,3 +7241,185 @@ export function previewFitSelectedPathPointsToBezier(): boolean {
   return true;
 }
 
+/** Compute quadratic Bezier control point that least-squares fits intermediate points at uniform t. Endpoints fixed. */
+function fitQuadraticBezierControl(coords: { x: number; y: number }[]): { p1x: number; p1y: number } | null {
+  const n = coords.length;
+  if (n < 3) return null;
+  const p0 = coords[0]!;
+  const p2 = coords[n - 1]!;
+  let a11 = 0;
+  let bx = 0, by = 0;
+  for (let i = 1; i < n - 1; i++) {
+    const t = i / (n - 1);
+    const mt = 1 - t;
+    const a = 2 * mt * t;
+    const a0 = mt * mt;
+    const a2 = t * t;
+    const qx = coords[i]!.x - a0 * p0.x - a2 * p2.x;
+    const qy = coords[i]!.y - a0 * p0.y - a2 * p2.y;
+    a11 += a * a;
+    bx += a * qx;
+    by += a * qy;
+  }
+  if (a11 < 1e-8) return null;
+  return { p1x: bx / a11, p1y: by / a11 };
+}
+
+function evalQuadraticBezier(t: number, p0x: number, p0y: number, p1x: number, p1y: number, p2x: number, p2y: number) {
+  const mt = 1 - t;
+  const mt2 = mt * mt;
+  const t2 = t * t;
+  return {
+    x: mt2 * p0x + 2 * mt * t * p1x + t2 * p2x,
+    y: mt2 * p0y + 2 * mt * t * p1y + t2 * p2y,
+  };
+}
+
+/** Fit selected path points to a quadratic Bezier (same ring, 3+). Endpoints fixed, control point least-squares fitted to intermediate points at uniform parameter. Points placed at uniform t. Relative handles travel with anchors. */
+export function fitSelectedPathPointsToQuadratic(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) return false;
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const fit = fitQuadraticBezierControl(coords);
+  if (!fit) return false;
+
+  const p0 = coords[0]!;
+  const p2 = coords[coords.length - 1]!;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  for (let i = 0; i < coords.length; i++) {
+    const item = coords[i]!;
+    const t = i / (coords.length - 1);
+    const pos = evalQuadraticBezier(t, p0.x, p0.y, fit.p1x, fit.p1y, p2.x, p2.y);
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) continue;
+    const p = ring[item.sel.index];
+    if (!p) continue;
+    const hxIn = p.in ? p.in.x - p.x : 0;
+    const hyIn = p.in ? p.in.y - p.y : 0;
+    const hxOut = p.out ? p.out.x - p.x : 0;
+    const hyOut = p.out ? p.out.y - p.y : 0;
+    ring[item.sel.index] = {
+      ...p,
+      x: pos.x,
+      y: pos.y,
+      in: p.in ? { x: pos.x + hxIn, y: pos.y + hyIn } : null,
+      out: p.out ? { x: pos.x + hxOut, y: pos.y + hyOut } : null,
+    };
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Fitted ${coords.length} points to Quadratic`);
+  return true;
+}
+
+/** Preview fit selected path points to quadratic Bezier. */
+export function previewFitSelectedPathPointsToQuadratic(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y, index: sel.index };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number; index: number } => c != null);
+  if (coords.length < 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  coords.sort((a, b) => a.index - b.index);
+
+  const fit = fitQuadraticBezierControl(coords);
+  if (!fit) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const p0 = coords[0]!;
+  const p2 = coords[coords.length - 1]!;
+
+  const points = coords.map((item, i) => {
+    const t = i / (coords.length - 1);
+    const pos = evalQuadraticBezier(t, p0.x, p0.y, fit.p1x, fit.p1y, p2.x, p2.y);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: pos.x,
+      toY: pos.y,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "quadratic",
+    points,
+  });
+  setStudioStatus(`Preview · Fit to Quadratic · ${points.length} points`);
+  return true;
+}
+
+
