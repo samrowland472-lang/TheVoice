@@ -6,6 +6,8 @@
 
 ## Done
 
+- Path point Handles to ⅓ chord: in the path inspector a Handles to ⅓ chord button (shown with 1+ points selected) sets the in/out handles of each selected point to one-third the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅓ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Uniform handle lengths: in the path inspector a Uniform handle lengths button (shown with 1+ points selected) sets all in/out handles of the selected points to the average length of all existing handles among them (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Uniform plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Balance handles: in the path inspector a Balance handles button (shown with 1+ points selected) averages the lengths of in/out handles of each selected point (preserving directions). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a Balance plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -113,6 +115,8 @@
 
 ## Iteration
 
+2026-12-25 08:05 — Path point Handles to ⅓ chord (inspector button sets in/out handles of 1+ selected points to 1/3 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ⅓ Chord plate and handle-tip ghosts; status reports count).
+
 2026-12-25 07:10 — Path point Uniform handle lengths (inspector button sets all in/out handles of 1+ selected points to the average length of all existing handles among them, preserving directions; smooth points re-mirror preferring out; hover preview with Uniform plate and handle-tip ghosts; status reports count).
 
 2026-12-25 06:10 — Path point Balance handles (inspector button averages in/out handle lengths of 1+ selected points, preserving directions; smooth points re-mirror preferring out; hover preview with Balance plate and handle-tip ghosts; status reports count).
@@ -180,4 +184,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. lock handle lengths relative, equal curvature polish), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature, equal handle angles to tangent), or export presets. Or more text-on-path controls.
