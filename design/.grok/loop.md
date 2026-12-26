@@ -145,13 +145,16 @@
 
 - Path point Handles to 1/14 chord: in the path inspector a Handles to 1/14 chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/14 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a 1/14 Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
+
+- Path point Handles to 1/15 chord: in the path inspector a Handles to 1/15 chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/15 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a 1/15 Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 ## Iteration
+2026-12-26 15:10 — Handles to 1/15 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-26 13:10 — Handles to 1/14 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-26 12:04 — Polished Handles to 1/13 chord status messages and button title for clearer feedback.
-2026-12-26 11:15 — Handles to 1/13 chord shipped and verified.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/15 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/16 chord), or export presets. Or more text-on-path controls.
