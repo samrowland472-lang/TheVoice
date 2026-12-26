@@ -141,12 +141,13 @@
 - Text-on-path Fit + range readout: when text is attached to a path, the type inspector shows Range X / total and a Fit button. Fit measures the natural text length (with letter-spacing) and sets the end offset so the characters fill that span, clamped to the path. Status reports the fitted length. Phosphor-on-ground. No auth/DB.
 - Text-on-path Bake tracking: when a fit range is active, the type inspector shows the effective Tracking value and a Bake button. Bake writes that spacing into letter-spacing, clears the end offset (range becomes auto), and commits history. Status reports the baked value. Phosphor-on-ground. No auth/DB.
 
+- Path point Handles to 1/13 chord: in the path inspector a Handles to 1/13 chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/13 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a 1/13 Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
-2026-12-26 08:05 — Handles to 1/12 chord shipped and verified.
+2026-12-26 11:15 — Handles to 1/13 chord shipped and verified.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/13 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/14 chord), or export presets. Or more text-on-path controls.
