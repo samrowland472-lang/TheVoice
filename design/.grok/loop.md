@@ -1,3 +1,5 @@
+- Path point Handles to 1/11 chord: in the path inspector a Handles to 1/11 chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/11 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a 1/11 Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Handles to ⅒ chord: in the path inspector a Handles to ⅒ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/10 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅒ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to ⅛ chord: in the path inspector a Handles to ⅛ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/8 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅛ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -139,10 +141,10 @@
 
 
 ## Iteration
-2026-12-26 05:05 — Handles to ⅒ chord shipped and verified.
+2026-12-26 06:01 — Handles to 1/11 chord shipped and verified.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/11 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/12 chord), or export presets. Or more text-on-path controls.
