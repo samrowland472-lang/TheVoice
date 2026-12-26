@@ -847,7 +847,7 @@ export function PathInspector({ node }: { node: PathNode }) {
           <button
             type="button"
             className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Set in/out handles of selected points to 1/13 the length of the adjacent chord (preserving directions). Creates handles in chord direction if missing. Smooth points re-mirror preferring the out arm."
+            title="Set in/out handles of selected points to 1/13 the length of the adjacent chord (preserving directions). Creates handles in chord direction if missing. Smooth points re-mirror preferring the out arm. Hover previews phosphor ghosts."
             onMouseEnter={() => previewHandlesToThirteenthChordSelectedPathPoints()}
             onMouseLeave={() => clearPathPointAlignPreview()}
             onClick={() => { clearPathPointAlignPreview(); handlesToThirteenthChordSelectedPathPoints(); }}

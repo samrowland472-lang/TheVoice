@@ -144,6 +144,7 @@
 - Path point Handles to 1/13 chord: in the path inspector a Handles to 1/13 chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/13 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a 1/13 Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Iteration
+2026-12-26 12:04 — Polished Handles to 1/13 chord status messages and button title for clearer feedback.
 2026-12-26 11:15 — Handles to 1/13 chord shipped and verified.
 
 ## Backlog

@@ -11193,7 +11193,7 @@ export function handlesToThirteenthChordSelectedPathPoints(): boolean {
     },
     false,
   );
-  setStudioStatus(`Handles to 1/13 chord for ${moved} points`);
+  setStudioStatus(`Handles to 1/13 chord for ${moved} points (1/13 of adjacent chord)`);
   return true;
 }
 
@@ -11275,6 +11275,6 @@ export function previewHandlesToThirteenthChordSelectedPathPoints(): boolean {
     edge: "thirteenthChord",
     points,
   });
-  setStudioStatus(`Preview · Handles to 1/13 chord · ${selected.length} points`);
+  setStudioStatus(`Preview · Handles to 1/13 chord · ${selected.length} points (1/13 of adjacent)`);
   return true;
 }
