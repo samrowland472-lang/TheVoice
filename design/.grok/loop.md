@@ -1,4 +1,4 @@
-- Path point Handles to ⅙ chord: in the path inspector a Handles to ⅙ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/6 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅙ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+- Path point Handles to ⅐ chord: in the path inspector a Handles to ⅐ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/7 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅐ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to ⅕ chord: in the path inspector a Handles to ⅕ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/5 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅕ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
@@ -13,6 +13,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- 2026-12-26 02:03 — Path point Handles to ⅐ chord (inspector button sets selected points’ in/out handles to 1/7 the adjacent chord length, preserving directions or creating in chord direction if missing; smooth points re-mirror preferring out; hover preview with ⅐ Chord plate; status reports count). Phosphor-on-ground. No auth/DB.
 - 2026-12-26 01:15 — Path point Handles to ⅙ chord (inspector button sets selected points’ in/out handles to 1/6 the adjacent chord length, preserving directions or creating in chord direction if missing; smooth points re-mirror preferring out; hover preview with ⅙ Chord plate; status reports count). Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to ¼ chord: in the path inspector a Handles to ¼ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/4 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ¼ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -131,10 +132,10 @@
 
 
 ## Iteration
-2026-12-26 01:15 — Handles to ⅙ chord shipped and verified.
+2026-12-26 02:03 — Handles to ⅐ chord shipped and verified.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/7 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/8 chord), or export presets. Or more text-on-path controls.
