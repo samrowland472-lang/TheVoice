@@ -1,3 +1,5 @@
+- Path point Handles to ⅙ chord: in the path inspector a Handles to ⅙ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/6 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅙ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
+
 - Path point Handles to ⅕ chord: in the path inspector a Handles to ⅕ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/5 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ⅕ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to ¼ chord: in the path inspector a Handles to ¼ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/4 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ¼ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
@@ -11,6 +13,7 @@
 - Path point Space on ellipse: in the path inspector a Space on ellipse button (shown with 3+ points selected on the same ring) spaces the selected points evenly by angle on the ellipse defined by their centroid and average absolute deviations in x and y. Relative handles travel with the anchors. Hover previews the result with phosphor ghosts, a dashed phosphor ellipse, a centroid cross, and an Ellipse plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
 ## Done
+- 2026-12-26 01:15 — Path point Handles to ⅙ chord (inspector button sets selected points’ in/out handles to 1/6 the adjacent chord length, preserving directions or creating in chord direction if missing; smooth points re-mirror preferring out; hover preview with ⅙ Chord plate; status reports count). Phosphor-on-ground. No auth/DB.
 
 - Path point Handles to ¼ chord: in the path inspector a Handles to ¼ chord button (shown with 1+ points selected) sets the lengths of in/out handles of each selected point to 1/4 the length of the adjacent chord (preserving directions when present; creates handles in the chord direction if missing). Smooth points re-mirror preferring the out arm. Hover previews with phosphor ghosts at new handle tips and a ¼ Chord plate. Status reports the count. Phosphor-on-ground. No auth/DB.
 
@@ -128,89 +131,10 @@
 
 
 ## Iteration
-
-2026-12-25 23:05 — Path point Handles to ⅕ chord (inspector button sets in/out handles of 1+ selected points to 1/5 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ⅕ Chord plate and handle-tip ghosts; status reports count).
-
-2026-12-25 22:15 — Path point Handles to ¼ chord (inspector button sets in/out handles of 1+ selected points to 1/4 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ¼ Chord plate and handle-tip ghosts; status reports count).
-
-2026-12-25 21:01 — Path point Handles angle by curvature (inspector button sets in/out handle angles of 1+ selected points relative to the local tangent proportional to local turning angle; sharper turns get larger angular offset toward the inside of the curve, preserving lengths or creating short; smooth re-mirror preferring out; hover preview with Curv Ang plate and handle-tip ghosts; status reports count).
-
-2026-12-25 13:15 — Path point Equal handle angles to tangent (inspector button equalizes the absolute angles of in/out handles of 1+ selected points relative to the local tangent, preserving lengths or creating short at equalized angle; smooth re-mirror preferring out; hover preview with Eq Angle plate and handle-tip ghosts; status reports count).
-
-2026-12-25 12:04 — Path point Handles to bisector (inspector button aligns in/out handle directions of 1+ selected points to the angle bisector of adjacent chords, preserving lengths or creating short at 1/4 avg chord; smooth re-mirror preferring out; hover preview with Bisector plate and handle-tip ghosts; status reports count).
-
-2026-12-25 11:05 — Path point Handles by curvature (inspector button sets in/out handle lengths of 1+ selected points relative to local curvature — sharper turns shorter; directions preserved; smooth re-mirror preferring out; hover preview with Curv Len plate and handle-tip ghosts; status reports count).
-
-
-2026-12-25 10:05 — Path point Handles to tangent (inspector button aligns in/out handle directions of 1+ selected points to adjacent chord tangents, preserving lengths or creating short in tangent dir; smooth re-mirror preferring out; hover preview with handle-tip ghosts; status reports count).
-
-2026-12-25 08:05 — Path point Handles to ⅓ chord (inspector button sets in/out handles of 1+ selected points to 1/3 adjacent chord length, preserving directions or creating in chord dir; smooth re-mirror preferring out; hover preview with ⅓ Chord plate and handle-tip ghosts; status reports count).
-
-2026-12-25 07:10 — Path point Uniform handle lengths (inspector button sets all in/out handles of 1+ selected points to the average length of all existing handles among them, preserving directions; smooth points re-mirror preferring out; hover preview with Uniform plate and handle-tip ghosts; status reports count).
-
-2026-12-25 06:10 — Path point Balance handles (inspector button averages in/out handle lengths of 1+ selected points, preserving directions; smooth points re-mirror preferring out; hover preview with Balance plate and handle-tip ghosts; status reports count).
-2026-12-25 05:05 — Path point Snap handles to 45° (inspector button snaps in/out handle angles of 1+ selected points to nearest 45° absolute, preserving lengths; smooth points re-mirror preferring out; hover preview with Snap H 45° plate and handle-tip ghosts; status reports count).
-2026-12-25 04:05 — Path point Snap handles to 15° (inspector button snaps in/out handle angles of 1+ selected points to nearest 15° absolute, preserving lengths; smooth points re-mirror preferring out; hover preview with Snap H 15° plate and handle-tip ghosts; status reports count).
-
-2026-12-25 03:04 — Path point Snap angles to 15° (inspector button snaps 2+ selected points’ polar angles to nearest 15° around centroid, preserving radii; hover preview with Snap 15° plate, centroid cross and rays; status reports count).
-
-2026-12-25 02:05 — Path point Fit to Quadratic (inspector button least-squares fits a quadratic Bezier to 3+ selected points on the same ring with endpoints fixed and places them at uniform parameter; hover preview with Quad plate and dashed polyline; status reports count).
-
-2026-12-25 01:05 — Path point Fit to Bezier (inspector button least-squares fits a cubic Bezier to 4+ selected points on the same ring with endpoints fixed and places them at uniform parameter; hover preview with Bezier plate and dashed polyline; status reports count).
-
-2026-12-25 00:15 — Path point Space on best-fit line (inspector button spaces 3+ selected points on the same ring evenly along their least-squares line of best fit; hover preview with Best Fit plate, dashed line, and end ticks; status reports count).
-
-2026-12-24 22:15 — Path point Equal polar angles (inspector button equalizes polar angles of 3+ selected points on the same ring around their centroid while preserving individual radii; hover preview with Angles plate; status reports count).
-
-2026-12-24 21:05 — Path point Equal curv on superellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the AABB superellipse/squircle n=4 and sets smooth tangent handles approximating local curvature; hover preview with Curv Super plate, dashed superellipse, and centroid cross; status reports count).
-
-2026-12-24 15:10 — Path point Equal arc on superellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the AABB superellipse/squircle n=4; hover preview with Arc plate, dashed superellipse, and centroid cross; status reports count).
-
-2026-12-24 14:05 — Path point Space on superellipse (inspector button spaces 3+ selected points on the same ring evenly by angle on the AABB superellipse/squircle n=4; hover preview with Super plate, dashed superellipse, and centroid cross; status reports count).
-
-- 2026-12-24 13:05 — Path point Equalize curvature (inspector button equalizes discrete curvature of 3+ selected points on the same ring by setting turns from average κ = Δθ / avg-chord, preserving first side and chord lengths; hover preview with Curv plate and dashed polyline; status reports count).
-
-- 2026-12-24 12:05 — Path point Lock relative distances (inspector button places 3+ selected points on the same ring on the line from first to last, with consecutive distances proportional to original ratios; hover preview with Rel Dist plate and dashed line; status reports count).
-
-- 2026-12-24 11:05 — Path point Equal turning angles (inspector button equalizes interior turning angles of 3+ selected points on the same ring to their average, fixing first side and preserving side lengths; hover preview with Turns plate and dashed polyline; status reports count).
-
-
-- 2026-12-24 10:05 — Path point Fit to superellipse (inspector button projects 3+ selected points on the same ring onto a superellipse (squircle, n=4) of their AABB so they become angle-preserving squircle while keeping angles; hover preview with Super plate, dashed superellipse, and centroid cross; status reports count).
-
-- 2026-12-24 08:05 — Path point Fit to rectangle (inspector button projects 3+ selected points on the same ring onto their AABB so they become angle-preserving rectangular while keeping angles; hover preview with Rect plate, dashed rectangle, and centroid cross; status reports count).
-- 2026-12-24 07:05 — Path point Smooth to neighbors (inspector button moves 1+ selected points on the same ring toward the average of their previous and next neighbors using original positions; hover preview with Smooth plate and dashed polyline; status reports count).
-- 2026-12-24 05:15 — Path point Regular polygon (inspector button places 3+ selected points on the same ring at equal radius and equal angles around centroid to form a regular n-gon; hover preview with Polygon plate, dashed sides, circle, and centroid cross; status reports count).
-- 2026-12-24 04:06 — Path point Equal sides (inspector button equalizes consecutive side lengths of 3+ selected points on the same ring by fixing the first and placing each next at average distance in original direction; hover preview with Sides plate; status reports count).
-- 2026-12-24 03:15 — Path point Space on diamond (inspector button spaces 3+ selected points on the same ring evenly by perimeter on the centroid + avg-|dx|/|dy| diamond; hover preview with Diamond plate, dashed diamond, and centroid cross; status reports count).
-- 2026-12-24 02:05 — Path point Fit to diamond (inspector button projects 3+ selected points on the same ring onto the centroid + avg-|dx|/|dy| diamond so they become angle-preserving diamond while keeping angles; hover preview with Diamond plate, dashed diamond, and centroid cross; status reports count).
-- 2026-12-24 01:05 — Path point Space on rectangle (inspector button spaces 3+ selected points on the same ring evenly by perimeter on their AABB; hover preview with Rect plate, dashed rectangle, and centroid cross; status reports count).
-- 2026-12-24 00:05 — Path point Equal arc on ellipse (inspector button spaces 3+ selected points on the same ring by equal arc length on the centroid + avg-|dx|/|dy| ellipse; hover preview with Arc plate, dashed ellipse, and centroid cross; status reports count).
-- 2026-12-23 21:03 — Path point Space on ellipse (inspector button spaces 3+ selected points on the same ring evenly by angle on the centroid + avg-|dx|/|dy| ellipse; hover preview with Ellipse plate, dashed ellipse, and centroid cross; status reports count).
-- 2026-12-23 15:10 — Path point Fit to ellipse (inspector button projects 3+ selected points on the same ring onto the centroid + avg-|dx|/|dy| ellipse so they become angle-preserving elliptical while keeping angles; hover preview with Ellipse plate, dashed ellipse, and centroid cross; status reports count).
-- 2026-12-23 13:04 — Path point Fit to circle (inspector button projects 3+ selected points on the same ring radially onto the centroid + average-radius circle so they become equidistant while keeping angles; hover preview with Circle plate, dashed circle, and centroid cross; status reports count).
-
-- 2026-12-23 12:05 — Path point Fit to line (inspector button projects 3+ selected points on the same ring onto the least-squares best-fit line through their centroid so they become collinear while keeping relative spacing; hover preview with Fit plate, dashed spine, ticks, and centroid cross; status reports count).
-- 2026-12-23 11:05 — Path point Straighten (inspector button projects 3+ selected points on the same ring onto the line of their index extremes so they become collinear while keeping relative spacing; hover preview with Straighten plate and dashed spine; status reports count).
-- 2026-12-23 10:03 — Path point Equal angles polish (hover preview now draws a phosphor centroid cross and dashed rays from the center to each equalized target ghost).
-- 2026-12-23 09:15 — Path point Equal angles (inspector button equalizes angular spacing of 3+ selected points on the same ring around their centroid while keeping each point’s radius; hover preview with Angles plate; status reports count).
-- 2026-12-23 08:05 — Path point Project to line polish (hover preview now draws the defining projection axis as a dashed phosphor spine extended beyond the extremes, with tick marks at the two farthest points).
-- 2026-12-23 07:15 — Path point Project to line (inspector button projects 3+ selected points onto the farthest-pair line so they become collinear while keeping relative spacing; hover preview with Project plate; status reports count).
-- 2026-12-23 05:02 — Path point Equal chords (inspector button redistributes 3+ selected points on the same ring so consecutive chord lengths are equal along their polyline; hover preview with Chords plate; status reports count).
-- 2026-12-23 04:10 — Path point Equal radius (inspector button moves 2+ selected points on the same ring to average radius around centroid, keeping angles; hover preview with Radius plate; status reports count).
-- 2026-12-23 03:05 — Path point Space on circle (inspector button spaces 3+ selected points on the same ring evenly by angle on centroid+avg-radius circle; hover preview with Circle plate; status reports count).
-- 2026-12-23 02:05 — Path point Space on path (inspector button spaces 3+ selected points on the same ring evenly along the current arc; hover preview with Path plate; status reports count).
-- 2026-12-23 01:03 — Path point Space on line (inspector button spaces 3+ selected points evenly along farthest-pair line; hover preview; status reports count).
-- 2026-12-23 00:05 — Path point Collapse to average (inspector button moves selected points to centroid; status reports count).
-- 2026-12-22 23:05 — Path point multi-delete (inspector button removes selected outer and hole points; status reports count).
-- 2026-12-22 20:05 — Path point Mirror selected (re-mirrors handles, averages lengths, sets smooth; status reports count).
-- 2026-12-22 15:07 — Path point Alt break-mirror polish (status “broken”, warm dashed independent arms).
-- 2026-12-22 12:05 — Path reverse (inspector button reverses contour and holes, swaps handles).
-- 2026-12-22 10:03 — Text-on-path baseline opacity variation (Base Op Var applies independent sine pulse to character opacity, phase-shifted from baseline).
-- 2026-12-22 09:05 — Text-on-path stroke opacity variation (Stroke Op Var applies independent sine pulse to glyph stroke opacity).
-- 2026-12-22 08:05 — Text-on-path stroke width variation (Stroke W Var multiplies stroke weight with a sine pulse along characters).
+2026-12-26 01:15 — Handles to ⅙ chord shipped and verified.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/6 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/7 chord), or export presets. Or more text-on-path controls.
