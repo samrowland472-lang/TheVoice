@@ -1,4 +1,5 @@
 ## Iteration
+2026-12-27 09:05 — Handles to 1/24 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 2026-12-27 08:05 — Handles to 1/23 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 2026-12-27 07:03 — Handles to 1/22 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 2026-12-27 06:04 — Handles to 1/21 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
@@ -16,4 +17,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/24 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/25 chord), or export presets. Or more text-on-path controls.
