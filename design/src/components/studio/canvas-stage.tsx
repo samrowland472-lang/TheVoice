@@ -4377,6 +4377,7 @@ function drawPathPointAlignPreview(
       twentyFourthChord: "1/24",
       twentyFifthChord: "1/25",
       twentySixthChord: "1/26",
+      twentySeventhChord: "1/27",
     };
     const label = fractionMap[preview.edge] ?? preview.edge.replace("Chord", "");
     const t = targets[0]!;
