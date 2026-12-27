@@ -12279,7 +12279,7 @@ export function handlesToNineteenthChordSelectedPathPoints(): boolean {
     },
     false,
   );
-  setStudioStatus(`Handles to 1/19 chord for ${moved} points (1/19 of adjacent chord)`);
+  setStudioStatus(`Handles to 1/19 chord for ${moved} points · 1/19 of adjacent`);
   return true;
 }
 
@@ -12366,6 +12366,6 @@ export function previewHandlesToNineteenthChordSelectedPathPoints(): boolean {
     edge: "nineteenthChord",
     points,
   });
-  setStudioStatus(`Preview · Handles to 1/19 chord · ${selected.length} points (1/19 of adjacent)`);
+  setStudioStatus(`Preview · Handles to 1/19 chord · ${selected.length} points`);
   return true;
 }

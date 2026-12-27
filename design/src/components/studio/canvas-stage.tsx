@@ -4350,6 +4350,59 @@ function drawPathPointAlignPreview(
     ctx.fillText(edgeLabel, gx + glyphW + 2 / zoom, gy);
     ctx.restore();
   }
+  // Chord fraction plate for handle-to-chord previews (phosphor-on-ground)
+  if (preview.edge.endsWith("Chord") && targets.length > 0) {
+    const fractionMap: Record<string, string> = {
+      thirdChord: "1/3",
+      quarterChord: "1/4",
+      fifthChord: "1/5",
+      sixthChord: "1/6",
+      seventhChord: "1/7",
+      eighthChord: "1/8",
+      ninthChord: "1/9",
+      tenthChord: "1/10",
+      eleventhChord: "1/11",
+      twelfthChord: "1/12",
+      thirteenthChord: "1/13",
+      fourteenthChord: "1/14",
+      fifteenthChord: "1/15",
+      sixteenthChord: "1/16",
+      seventeenthChord: "1/17",
+      eighteenthChord: "1/18",
+      nineteenthChord: "1/19",
+    };
+    const label = fractionMap[preview.edge] ?? preview.edge.replace("Chord", "");
+    const t = targets[0]!;
+    const zoom = vp.zoom;
+    const pad = 3 / zoom;
+    const fontSize = Math.max(7, 8.5 / zoom);
+    ctx.save();
+    ctx.font = `${fontSize}px "IBM Plex Mono", ui-monospace, monospace`;
+    const metrics = ctx.measureText(label);
+    const plateW = metrics.width + pad * 2;
+    const plateH = fontSize + pad * 1.6;
+    const px = t.x + 6 / zoom;
+    const py = t.y - plateH - 2 / zoom;
+    // Plate background
+    ctx.fillStyle = "rgba(18,22,19,0.85)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, plateW, plateH, 2 / zoom);
+    } else {
+      ctx.rect(px, py, plateW, plateH);
+    }
+    ctx.fill();
+    // Phosphor border
+    ctx.strokeStyle = "#3fc6ff";
+    ctx.lineWidth = 1 / zoom;
+    ctx.stroke();
+    // Label
+    ctx.fillStyle = "#a8f0ff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, px + pad, py + plateH / 2);
+    ctx.restore();
+  }
   // Phosphor spine for distribute previews
   if (preview.edge === "dist-h" || preview.edge === "dist-v") {
     const axis = preview.edge === "dist-h" ? "h" : "v";

@@ -1,4 +1,5 @@
 ## Iteration
+2026-12-27 04:03 — Polished Handles to 1/19 chord (clearer status, button title mentions plate, hover phosphor ghosts + fraction plate).
 2026-12-27 03:15 — Handles to 1/19 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-27 02:03 — Handles to 1/18 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-26 23:10 — Handles to 1/17 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
