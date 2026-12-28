@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-28 12:05 — Handles to 1/40 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
 2026-12-28 09:05 — Handles to 1/39 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status). Fixed missing close on 1/36 button.
 
 2026-12-28 08:05 — Handles to 1/38 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
