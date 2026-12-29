@@ -19206,3 +19206,130 @@ export function previewHandlesToFractionChordSelectedPathPoints(divisor: number)
   setStudioStatus(`Preview · Handles to 1/${d} chord · ${selected.length} points`);
   return true;
 }
+
+/** Scale in/out handle lengths of selected path points by a factor (directions preserved). */
+export function scaleSelectedPathPointHandlesByFactor(factor: number): boolean {
+  const f = Math.max(0.05, Math.min(8, Number(factor) || 1));
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) return false;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? nextHoles?.[sel.hole!] : nextPoints;
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+
+    const scaleVec = (v: { x: number; y: number } | null | undefined): { x: number; y: number } | null => {
+      if (!v || Math.hypot(v.x, v.y) < 0.5) return v ? { ...v } : null;
+      return { x: v.x * f, y: v.y * f };
+    };
+
+    let newOut = scaleVec(p.out);
+    let newIn = scaleVec(p.in);
+
+    // Smooth re-mirror preferring out
+    if (p.smooth !== false && newIn && newOut) {
+      const outL = Math.hypot(newOut.x, newOut.y);
+      const inL = Math.hypot(newIn.x, newIn.y);
+      if (outL > 0.5) {
+        const dir = { x: newOut.x / outL, y: newOut.y / outL };
+        newIn = { x: -dir.x * inL, y: -dir.y * inL };
+      } else if (inL > 0.5) {
+        const dir = { x: newIn.x / inL, y: newIn.y / inL };
+        newOut = { x: -dir.x * outL, y: -dir.y * outL };
+      }
+    }
+
+    const changed =
+      (p.in?.x !== newIn?.x || p.in?.y !== newIn?.y) ||
+      (p.out?.x !== newOut?.x || p.out?.y !== newOut?.y);
+    if (changed) {
+      ring[sel.index] = { ...p, in: newIn, out: newOut };
+      moved++;
+    }
+  }
+
+  if (moved === 0) return false;
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Handles scaled ×${f.toFixed(2)} for ${moved} points`);
+  return true;
+}
+
+/** Preview scale handles by factor. Ghosts show new tip positions. */
+export function previewScaleSelectedPathPointHandlesByFactor(factor: number): boolean {
+  const f = Math.max(0.05, Math.min(8, Number(factor) || 1));
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const points: any[] = [];
+  for (const sel of selected) {
+    const isHole = sel.hole != null;
+    const ring = isHole ? n.holes?.[sel.hole!] : n.points;
+    if (!ring) continue;
+    const p = ring[sel.index];
+    if (!p) continue;
+
+    const tipFor = (current: { x: number; y: number } | null | undefined) => {
+      if (!current || Math.hypot(current.x, current.y) < 0.5) return null;
+      const newV = { x: current.x * f, y: current.y * f };
+      return {
+        fromX: p.x + current.x,
+        fromY: p.y + current.y,
+        toX: p.x + newV.x,
+        toY: p.y + newV.y,
+      };
+    };
+
+    const tOut = tipFor(p.out);
+    if (tOut) points.push({ index: sel.index, hole: sel.hole, ...tOut });
+    const tIn = tipFor(p.in);
+    if (tIn) points.push({ index: sel.index, hole: sel.hole, ...tIn });
+  }
+
+  if (points.length === 0) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `scaleHandles-${f.toFixed(2)}`,
+    points,
+  });
+  setStudioStatus(`Preview · Handles ×${f.toFixed(2)} · ${selected.length} points`);
+  return true;
+}
