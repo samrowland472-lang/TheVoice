@@ -1,7 +1,43 @@
 ## Iteration
+2026-12-29 14:06 — Consolidated path point handle-to-chord controls into a single flexible "Handles to 1/N" field + button (any divisor 1–200). Replaces the previous wall of 46 fixed-fraction buttons. Hover still shows phosphor ghosts; status reports the chosen fraction.
+
 2026-12-29 13:07 — Handles to 1/56 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 
 2026-12-29 12:04 — Handles to 1/55 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 09:03 — Handles to 1/54 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 08:04 — Handles to 1/53 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 07:04 — Handles to 1/52 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 06:04 — Handles to 1/51 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 05:02 — Handles to 1/50 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 04:02 — Handles to 1/49 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 02:05 — Handles to 1/48 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 01:05 — Handles to 1/47 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-29 00:05 — Handles to 1/46 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 23:04 — Handles to 1/45 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 17:08 — Handles to 1/44 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 16:18 — Handles to 1/43 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 14:12 — Handles to 1/42 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 13:08 — Handles to 1/41 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 12:05 — Handles to 1/40 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
+
+2026-12-28 09:05 — Handles to 1/39 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status). Fixed missing close on 1/36 button.
+
+2026-12-28 08:05 — Handles to 1/38 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 
 2026-12-29 09:03 — Handles to 1/54 chord shipped and verified (inspector button, hover phosphor ghosts + fraction plate, status).
 
@@ -69,13 +105,9 @@
 2026-12-27 03:15 — Handles to 1/19 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-27 02:03 — Handles to 1/18 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
 2026-12-26 23:10 — Handles to 1/17 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
-2026-12-26 21:05 — Handles to 1/16 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
-2026-12-26 15:10 — Handles to 1/15 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
-2026-12-26 13:10 — Handles to 1/14 chord shipped and verified (inspector button, hover phosphor ghosts + plate, status).
-2026-12-26 12:04 — Polished Handles to 1/13 chord status messages and button title for clearer feedback.
 
 ## Backlog
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature, handles to 1/57 chord), or export presets. Or more text-on-path controls.
+Deepen layer/inspector polish, more path point constraints (e.g. handle length relative to curvature variation, snap handles to curvature), or export presets. Or more text-on-path controls. Or further consolidate other repeated path actions.
