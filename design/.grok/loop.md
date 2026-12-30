@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 08:15 — Inspector polish: preferred handle scale, absolute length, handle snap angle, and polar snap angle now persist across sessions via localStorage (voice-handle-scale, voice-handle-length, voice-handle-snap-angle, voice-polar-snap-angle). Values restore on reload alongside the existing curvature factors. Hover phosphor ghosts and status unchanged.
+
 2026-12-30 07:10 — Polished Handles angle by curvature and by curvature: curvature strength factors now persist across sessions via localStorage (voice-curv-factor, voice-angle-curv-factor). Preferred values restore on reload. Hover phosphor ghosts and status unchanged.
 
 2026-12-30 06:15 — Flexible angle-by-curvature factor for Handles angle by curvature: NumField (0.1–4, default 1) scales the curvature-derived angular offset of selected path point handles toward the inside of the turn. Sharper turns still get larger offsets; factor multiplies the result. Lengths preserved; smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts; status reports the chosen factor.
@@ -124,4 +126,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. Factors now persist.
+Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. More preferred values now persist.

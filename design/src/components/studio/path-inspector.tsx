@@ -35,8 +35,16 @@ export function PathInspector({ node }: { node: PathNode }) {
   const [transformAngle, setTransformAngle] = useState(0);
   const [transformScale, setTransformScale] = useState(100);
   const [chordDivisor, setChordDivisor] = useState(3);
-  const [handleScale, setHandleScale] = useState(1);
-  const [handleLength, setHandleLength] = useState(20);
+  const [handleScale, setHandleScale] = useState(() => {
+    if (typeof window === "undefined") return 1;
+    const v = Number(localStorage.getItem("voice-handle-scale"));
+    return Number.isFinite(v) && v >= 0.05 && v <= 8 ? v : 1;
+  });
+  const [handleLength, setHandleLength] = useState(() => {
+    if (typeof window === "undefined") return 20;
+    const v = Number(localStorage.getItem("voice-handle-length"));
+    return Number.isFinite(v) && v >= 0.5 && v <= 400 ? v : 20;
+  });
   const [curvFactor, setCurvFactor] = useState(() => {
     if (typeof window === "undefined") return 1;
     const v = Number(localStorage.getItem("voice-curv-factor"));
@@ -47,14 +55,34 @@ export function PathInspector({ node }: { node: PathNode }) {
     const v = Number(localStorage.getItem("voice-angle-curv-factor"));
     return Number.isFinite(v) && v >= 0.1 && v <= 4 ? v : 1;
   });
+  const [handleSnapAngle, setHandleSnapAngle] = useState(() => {
+    if (typeof window === "undefined") return 15;
+    const v = Number(localStorage.getItem("voice-handle-snap-angle"));
+    return Number.isFinite(v) && v >= 1 && v <= 90 ? v : 15;
+  });
+  const [polarSnapAngle, setPolarSnapAngle] = useState(() => {
+    if (typeof window === "undefined") return 15;
+    const v = Number(localStorage.getItem("voice-polar-snap-angle"));
+    return Number.isFinite(v) && v >= 1 && v <= 90 ? v : 15;
+  });
+  useEffect(() => {
+    localStorage.setItem("voice-handle-scale", String(handleScale));
+  }, [handleScale]);
+  useEffect(() => {
+    localStorage.setItem("voice-handle-length", String(handleLength));
+  }, [handleLength]);
   useEffect(() => {
     localStorage.setItem("voice-curv-factor", String(curvFactor));
   }, [curvFactor]);
   useEffect(() => {
     localStorage.setItem("voice-angle-curv-factor", String(angleCurvFactor));
   }, [angleCurvFactor]);
-  const [handleSnapAngle, setHandleSnapAngle] = useState(15);
-  const [polarSnapAngle, setPolarSnapAngle] = useState(15);
+  useEffect(() => {
+    localStorage.setItem("voice-handle-snap-angle", String(handleSnapAngle));
+  }, [handleSnapAngle]);
+  useEffect(() => {
+    localStorage.setItem("voice-polar-snap-angle", String(polarSnapAngle));
+  }, [polarSnapAngle]);
   const outerActive = hit && hit.hole == null ? hit.index : -1;
   const holes = node.holes ?? [];
 
