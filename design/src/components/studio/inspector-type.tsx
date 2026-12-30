@@ -1597,6 +1597,63 @@ function OnPathControls({ node }: { node: TextNode }) {
               />
             </div>
             <div className="flex items-center gap-1">
+              <button
+                type="button"
+                className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+                title="Set path end offset so text fits at natural width from current start (no stretch)"
+                onClick={() => {
+                  const canvas = document.createElement("canvas");
+                  const ctx = canvas.getContext("2d");
+                  if (!ctx) return;
+                  ctx.font = `${node.fontWeight || 400} ${node.fontSize}px ${node.fontFamily || "Outfit"}`;
+                  const text = node.uppercase ? node.text.toUpperCase() : node.text;
+                  const chars = [...text].filter((ch) => ch !== "\n");
+                  if (chars.length === 0) return;
+                  const widths = chars.map((ch) => ctx.measureText(ch).width);
+                  const natural = widths.reduce((a, b) => a + b, 0);
+                  const spacing = node.letterSpacing || 0;
+                  const available = natural + spacing * Math.max(0, chars.length - 1);
+                  const start = node.pathOffset ?? 0;
+                  const end = Math.round((start + available) * 10) / 10;
+                  updateNodes([node.id], { pathEndOffset: end } as Partial<DesignNode>, true);
+                  setStudioStatus(`Fitted natural · ${available.toFixed(1)} px`);
+                }}
+              >
+                Fit natural
+              </button>
+              <button
+                type="button"
+                className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+                title="Center the natural text length on the full path"
+                onClick={() => {
+                  if (!attached) return;
+                  const canvas = document.createElement("canvas");
+                  const ctx = canvas.getContext("2d");
+                  if (!ctx) return;
+                  ctx.font = `${node.fontWeight || 400} ${node.fontSize}px ${node.fontFamily || "Outfit"}`;
+                  const text = node.uppercase ? node.text.toUpperCase() : node.text;
+                  const chars = [...text].filter((ch) => ch !== "\n");
+                  if (chars.length === 0) return;
+                  const widths = chars.map((ch) => ctx.measureText(ch).width);
+                  const natural = widths.reduce((a, b) => a + b, 0);
+                  const spacing = node.letterSpacing || 0;
+                  const textLen = natural + spacing * Math.max(0, chars.length - 1);
+                  const total = pathLength(attached);
+                  if (textLen >= total) {
+                    updateNodes([node.id], { pathOffset: 0, pathEndOffset: total } as Partial<DesignNode>, true);
+                    setStudioStatus("Text longer than path · fitted full");
+                    return;
+                  }
+                  const start = Math.round(((total - textLen) / 2) * 10) / 10;
+                  const end = Math.round((start + textLen) * 10) / 10;
+                  updateNodes([node.id], { pathOffset: start, pathEndOffset: end, pathAlign: undefined } as Partial<DesignNode>, true);
+                  setStudioStatus(`Centered · ${textLen.toFixed(1)} px on ${total.toFixed(0)}`);
+                }}
+              >
+                Center
+              </button>
+            </div>
+            <div className="flex items-center gap-1">
               <span className="text-[7px] text-ink-dim">Base Var</span>
               <NumField
                 className="field w-12 text-[7px] font-mono"
