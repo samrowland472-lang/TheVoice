@@ -38,6 +38,7 @@ export function PathInspector({ node }: { node: PathNode }) {
   const [handleScale, setHandleScale] = useState(1);
   const [handleLength, setHandleLength] = useState(20);
   const [curvFactor, setCurvFactor] = useState(1);
+  const [angleCurvFactor, setAngleCurvFactor] = useState(1);
   const [handleSnapAngle, setHandleSnapAngle] = useState(15);
   const [polarSnapAngle, setPolarSnapAngle] = useState(15);
   const outerActive = hit && hit.hole == null ? hit.index : -1;
@@ -862,16 +863,26 @@ export function PathInspector({ node }: { node: PathNode }) {
           </button>
         )}
         {pointSel.length >= 1 && (
-          <button
-            type="button"
-            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Set in/out handle angles of selected points relative to the local tangent proportional to local turning angle (curvature). Sharper turns get larger angular offset toward the inside of the curve, preserving lengths. Creates short handles if missing. Smooth points re-mirror preferring the out arm."
-            onMouseEnter={() => previewHandlesAngleByCurvatureSelectedPathPoints()}
-            onMouseLeave={() => clearPathPointAlignPreview()}
-            onClick={() => { clearPathPointAlignPreview(); handlesAngleByCurvatureSelectedPathPoints(); }}
-          >
-            Handles angle by curvature
-          </button>
+          <div className="mt-1 flex items-center gap-1">
+            <NumField
+              className="field font-mono text-[8px] w-12"
+              value={angleCurvFactor}
+              min={0.1}
+              max={4}
+              aria-label="angle curvature strength"
+              onCommit={(n) => setAngleCurvFactor(Math.max(0.1, Math.min(4, Number(n) || 1)))}
+            />
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+              title={`Blend in/out handle directions of selected points towards the local chord bisector with strength from local curvature ×${angleCurvFactor.toFixed(2)} (sharper turns pull harder). Lengths preserved when present. Smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts.`}
+              onMouseEnter={() => previewHandlesAngleByCurvatureSelectedPathPoints(angleCurvFactor)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); handlesAngleByCurvatureSelectedPathPoints(angleCurvFactor); }}
+            >
+              Angle by curvature ×{angleCurvFactor.toFixed(2)}
+            </button>
+          </div>
         )}
         {pointSel.length >= 3 && (
           <button

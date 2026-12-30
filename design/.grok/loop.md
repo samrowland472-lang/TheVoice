@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 06:15 — Flexible angle-by-curvature factor for Handles angle by curvature: NumField (0.1–4, default 1) scales the curvature-derived angular offset of selected path point handles toward the inside of the turn. Sharper turns still get larger offsets; factor multiplies the result. Lengths preserved; smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts; status reports the chosen factor.
+
 2026-12-30 05:05 — Flexible curvature strength for Handles by curvature: NumField (0.1–4, default 1) scales the curvature-derived handle lengths. Sharper turns still get shorter handles; factor multiplies the result. Directions preserved when present. Smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts; status reports the chosen factor.
 
 2026-12-30 04:10 — Absolute handle length control: flexible NumField + button to set selected path point in/out handle lengths to any absolute value (0.5–400 px). Directions preserved; only existing handles are resized. Smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts; status reports the chosen length.
@@ -120,4 +122,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, more curvature-aware constraints (e.g. angle-by-curvature factor), export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions.
+Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints.

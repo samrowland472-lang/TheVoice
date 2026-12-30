@@ -9902,8 +9902,8 @@ export function previewEqualHandleAnglesToTangentSelectedPathPoints(): boolean {
   return true;
 }
 
-/** Set in/out handle angles of selected points relative to the local tangent proportional to local turning angle (curvature). Sharper turns get larger angular offset toward the inside of the curve, preserving lengths. Creates short handles if missing. Smooth points re-mirror preferring the out arm. */
-export function handlesAngleByCurvatureSelectedPathPoints(): boolean {
+/** Set in/out handle angles of selected points relative to the local tangent proportional to local turning angle (curvature) × factor. Sharper turns get larger angular offset toward the inside of the curve, preserving lengths. Creates short handles if missing. Smooth points re-mirror preferring the out arm. factor scales the curvature-derived offset (default 1). */
+export function handlesAngleByCurvatureSelectedPathPoints(factor: number = 1): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) return false;
   const id = s.selection[0]!;
@@ -9960,7 +9960,7 @@ export function handlesAngleByCurvatureSelectedPathPoints(): boolean {
         turnSign = cross >= 0 ? 1 : -1;
       }
     }
-    const phi = Math.min(turn * 0.4, Math.PI / 2.5); // offset toward inside
+    const phi = Math.min(turn * 0.4 * factor, Math.PI / 2.5); // offset toward inside, scaled by factor
 
     const rotate = (dir: { x: number; y: number }, ang: number) => {
       const cos = Math.cos(ang);
@@ -10016,12 +10016,12 @@ export function handlesAngleByCurvatureSelectedPathPoints(): boolean {
     },
     false,
   );
-  setStudioStatus(`Handles angle by curvature for ${moved} points`);
+  setStudioStatus(`Handles angle by curvature ×${factor.toFixed(2)} for ${moved} points`);
   return true;
 }
 
-/** Preview handles angle by curvature. Ghosts show new handle tip positions. */
-export function previewHandlesAngleByCurvatureSelectedPathPoints(): boolean {
+/** Preview handles angle by curvature. Ghosts show new handle tip positions. factor scales the curvature-derived offset (default 1). */
+export function previewHandlesAngleByCurvatureSelectedPathPoints(factor: number = 1): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) {
     s.setPathPointAlignPreview?.(null);
@@ -10083,7 +10083,7 @@ export function previewHandlesAngleByCurvatureSelectedPathPoints(): boolean {
         turnSign = cross >= 0 ? 1 : -1;
       }
     }
-    const phi = Math.min(turn * 0.4, Math.PI / 2.5);
+    const phi = Math.min(turn * 0.4 * factor, Math.PI / 2.5);
 
     const rotate = (dir: { x: number; y: number }, ang: number) => {
       const cos = Math.cos(ang);
@@ -10127,7 +10127,7 @@ export function previewHandlesAngleByCurvatureSelectedPathPoints(): boolean {
     edge: "curvang",
     points,
   });
-  setStudioStatus(`Preview · Handles angle by curvature · ${selected.length} points`);
+  setStudioStatus(`Preview · Handles angle by curvature ×${factor.toFixed(2)} · ${selected.length} points`);
   return true;
 }
 
