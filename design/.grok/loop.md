@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 14:05 — Polar angle offset: flexible NumField (-180–180, default 15) offsets polar angles of selected path points around their centroid by a fixed degrees (radii preserved, same ring). Preferred value persists via localStorage (voice-polar-angle-offset). Reset (×) restores 15°. Hover shows phosphor ghosts; status reports the chosen offset.
+
 2026-12-30 12:05 — Polar radius absolute: flexible NumField (1–800, default 80) sets polar radii of selected path points around their centroid to an absolute px value (angles preserved, same ring). Preferred value persists via localStorage (voice-polar-radius). Reset (×) restores 80px. Hover shows phosphor ghosts; status reports the chosen radius.
 
 2026-12-30 10:05 — Polar radius scale: flexible NumField (0.1–4, default 1) scales polar radii of selected path points around their centroid (angles preserved, same ring). Preferred value persists via localStorage (voice-polar-radius-scale). Reset (×) restores ×1.00. Hover shows phosphor ghosts; status reports the chosen factor.
@@ -132,4 +134,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. Polar radius scale now persists with reset.
+Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. Polar angle offset now available with persist and reset.
