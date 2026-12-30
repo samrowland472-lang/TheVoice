@@ -37,6 +37,7 @@ export function PathInspector({ node }: { node: PathNode }) {
   const [chordDivisor, setChordDivisor] = useState(3);
   const [handleScale, setHandleScale] = useState(1);
   const [handleLength, setHandleLength] = useState(20);
+  const [curvFactor, setCurvFactor] = useState(1);
   const [handleSnapAngle, setHandleSnapAngle] = useState(15);
   const [polarSnapAngle, setPolarSnapAngle] = useState(15);
   const outerActive = hit && hit.hole == null ? hit.index : -1;
@@ -815,16 +816,26 @@ export function PathInspector({ node }: { node: PathNode }) {
           </button>
         )}
         {pointSel.length >= 1 && (
-          <button
-            type="button"
-            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Set in/out handle lengths of selected points relative to local curvature (sharper turns get shorter handles). Directions preserved when present. Smooth points re-mirror preferring the out arm."
-            onMouseEnter={() => previewHandlesByCurvatureSelectedPathPoints()}
-            onMouseLeave={() => clearPathPointAlignPreview()}
-            onClick={() => { clearPathPointAlignPreview(); handlesByCurvatureSelectedPathPoints(); }}
-          >
-            Handles by curvature
-          </button>
+          <div className="mt-1 flex items-center gap-1">
+            <NumField
+              className="field font-mono text-[8px] w-12"
+              value={curvFactor}
+              min={0.1}
+              max={4}
+              aria-label="curvature strength"
+              onCommit={(n) => setCurvFactor(Math.max(0.1, Math.min(4, Number(n) || 1)))}
+            />
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+              title={`Set in/out handle lengths of selected points relative to local curvature ×${curvFactor.toFixed(2)} (sharper turns get shorter handles). Directions preserved when present. Smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts.`}
+              onMouseEnter={() => previewHandlesByCurvatureSelectedPathPoints(curvFactor)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); handlesByCurvatureSelectedPathPoints(curvFactor); }}
+            >
+              Handles by curvature ×{curvFactor.toFixed(2)}
+            </button>
+          </div>
         )}
         {pointSel.length >= 1 && (
           <button

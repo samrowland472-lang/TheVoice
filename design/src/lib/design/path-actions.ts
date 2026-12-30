@@ -9262,8 +9262,8 @@ function curvatureLengthScale(
   return 0.25 + 0.75 * (1 - angle / Math.PI);
 }
 
-/** Set in/out handle lengths of selected points relative to local curvature (sharper turns get shorter handles). Directions preserved when present; otherwise chord directions. Smooth points re-mirror preferring the out arm. */
-export function handlesByCurvatureSelectedPathPoints(): boolean {
+/** Set in/out handle lengths of selected points relative to local curvature (sharper turns get shorter handles). Directions preserved when present; otherwise chord directions. Smooth points re-mirror preferring the out arm. factor scales the resulting lengths (default 1). */
+export function handlesByCurvatureSelectedPathPoints(factor: number = 1): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) return false;
   const id = s.selection[0]!;
@@ -9306,7 +9306,7 @@ export function handlesByCurvatureSelectedPathPoints(): boolean {
         ux = dirX / dLen;
         uy = dirY / dLen;
       }
-      const targetLen = Math.max(1, baseLen * scale);
+      const targetLen = Math.max(1, baseLen * scale * factor);
       return { x: ux * targetLen, y: uy * targetLen };
     };
 
@@ -9359,12 +9359,12 @@ export function handlesByCurvatureSelectedPathPoints(): boolean {
     },
     false,
   );
-  setStudioStatus(`Handles by curvature for ${moved} points`);
+  setStudioStatus(`Handles by curvature ×${factor.toFixed(2)} for ${moved} points`);
   return true;
 }
 
-/** Preview handles by curvature. Ghosts show new handle tip positions. */
-export function previewHandlesByCurvatureSelectedPathPoints(): boolean {
+/** Preview handles by curvature. Ghosts show new handle tip positions. factor scales the resulting lengths (default 1). */
+export function previewHandlesByCurvatureSelectedPathPoints(factor: number = 1): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) {
     s.setPathPointAlignPreview?.(null);
@@ -9413,7 +9413,7 @@ export function previewHandlesByCurvatureSelectedPathPoints(): boolean {
         ux = dirX / dLen;
         uy = dirY / dLen;
       }
-      const targetLen = Math.max(1, baseLen * scale);
+      const targetLen = Math.max(1, baseLen * scale * factor);
       const newV = { x: ux * targetLen, y: uy * targetLen };
       const fromX = current && Math.hypot(current.x, current.y) > 0.5 ? p.x + current.x : p.x;
       const fromY = current && Math.hypot(current.x, current.y) > 0.5 ? p.y + current.y : p.y;
@@ -9451,7 +9451,7 @@ export function previewHandlesByCurvatureSelectedPathPoints(): boolean {
     edge: "curvLen",
     points,
   });
-  setStudioStatus(`Preview · Handles by curvature · ${selected.length} points`);
+  setStudioStatus(`Preview · Handles by curvature ×${factor.toFixed(2)} · ${selected.length} points`);
   return true;
 }
 
