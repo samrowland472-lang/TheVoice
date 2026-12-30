@@ -2862,6 +2862,137 @@ export function previewOffsetSelectedPathPointsPolarAngleBy(degrees: number): bo
   return true;
 }
 
+
+/** Offset polar radii of selected path points around their centroid by a delta px (preserve angles, same ring, 2+). Relative handles travel with anchors. */
+export function offsetSelectedPathPointsPolarRadiusBy(delta: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(delta) < 0.1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  coords.forEach((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const newR = Math.max(0.5, r + delta);
+    const scale = r > 0.1 ? newR / r : 1;
+    const newX = cx + dx * scale;
+    const newY = cy + dy * scale;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Offset polar radius by ${delta > 0 ? "+" : ""}${delta.toFixed(1)}px for ${coords.length} points`);
+  return true;
+}
+
+/** Preview offset polar radii of selected path points around centroid by delta px. */
+export function previewOffsetSelectedPathPointsPolarRadiusBy(delta: number): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1 || Math.abs(delta) < 0.1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const newR = Math.max(0.5, r + delta);
+    const scale = r > 0.1 ? newR / r : 1;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + dx * scale,
+      toY: cy + dy * scale,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `polar-radius-off-${Math.round(delta)}`,
+    points,
+  });
+  setStudioStatus(`Preview · Polar radius ${delta > 0 ? "+" : ""}${delta.toFixed(1)}px · ${points.length} points`);
+  return true;
+}
+
 /** Move selected path points so consecutive chord lengths are equal (same ring, 3+, sorted by index). */
 export function equalizeSelectedPathPointsChords(): boolean {
   const s = useDesign.getState();
