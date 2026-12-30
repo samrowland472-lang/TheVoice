@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 09:04 — Inspector polish: added one-click reset (×) buttons next to each persisted preferred value field (handle scale, absolute length, curvature factors, handle snap angle, polar snap angle). Clicking restores the documented default and updates localStorage. Hover phosphor ghosts and status unchanged.
+
 2026-12-30 08:15 — Inspector polish: preferred handle scale, absolute length, handle snap angle, and polar snap angle now persist across sessions via localStorage (voice-handle-scale, voice-handle-length, voice-handle-snap-angle, voice-polar-snap-angle). Values restore on reload alongside the existing curvature factors. Hover phosphor ghosts and status unchanged.
 
 2026-12-30 07:10 — Polished Handles angle by curvature and by curvature: curvature strength factors now persist across sessions via localStorage (voice-curv-factor, voice-angle-curv-factor). Preferred values restore on reload. Hover phosphor ghosts and status unchanged.

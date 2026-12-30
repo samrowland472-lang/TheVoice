@@ -724,6 +724,14 @@ export function PathInspector({ node }: { node: PathNode }) {
             />
             <button
               type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset polar snap angle to 15°"
+              onClick={() => setPolarSnapAngle(15)}
+            >
+              ×
+            </button>
+            <button
+              type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
               title={`Snap polar angles of selected points to nearest ${polarSnapAngle}° around their centroid, preserving individual radii (same ring). Relative handles travel with anchors. Hover shows phosphor ghosts.`}
               onMouseEnter={() => previewSnapSelectedPathPointsPolarAnglesTo(polarSnapAngle)}
@@ -744,6 +752,14 @@ export function PathInspector({ node }: { node: PathNode }) {
               aria-label="handle snap angle degrees"
               onCommit={(n) => setHandleSnapAngle(Math.max(1, Math.min(90, Math.round(n) || 15)))}
             />
+            <button
+              type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset handle snap angle to 15°"
+              onClick={() => setHandleSnapAngle(15)}
+            >
+              ×
+            </button>
             <button
               type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
@@ -814,6 +830,14 @@ export function PathInspector({ node }: { node: PathNode }) {
             />
             <button
               type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset handle scale to ×1.00"
+              onClick={() => setHandleScale(1)}
+            >
+              ×
+            </button>
+            <button
+              type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
               title={`Scale in/out handle lengths of selected points by ×${handleScale.toFixed(2)} (directions preserved). Only existing handles are scaled. Smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts.`}
               onMouseEnter={() => previewScaleSelectedPathPointHandlesByFactor(handleScale)}
@@ -834,6 +858,14 @@ export function PathInspector({ node }: { node: PathNode }) {
               aria-label="handle absolute length"
               onCommit={(n) => setHandleLength(Math.max(0.5, Math.min(400, Number(n) || 20)))}
             />
+            <button
+              type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset absolute handle length to 20px"
+              onClick={() => setHandleLength(20)}
+            >
+              ×
+            </button>
             <button
               type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
@@ -868,6 +900,14 @@ export function PathInspector({ node }: { node: PathNode }) {
               aria-label="curvature strength"
               onCommit={(n) => setCurvFactor(Math.max(0.1, Math.min(4, Number(n) || 1)))}
             />
+            <button
+              type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset curvature strength to ×1.00"
+              onClick={() => setCurvFactor(1)}
+            >
+              ×
+            </button>
             <button
               type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
@@ -914,6 +954,14 @@ export function PathInspector({ node }: { node: PathNode }) {
               aria-label="angle curvature strength"
               onCommit={(n) => setAngleCurvFactor(Math.max(0.1, Math.min(4, Number(n) || 1)))}
             />
+            <button
+              type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset angle-by-curvature strength to ×1.00"
+              onClick={() => setAngleCurvFactor(1)}
+            >
+              ×
+            </button>
             <button
               type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
