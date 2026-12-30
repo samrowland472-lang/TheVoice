@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 00:05 — Path point handle angle snap: flexible NumField + button to snap selected in/out handle angles to nearest N° (1–90). Replaces the fixed 15°/45° buttons. Directions snap, lengths preserved; smooth points re-mirror preferring the out arm. Hover shows phosphor ghosts; status reports the chosen angle.
+
 2026-12-29 16:05 — Path point handle scale control: flexible NumField + button to scale selected in/out handle lengths by any factor 0.05–8 (directions preserved, phosphor ghosts on hover, status). Complements the 1/N chord control.
 
 2026-12-29 14:06 — Consolidated path point handle-to-chord controls into a single flexible "Handles to 1/N" field + button (any divisor 1–200). Replaces the previous wall of 46 fixed-fraction buttons. Hover still shows phosphor ghosts; status reports the chosen fraction.
@@ -112,4 +114,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, snap handles to a chosen angle, more curvature-aware constraints, export preset polish, or text-on-path depth. Or further consolidate repeated path actions.
+Deepen layer/inspector polish, more curvature-aware constraints, export preset polish, or text-on-path depth. Or further consolidate repeated path actions.
