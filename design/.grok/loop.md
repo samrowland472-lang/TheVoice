@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 10:05 — Polar radius scale: flexible NumField (0.1–4, default 1) scales polar radii of selected path points around their centroid (angles preserved, same ring). Preferred value persists via localStorage (voice-polar-radius-scale). Reset (×) restores ×1.00. Hover shows phosphor ghosts; status reports the chosen factor.
+
 2026-12-30 09:04 — Inspector polish: added one-click reset (×) buttons next to each persisted preferred value field (handle scale, absolute length, curvature factors, handle snap angle, polar snap angle). Clicking restores the documented default and updates localStorage. Hover phosphor ghosts and status unchanged.
 
 2026-12-30 08:15 — Inspector polish: preferred handle scale, absolute length, handle snap angle, and polar snap angle now persist across sessions via localStorage (voice-handle-scale, voice-handle-length, voice-handle-snap-angle, voice-polar-snap-angle). Values restore on reload alongside the existing curvature factors. Hover phosphor ghosts and status unchanged.
@@ -128,4 +130,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. More preferred values now persist.
+Deepen layer/inspector polish, export preset polish, or text-on-path depth. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. Polar radius scale now persists with reset.
