@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-30 12:05 — Polar radius absolute: flexible NumField (1–800, default 80) sets polar radii of selected path points around their centroid to an absolute px value (angles preserved, same ring). Preferred value persists via localStorage (voice-polar-radius). Reset (×) restores 80px. Hover shows phosphor ghosts; status reports the chosen radius.
+
 2026-12-30 10:05 — Polar radius scale: flexible NumField (0.1–4, default 1) scales polar radii of selected path points around their centroid (angles preserved, same ring). Preferred value persists via localStorage (voice-polar-radius-scale). Reset (×) restores ×1.00. Hover shows phosphor ghosts; status reports the chosen factor.
 
 2026-12-30 09:04 — Inspector polish: added one-click reset (×) buttons next to each persisted preferred value field (handle scale, absolute length, curvature factors, handle snap angle, polar snap angle). Clicking restores the documented default and updates localStorage. Hover phosphor ghosts and status unchanged.
