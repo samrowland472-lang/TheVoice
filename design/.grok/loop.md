@@ -167,3 +167,12 @@
 
 ## Next recommended
 Deepen inspector polish, export preset polish, or remaining path actions. Reverse polar radii distribute available alongside the forward distribute, equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.
+
+## Iteration
+2026-12-31 10:15 — Distribute polar angles: buttons distribute polar angles of selected path points (2+) around their centroid from the current min to max (radii preserved, sorted by radius, same ring). Reverse (max→min) available. Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range in degrees. Complements polar radii distribute, equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.
+
+## Done
+Polar angle distribute (forward + reverse) shipped and verified (inspector buttons, hover phosphor ghosts + status range, typecheck/build/smoke).
+
+## Next recommended
+Deepen inspector polish, export preset polish, or remaining path actions. Polar angle distribute available alongside polar radii distribute (with reverse), equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.
