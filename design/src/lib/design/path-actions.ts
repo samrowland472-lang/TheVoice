@@ -22230,3 +22230,190 @@ export function previewSpaceSelectedPathPointsPolarRadiiByFactor(factor: number,
   setStudioStatus(`Preview · Space polar radii ×${f.toFixed(2)}${reverse ? " rev" : ""} · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
   return true;
 }
+
+/** Space polar angles of selected path points around their centroid by a geometric factor (radii preserved, sorted by angle, same ring, 2+). Starts at current min angle, each subsequent angle = prev * factor. Relative handles travel with anchors. */
+export function spaceSelectedPathPointsPolarAnglesByFactor(factor: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const f = Math.abs(factor);
+  if (!Number.isFinite(f) || f < 1.01 || f > 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minA = Math.min(...withPolar.map((p) => p.angle));
+  const maxA = Math.max(...withPolar.map((p) => p.angle));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startA = reverse ? maxA : minA;
+  const dirFactor = reverse ? 1 / f : f;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  sorted.forEach((item, i) => {
+    const newA = startA * Math.pow(dirFactor, i);
+    if (Math.abs(newA - item.angle) < 0.01) return;
+    const newX = cx + item.r * Math.cos(newA);
+    const newY = cy + item.r * Math.sin(newA);
+    const ddx = newX - item.x;
+    const ddy = newY - item.y;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const pt = ring[item.sel.index]!;
+    pt.x = newX;
+    pt.y = newY;
+    // Relative handles travel with anchors
+    if (pt.in) {
+      pt.in.x += ddx;
+      pt.in.y += ddy;
+    }
+    if (pt.out) {
+      pt.out.x += ddx;
+      pt.out.y += ddy;
+    }
+    moved++;
+  });
+
+  if (moved === 0) {
+    s.undo();
+    setStudioStatus("Polar angles already spaced by factor");
+    return false;
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  const endA = startA * Math.pow(dirFactor, nPts - 1);
+  setStudioStatus(`Spaced polar angles by ×${f.toFixed(2)}${reverse ? " rev" : ""} · ${((startA * 180) / Math.PI).toFixed(1)}–${((endA * 180) / Math.PI).toFixed(1)}° · ${moved} points`);
+  return true;
+}
+
+/** Preview space polar angles of selected path points around centroid by geometric factor. */
+export function previewSpaceSelectedPathPointsPolarAnglesByFactor(factor: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const f = Math.abs(factor);
+  if (!Number.isFinite(f) || f < 1.01 || f > 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minA = Math.min(...withPolar.map((p) => p.angle));
+  const maxA = Math.max(...withPolar.map((p) => p.angle));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startA = reverse ? maxA : minA;
+  const dirFactor = reverse ? 1 / f : f;
+
+  const points = sorted.map((item, i) => {
+    const newA = startA * Math.pow(dirFactor, i);
+    const newX = cx + item.r * Math.cos(newA);
+    const newY = cy + item.r * Math.sin(newA);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: newX,
+      toY: newY,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `polar-angle-factor-${Math.round(f * 100)}`,
+    points,
+  });
+  const endA = startA * Math.pow(dirFactor, nPts - 1);
+  setStudioStatus(`Preview · Space polar angles ×${f.toFixed(2)}${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${points.length} points`);
+  return true;
+}
