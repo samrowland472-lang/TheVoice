@@ -176,3 +176,14 @@ Polar angle distribute (forward + reverse) shipped and verified (inspector butto
 
 ## Next recommended
 Deepen inspector polish, export preset polish, or remaining path actions. Polar angle distribute available alongside polar radii distribute (with reverse), equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.
+
+
+## Iteration
+2026-12-31 13:10 — Regularize on circle: button fits selected path points (3+) to a perfect circle around their centroid (mean radius + evenly spaced angles over 360°). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the radius. Complements equal/snap/distribute polar, mirrors, and scale/offset/absolute controls.
+
+## Done
+Regularize on circle shipped and verified (inspector button, hover phosphor ghosts + status, typecheck/build/smoke).
+
+## Next recommended
+Deepen inspector polish, export preset polish, or remaining path actions. Regularize on circle available alongside polar distribute (radii/angles with reverse), equal/snap polar, mirrors, and scale/offset/absolute controls.
+
