@@ -1,4 +1,7 @@
 ## Iteration
+2026-12-31 08:15 — Distribute polar radii: button distributes polar radii of selected path points (2+) around their centroid from the current min to max (angles preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range and count. Complements equal polar radii, snap polar radii, polar mirrors, and scale/offset/absolute controls.
+
+## Iteration
 2026-12-31 07:05 — Snap polar radii: NumField (1–200, default 10) snaps polar radii of selected path points (2+) around their centroid to the nearest step (angles preserved, same ring). Relative handles travel with anchors. Preferred step persists via localStorage (voice-polar-radius-snap). Reset (×) restores 10px. Hover shows phosphor ghosts; status reports the step and count. Complements equal polar radii, polar mirrors, and scale/offset/absolute controls.
 
 ## Iteration
@@ -160,4 +163,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen inspector polish, export preset polish, or remaining path actions. Snap polar radii (with step control) available alongside equal polar radii, polar mirrors, and scale/offset/absolute controls.
+Deepen inspector polish, export preset polish, or remaining path actions. Distribute polar radii available alongside equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.

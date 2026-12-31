@@ -3750,6 +3750,179 @@ export function previewSnapSelectedPathPointsPolarRadiiTo(step: number): boolean
   return true;
 }
 
+/** Distribute polar radii of selected path points around their centroid from min to max (angles preserved, sorted by angle, same ring, 2+). Relative handles travel with anchors. */
+export function distributeSelectedPathPointsPolarRadii(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  if (Math.abs(maxR - minR) < 0.5) {
+    setStudioStatus("Polar radii already nearly equal");
+    return false;
+  }
+
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  sorted.forEach((item, i) => {
+    const t = nPts <= 1 ? 0 : i / (nPts - 1);
+    const newR = minR + (maxR - minR) * t;
+    if (Math.abs(newR - item.r) < 0.05) return;
+    const scale = newR / (item.r || 1);
+    const newX = cx + (item.x - cx) * scale;
+    const newY = cy + (item.y - cy) * scale;
+    const ddx = newX - item.x;
+    const ddy = newY - item.y;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = {
+      ...p,
+      x: newX,
+      y: newY,
+      in: p.in ? { x: p.in.x + ddx, y: p.in.y + ddy } : p.in,
+      out: p.out ? { x: p.out.x + ddx, y: p.out.y + ddy } : p.out,
+    };
+    moved++;
+  });
+
+  if (moved === 0) {
+    s.undo();
+    setStudioStatus("Polar radii already distributed");
+    return false;
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Distributed polar radii · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${moved} points`);
+  return true;
+}
+
+/** Preview distribute polar radii of selected path points around centroid from min to max. */
+export function previewDistributeSelectedPathPointsPolarRadii(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  if (Math.abs(maxR - minR) < 0.5) {
+    s.setPathPointAlignPreview?.(null);
+    setStudioStatus("Preview · Polar radii already nearly equal");
+    return false;
+  }
+
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+
+  const points = sorted.map((item, i) => {
+    const t = nPts <= 1 ? 0 : i / (nPts - 1);
+    const newR = minR + (maxR - minR) * t;
+    const scale = newR / (item.r || 1);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + (item.x - cx) * scale,
+      toY: cy + (item.y - cy) * scale,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "polarradii",
+    points,
+  });
+  setStudioStatus(`Preview · Distribute polar radii · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${points.length} points`);
+  return true;
+}
+
 /** Set polar angles of selected path points around their centroid to an absolute degrees value (preserve radii, same ring, 2+). Relative handles travel with anchors. */
 export function setSelectedPathPointsPolarAngleTo(degrees: number): boolean {
   const s = useDesign.getState();
