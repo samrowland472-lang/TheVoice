@@ -3307,6 +3307,155 @@ export function previewMirrorSelectedPathPointsPolarAngles(): boolean {
   return true;
 }
 
+/** Mirror polar radii of selected path points around their centroid across the mean radius (angles preserved, same ring). Relative handles travel with anchors. */
+export function mirrorSelectedPathPointsPolarRadii(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const radii = coords.map((c) => Math.hypot(c.x - cx, c.y - cy));
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  coords.forEach((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    if (r < 0.1) return;
+    let newR = 2 * meanR - r;
+    if (newR < 0.1) newR = 0.1;
+    const scale = newR / r;
+    const newX = cx + dx * scale;
+    const newY = cy + dy * scale;
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const p = ring[item.sel.index];
+    if (!p) return;
+    ring[item.sel.index] = { ...p, x: newX, y: newY };
+  });
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  setStudioStatus(`Mirrored polar radii for ${coords.length} points`);
+  return true;
+}
+
+/** Preview mirror polar radii of selected path points around centroid across mean radius. */
+export function previewMirrorSelectedPathPointsPolarRadii(): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const radii = coords.map((c) => Math.hypot(c.x - cx, c.y - cy));
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+
+  const points = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    if (r < 0.1) {
+      return {
+        index: item.sel.index,
+        hole: item.sel.hole,
+        fromX: item.x,
+        fromY: item.y,
+        toX: item.x,
+        toY: item.y,
+      };
+    }
+    let newR = 2 * meanR - r;
+    if (newR < 0.1) newR = 0.1;
+    const scale = newR / r;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + dx * scale,
+      toY: cy + dy * scale,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: "polar-radius-mirror",
+    points,
+  });
+  setStudioStatus(`Preview · Mirror polar radii · ${points.length} points`);
+  return true;
+}
+
 /** Set polar angles of selected path points around their centroid to an absolute degrees value (preserve radii, same ring, 2+). Relative handles travel with anchors. */
 export function setSelectedPathPointsPolarAngleTo(degrees: number): boolean {
   const s = useDesign.getState();

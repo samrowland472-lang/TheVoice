@@ -1,4 +1,6 @@
 ## Iteration
+2026-12-31 03:05 — Polar radius mirror: button mirrors polar radii of selected path points (2+) around their centroid across the mean radius (angles preserved, same ring). Hover shows phosphor ghosts; status reports the action. Complements existing polar angle mirror and radius scale/offset/absolute controls.
+
 ## Iteration
 2026-12-31 02:05 — Polar angle mirror: button mirrors polar angles of selected path points (2+) around their centroid across the circular mean angle (radii preserved, same ring). Hover shows phosphor ghosts; status reports the action. Complements existing polar scale/offset/absolute controls.
 
@@ -149,4 +151,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen inspector polish, export preset polish, or remaining path actions. Polar angle mirror now available alongside scale/offset/absolute controls.
+Deepen inspector polish, export preset polish, or remaining path actions. Polar radius mirror now available alongside angle mirror and scale/offset/absolute controls.
