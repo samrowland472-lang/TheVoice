@@ -1,5 +1,8 @@
 ## Iteration
 ## Iteration
+2026-12-31 01:05 — Polar angle scale: flexible NumField (0.1–4, default 1) scales polar angles of selected path points around their centroid relative to the circular mean angle (radii preserved, same ring). Preferred value persists via localStorage (voice-polar-angle-scale). Reset (×) restores ×1.00. Hover shows phosphor ghosts; status reports the chosen factor.
+
+## Iteration
 2026-12-31 00:05 — Layer filter polish: when any filter is active (text query, kind, locked/hidden/opacity), a phosphor “Select matches · N” button appears. It selects every currently matching layer and reports the count in status. Complements existing arrow navigation and kind/status chips.
 
 2026-12-30 22:05 — Text-on-path depth: added Fit natural and Center buttons in the On path inspector. Fit natural sets pathEndOffset so the current text fits at natural width from the start offset (no stretch). Center places the natural text length in the middle of the full path. Status reports the result. Hover/status pattern matches existing path controls.
@@ -143,4 +146,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen inspector polish, export preset polish, or remaining path actions. Layer filters now support one-click select matches.
+Deepen inspector polish, export preset polish, or remaining path actions. Polar angle scale now available alongside radius controls.
