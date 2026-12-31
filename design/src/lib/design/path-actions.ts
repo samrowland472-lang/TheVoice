@@ -22057,3 +22057,176 @@ export function previewSpaceSelectedPathPointsPolarRadiiBy(stepPx: number, rever
   setStudioStatus(`Preview · Space polar radii by ${step.toFixed(0)}px${reverse ? " rev" : ""} · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
   return true;
 }
+
+/** Space polar radii of selected path points around their centroid by a geometric factor (angles preserved, sorted by angle, same ring, 2+). Starts at current min radius, each subsequent radius = prev * factor. Relative handles travel with anchors. */
+export function spaceSelectedPathPointsPolarRadiiByFactor(factor: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const f = Math.abs(factor);
+  if (!Number.isFinite(f) || f < 1.01 || f > 3) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startR = reverse ? maxR : minR;
+  const dirFactor = reverse ? 1 / f : f;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  sorted.forEach((item, i) => {
+    const newR = Math.max(0, startR * Math.pow(dirFactor, i));
+    if (Math.abs(newR - item.r) < 0.05) return;
+    const scale = item.r > 0.01 ? newR / item.r : 1;
+    const target = hole == null ? nextPoints : nextHoles![hole]!;
+    const pt = target[item.sel.index]!;
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    pt.x = cx + dx * scale;
+    pt.y = cy + dy * scale;
+    // Relative handles travel with anchors
+    if (pt.in) {
+      pt.in.x = cx + (pt.in.x - cx) * scale;
+      pt.in.y = cy + (pt.in.y - cy) * scale;
+    }
+    if (pt.out) {
+      pt.out.x = cx + (pt.out.x - cx) * scale;
+      pt.out.y = cy + (pt.out.y - cy) * scale;
+    }
+    moved++;
+  });
+
+  if (moved === 0) return false;
+
+  s.updateNode(id, {
+    points: nextPoints,
+    holes: nextHoles,
+  });
+  setStudioStatus(`Spaced polar radii by ×${f.toFixed(2)}${reverse ? " rev" : ""} for ${moved} points`);
+  return true;
+}
+
+/** Preview space polar radii of selected path points around centroid by geometric factor. */
+export function previewSpaceSelectedPathPointsPolarRadiiByFactor(factor: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const f = Math.abs(factor);
+  if (!Number.isFinite(f) || f < 1.01 || f > 3) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startR = reverse ? maxR : minR;
+  const dirFactor = reverse ? 1 / f : f;
+
+  const points = sorted.map((item, i) => {
+    const newR = Math.max(0, startR * Math.pow(dirFactor, i));
+    const scale = item.r > 0.01 ? newR / item.r : 1;
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: cx + (item.x - cx) * scale,
+      toY: cy + (item.y - cy) * scale,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `polar-radius-factor-${Math.round(f * 100)}`,
+    points,
+  });
+  const endR = Math.max(0, startR * Math.pow(dirFactor, nPts - 1));
+  setStudioStatus(`Preview · Space polar radii ×${f.toFixed(2)}${reverse ? " rev" : ""} · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
+  return true;
+}
