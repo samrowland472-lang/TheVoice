@@ -1,4 +1,7 @@
 ## Iteration
+2026-12-31 05:05 — Equal polar radii polish: preview status now reports the mean radius and point count (matching the apply status). Button title clarifies the hover report. Complements the existing equal polar radii action, ghosts, and other polar controls.
+
+## Iteration
 2026-12-31 04:15 — Equal polar radii: button equalizes polar radii of selected path points (2+) around their centroid to the mean radius (angles preserved, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts; status reports the mean radius and count. Complements existing equal polar angles, polar radius mirror, and scale/offset/absolute controls.
 
 ## Iteration
@@ -154,4 +157,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen inspector polish, export preset polish, or remaining path actions. Equal polar radii now available alongside equal polar angles, polar mirrors, and scale/offset/absolute controls.
+Deepen inspector polish, export preset polish, or remaining path actions. Equal polar radii (with improved preview status) available alongside equal polar angles, polar mirrors, and scale/offset/absolute controls.

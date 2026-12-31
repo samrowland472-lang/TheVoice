@@ -764,7 +764,7 @@ export function PathInspector({ node }: { node: PathNode }) {
           <button
             type="button"
             className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Equalize polar radii of selected points around their centroid to the mean radius (angles preserved, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts."
+            title="Equalize polar radii of selected points around their centroid to the mean radius (angles preserved, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the mean radius."
             onMouseEnter={() => previewEqualizeSelectedPathPointsPolarRadii()}
             onMouseLeave={() => clearPathPointAlignPreview()}
             onClick={() => { clearPathPointAlignPreview(); equalizeSelectedPathPointsPolarRadii(); }}

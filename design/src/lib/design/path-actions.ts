@@ -3601,7 +3601,7 @@ export function previewEqualizeSelectedPathPointsPolarRadii(): boolean {
     edge: "polarradii",
     points,
   });
-  setStudioStatus(`Preview · Equal polar radii · ${points.length} points`);
+  setStudioStatus(`Preview · Equal polar radii to ${meanR.toFixed(1)}px · ${points.length} points`);
   return true;
 }
 
