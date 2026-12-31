@@ -612,6 +612,22 @@ export function LayersPanel() {
             </button>
           )}
         </div>
+        {(filtering || kindFilter !== "all" || lockedFilter || hiddenFilter || opacityFilter) && layers.length > 0 && (
+          <div className="mt-0.5 flex gap-0.5">
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-phosphor/40 bg-phosphor/10 font-mono text-[7px] tracking-[0.14em] text-phosphor uppercase hover:bg-phosphor/20"
+              title={`Select all ${layers.length} matching layer${layers.length === 1 ? "" : "s"}`}
+              onClick={() => {
+                const ids = layers.map((l) => l.node.id);
+                select(ids);
+                setStudioStatus(`Selected ${ids.length} matching layer${ids.length === 1 ? "" : "s"}`);
+              }}
+            >
+              Select matches · {layers.length}
+            </button>
+          </div>
+        )}
         <div className="mt-1 flex gap-0.5">
           <button
             type="button"

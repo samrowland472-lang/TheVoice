@@ -1,5 +1,7 @@
 ## Iteration
 ## Iteration
+2026-12-31 00:05 — Layer filter polish: when any filter is active (text query, kind, locked/hidden/opacity), a phosphor “Select matches · N” button appears. It selects every currently matching layer and reports the count in status. Complements existing arrow navigation and kind/status chips.
+
 2026-12-30 22:05 — Text-on-path depth: added Fit natural and Center buttons in the On path inspector. Fit natural sets pathEndOffset so the current text fits at natural width from the start offset (no stretch). Center places the natural text length in the middle of the full path. Status reports the result. Hover/status pattern matches existing path controls.
 
 2026-12-30 16:10 — Polar angle absolute: flexible NumField (-180–180, default 0) sets polar angles of selected path points around their centroid to an absolute degrees value (radii preserved, same ray). Preferred value persists via localStorage (voice-polar-angle). Reset (×) restores 0°. Hover shows phosphor ghosts; status reports the chosen angle.
@@ -141,4 +143,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen layer/inspector polish or export preset polish. Or further consolidate remaining fixed path actions. Or additional curvature-aware or polar constraints. Text-on-path now has Fit natural + Center.
+Deepen inspector polish, export preset polish, or remaining path actions. Layer filters now support one-click select matches.
