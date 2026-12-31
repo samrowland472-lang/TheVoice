@@ -811,16 +811,28 @@ export function PathInspector({ node }: { node: PathNode }) {
           </div>
         )}
         {pointSel.length >= 2 && (
-          <button
-            type="button"
-            className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Distribute polar radii of selected points from min to max around their centroid (angles preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range."
-            onMouseEnter={() => previewDistributeSelectedPathPointsPolarRadii()}
-            onMouseLeave={() => clearPathPointAlignPreview()}
-            onClick={() => { clearPathPointAlignPreview(); distributeSelectedPathPointsPolarRadii(); }}
-          >
-            Distribute polar radii
-          </button>
+          <div className="mt-1 flex items-center gap-1">
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+              title="Distribute polar radii of selected points from min to max around their centroid (angles preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range."
+              onMouseEnter={() => previewDistributeSelectedPathPointsPolarRadii(false)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); distributeSelectedPathPointsPolarRadii(false); }}
+            >
+              Distribute polar radii
+            </button>
+            <button
+              type="button"
+              className="h-5 w-8 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Distribute polar radii of selected points from max to min around their centroid (angles preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range."
+              onMouseEnter={() => previewDistributeSelectedPathPointsPolarRadii(true)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); distributeSelectedPathPointsPolarRadii(true); }}
+            >
+              Rev
+            </button>
+          </div>
         )}
         {pointSel.length >= 2 && (
           <div className="mt-1 flex items-center gap-1">

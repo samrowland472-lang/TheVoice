@@ -1,4 +1,7 @@
 ## Iteration
+2026-12-31 09:05 — Polished Distribute polar radii: added reverse (max→min by angle) button alongside the existing min→max. Status and preview now report direction. Relative handles still travel with anchors. Hover shows phosphor ghosts and the range.
+
+## Iteration
 2026-12-31 08:15 — Distribute polar radii: button distributes polar radii of selected path points (2+) around their centroid from the current min to max (angles preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range and count. Complements equal polar radii, snap polar radii, polar mirrors, and scale/offset/absolute controls.
 
 ## Iteration
@@ -163,4 +166,4 @@
 - (none — pick a new real improvement next)
 
 ## Next recommended
-Deepen inspector polish, export preset polish, or remaining path actions. Distribute polar radii available alongside equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.
+Deepen inspector polish, export preset polish, or remaining path actions. Reverse polar radii distribute available alongside the forward distribute, equal/snap polar radii, polar mirrors, and scale/offset/absolute controls.

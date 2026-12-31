@@ -3751,7 +3751,7 @@ export function previewSnapSelectedPathPointsPolarRadiiTo(step: number): boolean
 }
 
 /** Distribute polar radii of selected path points around their centroid from min to max (angles preserved, sorted by angle, same ring, 2+). Relative handles travel with anchors. */
-export function distributeSelectedPathPointsPolarRadii(): boolean {
+export function distributeSelectedPathPointsPolarRadii(reverse = false): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) return false;
   const id = s.selection[0]!;
@@ -3803,7 +3803,7 @@ export function distributeSelectedPathPointsPolarRadii(): boolean {
   let moved = 0;
   sorted.forEach((item, i) => {
     const t = nPts <= 1 ? 0 : i / (nPts - 1);
-    const newR = minR + (maxR - minR) * t;
+    const newR = reverse ? maxR - (maxR - minR) * t : minR + (maxR - minR) * t;
     if (Math.abs(newR - item.r) < 0.05) return;
     const scale = newR / (item.r || 1);
     const newX = cx + (item.x - cx) * scale;
@@ -3840,12 +3840,12 @@ export function distributeSelectedPathPointsPolarRadii(): boolean {
     },
     false,
   );
-  setStudioStatus(`Distributed polar radii · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${moved} points`);
+  setStudioStatus(`Distributed polar radii ${reverse ? "max→min" : "min→max"} by angle · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${moved} points`);
   return true;
 }
 
 /** Preview distribute polar radii of selected path points around centroid from min to max. */
-export function previewDistributeSelectedPathPointsPolarRadii(): boolean {
+export function previewDistributeSelectedPathPointsPolarRadii(reverse = false): boolean {
   const s = useDesign.getState();
   if (s.selection.length !== 1) return false;
   const id = s.selection[0]!;
@@ -3902,7 +3902,7 @@ export function previewDistributeSelectedPathPointsPolarRadii(): boolean {
 
   const points = sorted.map((item, i) => {
     const t = nPts <= 1 ? 0 : i / (nPts - 1);
-    const newR = minR + (maxR - minR) * t;
+    const newR = reverse ? maxR - (maxR - minR) * t : minR + (maxR - minR) * t;
     const scale = newR / (item.r || 1);
     return {
       index: item.sel.index,
@@ -3919,7 +3919,7 @@ export function previewDistributeSelectedPathPointsPolarRadii(): boolean {
     edge: "polarradii",
     points,
   });
-  setStudioStatus(`Preview · Distribute polar radii · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${points.length} points`);
+  setStudioStatus(`Preview · Distribute polar radii ${reverse ? "max→min" : "min→max"} by angle · ${minR.toFixed(1)}–${maxR.toFixed(1)}px · ${points.length} points`);
   return true;
 }
 
