@@ -22829,3 +22829,206 @@ export function previewSpaceSelectedPathPointsPolarArchimedeanBySteps(angleStepD
   setStudioStatus(`Preview · Space polar Archimedean +${aStep.toFixed(0)}°/+${rStep.toFixed(1)}px${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
   return true;
 }
+
+const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
+
+/** Space selected path points on a golden spiral: additive angle steps + multiplicative radius by golden ratio (same ring, 2+). Relative handles travel with anchors. */
+export function spaceSelectedPathPointsPolarGoldenSpiral(angleStepDeg: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) return false;
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) return false;
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) return false;
+
+  const aStep = Math.abs(angleStepDeg);
+  if (!Number.isFinite(aStep) || aStep < 0.5 || aStep > 180) return false;
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) return false;
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) return false;
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) return false;
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minA = Math.min(...withPolar.map((p) => p.angle));
+  const maxA = Math.max(...withPolar.map((p) => p.angle));
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startA = reverse ? maxA : minA;
+  const startR = reverse ? maxR : minR;
+  const stepRad = (aStep * Math.PI) / 180;
+  const dir = reverse ? -1 : 1;
+  const rf = reverse ? 1 / GOLDEN_RATIO : GOLDEN_RATIO;
+
+  s.commit();
+  const nextPoints = n.points.map(clonePathPoint);
+  const nextHoles = n.holes?.map((ring) => ring.map(clonePathPoint));
+
+  let moved = 0;
+  sorted.forEach((item, i) => {
+    const newA = startA + dir * stepRad * i;
+    const newR = Math.max(0, startR * Math.pow(rf, i));
+    const newX = cx + newR * Math.cos(newA);
+    const newY = cy + newR * Math.sin(newA);
+    const ddx = newX - item.x;
+    const ddy = newY - item.y;
+    if (Math.abs(ddx) < 0.05 && Math.abs(ddy) < 0.05) return;
+
+    const ring = item.sel.hole == null ? nextPoints : nextHoles?.[item.sel.hole];
+    if (!ring) return;
+    const pt = ring[item.sel.index]!;
+    pt.x = newX;
+    pt.y = newY;
+    // Relative handles travel with anchors
+    if (pt.in) {
+      pt.in.x += ddx;
+      pt.in.y += ddy;
+    }
+    if (pt.out) {
+      pt.out.x += ddx;
+      pt.out.y += ddy;
+    }
+    moved++;
+  });
+
+  if (moved === 0) {
+    s.undo();
+    setStudioStatus("Points already on polar golden spiral");
+    return false;
+  }
+
+  s.replaceNode(
+    id,
+    {
+      ...n,
+      points: nextPoints,
+      holes: nextHoles && nextHoles.length ? nextHoles : undefined,
+    },
+    false,
+  );
+  const endA = startA + dir * stepRad * (nPts - 1);
+  const endR = Math.max(0, startR * Math.pow(rf, nPts - 1));
+  setStudioStatus(`Spaced polar golden spiral +${aStep.toFixed(0)}°/×φ${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${moved} points`);
+  return true;
+}
+
+/** Preview space selected path points on a golden spiral. */
+export function previewSpaceSelectedPathPointsPolarGoldenSpiral(angleStepDeg: number, reverse = false): boolean {
+  const s = useDesign.getState();
+  if (s.selection.length !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const id = s.selection[0]!;
+  const n = s.doc?.nodes.find((x) => x.id === id);
+  if (!n || !isPath(n)) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const selected = s.pathPointSelection ?? [];
+  if (selected.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const aStep = Math.abs(angleStepDeg);
+  if (!Number.isFinite(aStep) || aStep < 0.5 || aStep > 180) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const holes = new Set(selected.map((p) => p.hole ?? -1));
+  if (holes.size !== 1) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+  const hole = selected[0]!.hole;
+  const ringPoints = hole == null ? n.points : (n.holes?.[hole] ?? []);
+  if (ringPoints.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const coords = selected
+    .map((sel) => {
+      const p = ringPoints[sel.index];
+      if (!p) return null;
+      return { sel, x: p.x, y: p.y };
+    })
+    .filter((c): c is { sel: (typeof selected)[0]; x: number; y: number } => c != null);
+  if (coords.length < 2) {
+    s.setPathPointAlignPreview?.(null);
+    return false;
+  }
+
+  const cx = coords.reduce((sum, c) => sum + c.x, 0) / coords.length;
+  const cy = coords.reduce((sum, c) => sum + c.y, 0) / coords.length;
+
+  const withPolar = coords.map((item) => {
+    const dx = item.x - cx;
+    const dy = item.y - cy;
+    const r = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    return { ...item, r, angle };
+  });
+
+  const minA = Math.min(...withPolar.map((p) => p.angle));
+  const maxA = Math.max(...withPolar.map((p) => p.angle));
+  const minR = Math.min(...withPolar.map((p) => p.r));
+  const maxR = Math.max(...withPolar.map((p) => p.r));
+  const sorted = [...withPolar].sort((a, b) => a.angle - b.angle);
+  const nPts = sorted.length;
+  const startA = reverse ? maxA : minA;
+  const startR = reverse ? maxR : minR;
+  const stepRad = (aStep * Math.PI) / 180;
+  const dir = reverse ? -1 : 1;
+  const rf = reverse ? 1 / GOLDEN_RATIO : GOLDEN_RATIO;
+
+  const points = sorted.map((item, i) => {
+    const newA = startA + dir * stepRad * i;
+    const newR = Math.max(0, startR * Math.pow(rf, i));
+    const newX = cx + newR * Math.cos(newA);
+    const newY = cy + newR * Math.sin(newA);
+    return {
+      index: item.sel.index,
+      hole: item.sel.hole,
+      fromX: item.x,
+      fromY: item.y,
+      toX: newX,
+      toY: newY,
+    };
+  });
+
+  s.setPathPointAlignPreview?.({
+    nodeId: id,
+    edge: `polar-golden-${Math.round(aStep)}`,
+    points,
+  });
+  const endA = startA + dir * stepRad * (nPts - 1);
+  const endR = Math.max(0, startR * Math.pow(rf, nPts - 1));
+  setStudioStatus(`Preview · Space polar golden spiral +${aStep.toFixed(0)}°/×φ${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
+  return true;
+}
