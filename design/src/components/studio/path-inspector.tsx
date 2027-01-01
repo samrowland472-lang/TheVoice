@@ -215,6 +215,23 @@ export function PathInspector({ node }: { node: PathNode }) {
     setPolarRadiusStep(10);
     setPolarRadiusFactor(1.2);
     setPolarAngleFactor(1.2);
+    setStudioStatus("Reset all polar controls");
+  };
+
+  const expandAllPolarGroups = () => {
+    setOpenEqualize(true);
+    setOpenLinear(true);
+    setOpenGeometric(true);
+    setOpenSpiral(true);
+    setStudioStatus("Expanded all polar groups");
+  };
+
+  const collapseAllPolarGroups = () => {
+    setOpenEqualize(false);
+    setOpenLinear(false);
+    setOpenGeometric(false);
+    setOpenSpiral(false);
+    setStudioStatus("Collapsed all polar groups");
   };
 
   const setClosed = (closed: boolean) => {
@@ -833,14 +850,32 @@ export function PathInspector({ node }: { node: PathNode }) {
         )}
         {pointSel.length >= 3 && (
           <>
-          <button
-            type="button"
-            className="mt-2 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-            title="Reset all polar step, factor, scale, offset, snap, and absolute controls to their defaults"
-            onClick={resetAllPolarControls}
-          >
-            Reset all polar controls
-          </button>
+          <div className="mt-2 flex items-center gap-1">
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+              title="Reset all polar step, factor, scale, offset, snap, and absolute controls to their defaults"
+              onClick={resetAllPolarControls}
+            >
+              Reset all
+            </button>
+            <button
+              type="button"
+              className="h-5 w-7 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Expand all polar groups (equalize, linear, geometric, spiral)"
+              onClick={expandAllPolarGroups}
+            >
+              ▼
+            </button>
+            <button
+              type="button"
+              className="h-5 w-7 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Collapse all polar groups"
+              onClick={collapseAllPolarGroups}
+            >
+              ▶
+            </button>
+          </div>
           <button
             type="button"
             className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"

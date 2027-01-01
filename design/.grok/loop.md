@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 14:05 — Inspector polish: added Expand all (▼) and Collapse all (▶) buttons next to Reset all for the four polar groups. One click expands or collapses equalize, linear, geometric, and spiral sections; state still persists in localStorage. Reset now also reports status. Hover phosphor ghosts and reverse buttons unchanged.
+
+## Done
+Expand/collapse all polar groups shipped and verified (typecheck/build/smoke desktop clean; mobile hydration and brand warnings pre-existing).
+
+## Next recommended
+Deepen inspector polish further, export preset polish, or remaining path actions. Polar groups collapsible individually and in bulk; all polar numeric controls resettable together.
+
+## Iteration
 2027-01-01 13:05 — Inspector polish: added "Reset all polar controls" button above the polar section headers. Resets snap angles/radii, steps, factors, scales, offsets, and absolute radius/angle to defaults in one click. Hover phosphor ghosts, reverse buttons, collapsible groups, and all tools unchanged.
 
 ## Done
