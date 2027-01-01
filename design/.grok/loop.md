@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 11:10 — Inspector polish: made the four polar section headers (Polar equalize & distribute, Linear polar spacing, Geometric polar spacing, Spiral spacing) collapsible. Click the header (with ▼/▶ indicator) to toggle the group; state persists in localStorage. Hover phosphor ghosts, reverse buttons, and all tools unchanged.
+
+## Done
+Collapsible polar inspector sections shipped and verified (typecheck/build/smoke desktop clean; mobile hydration and brand warnings pre-existing).
+
+## Next recommended
+Deepen inspector polish further (e.g. reset-all polar controls), export preset polish, or remaining path actions. Polar groups now collapsible for cleaner inspector when not in use.
+
+## Iteration
 2027-01-01 10:05 — Inspector polish: added "Polar equalize & distribute" subheading above the equal polar angles/radii, snap radii, and distribute polar radii tools for clearer visual grouping in the path-point inspector. Linear, geometric, and spiral spacing headings and tools unchanged. Hover phosphor ghosts and reverse buttons preserved.
 
 ## Done

@@ -120,6 +120,22 @@ export function PathInspector({ node }: { node: PathNode }) {
     const v = Number(localStorage.getItem("voice-polar-angle-factor"));
     return Number.isFinite(v) && v >= 1.05 && v <= 2.5 ? v : 1.2;
   });
+  const [openEqualize, setOpenEqualize] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("voice-polar-open-equalize") !== "0";
+  });
+  const [openLinear, setOpenLinear] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("voice-polar-open-linear") !== "0";
+  });
+  const [openGeometric, setOpenGeometric] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("voice-polar-open-geometric") !== "0";
+  });
+  const [openSpiral, setOpenSpiral] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("voice-polar-open-spiral") !== "0";
+  });
   useEffect(() => {
     localStorage.setItem("voice-handle-scale", String(handleScale));
   }, [handleScale]);
@@ -171,6 +187,18 @@ export function PathInspector({ node }: { node: PathNode }) {
   useEffect(() => {
     localStorage.setItem("voice-polar-angle-factor", String(polarAngleFactor));
   }, [polarAngleFactor]);
+  useEffect(() => {
+    localStorage.setItem("voice-polar-open-equalize", openEqualize ? "1" : "0");
+  }, [openEqualize]);
+  useEffect(() => {
+    localStorage.setItem("voice-polar-open-linear", openLinear ? "1" : "0");
+  }, [openLinear]);
+  useEffect(() => {
+    localStorage.setItem("voice-polar-open-geometric", openGeometric ? "1" : "0");
+  }, [openGeometric]);
+  useEffect(() => {
+    localStorage.setItem("voice-polar-open-spiral", openSpiral ? "1" : "0");
+  }, [openSpiral]);
   const outerActive = hit && hit.hole == null ? hit.index : -1;
   const holes = node.holes ?? [];
 
@@ -790,7 +818,17 @@ export function PathInspector({ node }: { node: PathNode }) {
         )}
         {pointSel.length >= 3 && (
           <>
-          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Polar equalize & distribute</div>
+          <button
+            type="button"
+            className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"
+            onClick={() => setOpenEqualize((o) => !o)}
+            aria-expanded={openEqualize}
+          >
+            <span className="text-[6px]">{openEqualize ? "▼" : "▶"}</span>
+            Polar equalize & distribute
+          </button>
+          {openEqualize && (
+          <>
           <button
             type="button"
             className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
@@ -869,7 +907,19 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
-          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Linear polar spacing</div>
+          </>
+          )}
+          <button
+            type="button"
+            className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"
+            onClick={() => setOpenLinear((o) => !o)}
+            aria-expanded={openLinear}
+          >
+            <span className="text-[6px]">{openLinear ? "▼" : "▶"}</span>
+            Linear polar spacing
+          </button>
+          {openLinear && (
+          <>
           <div className="mt-1 flex items-center gap-1">
             <NumField
               className="field font-mono text-[8px] w-10"
@@ -946,7 +996,19 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
-          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Geometric polar spacing</div>
+          </>
+          )}
+          <button
+            type="button"
+            className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"
+            onClick={() => setOpenGeometric((o) => !o)}
+            aria-expanded={openGeometric}
+          >
+            <span className="text-[6px]">{openGeometric ? "▼" : "▶"}</span>
+            Geometric polar spacing
+          </button>
+          {openGeometric && (
+          <>
           <div className="mt-1 flex items-center gap-1">
             <NumField
               className="field font-mono text-[8px] w-10"
@@ -1024,7 +1086,19 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
-          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Spiral spacing</div>
+          </>
+          )}
+          <button
+            type="button"
+            className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"
+            onClick={() => setOpenSpiral((o) => !o)}
+            aria-expanded={openSpiral}
+          >
+            <span className="text-[6px]">{openSpiral ? "▼" : "▶"}</span>
+            Spiral spacing
+          </button>
+          {openSpiral && (
+          <>
           <div className="mt-1 flex items-center gap-1">
             <button
               type="button"
@@ -1092,6 +1166,8 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
+          </>
+          )}
 
           <div className="mt-1 flex items-center gap-1">
             <button
