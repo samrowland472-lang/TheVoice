@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 16:05 — Export preset polish: added a live phosphor readout chip under the preset chips in the export menu. Shows the selected preset’s group, full label, exact dimensions, simplified aspect ratio, and whether it matches the current artboard. Hover title expands the details. Chip grid, group filters, and Apply board / Export PNG unchanged.
+
+## Done
+Live export preset readout shipped and verified (typecheck/build/smoke desktop clean; mobile hydration and brand warnings pre-existing).
+
+## Next recommended
+Deepen export preset polish further (e.g. safe-area note on the readout), inspector polish, or remaining path actions. Selected preset now has a persistent dimension and match readout alongside the visual chips.
+
+## Iteration
 2027-01-01 15:10 — Inspector polish: added a live polar readout chip above the polar group headers. When two or more points on the same ring are selected, it shows count, mean radius, angle span around the circular mean, and radius min–max in phosphor. Hover title explains the values. Reset all, expand/collapse all, collapsible groups, and hover ghosts unchanged.
 
 ## Done

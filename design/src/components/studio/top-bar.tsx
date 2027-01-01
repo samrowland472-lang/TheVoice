@@ -540,6 +540,23 @@ export function TopBar() {
                   );
                 })}
               </div>
+              {(() => {
+                const fmt = formatById(exportPreset);
+                const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+                const d = gcd(fmt.width, fmt.height);
+                const aspect = `${fmt.width / d}:${fmt.height / d}`;
+                const matches = doc.artboard.width === fmt.width && doc.artboard.height === fmt.height;
+                return (
+                  <div
+                    className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"}`}
+                    aria-label="Selected export preset readout"
+                  >
+                    <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
+                    <div>{fmt.width}×{fmt.height} · {aspect}{matches ? " · board match" : ""}</div>
+                  </div>
+                );
+              })()}
               <div className="flex gap-0.5">
                 <Button size="sm" className="h-6 flex-1 rounded-[6px] px-2 text-[9px]" onClick={() => exportPresetPng(exportPreset)}>
                   Export PNG
