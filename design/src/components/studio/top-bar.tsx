@@ -12,7 +12,7 @@ import {
   isolateDocument,
   selectionDocument,
 } from "@/lib/design/selection-document";
-import { FORMATS, formatById } from "@/lib/design/formats";
+import { FORMATS, formatById, safeInsets } from "@/lib/design/formats";
 import { bakePaintNode } from "@/lib/design/paint-bake";
 import type { DesignDocument, ProjectMeta } from "@/lib/design/types";
 import { markStayOnHub } from "@/lib/design/persist";
@@ -546,14 +546,17 @@ export function TopBar() {
                 const d = gcd(fmt.width, fmt.height);
                 const aspect = `${fmt.width / d}:${fmt.height / d}`;
                 const matches = doc.artboard.width === fmt.width && doc.artboard.height === fmt.height;
+                const insets = safeInsets(exportPreset, fmt.width, fmt.height);
+                const safeNote = `safe T${insets.t} B${insets.b} L${insets.l} R${insets.r}`;
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
                     <div>{fmt.width}×{fmt.height} · {aspect}{matches ? " · board match" : ""}</div>
+                    <div className="mt-px text-phosphor/75">{safeNote}</div>
                   </div>
                 );
               })()}
