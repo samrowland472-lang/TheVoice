@@ -22916,7 +22916,7 @@ export function spaceSelectedPathPointsPolarGoldenSpiral(angleStepDeg: number, r
 
   if (moved === 0) {
     s.undo();
-    setStudioStatus("Points already on polar golden spiral");
+    setStudioStatus("Points already on polar golden spiral (×φ≈1.618)");
     return false;
   }
 
@@ -22931,7 +22931,7 @@ export function spaceSelectedPathPointsPolarGoldenSpiral(angleStepDeg: number, r
   );
   const endA = startA + dir * stepRad * (nPts - 1);
   const endR = Math.max(0, startR * Math.pow(rf, nPts - 1));
-  setStudioStatus(`Spaced polar golden spiral +${aStep.toFixed(0)}°/×φ${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${moved} points`);
+  setStudioStatus(`Spaced polar golden spiral +${aStep.toFixed(0)}°/×φ≈1.618${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${moved} points`);
   return true;
 }
 
@@ -23029,6 +23029,6 @@ export function previewSpaceSelectedPathPointsPolarGoldenSpiral(angleStepDeg: nu
   });
   const endA = startA + dir * stepRad * (nPts - 1);
   const endR = Math.max(0, startR * Math.pow(rf, nPts - 1));
-  setStudioStatus(`Preview · Space polar golden spiral +${aStep.toFixed(0)}°/×φ${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
+  setStudioStatus(`Preview · Space polar golden spiral +${aStep.toFixed(0)}°/×φ≈1.618${reverse ? " rev" : ""} · ${((Math.min(startA, endA) * 180) / Math.PI).toFixed(1)}–${((Math.max(startA, endA) * 180) / Math.PI).toFixed(1)}° · ${Math.min(startR, endR).toFixed(1)}–${Math.max(startR, endR).toFixed(1)}px · ${points.length} points`);
   return true;
 }

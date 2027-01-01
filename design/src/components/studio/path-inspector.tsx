@@ -1030,17 +1030,17 @@ export function PathInspector({ node }: { node: PathNode }) {
             <button
               type="button"
               className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-              title={`Space selected points on a golden spiral by +${polarAngleStep}° angles and ×φ radii around their centroid (sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports angle/radius ranges.`}
+              title={`Space selected points on a golden spiral by +${polarAngleStep}° angles and ×φ≈1.618 radii around their centroid (sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports angle/radius ranges.`}
               onMouseEnter={() => previewSpaceSelectedPathPointsPolarGoldenSpiral(polarAngleStep, false)}
               onMouseLeave={() => clearPathPointAlignPreview()}
               onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarGoldenSpiral(polarAngleStep, false); }}
             >
-              Space golden +{polarAngleStep}°/×φ
+              Space golden +{polarAngleStep}°/×φ≈1.618
             </button>
             <button
               type="button"
               className="h-5 w-8 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
-              title={`Space selected points on a golden spiral by +${polarAngleStep}°/×φ in reverse around their centroid. Relative handles travel with anchors. Hover shows phosphor ghosts.`}
+              title={`Space selected points on a golden spiral by +${polarAngleStep}°/×φ≈1.618 in reverse around their centroid. Relative handles travel with anchors. Hover shows phosphor ghosts.`}
               onMouseEnter={() => previewSpaceSelectedPathPointsPolarGoldenSpiral(polarAngleStep, true)}
               onMouseLeave={() => clearPathPointAlignPreview()}
               onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarGoldenSpiral(polarAngleStep, true); }}

@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 06:04 — Polished golden spiral spacing: status messages and button titles now show ×φ≈1.618 explicitly for clearer feedback on the multiplicative radius factor. Hover phosphor ghosts and ranges unchanged. Complements the existing Archimedean, logarithmic, and other polar spacing tools.
+
+## Done
+Golden spiral polish (×φ≈1.618 in statuses and titles) shipped and verified (typecheck/build/smoke desktop clean; mobile hydration warning pre-existing).
+
+## Next recommended
+Deepen inspector polish, export preset polish, or remaining path actions. Golden spiral spacing (with numerical φ) available alongside Archimedean spiral by linear steps (with reverse), logarithmic spiral by geometric factors (with reverse), geometric polar angle/radius factors, linear polar steps, polar angles/radii distribute, regularize on circle, equal/snap polar, mirrors, and scale/offset/absolute controls.
+
+## Iteration
 2027-01-01 05:15 — Space polar points on golden spiral: buttons (using current polar angle step) space selected path points (2+, same ring) around their centroid on a golden spiral (sorted by angle; each subsequent angle = prev ± step, radius = prev × φ or ÷ φ). Reverse available (starts from max and decreases). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the resulting angle and radius ranges. Complements Archimedean spiral by linear steps, logarithmic spiral by geometric factors, geometric polar angle/radius factors, linear polar steps, polar angles/radii distribute, regularize on circle, equal/snap polar, and mirrors.
 
 ## Done
