@@ -29,6 +29,53 @@ function ringBounds(points: PathPoint[]) {
   return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, w: Math.max(8, maxX - minX), h: Math.max(8, maxY - minY) };
 }
 
+function polarSelectionStats(node: PathNode, pointSel: { index: number; hole?: number | null }[] | null | undefined) {
+  if (!pointSel || pointSel.length < 2) return null;
+  const holes = new Set(pointSel.map((s) => s.hole ?? -1));
+  if (holes.size !== 1) return null;
+  const hole = pointSel[0]!.hole;
+  const ring = hole == null ? node.points : (node.holes?.[hole] ?? []);
+  if (ring.length < 2) return null;
+  const coords = pointSel
+    .map((s) => {
+      const pt = ring[s.index];
+      if (!pt) return null;
+      return { x: pt.x, y: pt.y };
+    })
+    .filter((c): c is { x: number; y: number } => c != null);
+  if (coords.length < 2) return null;
+  const cx = coords.reduce((s, c) => s + c.x, 0) / coords.length;
+  const cy = coords.reduce((s, c) => s + c.y, 0) / coords.length;
+  const radii = coords.map((c) => Math.hypot(c.x - cx, c.y - cy));
+  const angs = coords.map((c) => Math.atan2(c.y - cy, c.x - cx));
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+  const minR = Math.min(...radii);
+  const maxR = Math.max(...radii);
+  // Circular mean for reference
+  const sumSin = angs.reduce((s, a) => s + Math.sin(a), 0);
+  const sumCos = angs.reduce((s, a) => s + Math.cos(a), 0);
+  const meanAng = Math.atan2(sumSin, sumCos);
+  // Angle span: difference between max and min after unwrapping relative to mean
+  const rel = angs.map((a) => {
+    let d = a - meanAng;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d < -Math.PI) d += 2 * Math.PI;
+    return d;
+  });
+  const minA = Math.min(...rel);
+  const maxA = Math.max(...rel);
+  const spanDeg = ((maxA - minA) * 180) / Math.PI;
+  return {
+    n: coords.length,
+    meanR: Math.round(meanR),
+    minR: Math.round(minR),
+    maxR: Math.round(maxR),
+    spanDeg: Math.round(spanDeg),
+    meanAngDeg: Math.round((meanAng * 180) / Math.PI),
+  };
+}
+
+
 export function PathInspector({ node }: { node: PathNode }) {
   const hit = useDesign((s) => s.pathEditHit);
   const pointSel = useDesign((s) => s.pathPointSelection);
@@ -876,6 +923,20 @@ export function PathInspector({ node }: { node: PathNode }) {
               ▶
             </button>
           </div>
+          {(() => {
+            const stats = polarSelectionStats(node, pointSel);
+            if (!stats) return null;
+            return (
+              <div
+                className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
+                title="Live polar readout for the current selection (same ring). Mean radius, angle span around circular mean, and radius span."
+                aria-label="Polar selection readout"
+              >
+                <div className="tracking-[0.1em] uppercase text-ink-faint/80">Polar · {stats.n} pts</div>
+                <div>mean r {stats.meanR}px · ∠ span {stats.spanDeg}° · r {stats.minR}–{stats.maxR}</div>
+              </div>
+            );
+          })()}
           <button
             type="button"
             className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"

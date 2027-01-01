@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 15:10 — Inspector polish: added a live polar readout chip above the polar group headers. When two or more points on the same ring are selected, it shows count, mean radius, angle span around the circular mean, and radius min–max in phosphor. Hover title explains the values. Reset all, expand/collapse all, collapsible groups, and hover ghosts unchanged.
+
+## Done
+Live polar selection readout shipped and verified (typecheck/build/smoke desktop clean; mobile hydration and brand warnings pre-existing).
+
+## Next recommended
+Deepen inspector polish further, export preset polish, or remaining path actions. Polar readout now visible for same-ring selections; groups remain collapsible individually and in bulk.
+
+## Iteration
 2027-01-01 14:05 — Inspector polish: added Expand all (▼) and Collapse all (▶) buttons next to Reset all for the four polar groups. One click expands or collapses equalize, linear, geometric, and spiral sections; state still persists in localStorage. Reset now also reports status. Hover phosphor ghosts and reverse buttons unchanged.
 
 ## Done
