@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 10:05 — Inspector polish: added "Polar equalize & distribute" subheading above the equal polar angles/radii, snap radii, and distribute polar radii tools for clearer visual grouping in the path-point inspector. Linear, geometric, and spiral spacing headings and tools unchanged. Hover phosphor ghosts and reverse buttons preserved.
+
+## Done
+Polar equalize & distribute inspector grouping shipped and verified (typecheck/build/smoke desktop clean; mobile hydration warning pre-existing).
+
+## Next recommended
+Deepen inspector polish further, export preset polish, or remaining path actions. Polar equalize & distribute now labeled alongside linear/geometric/spiral spacing, regularize, mirrors, and scale/offset/absolute controls.
+
+## Iteration
 2027-01-01 09:15 — Inspector polish: grouped linear polar spacing (radii by px + angles by °) under a new "Linear polar spacing" subheading and geometric polar spacing (radii × + angles ×) under "Geometric polar spacing". Moved the linear angle step tools up next to linear radius for clearer visual hierarchy. Spiral spacing, distribute, regularize, equal/snap, and other polar tools unchanged. Hover phosphor ghosts and reverse buttons preserved.
 
 ## Done

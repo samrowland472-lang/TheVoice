@@ -789,6 +789,8 @@ export function PathInspector({ node }: { node: PathNode }) {
           </button>
         )}
         {pointSel.length >= 3 && (
+          <>
+          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Polar equalize & distribute</div>
           <button
             type="button"
             className="mt-1 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
@@ -799,6 +801,7 @@ export function PathInspector({ node }: { node: PathNode }) {
           >
             Equal polar angles
           </button>
+          </>
         )}
         {pointSel.length >= 2 && (
           <button
