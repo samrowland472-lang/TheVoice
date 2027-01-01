@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 08:05 — Inspector polish: added "Spiral spacing" subheading above the logarithmic / Archimedean / golden spiral tools and shortened button labels to Log / Arch / Golden spiral for clearer visual grouping in the polar path-point inspector. Hover ghosts, reverse buttons, and status ranges unchanged.
+
+## Done
+Spiral spacing inspector grouping and label polish shipped and verified (typecheck/build/smoke desktop clean; mobile hydration warning pre-existing).
+
+## Next recommended
+Deepen inspector polish further (group linear/geometric polar tools), export preset polish, or remaining path actions. Spiral spacing now clearly labeled alongside Archimedean, logarithmic, golden, geometric polar, linear polar, distribute, regularize, equal/snap, mirrors, and scale/offset/absolute controls.
+
+## Iteration
 2027-01-01 06:04 — Polished golden spiral spacing: status messages and button titles now show ×φ≈1.618 explicitly for clearer feedback on the multiplicative radius factor. Hover phosphor ghosts and ranges unchanged. Complements the existing Archimedean, logarithmic, and other polar spacing tools.
 
 ## Done

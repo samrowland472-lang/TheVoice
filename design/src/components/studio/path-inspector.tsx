@@ -981,6 +981,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
+          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Spiral spacing</div>
           <div className="mt-1 flex items-center gap-1">
             <button
               type="button"
@@ -990,7 +991,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               onMouseLeave={() => clearPathPointAlignPreview()}
               onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarSpiralByFactors(polarAngleFactor, polarRadiusFactor, false); }}
             >
-              Space spiral ×{polarAngleFactor.toFixed(2)}/×{polarRadiusFactor.toFixed(2)}
+              Log spiral ×{polarAngleFactor.toFixed(2)}/×{polarRadiusFactor.toFixed(2)}
             </button>
             <button
               type="button"
@@ -1013,7 +1014,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               onMouseLeave={() => clearPathPointAlignPreview()}
               onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarArchimedeanBySteps(polarAngleStep, polarRadiusStep, false); }}
             >
-              Space Archimedean +{polarAngleStep}°/+{polarRadiusStep}px
+              Arch spiral +{polarAngleStep}°/+{polarRadiusStep}px
             </button>
             <button
               type="button"
@@ -1035,7 +1036,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               onMouseLeave={() => clearPathPointAlignPreview()}
               onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarGoldenSpiral(polarAngleStep, false); }}
             >
-              Space golden +{polarAngleStep}°/×φ≈1.618
+              Golden spiral +{polarAngleStep}°/×φ≈1.618
             </button>
             <button
               type="button"
