@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 13:05 — Inspector polish: added "Reset all polar controls" button above the polar section headers. Resets snap angles/radii, steps, factors, scales, offsets, and absolute radius/angle to defaults in one click. Hover phosphor ghosts, reverse buttons, collapsible groups, and all tools unchanged.
+
+## Done
+Reset-all polar controls shipped and verified (typecheck/build/smoke desktop clean; mobile hydration and brand warnings pre-existing).
+
+## Next recommended
+Deepen inspector polish further, export preset polish, or remaining path actions. Polar groups collapsible; all polar numeric controls now resettable together.
+
+## Iteration
 2027-01-01 11:10 — Inspector polish: made the four polar section headers (Polar equalize & distribute, Linear polar spacing, Geometric polar spacing, Spiral spacing) collapsible. Click the header (with ▼/▶ indicator) to toggle the group; state persists in localStorage. Hover phosphor ghosts, reverse buttons, and all tools unchanged.
 
 ## Done

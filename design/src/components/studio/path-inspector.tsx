@@ -202,6 +202,21 @@ export function PathInspector({ node }: { node: PathNode }) {
   const outerActive = hit && hit.hole == null ? hit.index : -1;
   const holes = node.holes ?? [];
 
+  const resetAllPolarControls = () => {
+    setPolarSnapAngle(15);
+    setPolarRadiusSnap(10);
+    setPolarRadiusScale(1);
+    setPolarRadius(80);
+    setPolarAngleOffset(15);
+    setPolarRadiusOffset(20);
+    setPolarAngle(0);
+    setPolarAngleScale(1);
+    setPolarAngleStep(30);
+    setPolarRadiusStep(10);
+    setPolarRadiusFactor(1.2);
+    setPolarAngleFactor(1.2);
+  };
+
   const setClosed = (closed: boolean) => {
     if (closed && node.points.length < 3) return;
     writePoints(node, node.points, { closed });
@@ -818,6 +833,14 @@ export function PathInspector({ node }: { node: PathNode }) {
         )}
         {pointSel.length >= 3 && (
           <>
+          <button
+            type="button"
+            className="mt-2 h-5 w-full rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+            title="Reset all polar step, factor, scale, offset, snap, and absolute controls to their defaults"
+            onClick={resetAllPolarControls}
+          >
+            Reset all polar controls
+          </button>
           <button
             type="button"
             className="mt-2 mb-0.5 flex w-full items-center gap-1 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono hover:text-ink"
