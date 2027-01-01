@@ -866,6 +866,7 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
+          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Linear polar spacing</div>
           <div className="mt-1 flex items-center gap-1">
             <NumField
               className="field font-mono text-[8px] w-10"
@@ -904,6 +905,45 @@ export function PathInspector({ node }: { node: PathNode }) {
               Rev
             </button>
           </div>
+          <div className="mt-1 flex items-center gap-1">
+            <NumField
+              className="field font-mono text-[8px] w-10"
+              value={polarAngleStep}
+              min={1}
+              max={180}
+              aria-label="polar angle step degrees"
+              onCommit={(n) => setPolarAngleStep(Math.max(1, Math.min(180, Math.round(n) || 30)))}
+            />
+            <button
+              type="button"
+              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title="Reset polar angle step to 30°"
+              onClick={() => setPolarAngleStep(30)}
+            >
+              ×
+            </button>
+            <button
+              type="button"
+              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
+              title={`Space polar angles of selected points by ${polarAngleStep}° around their centroid, starting from the current minimum angle (radii preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range.`}
+              onMouseEnter={() => previewSpaceSelectedPathPointsPolarAnglesBy(polarAngleStep, false)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarAnglesBy(polarAngleStep, false); }}
+            >
+              Space angles by {polarAngleStep}°
+            </button>
+            <button
+              type="button"
+              className="h-5 w-8 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
+              title={`Space polar angles of selected points by ${polarAngleStep}° in reverse around their centroid. Relative handles travel with anchors. Hover shows phosphor ghosts.`}
+              onMouseEnter={() => previewSpaceSelectedPathPointsPolarAnglesBy(polarAngleStep, true)}
+              onMouseLeave={() => clearPathPointAlignPreview()}
+              onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarAnglesBy(polarAngleStep, true); }}
+            >
+              Rev
+            </button>
+          </div>
+          <div className="mt-2 mb-0.5 text-[8px] uppercase tracking-wider text-ink-dim/70 font-mono">Geometric polar spacing</div>
           <div className="mt-1 flex items-center gap-1">
             <NumField
               className="field font-mono text-[8px] w-10"
@@ -1083,44 +1123,6 @@ export function PathInspector({ node }: { node: PathNode }) {
           >
             Regularize on circle
           </button>
-          <div className="mt-1 flex items-center gap-1">
-            <NumField
-              className="field font-mono text-[8px] w-10"
-              value={polarAngleStep}
-              min={1}
-              max={180}
-              aria-label="polar angle step degrees"
-              onCommit={(n) => setPolarAngleStep(Math.max(1, Math.min(180, Math.round(n) || 30)))}
-            />
-            <button
-              type="button"
-              className="h-5 w-5 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
-              title="Reset polar angle step to 30°"
-              onClick={() => setPolarAngleStep(30)}
-            >
-              ×
-            </button>
-            <button
-              type="button"
-              className="h-5 flex-1 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink"
-              title={`Space polar angles of selected points by ${polarAngleStep}° around their centroid, starting from the current minimum angle (radii preserved, sorted by angle, same ring). Relative handles travel with anchors. Hover shows phosphor ghosts and reports the range.`}
-              onMouseEnter={() => previewSpaceSelectedPathPointsPolarAnglesBy(polarAngleStep, false)}
-              onMouseLeave={() => clearPathPointAlignPreview()}
-              onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarAnglesBy(polarAngleStep, false); }}
-            >
-              Space angles by {polarAngleStep}°
-            </button>
-            <button
-              type="button"
-              className="h-5 w-8 rounded-[6px] border border-border text-[7px] text-ink-dim hover:border-phosphor hover:text-ink shrink-0"
-              title={`Space polar angles of selected points by ${polarAngleStep}° in reverse around their centroid. Relative handles travel with anchors. Hover shows phosphor ghosts.`}
-              onMouseEnter={() => previewSpaceSelectedPathPointsPolarAnglesBy(polarAngleStep, true)}
-              onMouseLeave={() => clearPathPointAlignPreview()}
-              onClick={() => { clearPathPointAlignPreview(); spaceSelectedPathPointsPolarAnglesBy(polarAngleStep, true); }}
-            >
-              Rev
-            </button>
-          </div>
           </>
         )}
         {pointSel.length >= 2 && (

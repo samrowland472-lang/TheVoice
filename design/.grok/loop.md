@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-01 09:15 — Inspector polish: grouped linear polar spacing (radii by px + angles by °) under a new "Linear polar spacing" subheading and geometric polar spacing (radii × + angles ×) under "Geometric polar spacing". Moved the linear angle step tools up next to linear radius for clearer visual hierarchy. Spiral spacing, distribute, regularize, equal/snap, and other polar tools unchanged. Hover phosphor ghosts and reverse buttons preserved.
+
+## Done
+Linear and geometric polar spacing inspector grouping shipped and verified (typecheck/build/smoke desktop clean; mobile hydration warning pre-existing).
+
+## Next recommended
+Deepen inspector polish further, export preset polish, or remaining path actions. Linear, geometric, and spiral polar spacing now clearly labeled and grouped alongside distribute, regularize, equal/snap, mirrors, and scale/offset/absolute controls.
+
+## Iteration
 2027-01-01 08:05 — Inspector polish: added "Spiral spacing" subheading above the logarithmic / Archimedean / golden spiral tools and shortened button labels to Log / Arch / Golden spiral for clearer visual grouping in the polar path-point inspector. Hover ghosts, reverse buttons, and status ranges unchanged.
 
 ## Done
