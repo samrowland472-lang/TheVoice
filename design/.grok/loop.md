@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 13:05 — Export preset polish: added a crop marks note to the phosphor readout chip. Shows "crop marks · toggle on for print" for print formats (poster, flyer, A4, card, and Print group), or "marks none" for screen, social, music, brand, and custom formats. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed readout unchanged.
+
+## Done
+Crop marks notes on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings pre-existing).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, board-fit, recommended-scale, color-intent, bleed, and crop-marks readout alongside the visual chips.
+
+## Iteration
 2027-01-02 11:05 — Export preset polish: added a bleed note to the phosphor readout chip. Shows "bleed ~36px (~3mm @300)" for print formats (poster, flyer, A4, card, and Print group), or "bleed none" for screen, social, music, brand, and custom formats. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent readout unchanged.
 
 ## Done
