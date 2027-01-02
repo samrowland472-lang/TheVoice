@@ -548,15 +548,20 @@ export function TopBar() {
                 const matches = doc.artboard.width === fmt.width && doc.artboard.height === fmt.height;
                 const insets = safeInsets(exportPreset, fmt.width, fmt.height);
                 const safeNote = `safe T${insets.t} B${insets.b} L${insets.l} R${insets.r}`;
+                const usableW = Math.max(1, fmt.width - insets.l - insets.r);
+                const usableH = Math.max(1, fmt.height - insets.t - insets.b);
+                const usablePct = Math.round((usableW * usableH) / (fmt.width * fmt.height) * 100);
+                const usableNote = `usable ${usableW}×${usableH} · ${usablePct}%`;
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%)`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
                     <div>{fmt.width}×{fmt.height} · {aspect}{matches ? " · board match" : ""}</div>
                     <div className="mt-px text-phosphor/75">{safeNote}</div>
+                    <div className="mt-px text-phosphor/75">{usableNote}</div>
                   </div>
                 );
               })()}

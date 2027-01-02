@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 01:10 — Export preset polish: added a usable-area note to the live phosphor readout chip under the preset chips. Shows the title-safe inner dimensions (width×height after T/B/L/R insets) and the percentage of the board that remains usable. Hover title expands to include the usable values. Chip grid, group filters, Apply board / Export PNG, dimension/match, and prior title-safe readout unchanged.
+
+## Done
+Usable-area note on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings clear).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, and usable-area readout alongside the visual chips.
+
+## Iteration
 2027-01-01 17:05 — Export preset polish: added a title-safe inset note to the live phosphor readout chip under the preset chips. Shows T/B/L/R safe margins in artboard pixels (from format-aware safeInsets) under the dimension line. Hover title expands to include the inset values. Chip grid, group filters, Apply board / Export PNG, and prior match readout unchanged.
 
 ## Done
