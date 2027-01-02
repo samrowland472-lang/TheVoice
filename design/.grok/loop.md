@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 16:05 — Export preset polish: added a DPI target note to the phosphor readout chip. Shows "dpi 300 print" for print formats (poster, flyer, A4, card, and Print group), or "dpi 72–144 screen" for screen, social, music, brand, and custom formats. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks/filename readout unchanged.
+
+## Done
+DPI target notes on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings pre-existing none this pass).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, board-fit, recommended-scale, color-intent, bleed, crop-marks, filename, and DPI readout alongside the visual chips.
+
+## Iteration
 2027-01-02 15:05 — Export preset polish: added a filename preview to the phosphor readout chip. Shows the exact PNG name the Export PNG button will write (`file {slug}-{presetId}.png`, e.g. file artboard-ig-post.png). Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks readout unchanged.
 
 ## Done
