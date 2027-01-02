@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 08:04 — Export preset polish: added a board-fit note to the phosphor readout chip. Shows "fit exact" when the current artboard matches the preset, otherwise "fit contain N.NN× · cover N.NN×" (scale factors to map the current board into the preset without cropping vs covering it). Hover title includes the fit note. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, and platform-tip readout unchanged.
+
+## Done
+Board fit (contain/cover) notes on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings clear).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, and board-fit readout alongside the visual chips.
+
+## Iteration
 2027-01-02 07:02 — Export preset polish: added a one-line practical tip to the phosphor readout chip under the preset chips. Tips cover common use for each format (UI overlays, small-size readability, print margins, ultra-wide banners, etc.). Hover title includes the tip when present. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, orientation, usable-export, resolution, and friendly-aspect readout unchanged.
 
 ## Done

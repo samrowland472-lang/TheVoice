@@ -621,10 +621,17 @@ export function TopBar() {
                 const usablePxNote = `usable export ${usableExportW}×${usableExportH} px`;
                 const tip = formatTip(exportPreset);
                 const tipNote = tip ? `tip ${tip}` : "";
+                const boardW = doc.artboard.width;
+                const boardH = doc.artboard.height;
+                const contain = Math.min(fmt.width / boardW, fmt.height / boardH);
+                const cover = Math.max(fmt.width / boardW, fmt.height / boardH);
+                const fitNote = matches
+                  ? "fit exact"
+                  : `fit contain ${contain.toFixed(2)}× · cover ${cover.toFixed(2)}×`;
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""} · ${fitNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
@@ -636,6 +643,7 @@ export function TopBar() {
                     <div className="mt-px text-phosphor/75">{orientNote}</div>
                     <div className="mt-px text-phosphor/75">{resNote}</div>
                     {tipNote ? <div className="mt-px text-phosphor/75">{tipNote}</div> : null}
+                    <div className="mt-px text-phosphor/75">{fitNote}</div>
                   </div>
                 );
               })()}
