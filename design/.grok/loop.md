@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 02:05 — Export preset polish: added a live resolution note to the phosphor readout chip under the preset chips. Shows approximate megapixels of the export (board size × current scale²) and the equivalent print size in inches at 300 DPI. Hover title expands to include the resolution values. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, and usable-area readout unchanged.
+
+## Done
+Resolution / megapixel + 300 DPI print-size note on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings clear).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, and resolution readout alongside the visual chips.
+
+## Iteration
 2027-01-02 01:10 — Export preset polish: added a usable-area note to the live phosphor readout chip under the preset chips. Shows the title-safe inner dimensions (width×height after T/B/L/R insets) and the percentage of the board that remains usable. Hover title expands to include the usable values. Chip grid, group filters, Apply board / Export PNG, dimension/match, and prior title-safe readout unchanged.
 
 ## Done

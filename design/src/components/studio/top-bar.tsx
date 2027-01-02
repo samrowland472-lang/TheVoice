@@ -552,16 +552,22 @@ export function TopBar() {
                 const usableH = Math.max(1, fmt.height - insets.t - insets.b);
                 const usablePct = Math.round((usableW * usableH) / (fmt.width * fmt.height) * 100);
                 const usableNote = `usable ${usableW}×${usableH} · ${usablePct}%`;
+                const baseMp = (fmt.width * fmt.height) / 1e6;
+                const exportMp = (baseMp * scale * scale).toFixed(1);
+                const printW = ((fmt.width * scale) / 300).toFixed(1);
+                const printH = ((fmt.height * scale) / 300).toFixed(1);
+                const resNote = `~${exportMp}MP @${scale}× · ~${printW}×${printH}"@300`;
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%)`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${resNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
                     <div>{fmt.width}×{fmt.height} · {aspect}{matches ? " · board match" : ""}</div>
                     <div className="mt-px text-phosphor/75">{safeNote}</div>
                     <div className="mt-px text-phosphor/75">{usableNote}</div>
+                    <div className="mt-px text-phosphor/75">{resNote}</div>
                   </div>
                 );
               })()}
