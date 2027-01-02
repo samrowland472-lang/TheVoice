@@ -139,6 +139,15 @@ function sizeNote(pxW: number, pxH: number): string {
   return `~${Math.max(1, Math.round(est / 1024))} KB est`;
 }
 
+/** Signed pixel delta from current board to selected preset. Phosphor readout only. */
+function deltaNote(boardW: number, boardH: number, fmtW: number, fmtH: number): string {
+  const dw = fmtW - boardW;
+  const dh = fmtH - boardH;
+  if (dw === 0 && dh === 0) return "delta exact";
+  const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  return `delta ${sign(dw)}×${sign(dh)} px`;
+}
+
 export function TopBar() {
   const navigate = useNavigate();
   const doc = useDesign((s) => s.doc);
@@ -685,6 +694,7 @@ export function TopBar() {
                 const size = sizeNote(exportPxW, exportPxH);
                 const boardW = doc.artboard.width;
                 const boardH = doc.artboard.height;
+                const delta = deltaNote(boardW, boardH, fmt.width, fmt.height);
                 const contain = Math.min(fmt.width / boardW, fmt.height / boardH);
                 const cover = Math.max(fmt.width / boardW, fmt.height / boardH);
                 const fitNote = matches
@@ -693,7 +703,7 @@ export function TopBar() {
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""} · ${recNote} · ${colorNote} · ${bleed} · ${marks} · ${file} · ${dpi} · ${size} · ${fitNote}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""} · ${recNote} · ${colorNote} · ${bleed} · ${marks} · ${file} · ${dpi} · ${size} · ${delta} · ${fitNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
@@ -712,6 +722,7 @@ export function TopBar() {
                     <div className="mt-px text-phosphor/75">{file}</div>
                     <div className="mt-px text-phosphor/75">{dpi}</div>
                     <div className="mt-px text-phosphor/75">{size}</div>
+                    <div className="mt-px text-phosphor/75">{delta}</div>
                     <div className="mt-px text-phosphor/75">{fitNote}</div>
                   </div>
                 );

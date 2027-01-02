@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 19:05 — Export preset polish: added a board-delta note to the phosphor readout chip. Shows "delta exact" when the preset matches the current artboard, or "delta +N×-M px" (signed width×height difference) when it differs. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks/filename/DPI/size-estimate readout unchanged.
+
+## Done
+Board-delta note on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings none this pass).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, board-fit, recommended-scale, color-intent, bleed, crop-marks, filename, DPI, size-estimate, and board-delta readout alongside the visual chips.
+
+## Iteration
 2027-01-02 17:10 — Export preset polish: added a rough PNG file-size estimate to the phosphor readout chip. Shows "~N KB est" or "~N.N MB est" based on export pixel dimensions × 3 bytes × 0.4 compression factor. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks/filename/DPI readout unchanged.
 
 ## Done
