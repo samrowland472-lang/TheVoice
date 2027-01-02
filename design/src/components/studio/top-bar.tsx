@@ -117,6 +117,12 @@ function marksNote(id: string, group: string): string {
   return "marks none";
 }
 
+/** Filename preview for the selected export preset. Phosphor readout only. */
+function fileNote(docName: string, presetId: string): string {
+  const base = slug(docName || "untitled") || "artboard";
+  return `file ${base}-${presetId}.png`;
+}
+
 export function TopBar() {
   const navigate = useNavigate();
   const doc = useDesign((s) => s.doc);
@@ -658,6 +664,7 @@ export function TopBar() {
                 const colorNote = colorIntent(exportPreset, fmt.group);
                 const bleed = bleedNote(exportPreset, fmt.group);
                 const marks = marksNote(exportPreset, fmt.group);
+                const file = fileNote(doc.name, exportPreset);
                 const boardW = doc.artboard.width;
                 const boardH = doc.artboard.height;
                 const contain = Math.min(fmt.width / boardW, fmt.height / boardH);
@@ -668,7 +675,7 @@ export function TopBar() {
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""} · ${recNote} · ${colorNote} · ${bleed} · ${marks} · ${fitNote}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""} · ${recNote} · ${colorNote} · ${bleed} · ${marks} · ${file} · ${fitNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
@@ -684,6 +691,7 @@ export function TopBar() {
                     <div className="mt-px text-phosphor/75">{colorNote}</div>
                     <div className="mt-px text-phosphor/75">{bleed}</div>
                     <div className="mt-px text-phosphor/75">{marks}</div>
+                    <div className="mt-px text-phosphor/75">{file}</div>
                     <div className="mt-px text-phosphor/75">{fitNote}</div>
                   </div>
                 );
