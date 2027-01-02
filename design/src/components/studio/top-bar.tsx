@@ -560,10 +560,15 @@ export function TopBar() {
                 const printH = ((fmt.height * scale) / 300).toFixed(1);
                 const resNote = `~${exportMp}MP @${scale}× · ~${printW}×${printH}"@300`;
                 const pxNote = `export ${exportPxW}×${exportPxH} px`;
+                const orient = fmt.width === fmt.height ? "square" : fmt.width > fmt.height ? "landscape" : "portrait";
+                const orientNote = `orient ${orient}`;
+                const usableExportW = Math.round(usableW * scale);
+                const usableExportH = Math.round(usableH * scale);
+                const usablePxNote = `usable export ${usableExportW}×${usableExportH} px`;
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${resNote}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
@@ -571,6 +576,8 @@ export function TopBar() {
                     <div className="mt-px text-phosphor/75">{safeNote}</div>
                     <div className="mt-px text-phosphor/75">{usableNote}</div>
                     <div className="mt-px text-phosphor/75">{pxNote}</div>
+                    <div className="mt-px text-phosphor/75">{usablePxNote}</div>
+                    <div className="mt-px text-phosphor/75">{orientNote}</div>
                     <div className="mt-px text-phosphor/75">{resNote}</div>
                   </div>
                 );

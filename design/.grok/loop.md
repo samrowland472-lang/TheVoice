@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 05:05 — Export preset polish: added orientation and usable-export pixel notes to the phosphor readout chip under the preset chips. Shows square/portrait/landscape and the title-safe area at the current export scale (rounded). Hover title expands to include the new values. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, and resolution readout unchanged.
+
+## Done
+Orientation + usable-export-pixel notes on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings clear).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, and resolution readout alongside the visual chips.
+
+## Iteration
 2027-01-02 04:10 — Export preset polish: added a live export pixel-size note to the phosphor readout chip under the preset chips. Shows the absolute output dimensions (board size × current scale, rounded) in pixels. Hover title expands to include the pixel values. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, and resolution readout unchanged.
 
 ## Done
