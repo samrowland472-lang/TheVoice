@@ -50,6 +50,41 @@ function friendlyAspect(w: number, h: number): string {
   return "";
 }
 
+/** One-line practical tip for the selected export preset. Phosphor readout only. */
+function formatTip(id: string): string {
+  switch (id) {
+    case "ig-story":
+    case "tiktok":
+      return "heavy UI overlays · keep type inside safe";
+    case "ig-post":
+    case "square":
+      return "square feed · center the mark";
+    case "ig-portrait":
+      return "taller feed · bottom captions";
+    case "yt-thumb":
+      return "small-size readability · high contrast";
+    case "linkedin":
+      return "ultra-wide banner · large type only";
+    case "x-post":
+      return "wide post · 16:9-ish stage";
+    case "album":
+    case "podcast":
+      return "square cover · strong mark";
+    case "poster":
+    case "flyer":
+    case "a4":
+      return "print · margins + optional bleed";
+    case "card":
+      return "small print · high contrast";
+    case "logo":
+      return "mark · works at small size";
+    case "wide":
+      return "presentation · 16:9 stage";
+    default:
+      return "";
+  }
+}
+
 export function TopBar() {
   const navigate = useNavigate();
   const doc = useDesign((s) => s.doc);
@@ -584,10 +619,12 @@ export function TopBar() {
                 const usableExportW = Math.round(usableW * scale);
                 const usableExportH = Math.round(usableH * scale);
                 const usablePxNote = `usable export ${usableExportW}×${usableExportH} px`;
+                const tip = formatTip(exportPreset);
+                const tipNote = tip ? `tip ${tip}` : "";
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}${tipNote ? " · " + tipNote : ""}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
@@ -598,6 +635,7 @@ export function TopBar() {
                     <div className="mt-px text-phosphor/75">{usablePxNote}</div>
                     <div className="mt-px text-phosphor/75">{orientNote}</div>
                     <div className="mt-px text-phosphor/75">{resNote}</div>
+                    {tipNote ? <div className="mt-px text-phosphor/75">{tipNote}</div> : null}
                   </div>
                 );
               })()}
