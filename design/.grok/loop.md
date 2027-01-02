@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 09:05 — Export preset polish: added a recommended-scale note to the phosphor readout chip. Shows "rec N× met" when the current export scale meets or exceeds the suggestion, otherwise "rec N× (now M×)". Print, poster, flyer, A4, card, album, podcast, logo, and YouTube thumb recommend 2×; most social and brand formats recommend 1×. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit readout unchanged.
+
+## Done
+Recommended-scale notes on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings pre-existing).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, board-fit, and recommended-scale readout alongside the visual chips.
+
+## Iteration
 2027-01-02 08:04 — Export preset polish: added a board-fit note to the phosphor readout chip. Shows "fit exact" when the current artboard matches the preset, otherwise "fit contain N.NN× · cover N.NN×" (scale factors to map the current board into the preset without cropping vs covering it). Hover title includes the fit note. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, and platform-tip readout unchanged.
 
 ## Done
