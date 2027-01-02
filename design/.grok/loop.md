@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 17:10 — Export preset polish: added a rough PNG file-size estimate to the phosphor readout chip. Shows "~N KB est" or "~N.N MB est" based on export pixel dimensions × 3 bytes × 0.4 compression factor. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks/filename/DPI readout unchanged.
+
+## Done
+PNG file-size estimate on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings none this pass).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, friendly-aspect, platform-tip, board-fit, recommended-scale, color-intent, bleed, crop-marks, filename, DPI, and size-estimate readout alongside the visual chips.
+
+## Iteration
 2027-01-02 16:05 — Export preset polish: added a DPI target note to the phosphor readout chip. Shows "dpi 300 print" for print formats (poster, flyer, A4, card, and Print group), or "dpi 72–144 screen" for screen, social, music, brand, and custom formats. Hover title includes the note. Chip grid, group filters, Apply board / Export PNG, and prior dimension/match/title-safe/usable/pixel/orientation/resolution/friendly-aspect/platform-tip/board-fit/recommended-scale/color-intent/bleed/crop-marks/filename readout unchanged.
 
 ## Done
