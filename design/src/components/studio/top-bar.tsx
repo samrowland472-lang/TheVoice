@@ -33,6 +33,23 @@ function svgGroupExportNote(nodes: { kind: string; opacity: number; blend: strin
   return ` · ${groups.length} group${groups.length === 1 ? "" : "s"} wrapped${rides ? " · opacity rides the group" : ""}${isolated ? " · blend isolated" : ""}${turned ? " · rotation rides the group" : ""}${hoisted ? " · hidden nest keeps opacity on PNG" : ""}`;
 }
 
+
+function friendlyAspect(w: number, h: number): string {
+  const r = w / h;
+  const close = (target: number, tol = 0.015) => Math.abs(r - target) < tol;
+  if (close(1)) return "1:1";
+  if (close(4 / 5)) return "4:5";
+  if (close(5 / 4)) return "5:4";
+  if (close(9 / 16)) return "9:16";
+  if (close(16 / 9)) return "16:9";
+  if (close(3 / 2)) return "3:2";
+  if (close(2 / 3)) return "2:3";
+  if (close(4 / 1)) return "4:1";
+  if (close(Math.SQRT2)) return "√2";
+  if (close(1 / Math.SQRT2)) return "1:√2";
+  return "";
+}
+
 export function TopBar() {
   const navigate = useNavigate();
   const doc = useDesign((s) => s.doc);
@@ -545,6 +562,8 @@ export function TopBar() {
                 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
                 const d = gcd(fmt.width, fmt.height);
                 const aspect = `${fmt.width / d}:${fmt.height / d}`;
+                const friendly = friendlyAspect(fmt.width, fmt.height);
+                const aspectLabel = friendly && friendly !== aspect ? `${aspect} · ${friendly}` : aspect;
                 const matches = doc.artboard.width === fmt.width && doc.artboard.height === fmt.height;
                 const insets = safeInsets(exportPreset, fmt.width, fmt.height);
                 const safeNote = `safe T${insets.t} B${insets.b} L${insets.l} R${insets.r}`;
@@ -568,11 +587,11 @@ export function TopBar() {
                 return (
                   <div
                     className="mt-1.5 rounded-[6px] border border-phosphor/40 bg-black/40 px-1.5 py-1 font-mono text-[7px] leading-tight text-phosphor"
-                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspect} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}`}
+                    title={`${fmt.label} · ${fmt.width}×${fmt.height} · aspect ${aspectLabel} · ${fmt.group}${matches ? " · matches current board" : " · different from current board"} · title-safe ${insets.t}/${insets.b}/${insets.l}/${insets.r} px · usable ${usableW}×${usableH} (${usablePct}%) · ${pxNote} · ${usablePxNote} · ${orientNote} · ${resNote}`}
                     aria-label="Selected export preset readout"
                   >
                     <div className="tracking-[0.1em] uppercase text-ink-faint/80">{fmt.group} · {fmt.label}</div>
-                    <div>{fmt.width}×{fmt.height} · {aspect}{matches ? " · board match" : ""}</div>
+                    <div>{fmt.width}×{fmt.height} · {aspectLabel}{matches ? " · board match" : ""}</div>
                     <div className="mt-px text-phosphor/75">{safeNote}</div>
                     <div className="mt-px text-phosphor/75">{usableNote}</div>
                     <div className="mt-px text-phosphor/75">{pxNote}</div>

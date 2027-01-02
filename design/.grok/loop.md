@@ -1,4 +1,13 @@
 ## Iteration
+2027-01-02 06:04 — Export preset polish: added common aspect-ratio names (1:1, 4:5, 9:16, 16:9, √2, etc.) next to the reduced fraction in the phosphor readout chip. Hover title includes the friendly label when it differs. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, orientation, usable-export, and resolution readout unchanged.
+
+## Done
+Common aspect-ratio names on export preset readout shipped and verified (typecheck/build/smoke desktop and mobile clean; no console errors, brand warnings clear).
+
+## Next recommended
+Deepen export preset polish further, inspector polish, or remaining path actions. Selected preset now has persistent dimension, match, title-safe, usable-area, pixel, orientation, usable-export, resolution, and friendly-aspect readout alongside the visual chips.
+
+## Iteration
 2027-01-02 05:05 — Export preset polish: added orientation and usable-export pixel notes to the phosphor readout chip under the preset chips. Shows square/portrait/landscape and the title-safe area at the current export scale (rounded). Hover title expands to include the new values. Chip grid, group filters, Apply board / Export PNG, dimension/match, title-safe, usable-area, pixel, and resolution readout unchanged.
 
 ## Done
